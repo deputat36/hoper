@@ -254,6 +254,141 @@
       "label": "Гостиница «Россия» · онлайн-бронирование и телефон",
       "url": "https://russia-bg.ru/reservation/",
       "checked": "2026-11-28"
+    },
+    "pady-excursion": {
+      "label": "«Общественное мнение» · экскурсия «Падовский первоцвет»",
+      "url": "https://om-saratov.ru/novosti/23-april-2026-i169230-v-balashovskom-raione-poyavi",
+      "checked": "2026-11-28"
+    },
+    "pady-estate-info": {
+      "label": "«Туристический Саратов» · история и состав усадьбы",
+      "url": "https://www.tursar.ru/page-joy.php?j=122",
+      "checked": "2026-11-28"
+    },
+    "pady-volost-heritage": {
+      "label": "«Общественное мнение» · сведения комитета об охране бывшего волостного правления",
+      "url": "https://om-saratov.ru/novosti/02-december-2024-i150376-dom-volostnogo-pravleniya",
+      "checked": "2026-11-28"
+    },
+    "pady-parish-2026": {
+      "label": "Балашовская епархия · служба в Покровском храме в октябре 2026 года",
+      "url": "https://www.saratov-eparhia.ru/news/arxipastyrskaia-deiatelnost/episkop-tarasii-soversil-bozestvennuiu-liturgiiu-v-pokrovskom-xrame-s-pady-1",
+      "checked": "2026-11-28"
+    },
+    "pady-parish-history": {
+      "label": "Саратовская митрополия · приходская школа и яблоневый сад",
+      "url": "https://saratov-eparhia.ru/news/prixozane-zalozili-vozle-xrama-iablonevyi-sad",
+      "checked": "2026-11-28"
+    },
+    "lomy-park": {
+      "label": "Ломовской парк · часы, контакты и условия посещения",
+      "url": "https://www.lomy-park.ru/",
+      "checked": "2026-11-28"
+    },
+    "lomy-trail": {
+      "label": "Дирекция ООПТ Воронежской области · описание Ломовской экотропы",
+      "url": "https://ooptvrn.ru/ekomarshruty/ekologicheskaya-tropa-lomovskogo-landshaftno-prirodnogo-parka/",
+      "checked": "2026-11-28"
+    },
+    "lomy-nature": {
+      "label": "Дирекция ООПТ Воронежской области · Ломовской природный парк",
+      "url": "https://ooptvrn.ru/oopt/lomovskoj-prirodnyj-landshaftnyj-park/",
+      "checked": "2026-11-28"
+    },
+    "olshanka-groups": {
+      "label": "«Уваровская жизнь» · экскурсии и запись со слов директора музея",
+      "url": "https://gazetauvarovo.ru/news/culture/2026-07-07/starinnaya-usadba-v-uvarovskom-okruge-prinimaet-gostej-iz-raznyh-regionov",
+      "checked": "2026-11-28"
+    },
+    "olshanka-mill": {
+      "label": "«Тамбовская жизнь» · находка фрагмента мельничного жёрнова",
+      "url": "https://tamlife.ru/news/culture/2026-11-24/muzey-v-uvarovskom-okruge-popolnil-zhyornov-so-starinnoy-melnitsy-352680",
+      "checked": "2026-11-28"
+    },
+    "olshanka-complex": {
+      "label": "Визит Тамбов · музей, парк и другие остановки в Старой Ольшанке",
+      "url": "https://visit-tambov.ru/uvarovo",
+      "checked": "2026-11-28"
+    },
+    "olshanka-november": {
+      "label": "Уваровская епархия · состояние храма и усадьбы в ноябре 2026 года",
+      "url": "https://uvar-eparhia.ru/index.php/2026/11/glava-tambovskoj-oblasti-evgenij-pervyshov-s-rabochim-vizitom-posetil-usadbu-voejkovyh-v-staroj-olshanke/",
+      "checked": "2026-11-28"
+    },
+    "uvarovo-parish": {
+      "label": "Уваровская епархия · история Христорождественского собора",
+      "url": "https://uvar-eparhia.ru/index.php/portfolio/hristorozhdestvenskij-kafedralnyj-sobor-g-uvarovo/",
+      "checked": "2026-11-28"
+    },
+    "uvarovo-vorona": {
+      "label": "«МК Тамбов» · прибрежная зона Вороны в ноябре 2026 года",
+      "url": "https://tambov.mk.ru/social/2026/11/11/v-uvarove-blagoustroili-pribrezhnuyu-zonu-reki-vorona.html",
+      "checked": "2026-11-28"
+    },
+    "novohop-krest": {
+      "label": "«Русские церкви» · адрес и этапы перестройки Крестовоздвиженского собора",
+      "url": "https://russian-church.ru/viewpage.php?page=9738",
+      "checked": "2026-11-28"
+    },
+    "vorona-mouth-photo": {
+      "label": "Wikimedia Commons · устье Вороны, место и дата съёмки",
+      "url": "https://commons.wikimedia.org/wiki/File:Устье_реки_Ворона._На_дальнем_плане_река_Хопёр.jpg",
+      "checked": "2026-11-28"
+    },
+    "bsk-public-park": {
+      "label": "«Блокнот Борисоглебск» · история и устройство городского парка",
+      "url": "https://bloknotborisoglebsk.ru/news/borisoglebskomu-gorodskomu-parku-kultury-i-otdykha-1982939",
+      "checked": "2026-11-28"
+    },
+    "bsk-riverwalk": {
+      "label": "РИА «Глас-Медиа» · входная группа и фотозона на набережной Вороны",
+      "url": "https://ria-glas.ru/2024/blagoustroistvo/naberezhnaya-v-borisoglebske-prodolzhaet-prirastat-novymi-art-obektami/",
+      "checked": "2026-11-28"
+    },
+    "bsk-zvezdny-afisha": {
+      "label": "«Афиша Города» · площадка и билеты ЦДК «Звёздный»",
+      "url": "https://vrn.afishagoroda.ru/places/cdk-zvyozdnyj-borisoglebsk",
+      "checked": "2026-11-28"
+    },
+    "povorino-squares": {
+      "label": "РИА «Воронеж» · скверы, игровые площадки и прогулочные зоны Поворина",
+      "url": "https://riavrn.ru/districts/povorinsky/skvery-fotozony-detskie-ploshadki-i-trotuary-kak-prioritetnye-proekty-gubernatora-uluchshayut-kachestvo-zhizni-povorincev/",
+      "checked": "2026-11-28"
+    },
+    "povorino-rail-memory": {
+      "label": "«TV Губерния» · памятник работникам Поворинского депо",
+      "url": "https://tv-gubernia.ru/novosti/obwestvo/v_povorino_otkryli_pamyatnik_zheleznodorozhnikam_obespechivavshim_dvizhenie_eshelonov_cherez_voronezhskuyu_oblast/",
+      "checked": "2026-11-28"
+    },
+    "povorino-museum-opening": {
+      "label": "РИА «Воронеж» · открытие районного музея и его экспонаты",
+      "url": "https://riavrn.ru/districts/povorinsky/v-povorino-vpervye-poyavilsya-istoriko-kraevedcheskij-muzej/",
+      "checked": "2026-11-28"
+    },
+    "povorino-station-official": {
+      "label": "РЖД · вокзал Поворино",
+      "url": "https://povorino.dzvr.ru/",
+      "checked": "2026-11-28"
+    },
+    "povorino-station-1899": {
+      "label": "«Спутник пассажира по юго-восточным железным дорогам» · станция в 1899 году",
+      "url": "https://commons.wikimedia.org/wiki/File:Станция_Поворино.jpg",
+      "checked": "2026-11-28"
+    },
+    "elan-parish-visit": {
+      "label": "Воскресенский храм в Елани-Колене · контакты и история прихода",
+      "url": "https://elan.cerkov.ru/",
+      "checked": "2026-11-28"
+    },
+    "karachan-church": {
+      "label": "«Соборы.ру» · храм Космы и Дамиана в Верхнем Карачане",
+      "url": "https://sobory.ru/article/?object=52680",
+      "checked": "2026-11-28"
+    },
+    "povorino-station-building": {
+      "label": "РИА «Воронеж» · открытие нового вокзала в сентябре 2014 года",
+      "url": "https://riavrn.ru/districts/povorinsky/v-povorino-otkrylos-novoe-zdanie-vokzala/",
+      "checked": "2026-11-28"
     }
   },
   "places": {
@@ -985,6 +1120,11 @@
           "question": "Что посмотреть после железнодорожного вокзала?",
           "answer": "В музее есть отдельный раздел о городе железнодорожников. В других зонах можно посмотреть, как менялась повседневная жизнь района.",
           "source": "povorino-museum"
+        },
+        {
+          "question": "Что передали музею жители Байчурова?",
+          "answer": "При открытии в музее показывали письмо из капсулы времени, которую заложили в 1971-м и вскрыли в 2020 году. Уточните у сотрудников, выставлен ли документ в день визита.",
+          "source": "povorino-museum-opening"
         }
       ]
     },
@@ -1281,6 +1421,11 @@
           "question": "Какие детали хорошо видны снаружи?",
           "answer": "По сторонам крупного центрального купола стоят две шатровые колокольни. Эту симметрию удобно заметить на общем виде храма.",
           "source": "olshanka-parish"
+        },
+        {
+          "question": "Что известно о реставрации перед поездкой?",
+          "answer": "В ноябре 2026 года епархия сообщала о планах работ к 250-летию села. Согласуйте возможность осмотра храма через музей, если он входит в экскурсию.",
+          "source": "olshanka-november"
         }
       ]
     },
@@ -1355,6 +1500,461 @@
           "text": "Начните с переулка Дзержинского. Напротив находится композиция «Судьба человека».",
           "source": "goat-walk"
         }
+      }
+    },
+    "pady-naryshkin-estate": {
+      "facts": {
+        "viewpoint": {
+          "text": "Ищите кирпичный корпус с башней и дом с мезонином. Это разные части имения.",
+          "source": "pady-estate-info"
+        },
+        "interior": {
+          "text": "В апреле 2026 года усадьбу включили в экскурсию «Падовский первоцвет». Состав визита и вход в корпуса уточняйте у организатора.",
+          "source": "pady-excursion"
+        }
+      },
+      "action": {
+        "label": "Как устроена экскурсия",
+        "source": "pady-excursion"
+      },
+      "questions": [
+        {
+          "question": "Какие детали искать снаружи?",
+          "answer": "В описании усадьбы выделены трёхъярусная башня одного дома и ажурная веранда другого. Попробуйте сравнить их со стороны доступной аллеи.",
+          "source": "pady-estate-info"
+        }
+      ]
+    },
+    "pady-estate-park": {
+      "facts": {
+        "start": {
+          "text": "Прогулка в программе «Падовский первоцвет» проходит по аллеям у санатория «Пады». Точное место встречи сверяйте при записи.",
+          "source": "pady-excursion"
+        },
+        "location": {
+          "text": "Исторические аллеи выходят к склону правого берега Хопра.",
+          "source": "pady-estate-info"
+        }
+      },
+      "action": {
+        "label": "Прогулка в программе экскурсии",
+        "source": "pady-excursion"
+      },
+      "questions": [
+        {
+          "question": "Где увидеть связь парка с рекой?",
+          "answer": "Усадебный парк устроен на склоне к Хопру. Возможность спуска и состояние лестниц стоит уточнить на месте у организатора.",
+          "source": "pady-estate-info"
+        }
+      ]
+    },
+    "pady-volost-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "В коллекции есть личные вещи семьи Нарышкиных и предметы из истории села.",
+          "source": "pady-volost-heritage"
+        },
+        "location": {
+          "text": "Одноэтажное бревенчатое здание 1890 года. Среди сохранившихся деталей — резной подзор и наличники.",
+          "source": "pady-volost-heritage"
+        },
+        "booking": {
+          "text": "Посещение школьного музея входит в программу «Падовский первоцвет». Время визита согласуйте заранее.",
+          "source": "pady-excursion"
+        }
+      },
+      "questions": [
+        {
+          "question": "На что посмотреть, если здание закрыто?",
+          "answer": "Рассмотрите деревянный декор фронтона и окон с улицы. В 2024 году дом получил статус памятника местного значения.",
+          "source": "pady-volost-heritage"
+        }
+      ]
+    },
+    "pady-pokrov-church": {
+      "facts": {
+        "location": {
+          "text": "Приход действует в бывшей церковно-приходской школе на Певунова, 1.",
+          "source": "pady-parish-history"
+        },
+        "services": {
+          "text": "Приход действует. Расписание ближайших служб уточняйте перед визитом.",
+          "source": "pady-parish-2026"
+        }
+      },
+      "questions": [
+        {
+          "question": "Как связан нынешний храм с церковью Нарышкиных?",
+          "answer": "Старая каменная Покровская церковь была построена при Льве Нарышкине. Нынешний приход разместился в сохранившемся школьном здании.",
+          "source": "pady-parish-history"
+        }
+      ]
+    },
+    "lomovskoy-nature-park": {
+      "facts": {
+        "hours": {
+          "text": "На сайте парка указано 09:00–19:00. Работу отдельных программ в ваш день уточняйте отдельно.",
+          "source": "lomy-park"
+        },
+        "contacts": {
+          "text": "Визит и дорога до парка",
+          "source": "lomy-park",
+          "phone": {
+            "number": "+74735640051",
+            "label": "+7 (47356) 4-00-51"
+          }
+        },
+        "format": {
+          "text": "В рекреационной части парка знакомят с местными ремёслами.",
+          "source": "lomy-nature"
+        }
+      },
+      "action": {
+        "label": "Сайт и контакты парка",
+        "source": "lomy-park"
+      },
+      "questions": [
+        {
+          "question": "Можно ли приехать ради самостоятельной прогулки?",
+          "answer": "Дирекция ООПТ описывает самостоятельное прохождение экотропы с картой из визит-центра. График и условия поездки проверьте у парка.",
+          "source": "lomy-trail"
+        }
+      ]
+    },
+    "lomovskoy-eco-trail": {
+      "facts": {
+        "distance": {
+          "text": "5 км по описанию Дирекции ООПТ.",
+          "source": "lomy-trail"
+        },
+        "start": {
+          "text": "В визит-центре можно взять карту тропы и узнать, где начать прогулку.",
+          "source": "lomy-trail"
+        },
+        "hours": {
+          "text": "Экотропа по данным Дирекции ООПТ работает с 09:00 до 19:00.",
+          "source": "lomy-trail"
+        },
+        "format": {
+          "text": "Можно пройти самостоятельно с картой и аудиогидом или с экскурсоводом.",
+          "source": "lomy-trail"
+        },
+        "contacts": {
+          "text": "Актуальный режим и стоимость экскурсии",
+          "source": "lomy-park",
+          "phone": {
+            "number": "+74735640051",
+            "label": "+7 (47356) 4-00-51"
+          }
+        }
+      },
+      "action": {
+        "label": "Описание экотропы",
+        "source": "lomy-trail"
+      },
+      "questions": [
+        {
+          "question": "Нужно ли ждать начала экскурсии?",
+          "answer": "Дирекция предусматривает самостоятельный проход. За схемой тропы подойдите в визит-центр.",
+          "source": "lomy-trail"
+        }
+      ]
+    },
+    "tambov-olshanka-museum": {
+      "facts": {
+        "booking": {
+          "text": "Запись на экскурсию в отделе в селе Красное Знамя",
+          "source": "olshanka-groups",
+          "phone": {
+            "number": "+79108510475",
+            "label": "+7 (910) 851-04-75"
+          }
+        },
+        "exhibition": {
+          "text": "История Воейковых и Поленовых. В музее хранятся вещи семьи из усадьбы.",
+          "source": "olshanka-november"
+        }
+      },
+      "action": {
+        "label": "Условия и контакт для экскурсии",
+        "source": "olshanka-groups"
+      },
+      "questions": [
+        {
+          "question": "Что нашли рядом с местом старой мельницы?",
+          "answer": "В ноябре 2026 года музей сообщил о находке верхней части мельничного жёрнова. Её перевезли к зданию музея. Связь с мельницей на картине Поленова пока предположительная.",
+          "source": "olshanka-mill"
+        }
+      ]
+    },
+    "tambov-olshanka-pond": {
+      "facts": {
+        "start": {
+          "text": "Включите парк в визит к музею-усадьбе на Краснознаменской, 4а. По опубликованной программе парк входит в прогулку по усадьбе.",
+          "source": "olshanka-complex"
+        },
+        "location": {
+          "text": "По территории старого парка течёт Шибряйка. В материалах об усадьбе встречается прежнее название речки Ольшанка.",
+          "source": "olshanka-mill"
+        }
+      },
+      "questions": [
+        {
+          "question": "Как парк связан с Василием Поленовым?",
+          "answer": "Поленов проводил лето в имении своей бабушки Веры Воейковой. В 1880 году здесь он написал картину «Солнечный день. Мельница. Ольшанка».",
+          "source": "olshanka-mill"
+        }
+      ]
+    },
+    "tambov-uvarovo-cathedral": {
+      "facts": {
+        "period": {
+          "text": "Каменный храм открыт в 1840 году. В 2013 году получил статус кафедрального собора.",
+          "source": "uvarovo-parish"
+        },
+        "interior": {
+          "text": "Приход возобновил работу в 1994 году после возвращения здания Церкви. Часы посещения сверяйте в день поездки.",
+          "source": "uvarovo-parish"
+        }
+      },
+      "action": {
+        "label": "История и сведения епархии",
+        "source": "uvarovo-parish"
+      },
+      "questions": [
+        {
+          "question": "Какое посвящение у собора?",
+          "answer": "Главный престол посвящён Рождеству Христову. В епархиальной справке упомянуты два придела — Архистратига Михаила и Серафима Саровского.",
+          "source": "uvarovo-parish"
+        }
+      ]
+    },
+    "tambov-uvarovo-vorona-embankment": {
+      "facts": {
+        "facilities": {
+          "text": "В ноябре 2026 года у Вороны описаны пешеходные и велосипедные дорожки, детские площадки и площадка для собак.",
+          "source": "uvarovo-vorona"
+        },
+        "season": {
+          "text": "Набор работающих услуг уточняйте перед поездкой. На 2027 год объявлено продолжение благоустройства.",
+          "source": "uvarovo-vorona"
+        }
+      },
+      "questions": [
+        {
+          "question": "Есть ли здесь отдельная велодорожка?",
+          "answer": "В опубликованном описании прибрежной зоны указаны дорожки для велосипедов. Схему движения и доступные участки проще уточнить при въезде.",
+          "source": "uvarovo-vorona"
+        }
+      ]
+    },
+    "novohopersk-krestovozdvizhensky": {
+      "facts": {
+        "location": {
+          "text": "Собор стоит на площади Революции, 5А. Для прогулки ориентируйтесь на фасад со стороны площади.",
+          "source": "novohop-krest"
+        },
+        "period": {
+          "text": "В 1857–1859 годах расширили трапезную и переработали оформление фасадов.",
+          "source": "novohop-krest"
+        }
+      },
+      "questions": [
+        {
+          "question": "Почему разнятся даты основания?",
+          "answer": "В справках сохранилось несколько дат раннего храма. Облик здания включает следы более поздней перестройки середины XIX века.",
+          "source": "novohop-krest"
+        }
+      ]
+    },
+    "bsk-confluence": {
+      "facts": {
+        "location": {
+          "text": "Ворона впадает в Хопёр на границе Борисоглебского городского округа и Грибановского района.",
+          "source": "vorona-mouth-photo"
+        }
+      },
+      "questions": [
+        {
+          "question": "Какая река на переднем плане?",
+          "answer": "На переднем плане устье Вороны, за ним виден участок русла Хопра.",
+          "source": "vorona-mouth-photo"
+        }
+      ]
+    },
+    "bsk-city-park": {
+      "facts": {
+        "facilities": {
+          "text": "В парке есть аллеи, кафе и детские, семейные и другие аттракционы. Работу конкретного аттракциона сверяйте по сезону.",
+          "source": "bsk-public-park"
+        },
+        "location": {
+          "text": "Городской парк вырос из общественного сада 1881 года.",
+          "source": "bsk-public-park"
+        }
+      },
+      "questions": [
+        {
+          "question": "Можно ли прийти ради короткой прогулки между остановками?",
+          "answer": "Да, основой парка остаётся сеть аллей. Прогулку удобно отделить от посещения аттракционов и привязать к началу спектакля или занятия.",
+          "source": "bsk-public-park"
+        }
+      ]
+    },
+    "bsk-vorona-embankment": {
+      "facts": {
+        "location": {
+          "text": "Входную группу набережной устроили рядом с городским парком. Ещё один ориентир — колесо обозрения.",
+          "source": "bsk-riverwalk"
+        },
+        "facilities": {
+          "text": "В публикации о благоустройстве показана фотозона с названием Борисоглебска и силуэтом храма Бориса и Глеба.",
+          "source": "bsk-riverwalk"
+        }
+      }
+    },
+    "bsk-zvezdny": {
+      "facts": {
+        "program": {
+          "text": "В афише ЦДК на Чкалова, 55 можно проверить дату концерта, время начала и продажу билетов.",
+          "source": "bsk-zvezdny-afisha"
+        }
+      },
+      "action": {
+        "label": "Афиша и билеты ЦДК",
+        "source": "bsk-zvezdny-afisha"
+      },
+      "questions": [
+        {
+          "question": "Как отличить эту площадку от драмтеатра?",
+          "answer": "В билете для ЦДК «Звёздный» указан адрес Чкалова, 55. Для просмотра действующих событий открывайте афишу именно этой площадки.",
+          "source": "bsk-zvezdny-afisha"
+        }
+      ]
+    },
+    "povorino-railway-station": {
+      "facts": {
+        "hours": {
+          "text": "Зал ожидания и кассы дальнего следования работают круглосуточно. Время работы пригородной кассы уточняйте отдельно.",
+          "source": "povorino-station-official"
+        },
+        "facilities": {
+          "text": "На первом этаже есть зал ожидания и автоматические камеры хранения.",
+          "source": "povorino-station-official"
+        },
+        "period": {
+          "text": "Действующее здание открыли в сентябре 2014 года. На фото в карточке виден прежний вокзал.",
+          "source": "povorino-station-building"
+        },
+        "accessibility": {
+          "text": "РЖД принимает заявки на помощь при посадке и высадке не менее чем за 24 часа до поездки.",
+          "source": "povorino-station-official"
+        },
+        "contacts": {
+          "text": "Расписание на вашу дату и справки РЖД",
+          "source": "povorino-station-official",
+          "phone": {
+            "number": "+78007750000",
+            "label": "8 (800) 775-00-00"
+          }
+        }
+      },
+      "action": {
+        "label": "Услуги и справочная вокзала",
+        "source": "povorino-station-official"
+      },
+      "questions": [
+        {
+          "question": "Где увидеть, как станция выглядела в 1899 году?",
+          "answer": "Откройте отсканированный вид станции из «Спутника пассажира по Юго-Восточным железным дорогам».",
+          "source": "povorino-station-1899"
+        }
+      ]
+    },
+    "povorino-railway-workers-square": {
+      "facts": {
+        "location": {
+          "text": "Ориентир в сквере — памятник работникам местного паровозного депо.",
+          "source": "povorino-rail-memory"
+        },
+        "facilities": {
+          "text": "При благоустройстве в сквере установили детскую горку в виде паровоза.",
+          "source": "povorino-squares"
+        }
+      },
+      "questions": [
+        {
+          "question": "Кому посвящён памятник?",
+          "answer": "В сквере увековечили память железнодорожников Поворинского депо, погибших в годы Великой Отечественной войны.",
+          "source": "povorino-rail-memory"
+        }
+      ]
+    },
+    "povorino-yubileyny-square": {
+      "facts": {
+        "facilities": {
+          "text": "При благоустройстве сквера на улице Свободы появились качели, детская площадка и пешеходная зона.",
+          "source": "povorino-squares"
+        },
+        "parking": {
+          "text": "В публикации о благоустройстве указана парковка при сквере.",
+          "source": "povorino-squares"
+        }
+      }
+    },
+    "povorino-south-square": {
+      "facts": {
+        "facilities": {
+          "text": "У спортивной школы организовали площадки для футбола и баскетбола, скейт-зону и уличные тренажёры.",
+          "source": "povorino-squares"
+        },
+        "location": {
+          "text": "В районе бывшего птицесовхоза, рядом со спортивной школой.",
+          "source": "povorino-squares"
+        }
+      }
+    },
+    "elan-koleno-resurrection-church": {
+      "facts": {
+        "period": {
+          "text": "По истории прихода строительство начали в 1895–1896 годах, а храм освятили в 1907-м.",
+          "source": "elan-parish-visit"
+        },
+        "interior": {
+          "text": "Приход указан как действующий, здание восстанавливается. Время входа уточняйте по телефону.",
+          "source": "elan-parish-visit",
+          "phone": {
+            "number": "+74735351907",
+            "label": "+7 (47353) 5-19-07"
+          }
+        }
+      },
+      "action": {
+        "label": "Контакты Воскресенского храма",
+        "source": "elan-parish-visit"
+      },
+      "questions": [
+        {
+          "question": "Зачем уточнять время заранее?",
+          "answer": "Приходская страница сообщает о восстановлении здания. Контакт храма поможет узнать, какие части открыты на дату визита.",
+          "source": "elan-parish-visit"
+        }
+      ]
+    },
+    "karachan-cosmas": {
+      "facts": {
+        "location": {
+          "text": "Современный приходской храм стоит на Центральной, 86А в Верхнем Карачане.",
+          "source": "karachan-church"
+        },
+        "interior": {
+          "text": "В справочнике храм указан как действующий. Время открытых дверей уточняйте у прихода.",
+          "source": "karachan-church"
+        }
+      },
+      "action": {
+        "label": "Адрес и сведения о храме",
+        "source": "karachan-church"
       }
     }
   }
