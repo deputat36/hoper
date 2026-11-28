@@ -49,11 +49,16 @@ const types = {
       ['season', 'Какие маршруты действуют на выбранную дату?'],
     ], 'Сайт охраняемой территории'),
   trail: profile('Маршрут на природе', ['Подготовиться к маршруту', 'Как проходит маршрут', 'Что встретится по пути'],
-    'distance duration start terrain permit season restrictions equipment age booking', [
+    'distance duration start hours terrain permit season restrictions equipment age booking', [
       ['start', 'Где точный старт и как вернуться после финиша?'],
       ['season', 'На какую дату открыт маршрут?'],
       ['equipment', 'Что взять с собой и что можно получить на месте?'],
     ], 'Страница маршрута'),
+  station: profile('Железнодорожный вокзал', ['Спланировать пересадку', 'История вокзала', 'Что увидеть на станции'],
+    'hours facilities accessibility arrival period', [
+      ['hours', 'Когда работают нужные вам кассы?'],
+      ['accessibility', 'Как заказать помощь при посадке?'],
+    ], 'Услуги вокзала', 'TrainStation'),
   church: profile('Храм или монастырь', ['Уточнить посещение', 'История и архитектура', 'Что заметить в храме'],
     'services interior hours period accessibility', [
       ['interior', 'В какие часы храм открыт для посетителей?'],
@@ -141,6 +146,7 @@ export function placeType(place) {
       if (/заповедник|заказник|памятник природы/iu.test(name) || place.access === 'restricted') return types.reserve;
       return types.nature;
     case 'history':
+      if (id === 'povorino-railway-station') return types.station;
       if (/храм|церковь|собор|монастырь|часовня/iu.test(name) && id !== 'bsk-station') return types.church;
       if (/мемориал|памятник|скульптура|могила|место памяти|парк победы/iu.test(name)) return types.memorial;
       return types.architecture;

@@ -151,6 +151,7 @@ function withSchema(html, profile, place) {
       const data = JSON.parse(json);
       const node = data['@graph'][0];
       node['@type'] = profile.schema;
+      if (node.address?.streetAddress && place.address) node.address.streetAddress = place.address;
       if (place.cover) node.image = new URL(place.cover.src, node.url).href;
       else delete node.image;
       return start + JSON.stringify(data).replaceAll('<', '\\u003c') + end;
