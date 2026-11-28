@@ -389,6 +389,156 @@
       "label": "РИА «Воронеж» · открытие нового вокзала в сентябре 2014 года",
       "url": "https://riavrn.ru/districts/povorinsky/v-povorino-otkrylos-novoe-zdanie-vokzala/",
       "checked": "2026-11-28"
+    },
+    "uryup-gallery": {
+      "label": "Культура.РФ · экспозиция, этаж и контакты картинной галереи",
+      "url": "https://www.culture.ru/institutes/25162/kartinnaya-galereya-g-uryupinska",
+      "checked": "2026-11-28"
+    },
+    "uryup-city-museum": {
+      "label": "Культура.РФ · основное здание, залы и телефон краеведческого музея",
+      "url": "https://www.culture.ru/institutes/5116/uryupinskii-khudozhestvenno-kraevedcheskii-muzei",
+      "checked": "2026-11-28"
+    },
+    "uryup-rukodelnitsy": {
+      "label": "«Командировка.ру» · расположение и детали скульптуры",
+      "url": "https://www.komandirovka.ru/sights/urypinsk/pamyatnik-rukodelnitsam/",
+      "checked": "2026-11-28"
+    },
+    "uryup-sudba": {
+      "label": "Оренбургская областная библиотека · памятник героям рассказа Шолохова",
+      "url": "https://orenlib.ru/blog/a-28.html",
+      "checked": "2026-11-28"
+    },
+    "uryup-stage": {
+      "label": "Культура.РФ · площадка «Юбилейный» и её события",
+      "url": "https://www.culture.ru/institutes/57536/teatralno-kulturnyi-centr-yubileinyi",
+      "checked": "2026-11-28"
+    },
+    "uryup-screen": {
+      "label": "Культура.РФ · кинотеатр «Мир», адрес и зал",
+      "url": "https://www.culture.ru/institutes/60587/kinoteatr-mir-g-uryupinsk",
+      "checked": "2026-11-28"
+    },
+    "uryup-cinema-sessions": {
+      "label": "Киноафиша · сеансы и билеты кинотеатра «Мир»",
+      "url": "https://www.kinoafisha.info/russia/urupinsk/cinema/8325279/",
+      "checked": "2026-11-28"
+    },
+    "uryup-park-history": {
+      "label": "«Урюпинская правда» · история городского сада",
+      "url": "https://uryupinka.ru/stanichniki/21152-ot-proshlogo-do-sovremennosti-za-poltora-veka",
+      "checked": "2026-11-28"
+    },
+    "uryup-park-afisha": {
+      "label": "Урюпинский городской центр культуры · объявления и мероприятия",
+      "url": "https://urgck.ucoz.org/",
+      "checked": "2026-11-28"
+    },
+    "uryup-school-lake": {
+      "label": "Интерфакс · дорожки и берегоукрепление озера Школьное",
+      "url": "https://www.interfax-russia.ru/south-and-north-caucasus/novosti-municipalitetov/obnovlennyy-skver-s-ozerom-otkryli-v-uryupinske",
+      "checked": "2026-11-28"
+    },
+    "uryup-komsomol-square": {
+      "label": "Администрация Урюпинска · детская площадка в сквере Комсомола",
+      "url": "https://urupinsk.net/economy/proektnaya-deyatelnost/mestnyie-initsiativyi/",
+      "checked": "2026-11-28"
+    },
+    "uryup-cherry-square": {
+      "label": "«Урюпинская правда» · обустройство Вишнёвого сквера",
+      "url": "https://www.uryupinka.ru/stanichniki/11517-glava-uryupinska-otchitalsya-o-prodelannoj-za-proshlyj-god-rabote",
+      "checked": "2026-11-28"
+    },
+    "uryup-station-square": {
+      "label": "ГТРК «Волгоград-ТРВ» · Сквер двух вокзалов и здания рядом",
+      "url": "https://volgograd-trv.ru/news/obschestvo/112857-skver-dvuh-vokzalov-otkrojut-v-urjupinske-v-kanun-dnja-rossii.html",
+      "checked": "2026-11-28"
+    },
+    "uryup-square-opened": {
+      "label": "Администрация Урюпинска · новое общественное пространство в 2026 году",
+      "url": "https://www.urupinsk.net/news/30674/",
+      "checked": "2026-11-28"
+    },
+    "uryup-old-station": {
+      "label": "«Фонтанка» · история здания вокзала 1871 года",
+      "url": "https://www.fontanka.ru/2020/01/28/66466687/",
+      "checked": "2026-11-28"
+    },
+    "uryup-pharmacy": {
+      "label": "«Урюпинская правда» · история купеческого дома и аптечной выставки",
+      "url": "https://uryupinka.ru/stanichniki/19913-ot-pitejnogo-zavedeniya-do-apteki",
+      "checked": "2026-11-28"
+    },
+    "uryup-cathedral-visit": {
+      "label": "Покровский кафедральный собор · календарь богослужений",
+      "url": "https://hram-urupinsk.cerkov.ru/raspisanie-bogosluzhenij/",
+      "checked": "2026-11-28"
+    },
+    "uryup-cathedral-address": {
+      "label": "Покровский кафедральный собор · адрес и приходские контакты",
+      "url": "https://hram-urupinsk.cerkov.ru/kontakty/",
+      "checked": "2026-11-28"
+    },
+    "uryup-forest-history": {
+      "label": "Президентский фонд природы · проект «Вторая жизнь Черничкиного сада»",
+      "url": "https://xn--d1aaabbkhcbij9adndcmfnblv4cxl.xn--p1ai/public/application/item?id=81da0386-1f4c-407f-ad85-d69e1773e0a2",
+      "checked": "2026-11-28"
+    },
+    "uryup-forest-list": {
+      "label": "Перечень охраняемых природных территорий · Черничкин сад",
+      "url": "https://base.garant.ru/411259099/53f89421bbdaf741eb2d1ecc4ddb4c33/",
+      "checked": "2026-11-28"
+    },
+    "uryup-hotel": {
+      "label": "Администрация Урюпинска · адрес и телефон гостиницы",
+      "url": "https://urupinsk.net/pod-mupy/pod-mupy-list.php?ELEMENT_ID=23342&SECTION_ID=638&se=1",
+      "checked": "2026-11-28"
+    },
+    "levyk-museum": {
+      "label": "Культура.РФ · состав музейного комплекса и контакты",
+      "url": "https://www.culture.ru/institutes/12253/muzei-levykinskii-gorodok",
+      "checked": "2026-11-28"
+    },
+    "levyk-visit": {
+      "label": "ВМузей · программа осмотра и билеты «Левыкинского городка»",
+      "url": "https://vmuzey.com/event/osmotr-ekspozicii-levykinskiy-gorodok",
+      "checked": "2026-11-28"
+    },
+    "mikh-exhibition": {
+      "label": "Михайловский сельский Дом культуры · выставочный зал и контакты",
+      "url": "https://dk-mihaylovsky.ru/краеведение/выставочный-зал",
+      "checked": "2026-11-28"
+    },
+    "mikh-hall-collection": {
+      "label": "Инфотаймс · экспозиция о художнике Илье Машкове",
+      "url": "https://www.infotimes.ru/culture/objects/museums/9522643/",
+      "checked": "2026-11-28"
+    },
+    "mikh-hall-schedule": {
+      "label": "БлогоКультура · отдельная карточка выставочного зала по данным Минкультуры",
+      "url": "https://blogoculture.ru/muzei/volgogradskaya-oblast/uryupinskiy-rayon/",
+      "checked": "2026-11-28"
+    },
+    "mikh-church": {
+      "label": "«Соборы.ру» · расположение, датировка и фотографии Сретенского храма",
+      "url": "https://sobory.ru/article/?object=30976",
+      "checked": "2026-11-28"
+    },
+    "mikh-church-history": {
+      "label": "«Блокнот Волгоград» · история использования Сретенского храма",
+      "url": "https://bloknot-volgograd.ru/news/togda-i-seychas-khram-volgogradskoy-oblasti-kotory-1396398",
+      "checked": "2026-11-28"
+    },
+    "novonik-museum": {
+      "label": "Культура.РФ · залы, адрес и описание музея",
+      "url": "https://www.culture.ru/institutes/21841/novonikolaevskii-raionnyi-kraevedcheskii-muzei",
+      "checked": "2026-11-28"
+    },
+    "novonik-museum-region": {
+      "label": "Портал культуры Волгоградской области · контакт районного музея",
+      "url": "https://culture34.ru/cultobj_page.php?PAGEN_3=2&SECTION_ID=104",
+      "checked": "2026-11-28"
     }
   },
   "places": {
@@ -940,6 +1090,18 @@
         "exhibition": {
           "text": "История пухового промысла Урюпинска, местные козы и изделия из пуха.",
           "source": "goat"
+        },
+        "booking": {
+          "text": "Время экскурсии и вход в отдел уточняйте у краеведческого музея.",
+          "source": "uryup-city-museum",
+          "phone": {
+            "number": "+78444243886",
+            "label": "+7 (84442) 4-38-86"
+          }
+        },
+        "location": {
+          "text": "Ищите вход слева от главного входа краеведческого музея на площади Ленина, 1.",
+          "source": "goat-visit"
         }
       },
       "questions": [
@@ -1022,8 +1184,16 @@
     "vg-uryupinsk-local-museum": {
       "facts": {
         "exhibition": {
-          "text": "История города и местного быта. В план поездки можно включить и музейную экспозицию о пуховом промысле.",
-          "source": "goat-visit"
+          "text": "Казачья хата и двор в натуральную величину, археологические находки и модель кургана с шестью видами погребений.",
+          "source": "uryup-city-museum"
+        },
+        "booking": {
+          "text": "Время экскурсии в основном здании на площади Ленина, 1",
+          "source": "uryup-city-museum",
+          "phone": {
+            "number": "+78444243886",
+            "label": "+7 (84442) 4-38-86"
+          }
         }
       },
       "questions": [
@@ -1032,7 +1202,11 @@
           "answer": "В центре можно совместить музей с памятником козе и скульптурой по «Судьбе человека».",
           "source": "goat-visit"
         }
-      ]
+      ],
+      "action": {
+        "label": "Экспозиция и контакты",
+        "source": "uryup-city-museum"
+      }
     },
     "novohopersk-museum": {
       "facts": {
@@ -1955,6 +2129,397 @@
       "action": {
         "label": "Адрес и сведения о храме",
         "source": "karachan-church"
+      }
+    },
+    "vg-uryupinsk-gallery": {
+      "facts": {
+        "exhibition": {
+          "text": "Работы местных и приглашённых художников, а также предметы традиционных ремёсел разных регионов.",
+          "source": "uryup-gallery"
+        },
+        "accessibility": {
+          "text": "Галерея занимает второй этаж. Условия подъёма и помощь при посещении уточните у сотрудников.",
+          "source": "uryup-gallery"
+        },
+        "booking": {
+          "text": "Часы работы нужной выставки и запись на экскурсию",
+          "source": "uryup-gallery",
+          "phone": {
+            "number": "+78444243886",
+            "label": "+7 (84442) 4-38-86"
+          }
+        }
+      },
+      "questions": [
+        {
+          "question": "Чем галерея отличается от краеведческого музея?",
+          "answer": "Галерея находится в бывшем доме Анны Вьюковой на площади Комсомола, 4. За живописью и прикладным искусством идите сюда, а за историей города — в основное здание музея на площади Ленина, 1.",
+          "source": "uryup-gallery"
+        }
+      ],
+      "action": {
+        "label": "Выставки и контакты",
+        "source": "uryup-gallery"
+      }
+    },
+    "vg-rukodelnitsy": {
+      "facts": {
+        "viewpoint": {
+          "text": "Скульптура на улице Карбышева. Для осмотра подойдите со стороны тротуара.",
+          "source": "uryup-rukodelnitsy"
+        },
+        "period": {
+          "text": "Композицию открыли в 2009 году ко Дню города.",
+          "source": "uryup-rukodelnitsy"
+        }
+      },
+      "questions": [
+        {
+          "question": "Что делают три мастерицы?",
+          "answer": "Посмотрите на руки и инструменты. Одна женщина расчёсывает пух, другая прядёт нить, третья вяжет платок.",
+          "source": "uryup-rukodelnitsy"
+        }
+      ]
+    },
+    "vg-sudba-cheloveka": {
+      "facts": {
+        "viewpoint": {
+          "text": "Ищите скамью с фигурами Андрея Соколова и Ванюшки напротив памятника козе.",
+          "source": "goat-walk"
+        },
+        "period": {
+          "text": "Композицию открыли в 2005 году, к столетию со дня рождения Михаила Шолохова.",
+          "source": "uryup-sudba"
+        }
+      },
+      "questions": [
+        {
+          "question": "Какой эпизод рассказа связан с Урюпинском?",
+          "answer": "В рассказе в Урюпинске Андрей Соколов встречает мальчика Ванюшку. Обе фигуры можно рассмотреть у скамьи.",
+          "source": "uryup-sudba"
+        }
+      ]
+    },
+    "vg-yubileinyi-stage": {
+      "facts": {
+        "program": {
+          "text": "В афише выбирайте события по адресу Красноармейская, 9. У площадки своя программа мероприятий.",
+          "source": "uryup-stage"
+        },
+        "tickets": {
+          "text": "Откройте страницу нужного события и проверьте условия входа и возрастные рекомендации.",
+          "source": "uryup-stage"
+        },
+        "booking": {
+          "text": "Уточните зал и запись на выбранное событие.",
+          "source": "uryup-stage",
+          "phone": {
+            "number": "+78444249160",
+            "label": "+7 (84442) 4-91-60"
+          }
+        }
+      },
+      "action": {
+        "label": "События «Юбилейного»",
+        "source": "uryup-stage"
+      }
+    },
+    "vg-kino-mir": {
+      "facts": {
+        "program": {
+          "text": "Подберите сеанс по дате. У конкретного фильма в расписании проверьте время и возрастной рейтинг.",
+          "source": "uryup-cinema-sessions"
+        },
+        "tickets": {
+          "text": "Стоимость и наличие мест смотрите для выбранного сеанса в афише.",
+          "source": "uryup-cinema-sessions"
+        }
+      },
+      "questions": [
+        {
+          "question": "Где встретиться перед сеансом?",
+          "answer": "Кинотеатр находится на Гагарина, 29. В описании площадки есть кафе для посетителей.",
+          "source": "uryup-screen"
+        }
+      ],
+      "action": {
+        "label": "Сеансы и билеты",
+        "source": "uryup-cinema-sessions"
+      }
+    },
+    "vg-uryupinsk-park": {
+      "facts": {
+        "facilities": {
+          "text": "Городской сад сохранился как парк для прогулок и сезонных программ центра культуры.",
+          "source": "uryup-park-history"
+        },
+        "season": {
+          "text": "Дату открытия сезона и работу площадок проверяйте в афише центра культуры.",
+          "source": "uryup-park-afisha"
+        }
+      },
+      "action": {
+        "label": "Афиша городского парка",
+        "source": "uryup-park-afisha"
+      }
+    },
+    "vg-komsomolsky-square": {
+      "facts": {
+        "facilities": {
+          "text": "Вдоль укреплённого берега есть дорожки, лавочки и освещение.",
+          "source": "uryup-school-lake"
+        },
+        "location": {
+          "text": "Ищите дорожки у озера Школьное.",
+          "source": "uryup-school-lake"
+        }
+      },
+      "questions": [
+        {
+          "question": "Есть ли площадка для детей?",
+          "answer": "Проект детской площадки указан в городском перечне местных инициатив. На месте ориентируйтесь на открытую часть сквера.",
+          "source": "uryup-komsomol-square"
+        }
+      ]
+    },
+    "vg-vishnyovy-square": {
+      "facts": {
+        "facilities": {
+          "text": "При обновлении сквера установили детский комплекс «Космодром», скейт-парк и открытый павильон искусств.",
+          "source": "uryup-cherry-square"
+        },
+        "location": {
+          "text": "Для прогулки подойдите со стороны площади Комсомола. Рядом находится картинная галерея.",
+          "source": "uryup-gallery"
+        }
+      },
+      "questions": [
+        {
+          "question": "На что рассчитывать с детьми?",
+          "answer": "В обычный день удобно начать с игровой зоны. Сезонные события и ярмарки проходят по отдельной афише.",
+          "source": "uryup-cherry-square"
+        }
+      ]
+    },
+    "vg-two-stations-square": {
+      "facts": {
+        "location": {
+          "text": "Сквер на улице Штеменко устроен между старым и более поздним зданиями вокзалов.",
+          "source": "uryup-station-square"
+        },
+        "facilities": {
+          "text": "В 2026 году сквер открыли как городское пространство для прогулок и событий.",
+          "source": "uryup-square-opened"
+        }
+      },
+      "questions": [
+        {
+          "question": "Какие два здания дали название скверу?",
+          "answer": "С одной стороны — деревянный вокзал 1871 года, с другой — вокзал, построенный в 1972 году.",
+          "source": "uryup-station-square"
+        }
+      ]
+    },
+    "vg-uryupino-wooden-station": {
+      "facts": {
+        "period": {
+          "text": "Деревянный вокзал построили в 1871 году.",
+          "source": "uryup-station-square"
+        },
+        "interior": {
+          "text": "Здание использовали как жилое. Для визита планируйте наружный осмотр с открытой территории сквера или улицы.",
+          "source": "uryup-old-station"
+        }
+      },
+      "questions": [
+        {
+          "question": "С какой стороны смотреть деревянный вокзал?",
+          "answer": "Подойдите со стороны Сквера двух вокзалов на улице Штеменко. Здесь можно сопоставить вокзалы двух эпох с общедоступной территории.",
+          "source": "uryup-station-square"
+        }
+      ]
+    },
+    "vg-old-pharmacy-by-goat": {
+      "facts": {
+        "viewpoint": {
+          "text": "Кривошлыкова, 9. С улицы видны деревянный фасад, наличники и высокий вход.",
+          "source": "uryup-pharmacy"
+        },
+        "interior": {
+          "text": "В здании аптеки № 19 размещали выставку об истории аптечного дела. Режим её посещения уточняйте на месте.",
+          "source": "uryup-pharmacy"
+        }
+      },
+      "questions": [
+        {
+          "question": "Почему это здание интересно само по себе?",
+          "answer": "Выставка рассказывает, как менялось назначение купеческого дома. С улицы можно рассмотреть деревянный декор и парадный вход.",
+          "source": "uryup-pharmacy"
+        }
+      ]
+    },
+    "vg-pokrovsky-cathedral": {
+      "facts": {
+        "services": {
+          "text": "Приход публикует календарь служб. Проверьте дату в последнем расписании или свяжитесь с собором.",
+          "source": "uryup-cathedral-visit"
+        },
+        "location": {
+          "text": "Ищите собор на Малой Песчаной, 61. Приход приводит этот адрес для посещения.",
+          "source": "uryup-cathedral-address"
+        }
+      },
+      "action": {
+        "label": "Расписание богослужений",
+        "source": "uryup-cathedral-visit"
+      }
+    },
+    "vg-chernichkin-sad": {
+      "facts": {
+        "restrictions": {
+          "text": "Черничкин сад входит в перечень памятников природы. Перед прогулкой уточните открытые подходы и сезонный режим.",
+          "source": "uryup-forest-list"
+        },
+        "format": {
+          "text": "Лесной массив вырос из частного сада XIX века. Позднее территорию стали охранять как памятник природы.",
+          "source": "uryup-forest-history"
+        }
+      },
+      "questions": [
+        {
+          "question": "Откуда название «Черничкин сад»?",
+          "answer": "В исторической справке проекта название связывают с кельями монахинь, которых называли черничками.",
+          "source": "uryup-forest-history"
+        }
+      ],
+      "action": {
+        "label": "Природная территория и её история",
+        "source": "uryup-forest-history"
+      }
+    },
+    "uryupinsk-stay": {
+      "facts": {
+        "booking": {
+          "text": "Наличие номеров и время заезда уточняйте в гостинице.",
+          "source": "uryup-hotel",
+          "phone": {
+            "number": "+78444243072",
+            "label": "+7 (84442) 4-30-72"
+          }
+        },
+        "location": {
+          "text": "Муниципальная гостиница находится на проспекте Ленина, 64.",
+          "source": "uryup-hotel"
+        }
+      },
+      "action": {
+        "label": "Контакты гостиницы",
+        "source": "uryup-hotel"
+      }
+    },
+    "vg-levykinsky-gorodok": {
+      "facts": {
+        "booking": {
+          "text": "Районный музей подскажет время экскурсии и подъезд к площадке в хуторе Петровском.",
+          "source": "levyk-museum",
+          "phone": {
+            "number": "+79177278770",
+            "label": "+7 (917) 727-87-70"
+          }
+        },
+        "tickets": {
+          "text": "Выберите дату осмотра и проверьте доступность билетов на странице программы.",
+          "source": "levyk-visit"
+        },
+        "exhibition": {
+          "text": "В программе показывают землянку, станичную избу и каюк — лодку, связанную с жизнью на Хопре.",
+          "source": "levyk-visit"
+        },
+        "format": {
+          "text": "Постройки под открытым небом. При записи уточняйте, какие из них открыты на вашу дату.",
+          "source": "levyk-museum"
+        }
+      },
+      "questions": [
+        {
+          "question": "Это сохранившееся поселение или музейная реконструкция?",
+          "answer": "Комплекс построили в 2014 году. Постройки воссоздают облик хопёрского казачьего поселения XVI–XVII веков.",
+          "source": "levyk-museum"
+        }
+      ],
+      "action": {
+        "label": "Осмотр и билеты",
+        "source": "levyk-visit"
+      }
+    },
+    "vg-mikhailovskaya-exhibition": {
+      "facts": {
+        "exhibition": {
+          "text": "В зале рассказывают о быте станицы и художнике Илье Машкове. В экспозиции есть репродукции его работ.",
+          "source": "mikh-hall-collection"
+        },
+        "hours": {
+          "text": "У выставочного зала свой график. Подтвердите время осмотра по телефону перед поездкой.",
+          "source": "mikh-hall-schedule"
+        },
+        "booking": {
+          "text": "Дом культуры по этому адресу подскажет, как попасть в выставочный зал.",
+          "source": "mikh-exhibition",
+          "phone": {
+            "number": "+78444297441",
+            "label": "+7 (84442) 9-74-41"
+          }
+        }
+      },
+      "questions": [
+        {
+          "question": "Какие предметы искать в краеведческой части?",
+          "answer": "Дом культуры выделяет рубель для разглаживания ткани, керосиновую лампу и другие предметы повседневного быта.",
+          "source": "mikh-exhibition"
+        }
+      ],
+      "action": {
+        "label": "Коллекция и контакты",
+        "source": "mikh-exhibition"
+      }
+    },
+    "vg-mikhailovskaya-sretenie": {
+      "facts": {
+        "period": {
+          "text": "Архитектурный каталог относит строительство церкви к периоду между 1751 и 1765 годами.",
+          "source": "mikh-church"
+        },
+        "location": {
+          "text": "Метка соответствует зданию храма в станице Михайловской по архитектурному каталогу.",
+          "source": "mikh-church"
+        }
+      },
+      "questions": [
+        {
+          "question": "Как менялось назначение здания?",
+          "answer": "В XX веке храм приспосабливали под клуб и другие светские нужды. Историю этих изменений можно сопоставить с сохранившимся обликом каменного здания.",
+          "source": "mikh-church-history"
+        }
+      ],
+      "action": {
+        "label": "Архитектура и место на карте",
+        "source": "mikh-church"
+      }
+    },
+    "vg-novonikolayevsky-local-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "В музее несколько залов о районе, местном быте, природе и военной истории. Уточните тему экскурсии при записи.",
+          "source": "novonik-museum"
+        },
+        "location": {
+          "text": "Музей находится в рабочем посёлке Новониколаевском на Народной улице, 83.",
+          "source": "novonik-museum-region"
+        }
+      },
+      "action": {
+        "label": "Экспозиция и контакты",
+        "source": "novonik-museum"
       }
     }
   }
