@@ -215,11 +215,6 @@
       "url": "https://afisha.yandex.ru/balashev/cinema/places/pobeda?place-schedule-preset=today",
       "checked": "2026-11-28"
     },
-    "balash-archangel-photo": {
-      "label": "Wikimedia Commons · снимок кафедрального собора",
-      "url": "https://commons.wikimedia.org/wiki/File:Собор_Архангела_Михаила_(Балашов).jpg",
-      "checked": "2026-11-28"
-    },
     "balash-mill-photo": {
       "label": "Wikimedia Commons · мельзавод на Советской, 188",
       "url": "https://commons.wikimedia.org/wiki/File:Мельзавод._Балашов.jpg",
@@ -243,11 +238,6 @@
     "griban-pond": {
       "label": "РИА «Воронеж» · работы на набережной Машзаводского пруда",
       "url": "https://riavrn.ru/districts/gribanovsky/komfortnoe-preobrazhenie-kak-v-gribanovskom-rajone-blagoustraivayut-ulicy-parki-skvery-i-dvory/",
-      "checked": "2026-11-28"
-    },
-    "goat-photo": {
-      "label": "Wikimedia Commons · памятник козе, снимок и место съёмки",
-      "url": "https://commons.wikimedia.org/wiki/File:Памятник_Козе_в_Урюпинске_-_panoramio.jpg",
       "checked": "2026-11-28"
     },
     "goat-walk": {
@@ -1257,14 +1247,7 @@
       "action": {
         "label": "Контакты прихода",
         "source": "balash-archangel-parish"
-      },
-      "questions": [
-        {
-          "question": "Из какого времени этот вид собора?",
-          "answer": "Фото сделано в 2010 году. Для поездки ориентируйтесь на нынешний адрес и информацию прихода.",
-          "source": "balash-archangel-photo"
-        }
-      ]
+      }
     },
     "balashov-second-mill": {
       "facts": {
@@ -1272,14 +1255,7 @@
           "text": "Фасад мельзавода можно искать с Советской улицы, ориентир — дом 188.",
           "source": "balash-mill-photo"
         }
-      },
-      "questions": [
-        {
-          "question": "Что показывает фотография?",
-          "answer": "На ней мельзавод на Советской, 188. Снимок сделан в 2018 году и помогает узнать историческое здание со стороны улицы.",
-          "source": "balash-mill-photo"
-        }
-      ]
+      }
     },
     "tambov-olshanka-resurrection": {
       "facts": {
@@ -1379,14 +1355,7 @@
           "text": "Начните с переулка Дзержинского. Напротив находится композиция «Судьба человека».",
           "source": "goat-walk"
         }
-      },
-      "questions": [
-        {
-          "question": "Какой кадр здесь опубликован?",
-          "answer": "Снимок памятника сделал Антон Носик в 2010 году. Источник указывает место съёмки в центре Урюпинска.",
-          "source": "goat-photo"
-        }
-      ]
+      }
     }
   }
 }
