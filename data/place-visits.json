@@ -539,6 +539,81 @@
       "label": "Портал культуры Волгоградской области · контакт районного музея",
       "url": "https://culture34.ru/cultobj_page.php?PAGEN_3=2&SECTION_ID=104",
       "checked": "2026-11-28"
+    },
+    "bgo-release-fc-parks-2022": {
+      "label": "РИА «Воронеж» — городские общественные пространства",
+      "url": "https://borisoglebsk.riavrn.ru/news/gorod-dlya-lyudej-kak-v-borisoglebske-blagoustraivayut-territorii-dlya-massovogo-otdyha/",
+      "checked": "2026-11-29"
+    },
+    "bgo-release-fc-ice-local": {
+      "label": "РИА «Глас-Медиа» — открытие и первый матч",
+      "url": "https://ria-glas.ru/2024/novosti/sport/zavtra-na-katke-novoj-ledovoj-areny-projdet-pervyj-hokkejnyj-match-vhod-svobodnyj/",
+      "checked": "2026-11-29"
+    },
+    "bgo-release-year24": {
+      "label": "Глас-Медиа: итоги года главы БГО и председателя Думы",
+      "url": "https://ria-glas.ru/2024/borisoglebsk_segodnya/czenit-to-chto-u-nas-est-andrej-pishhugin-i-elena-agaeva-pozdravili-borisoglebczev-s-novym-godom/",
+      "checked": "2026-11-29"
+    },
+    "bgo-release-patriots-current": {
+      "label": "Мой Борисоглебск · история первой очереди парка на Матросовской",
+      "url": "https://mybsk.ru/v-borisoglebske-gotovyatsya-ko-vtoroj-ocheredi-blagoustrojstva-parka-patriotov/",
+      "checked": "2026-11-29"
+    },
+    "bgo-release-fc-soyuz-2019": {
+      "label": "Rus.team — открытие памятного знака «Союз ТМА-20М»",
+      "url": "https://rus.team/news/pamyatnyj-znak-spuskaemyj-apparat-soyuz-tma-20m-otkryt-v-voronezhskoj-oblasti",
+      "checked": "2026-11-29"
+    },
+    "bgo-release-skate25": {
+      "label": "РИА «Воронеж»: открытие скейт-площадки",
+      "url": "https://borisoglebsk.riavrn.ru/news/v-borisoglebske-poyavilas-skejt-ploshadka/",
+      "checked": "2026-11-29"
+    },
+    "bgo-release-wood24": {
+      "label": "РИА Воронеж: открытие музея деревянного зодчества",
+      "url": "https://borisoglebsk.riavrn.ru/news/v-borisoglebske-otkryli-muzej-derevyannogo-zodchestva/",
+      "checked": "2026-11-29"
+    },
+    "bgo-release-clay24": {
+      "label": "Подъём: Игрушечные истории",
+      "url": "https://podiemvrn.ru/igrushechnye-istorii",
+      "checked": "2026-11-29"
+    },
+    "bgo-release-gubari23": {
+      "label": "РИА «Воронеж»: открытие спортплощадки Губарей",
+      "url": "https://borisoglebsk.riavrn.ru/news/ploshadku-s-ulichnymi-trenazherami-otkryli-v-borisoglebskom-sele-gubari/",
+      "checked": "2026-11-29"
+    },
+    "bgo-release-fc-wheel-2023": {
+      "label": "РИА «Воронеж» — запуск колеса обозрения",
+      "url": "https://borisoglebsk.riavrn.ru/news/v-voronezhskoj-oblasti-zapustili-30-metrovoe-koleso-obozreniya-v-borisoglebske/",
+      "checked": "2026-11-29"
+    },
+    "bgo-release-fc-school": {
+      "label": "Региональный спортивный ресурс — Борисоглебская СШ",
+      "url": "https://sport-vrn.ru/object/mbou-do-borisoglebskaya-detsko-yunosheskaya-sportivnaya-shkola/",
+      "checked": "2026-11-29"
+    },
+    "bgo-release-q-zaton": {
+      "label": "Черкасский затон — сайт базы",
+      "url": "https://turbaza-hoper.ru/",
+      "checked": "2026-11-29"
+    },
+    "bgo-release-q-sol-home": {
+      "label": "Солнечный — сайт комплекса",
+      "url": "https://xn--36-mlcqimbe0a8d2b.xn--p1ai/",
+      "checked": "2026-11-29"
+    },
+    "bgo-release-fc-olen-2020": {
+      "label": "РИА «Воронеж» — создание комплекса",
+      "url": "https://borisoglebsk.riavrn.ru/news/v-voronezhskoy-oblasti-oboruduyut-kompleks-olenya-balka/",
+      "checked": "2026-11-29"
+    },
+    "bgo-release-orion": {
+      "label": "ОЦ Орион: реестр школьных музеев Борисоглебского района",
+      "url": "https://orioncentr.ru/documents/school-museum/katalog-shkolnyh-muzeev/borisoglebskij-rajon/",
+      "checked": "2026-11-29"
     }
   },
   "places": {
@@ -613,6 +688,10 @@
         "format": {
           "text": "Площадка обучает традиционным промыслам. Возможность разового занятия согласуйте заранее.",
           "source": "crafts"
+        },
+        "location": {
+          "text": "У входа на территорию Дома ремёсел на Народной, 13, в мае 2024 года открыли выставку деревянных наличников и карнизов.",
+          "source": "bgo-release-wood24"
         }
       },
       "action": {
@@ -1965,6 +2044,10 @@
         "location": {
           "text": "Городской парк вырос из общественного сада 1881 года.",
           "source": "bsk-public-park"
+        },
+        "format": {
+          "text": "В августе 2023 года в городском парке запустили 30-метровое колесо обозрения. График работы аттракциона проверяйте перед посещением.",
+          "source": "bgo-release-fc-wheel-2023"
         }
       },
       "questions": [
@@ -2520,6 +2603,210 @@
       "action": {
         "label": "Экспозиция и контакты",
         "source": "novonik-museum"
+      }
+    },
+    "bsk-airport-square": {
+      "facts": {
+        "facilities": {
+          "text": "При благоустройстве сделали детскую и спортивную площадки, установили скамейки и освещение.",
+          "source": "bgo-release-fc-parks-2022"
+        }
+      }
+    },
+    "bsk-central-square": {
+      "facts": {
+        "location": {
+          "text": "Пешеходное пространство находится между сквером Корнаковского и центральной площадью.",
+          "source": "bgo-release-fc-parks-2022"
+        }
+      }
+    },
+    "bsk-feniks-square": {
+      "facts": {
+        "facilities": {
+          "text": "При открытии в сквере были игровое оборудование, уличные тренажёры и места для отдыха.",
+          "source": "bgo-release-fc-parks-2022"
+        }
+      }
+    },
+    "bsk-iceberg": {
+      "facts": {
+        "location": {
+          "text": "Местное издание указывает адрес арены: улица Объездная, 21.",
+          "source": "bgo-release-fc-ice-local"
+        },
+        "program": {
+          "text": "В феврале 2024 года на новой арене объявляли хоккейный матч и отдельный сеанс массового катания.",
+          "source": "bgo-release-fc-ice-local"
+        }
+      }
+    },
+    "bsk-kornakovsky-square": {
+      "facts": {
+        "location": {
+          "text": "Сквер соседствует с центральным сквером, дальше по прогулочной оси находится центральная площадь.",
+          "source": "bgo-release-fc-parks-2022"
+        }
+      }
+    },
+    "bsk-parkovaya-square": {
+      "facts": {
+        "format": {
+          "text": "О появлении нового сквера на Парковой сообщили в итогах 2024 года.",
+          "source": "bgo-release-year24"
+        }
+      }
+    },
+    "bsk-patriots-park": {
+      "facts": {
+        "facilities": {
+          "text": "На первом этапе оборудовали пешеходное покрытие, освещение и места для отдыха.",
+          "source": "bgo-release-patriots-current"
+        }
+      }
+    },
+    "bsk-south-park": {
+      "facts": {
+        "facilities": {
+          "text": "При благоустройстве сделали дорожки, установили игровые комплексы и оборудовали площадку для тренировок.",
+          "source": "bgo-release-fc-parks-2022"
+        }
+      }
+    },
+    "bsk-soyuz-tma20m": {
+      "facts": {
+        "period": {
+          "text": "Памятный знак открыли 13 апреля 2019 года. Сам аппарат использовался при возвращении экипажа в 2016 году.",
+          "source": "bgo-release-fc-soyuz-2019"
+        }
+      }
+    },
+    "bsk-theatre-park": {
+      "facts": {
+        "facilities": {
+          "text": "В июне 2025 года РИА «Воронеж» сообщило об открытии скейт-площадки в спортивной зоне парка.",
+          "source": "bgo-release-skate25"
+        }
+      }
+    },
+    "bsk-theatre-square": {
+      "facts": {
+        "location": {
+          "text": "Сквер находится перед театром. Театральный парк расположен дальше по прогулочным аллеям.",
+          "source": "bgo-release-fc-parks-2022"
+        }
+      }
+    },
+    "bsk-wooden-architecture-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "В первую экспозицию под открытым небом вошли резные детали, собранные со старых деревянных домов.",
+          "source": "bgo-release-wood24"
+        }
+      }
+    },
+    "bsk-clay-toy-zamanka": {
+      "facts": {
+        "exhibition": {
+          "text": "Работы мастера используют элементы традиционной воронежской игрушки. В 2022 году музей включили в каталог частных и народных музеев России.",
+          "source": "bgo-release-clay24"
+        }
+      }
+    },
+    "gubari-step-health": {
+      "facts": {
+        "equipment": {
+          "text": "На момент открытия были установлены уличные тренажёры, рукоход и брусья.",
+          "source": "bgo-release-gubari23"
+        }
+      }
+    },
+    "petrovskoe-central-square": {
+      "facts": {
+        "facilities": {
+          "text": "В публикации 2022 года упоминаются сцена, игровые зоны и скамейки.",
+          "source": "bgo-release-fc-parks-2022"
+        }
+      }
+    },
+    "tantsyrey-uyutny-dvorik": {
+      "facts": {
+        "format": {
+          "text": "Обзор 2022 года описывает сквер как сочетание тихой, активной и событийной зон.",
+          "source": "bgo-release-fc-parks-2022"
+        }
+      }
+    },
+    "bsk-equestrian": {
+      "facts": {
+        "program": {
+          "text": "Конный спорт входит в перечень направлений Борисоглебской спортивной школы. Формат занятий для гостей и возможность записи уточняйте у учреждения.",
+          "source": "bgo-release-fc-school"
+        }
+      }
+    },
+    "bsk-hoper-base": {
+      "facts": {
+        "rooms": {
+          "text": "На сайте базы описаны отапливаемые коттеджи и отдельные двухместные домики. Доступность конкретного варианта подтверждайте на выбранные даты.",
+          "source": "bgo-release-q-zaton"
+        }
+      }
+    },
+    "kalinino-solnechny": {
+      "facts": {
+        "rooms": {
+          "text": "На сайте комплекса представлены коттеджи и номера СПА-отеля. Выбранный формат размещения, условия доступа в СПА и стоимость уточняйте перед бронированием.",
+          "source": "bgo-release-q-sol-home"
+        }
+      }
+    },
+    "tyukovka-olenya-balka": {
+      "facts": {
+        "format": {
+          "text": "Проект у Тюковки появился в 2018 году. Публикация 2020 года описывает развитие площадки для знакомства с местной фауной. Условия посещения на конкретную дату нужно подтверждать отдельно.",
+          "source": "bgo-release-fc-olen-2020"
+        }
+      }
+    },
+    "chigorak-village-park": {
+      "facts": {
+        "facilities": {
+          "text": "При благоустройстве открыли детскую игровую зону и площадку для сельских мероприятий.",
+          "source": "bgo-release-fc-parks-2022"
+        }
+      }
+    },
+    "makashevka-reconciliation-square": {
+      "facts": {
+        "location": {
+          "text": "В публикации 2022 года сквер описан в центре села. При благоустройстве установили скамью и мостик согласия.",
+          "source": "bgo-release-fc-parks-2022"
+        }
+      }
+    },
+    "tretyaki-culture-square": {
+      "facts": {
+        "location": {
+          "text": "Сельскую прогулочную зону обустроили рядом с Домом культуры.",
+          "source": "bgo-release-fc-parks-2022"
+        }
+      }
+    },
+    "ulyanovka-ulyana-square": {
+      "facts": {
+        "facilities": {
+          "text": "При благоустройстве сделали сцену, прогулочную зону, велопарковку и беседки.",
+          "source": "bgo-release-fc-parks-2022"
+        }
+      }
+    },
+    "bsk-nasledie": {
+      "facts": {
+        "exhibition": {
+          "text": "В каталоге школьных музеев перечислены местная археология, крестьянский быт, история города в годы Великой Отечественной войны и история гимназии. Посещение согласуйте с гимназией.",
+          "source": "bgo-release-orion"
+        }
       }
     }
   }

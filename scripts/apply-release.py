@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""Preview or apply a publication-only patch in an isolated Git checkout."""
+import argparse
+import csv
+import io
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+from html import escape
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+CATEGORIES = dict(nature=('Природа', 'priroda'), museums=('Музеи', 'muzei'),
+                  history=('История', 'istoriya'), culture=('Культура', 'kultura'),
+                  leisure=('Досуг', 'dosug'), stay=('Ночлег', 'nochleg'))
+REGIONS = {'Воронежская область': 'voronezhskaya-oblast', 'Тамбовская область': 'tambovskaya-oblast',
+           'Саратовская область': 'saratovskaya-oblast', 'Волгоградская область': 'volgogradskaya-oblast'}
+ACCESS = {'outdoor': 'На открытом воздухе', 'schedule': 'По расписанию',
+          'booking': 'По записи', 'verify': 'Условия посещения уточняются'}
+CARD_FIELDS = {'id', 'name', 'category', 'region', 'area', 'locality', 'address',
+               'intro', 'see', 'visit', 'access'}
+KEY = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def load_module(path):
+    return json.loads(path.read_text().strip().removeprefix('export default ').removesuffix(';'))
+
+
+def json_text(value, compact=False):
+    return json.dumps(value, ensure_ascii=False, separators=(',', ':') if compact else None,
+                      indent=None if compact else 2).replace('<', '\\u003c')
+
+
+def url_ok(url):
+    parsed = urlsplit(url)
+    return parsed.scheme == 'https' and parsed.hostname and not parsed.username and not parsed.password
+
+
+def listing(place):
+    category = place['category']
+    return (f'<li class="guide-list-item" style="--tone:var(--{category})">'
+            f'<span class="guide-list-icon"><svg class="icon" aria-hidden="true"><use href="#i-{category}"/></svg></span>'
+            f'<div><h3><a href="{place["path"]}">{escape(place["name"])}</a></h3>'
+            f'<p class="guide-list-location">{escape(place["locality"])}</p><p>{escape(place["intro"])}</p></div></li>')
+
+
+def new_page(place, shell, domain, related):
+    path, name, category = place['path'], escape(place['name']), place['category']
+    canonical = domain + path
+    lead = escape(place['intro'])
+    head = shell.split('<head>', 1)[1].split('</head>', 1)[0]
+    head = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>', '', head)
+    replacements = {
+        'title': f'<title>{name} | Прихопёрье</title>',
+        'description': f'<meta name="description" content="{lead}">',
+        'canonical': f'<link rel="canonical" href="{canonical}">',
+        'og:title': f'<meta property="og:title" content="{name} | Прихопёрье">',
+        'og:url': f'<meta property="og:url" content="{canonical}">',
+        'og:description': f'<meta property="og:description" content="{lead}">',
+    }
+    head = '\n'.join(next((value for key, value in replacements.items()
+                           if f'"{key}"' in line or (key == 'title' and line.startswith('<title>'))), line)
+                     for line in head.split('\n'))
+    schema = {'@context': 'https://schema.org', '@graph': [{
+        '@type': 'Place', '@id': canonical + '#place', 'url': canonical, 'name': place['name'],
+        'description': place['intro'], 'address': {'@type': 'PostalAddress',
+        'addressLocality': place['locality'], 'addressRegion': place['region'], 'addressCountry': 'RU',
+        **({'streetAddress': place['address']} if place['address'] else {})}}]}
+    prefix = shell.split('<main id="guide-content"', 1)[0]
+    prefix = prefix.split('<head>', 1)[0] + '<head>' + head + '\n' + (
+        f'<script type="application/ld+json">{json_text(schema, True)}</script>\n'
+        '<script type="module" src="/guide-actions.js?v=places-1"></script>\n</head>'
+    ) + prefix.split('</head>', 1)[1]
+    region = REGIONS[place['region']]
+    label, theme = CATEGORIES[category]
+    nearby = ('<section class="guide-section"><h2>Связанные места</h2><ul class="guide-list">'
+              + ''.join(map(listing, related)) + '</ul></section>') if related else ''
+    return prefix + f'''<main id="guide-content" class="guide wrap">
+<nav class="breadcrumbs" aria-label="Путь по сайту"><ol><li><a href="/">Прихопёрье</a></li><li><a href="/mesta/">Места</a></li><li aria-current="page">{name}</li></ol></nav>
+<article class="guide-article place-page" style="--tone:var(--{category})">
+<div class="guide-heading place-heading"><p class="guide-kicker">{label}</p><h1>{name}</h1><p class="guide-lead">{lead}</p></div>
+<div class="guide-detail-grid place-detail-grid">
+<!-- place-visit:start --><!-- place-visit:end -->
+<div class="guide-main place-content">
+<!-- place-sections:start --><!-- place-sections:end -->
+<section class="guide-section" aria-labelledby="highlights-h"><h2 id="highlights-h">Что посмотреть</h2><p>{escape(place['see'])}</p></section>
+<section class="guide-section place-plan" aria-labelledby="planning-h"><h2 id="planning-h">Перед поездкой</h2><p>{escape(place['visit'])}</p></section>
+<section class="guide-section" aria-labelledby="sources-h"><h2 id="sources-h">Источники и ссылки</h2></section>
+</div></div>
+{nearby}
+<ul class="guide-tags"><li><a href="/temy/{theme}/">{label}</a></li><li><a href="/territorii/{region}/">{escape(place['region'])}</a></li></ul>
+</article></main>
+<footer''' + shell.split('</main>', 1)[1].split('<footer', 1)[1]
+
+
+def append_directory(html, additions):
+    start, end = '<!-- release-places:start -->', '<!-- release-places:end -->'
+    if start in html:
+        before, tail = html.split(start, 1)
+        section, after = tail.split(end, 1)
+        return before + start + section.replace('</ul>', additions + '</ul>', 1) + end + after
+    section = f'{start}\n<section class="guide-section"><h2>Дополнения к каталогу</h2><ul class="guide-list">{additions}</ul></section>\n{end}\n'
+    return html.replace('</main>', section + '</main>', 1)
+
+
+def apply_patch(files, patch):
+    require(set(patch) == {'base', 'sources', 'create', 'update'}, 'Expected a publication-only patch')
+    catalog = load_module(files / 'data/catalog.js')
+    source_index = load_module(files / 'data/place-sources.js')
+    visits = json.loads((files / 'data/place-visits.json').read_text())
+    places = {p['id']: p for p in catalog['places']}
+    require(len(places) == len(catalog['places']), 'Duplicate catalog IDs')
+    entries = patch['create'] + patch['update']
+    require(all(set(e) == {'id', 'facts'} for e in patch['update']), 'Unsupported update fields')
+    require(len({entry['id'] for entry in entries}) == len(entries), 'Duplicate patch IDs')
+    used_sources = set()
+    related_ids = {}
+    for entry in patch['create']:
+        require(KEY.fullmatch(entry['id']), 'Invalid new place ID')
+        require(set(entry) <= {'id', 'place', 'facts', 'related'}, 'Unsupported create fields')
+        place = entry['place']
+        key = entry['id']
+        require(set(place) == CARD_FIELDS and place['id'] == key, f'{key}: unexpected place fields')
+        require(all(isinstance(value, str) for value in place.values()), f'{key}: invalid place fields')
+        require(all(place[k].strip() for k in CARD_FIELDS - {'address'}), f'{key}: missing description or identity')
+        require(place['category'] in CATEGORIES and place['region'] in REGIONS and place['access'] in ACCESS,
+                f'{key}: invalid category, region or access')
+        require(not any(p['name'].casefold() == place['name'].casefold() and p['locality'] == place['locality']
+                        for p in places.values() if p['id'] != key), f'{key}: possible duplicate name')
+        record = {**place, 'path': f'/mesta/{key}/', 'lat': None, 'lon': None, 'distanceKm': None,
+                  'precision': 'unknown', 'nav': False, 'official': '', 'visual': '', 'intents': []}
+        require(key not in places or places[key] == record, f'{key}: create conflicts with existing place')
+        if key not in places:
+            catalog['places'].append(record)
+            places[key] = record
+        related_ids[key] = entry.get('related', [])
+    for entry in entries:
+        key = entry['id']
+        require(isinstance(key, str) and KEY.fullmatch(key) and key in places, f'Unknown or invalid ID: {key}')
+        require(set(entry) <= {'id', 'facts', 'place', 'related'} and entry['facts'], f'{key}: missing facts')
+        entry_sources = []
+        target = visits['places'].setdefault(key, {}).setdefault('facts', {})
+        for field, fact in entry['facts'].items():
+            require(set(fact) == {'text', 'source'} and fact['text'].strip(), f'{key}: invalid fact {field}')
+            previous = target.get(field)
+            require(previous is None or previous == fact, f'{key}: conflicting fact {field}')
+            target[field] = fact
+            sid = fact['source']
+            source = patch['sources'][sid]
+            require(KEY.fullmatch(sid) and set(source) == {'url', 'label', 'checked'} and url_ok(source['url']),
+                    f'{key}: invalid public source')
+            existing = visits['sources'].get(sid)
+            require(existing is None or existing == source, f'{sid}: conflicting source metadata')
+            visits['sources'][sid] = source
+            entry_sources.append({k: source[k] for k in ('label', 'url')})
+            used_sources.add(sid)
+        public = source_index.setdefault(key, [])
+        for source in entry_sources:
+            if all(source['url'] != old['url'] for old in public):
+                public.append(source)
+    require(used_sources == set(patch['sources']), 'Unreferenced public source')
+    require(all(stop in places for r in catalog['routes'] for stop in r['stops']), 'Dangling route stop')
+    require(all(len(ids) == len(set(ids)) and all(i in places and i != key for i in ids)
+                for key, ids in related_ids.items()), 'Invalid related places')
+
+    for file, obj in [('catalog.js', catalog), ('place-sources.js', source_index)]:
+        (files / 'data' / file).write_text('export default ' + json_text(obj, True) + ';\n')
+    (files / 'data/place-visits.json').write_text(json_text(visits) + '\n')
+
+    domain = 'https://' + (ROOT / 'CNAME').read_text().strip()
+    sitemap = files / 'sitemap.xml'
+    xml = sitemap.read_text()
+    directories = {}
+    for entry in patch['create']:
+        place = places[entry['id']]
+        key = entry['id']
+        path = files / f'mesta/{key}/index.html'
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(new_page(place, (ROOT / 'mesta/index.html').read_text(), domain,
+                                     [places[i] for i in related_ids[key]]))
+        location = f'<loc>{domain}{place["path"]}</loc>'
+        if location not in xml:
+            xml = xml.replace('</urlset>', f'<url>{location}</url></urlset>')
+        indexes = ['mesta', f'territorii/{REGIONS[place["region"]]}', f'temy/{CATEGORIES[place["category"]][1]}']
+        if place['region'] == 'Воронежская область' and place['locality'] == 'Борисоглебск':
+            indexes.append('goroda/borisoglebsk')
+        for index in indexes:
+            directories.setdefault(index, []).append(place)
+    sitemap.write_text(xml)
+    for index, additions in directories.items():
+        path = files / index / 'index.html'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        html = (ROOT / index / 'index.html').read_text()
+        missing = [place for place in additions if f'href="{place["path"]}"' not in html]
+        if missing:
+            html = append_directory(html, ''.join(map(listing, missing)))
+        path.write_text(html)
+
+    path = files / 'data/places.csv'
+    original = path.read_bytes().decode('utf-8-sig')
+    lines = original.splitlines(keepends=True)
+    reader = csv.reader(io.StringIO(original, newline=''), delimiter=';')
+    header = next(reader)
+    output = [lines[0]]
+    previous = 1
+    csv_ids = set()
+    changed_ids = {entry['id'] for entry in entries}
+
+    def csv_row(values):
+        stream = io.StringIO(newline='')
+        csv.writer(stream, delimiter=';').writerow(values)
+        return stream.getvalue()
+
+    for row in reader:
+        key = row[0]
+        require(len(row) == len(header) and key not in csv_ids and key in places, f'Invalid CSV row: {key}')
+        csv_ids.add(key)
+        chunk = ''.join(lines[previous:reader.line_num])
+        previous = reader.line_num
+        if key in changed_ids:
+            url_column = header.index('Источники')
+            urls = list(dict.fromkeys([*filter(None, row[url_column].split(' | ')),
+                                       *(s['url'] for s in source_index[key])]))
+            if row[url_column] != ' | '.join(urls):
+                row[url_column] = ' | '.join(urls)
+                chunk = csv_row(row)
+        output.append(chunk)
+    for entry in patch['create']:
+        place = places[entry['id']]
+        key = place['id']
+        if key in csv_ids:
+            continue
+        output.append(csv_row([key, place['name'], CATEGORIES[place['category']][0], place['region'],
+                               place['area'], place['locality'], place['address'], '', '', '', 'Уточняется',
+                               ACCESS[place['access']], place['intro'], place['see'], place['visit'], '',
+                               ' | '.join(s['url'] for s in source_index[key]), domain + place['path']]))
+        csv_ids.add(key)
+    require(csv_ids == set(places), 'CSV and catalog IDs differ')
+    path.write_bytes(''.join(output).encode('utf-8-sig'))
+    return set(directories)
+
+
+def main():
+    args = argparse.ArgumentParser(description=__doc__)
+    args.add_argument('patch', type=Path)
+    args.add_argument('--write', action='store_true')
+    options = args.parse_args()
+    patch = json.loads(options.patch.read_text(encoding='utf-8'))
+    require(re.fullmatch(r'[a-f0-9]{40}', patch['base']), 'Expected a full Git base SHA')
+    base = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    with tempfile.TemporaryDirectory(prefix='hoper-release-') as tmp:
+        files = Path(tmp)
+        for directory in ['data', 'scripts', 'mesta']:
+            shutil.copytree(ROOT / directory, files / directory)
+        for file in ['sitemap.xml', 'trip.js']:
+            shutil.copyfile(ROOT / file, files / file)
+        directories = apply_patch(files, patch)
+        subprocess.run(['node', 'scripts/build-place-cards.mjs'], cwd=files, check=True)
+        outputs = [files / 'sitemap.xml', *list((files / 'data').iterdir()),
+                   *list((files / 'mesta').glob('*/index.html')), *(files / i / 'index.html' for i in directories)]
+        changes = []
+        for path in outputs:
+            dest = ROOT / path.relative_to(files)
+            if not dest.exists() or dest.read_bytes() != path.read_bytes():
+                changes.append((path, dest))
+        require(not changes or base == patch['base'], f'Git HEAD changed to {base}; reconcile the patch first')
+        for path, dest in sorted(changes):
+            print(dest.relative_to(ROOT))
+            if options.write:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, dest)
+        print(f'{"Applied" if options.write else "Preview"}: {len(changes)} file(s).')
+
+
+if __name__ == '__main__':
+    main()

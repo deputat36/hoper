@@ -1,6 +1,6 @@
-import catalog from './data/catalog.js?v=places-4';
-import { createMap } from './map.js';
-import { bookmarkKey, canNavigate, createTrip, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js';
+import catalog from './data/catalog.js?v=places-5';
+import { createMap } from './map.js?v=geo-1';
+import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-1';
 import { createTripView } from './trip-view.js';
 import { requestRoadPath, routeRequest } from './routing.js';
 
@@ -63,6 +63,7 @@ function plural(n, forms) {
 }
 
 function distance(place) {
+  if (!Number.isFinite(place.distanceKm)) return 'Расстояние не уточнено';
   if (place.locality === 'Борисоглебск' && place.precision === 'locality') return 'В городе';
   if (place.distanceKm < 1) return 'Менее 1 км';
   return (place.precision === 'locality' ? '≈ ' : '') + kmFormat.format(place.distanceKm) + ' км';
@@ -196,6 +197,7 @@ function linkPlace(place, label, className = '') {
 
 function placeImage(place, loading = 'lazy') {
   const cover = place.cover;
+  if (!cover && !place.visual) return '<span class="place-image-placeholder">' + icon(place.category) + '</span>';
   if (!cover) {
     return '<img src="/media/places/' + place.id + '.webp" loading="' + loading + '" decoding="async" width="880" height="400" alt="' +
       html('Тематическая иллюстрация и схема расположения: ' + place.visual) + '">';
@@ -229,7 +231,7 @@ function positionTag(place) {
 function card(place) {
   return '<article class="place-card" style="--tone:var(--' + place.category + ')">' +
     '<div class="card-media">' + linkPlace(place, placeImage(place)) +
-    '<span class="card-photo-caption">' + (place.cover ? 'Фото' : 'Иллюстрация') + '</span><div class="card-tools">' +
+    '<span class="card-photo-caption">' + (place.cover ? 'Фото' : place.visual ? 'Иллюстрация' : 'Без фото') + '</span><div class="card-tools">' +
     tripButton(place, true) + bookmark(place, 'card-bookmark') + '</div></div>' + photoCredit(place.cover, 'card-photo-credit') +
     '<div class="card-body">' + tinyCategory(place) + '<h3>' + linkPlace(place, html(place.name)) + '</h3>' + addressLine(place) + positionTag(place) +
     '<p>' + html(place.lead || place.intro) + '</p><div class="card-bottom"><span class="access-label" data-kind="' + place.access + '">' +
@@ -249,7 +251,7 @@ function placeDetail(place) {
     : place.access === 'restricted' || place.nav === false ? 'Населённый пункт на карте' : 'Найти в Яндекс Картах';
   const mapButton = external(placeMapUrl(place), mapLabel, 'button outline');
   const official = place.official ? external(place.official, 'Ресурс площадки', 'button outline') : '';
-  const positionNote = place.precision === 'place'
+  const positionNote = !hasMapPoint(place) ? 'Точка на карте ещё не уточнена.' : place.precision === 'place'
     ? 'Метка объекта или точки с опубликованными координатами.'
     : 'Метка и расстояние относятся к населённому пункту.';
   const related = catalog.routes.filter(route => route.stops.includes(place.id)).slice(0, 4);
@@ -259,7 +261,7 @@ function placeDetail(place) {
   const nearby = neighbors.length ? '<h3>Ещё в этом населённом пункте</h3><ul class="nearby-places">' + neighbors.map(other =>
     '<li>' + icon(other.category) + linkPlace(other, html(other.name)) + '</li>').join('') + '</ul>' : '';
   return '<div class="detail-img">' + placeImage(place, 'eager') + '<span class="card-photo-caption">' +
-    (place.cover ? 'Фото' : 'Авторская иллюстрация') + '</span></div>' + photoCredit(place.cover, 'detail-photo-credit') +
+    (place.cover ? 'Фото' : place.visual ? 'Авторская иллюстрация' : 'Без фото') + '</span></div>' + photoCredit(place.cover, 'detail-photo-credit') +
     '<article class="detail-main" style="--tone:var(--' + place.category + ')">' + tinyCategory(place) +
     '<h2 id="detail-title">' + html(place.name) + '</h2><div class="card-address">' + icon('pin') +
     '<span>' + html([place.locality, place.area, place.region].filter((val, i, vals) => vals.indexOf(val) === i).join(' · ')) +
@@ -340,7 +342,7 @@ function filtered(selection = appliedFilters) {
     (!state.savedOnly || saved.has(place.id)) &&
     (!region || region === place.region) &&
     (!locality || locality === localityKey(place)) &&
-    place.distanceKm <= maxDistance &&
+    (Number.isFinite(place.distanceKm) ? place.distanceKm <= maxDistance : radius === filterDefaults.radius) &&
     (!access || access === place.access) &&
     (!lodging || lodging === place.lodgingType) &&
     (!navigable || canNavigate(place)) &&
@@ -350,7 +352,7 @@ function filtered(selection = appliedFilters) {
   const relevance = new Map(matched.map(({ place, name }) => [place.id, terms.filter(term => matchesTerm(name, term)).length]));
   const results = matched.map(({ place }) => place);
   const byName = (a, b) => collator.compare(a.name, b.name);
-  const byDistance = (a, b) => a.distanceKm - b.distanceKm || byName(a, b);
+  const byDistance = (a, b) => (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity) || byName(a, b);
   const sort = $('sort').value;
   if (sort === 'name') return results.sort(byName);
   if (sort === 'nearest') return results.sort(byDistance);
@@ -458,6 +460,8 @@ function render() {
     $('map-note-copy').textContent = state.tripOnly
       ? 'Номера показывают порядок остановок. Пунктирная рамка означает ориентир по населённому пункту.'
       : 'Число на метке означает несколько мест рядом. Пунктирная рамка означает ориентир по населённому пункту. Кольца показывают расстояние по прямой.';
+    const withoutPoints = results.filter(place => !hasMapPoint(place)).length;
+    if (withoutPoints) $('map-note-copy').textContent += ' Без метки на карте: ' + withoutPoints + '. Карточки доступны в списке.';
     map.draw(results, {
       itinerary: state.tripOnly, focus: state.tripOnly || !!appliedFilters.locality,
       roadPoints: state.tripOnly ? road?.points : undefined
