@@ -18,7 +18,10 @@ const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#i-${id}"/
 const external = (url, label, className = '') => `<a href="${escape(url)}"${className ? ` class="${className}"` : ''} target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
 const row = (label, value) => `<div><dt>${escape(label)}</dt><dd>${value}</dd></div>`;
 const evidenceLink = (id) => `<a class="place-fact-source" href="#evidence-${id}">Источник</a>`;
-const factRow = (id, { text, source }) => row(fields[id], `${escape(text)} ${evidenceLink(source)}`);
+function factRow(id, { text, source, phone }) {
+  const contact = phone ? ` <a href="tel:${escape(phone.number)}">${escape(phone.label)}</a>` : '';
+  return row(fields[id], `${escape(text)}${contact} ${evidenceLink(source)}`);
+}
 
 function validWebUrl(value) {
   const url = new URL(value);
@@ -37,6 +40,9 @@ function validateEditorial(place, edit, profile) {
     if (!fields[id] || (!profile.priorities.includes(id) && !['location', 'format', 'contacts'].includes(id)) ||
         !fact.text?.trim() || !Object.hasOwn(sources, fact.source)) {
       throw new Error(`${place.id}: invalid fact ${id}`);
+    }
+    if (fact.phone && (!/^\+[1-9]\d{7,14}$/.test(fact.phone.number) || !fact.phone.label?.trim())) {
+      throw new Error(`${place.id}: invalid phone in ${id}`);
     }
   }
   for (const item of questions) {
