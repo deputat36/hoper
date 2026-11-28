@@ -119,7 +119,7 @@ def apply_patch(files, patch):
     places = {p['id']: p for p in catalog['places']}
     require(len(places) == len(catalog['places']), 'Duplicate catalog IDs')
     entries = patch['create'] + patch['update']
-    require(all(set(e) == {'id', 'facts'} for e in patch['update']), 'Unsupported update fields')
+    require(all({'id', 'facts'} <= set(e) <= {'id', 'facts', 'action'} for e in patch['update']), 'Unsupported update fields')
     require(len({entry['id'] for entry in entries}) == len(entries), 'Duplicate patch IDs')
     used_sources = set()
     related_ids = {}
@@ -145,15 +145,25 @@ def apply_patch(files, patch):
     for entry in entries:
         key = entry['id']
         require(isinstance(key, str) and KEY.fullmatch(key) and key in places, f'Unknown or invalid ID: {key}')
-        require(set(entry) <= {'id', 'facts', 'place', 'related'} and entry['facts'], f'{key}: missing facts')
+        require(set(entry) <= {'id', 'facts', 'place', 'related', 'action'} and entry['facts'], f'{key}: missing facts')
         entry_sources = []
-        target = visits['places'].setdefault(key, {}).setdefault('facts', {})
+        editorial = visits['places'].setdefault(key, {})
+        target = editorial.setdefault('facts', {})
+        action = entry.get('action')
+        if action is not None:
+            require(set(action) == {'label', 'source'} and action['label'].strip(), f'{key}: invalid action')
+            require(editorial.get('action', action) == action, f'{key}: conflicting action')
+            editorial['action'] = action
+        referenced_sources = []
         for field, fact in entry['facts'].items():
             require(set(fact) == {'text', 'source'} and fact['text'].strip(), f'{key}: invalid fact {field}')
             previous = target.get(field)
             require(previous is None or previous == fact, f'{key}: conflicting fact {field}')
             target[field] = fact
-            sid = fact['source']
+            referenced_sources.append(fact['source'])
+        if action is not None:
+            referenced_sources.append(action['source'])
+        for sid in dict.fromkeys(referenced_sources):
             source = patch['sources'][sid]
             require(KEY.fullmatch(sid) and set(source) == {'url', 'label', 'checked'} and url_ok(source['url']),
                     f'{key}: invalid public source')

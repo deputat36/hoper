@@ -614,6 +614,26 @@
       "label": "ОЦ Орион: реестр школьных музеев Борисоглебского района",
       "url": "https://orioncentr.ru/documents/school-museum/katalog-shkolnyh-muzeev/borisoglebskij-rajon/",
       "checked": "2026-11-29"
+    },
+    "visit-ice-event": {
+      "label": "РИА «Воронеж» · семейная программа на льду в ноябре 2025 года",
+      "url": "https://riavrn.ru/news/borisoglebcev-priglasili-pouchastvovat-v-konkursno-razvlekatelnoj-programme-na-katke/",
+      "checked": "2026-11-29"
+    },
+    "visit-ice-location": {
+      "label": "Яндекс Карты · «Айсберг» на Объездной улице, 21",
+      "url": "https://yandex.com/maps/org/aysberg/37640894055/",
+      "checked": "2026-11-29"
+    },
+    "visit-wood-extension": {
+      "label": "«Воронеж многонациональный» · расширение экспозиции у Дома ремёсел",
+      "url": "https://xn----8sbafgkhtktgiebccdagbd4a4m4exa.xn--p1ai/news/v-borisoglebske-otkryli-vtoruyu-chast-muzeya-russkogo-derevyannogo-zodchestva/",
+      "checked": "2026-11-29"
+    },
+    "visit-spa-rules": {
+      "label": "Комплекс «Солнечный» · правила и условия посещения СПА",
+      "url": "https://xn--36-mlcqimbe0a8d2b.xn--p1ai/prozhivanie/spa/",
+      "checked": "2026-11-29"
     }
   },
   "places": {
@@ -2638,7 +2658,15 @@
         "program": {
           "text": "В феврале 2024 года на новой арене объявляли хоккейный матч и отдельный сеанс массового катания.",
           "source": "bgo-release-fc-ice-local"
+        },
+        "format": {
+          "text": "Арена проводила семейные мероприятия на льду. Перед поездкой уточните массовый сеанс на нужную дату: у тренировок и открытого катания разное расписание.",
+          "source": "visit-ice-event"
         }
+      },
+      "action": {
+        "label": "Метка арены на Яндекс Картах",
+        "source": "visit-ice-location"
       }
     },
     "bsk-kornakovsky-square": {
@@ -2702,7 +2730,19 @@
         "exhibition": {
           "text": "В первую экспозицию под открытым небом вошли резные детали, собранные со старых деревянных домов.",
           "source": "bgo-release-wood24"
+        },
+        "format": {
+          "text": "Экспозиция находится под открытым небом у Дома ремёсел. В июне 2025 года здесь открыли вторую часть выставки.",
+          "source": "visit-wood-extension"
+        },
+        "tickets": {
+          "text": "На открытии второй части в июне 2025 года вход обозначили как свободный. Условия посещения на нужную дату уточняйте у Дома ремёсел.",
+          "source": "visit-wood-extension"
         }
+      },
+      "action": {
+        "label": "Где находится экспозиция",
+        "source": "visit-wood-extension"
       }
     },
     "bsk-clay-toy-zamanka": {
@@ -2758,7 +2798,19 @@
         "rooms": {
           "text": "На сайте комплекса представлены коттеджи и номера СПА-отеля. Выбранный формат размещения, условия доступа в СПА и стоимость уточняйте перед бронированием.",
           "source": "bgo-release-q-sol-home"
+        },
+        "format": {
+          "text": "На странице СПА комплекса предусмотрено платное дневное посещение без проживания. Актуальные тарифы и наличие мест сверяйте на выбранную дату.",
+          "source": "visit-spa-rules"
+        },
+        "restrictions": {
+          "text": "По опубликованным правилам комплекса гости младше 18 лет могут посещать бассейн только со взрослыми.",
+          "source": "visit-spa-rules"
         }
+      },
+      "action": {
+        "label": "Условия дневного визита в СПА",
+        "source": "visit-spa-rules"
       }
     },
     "tyukovka-olenya-balka": {
