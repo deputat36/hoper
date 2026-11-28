@@ -1,5 +1,7 @@
 import { createTileLayer, earthRadiusKm, rangeRing, worldPosition } from './basemap.js';
 
+import { hasMapPoint } from './trip.js?v=geo-1';
+
 export function createMap({ canvas, tiles, pins, out, attribution, status, center, placeLink, escape, icon }) {
   const ctx = canvas.getContext('2d');
   const centerWorld = worldPosition(center);
@@ -270,7 +272,7 @@ export function createMap({ canvas, tiles, pins, out, attribution, status, cente
 
   return {
     draw(rows,{itinerary=false,focus=false,roadPoints=[]}={}) {
-      places = rows;
+      places = rows.filter(hasMapPoint);
       order = itinerary ? new Map(rows.map((place,index) => [place.id,index+1])) : new Map();
       road = roadPoints.map(project);
       selected = null;

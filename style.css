@@ -136,6 +136,8 @@ h3 { font-size: 1.42rem; line-height: 1.22; letter-spacing: -.036em; }
 .place-card { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); display: flex; flex-direction: column; }
 .place-card:hover { border-color: #aebda9; }
 .card-media { aspect-ratio: 2.22; position: relative; background: color-mix(in srgb,var(--tone) 36%,#f4ebd9); overflow: hidden; }
+.place-image-placeholder { display: grid; height: 100%; place-items: center; color: var(--ink); }
+.place-image-placeholder .icon { width: 54px; height: 54px; opacity: .55; }
 .card-media img { height: 100%; object-fit: cover; }
 .card-media a { display: block; height: 100%; }
 .card-media a:focus-visible { outline-offset: -4px; }

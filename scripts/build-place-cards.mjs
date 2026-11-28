@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
-import { canNavigate, placeMapUrl } from '../trip.js';
+import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
 import { fields, placeType } from './place-types.mjs';
 
 const { sources: sourceIndex, places: editorial } = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
@@ -98,10 +98,10 @@ function visitCard(place, profile, edit, quickFacts) {
   const approximate = place.precision === 'locality';
   const address = place.address || place.locality;
   const location = [...new Set([place.locality, place.area, place.region])].join(' · ');
-  const distance = place.distanceKm < 1 ? 'Менее 1 км' : `${approximate ? '≈ ' : ''}${formatDistance.format(place.distanceKm)} км`;
+  const distance = !Number.isFinite(place.distanceKm) ? null : place.distanceKm < 1 ? 'Менее 1 км' : `${approximate ? '≈ ' : ''}${formatDistance.format(place.distanceKm)} км`;
   const access = place.access === 'outdoor' && place.category === 'history' ? 'Осмотр снаружи' : accessLabels[place.access];
   const addressLabel = !place.address ? 'Населённый пункт' : exact ? 'Адрес' : 'Адрес или ориентир';
-  const precisionNote = restricted ? 'Карта показывает общий ориентир. Точку входа сверяйте с правилами посещения.' :
+  const precisionNote = !hasMapPoint(place) ? 'Подтверждён населённый пункт. Точный вход и расстояние не установлены.' : restricted ? 'Карта показывает общий ориентир. Точку входа сверяйте с правилами посещения.' :
     approximate ? 'Метка на карте указывает населённый пункт. Точный вход уточняйте перед поездкой.' :
     'Вход или подъезд требует уточнения.';
   const mapLabel = exact ? 'На карте' : (approximate || restricted) ? 'Ориентир на карте' : 'Поиск на карте';
@@ -128,7 +128,7 @@ ${row(addressLabel, escape(address))}
 ${exact ? '' : `<p class="place-location-note">${escape(precisionNote)}</p>`}
 ${quickFacts.length ? `<dl class="place-key-details place-quick-facts">${quickFacts.map(id => factRow(id, facts[id])).join('\n')}</dl>` : ''}
 <a class="place-plan-link" href="#planning-h">Подробности поездки</a>
-<details class="place-address-details"><summary>Район и расстояние</summary><p>${escape(location)}</p>${approximate && place.locality === 'Борисоглебск' ? '' : `<p>От Борисоглебска ${escape(distance.toLowerCase())} по прямой.</p>`}</details>
+<details class="place-address-details"><summary>Район и расстояние</summary><p>${escape(location)}</p>${!distance || (approximate && place.locality === 'Борисоглебск') ? '' : `<p>От Борисоглебска ${escape(distance.toLowerCase())} по прямой.</p>`}</details>
 </aside>`;
 }
 
@@ -154,6 +154,7 @@ function withSchema(html, profile, place) {
       const node = data['@graph'][0];
       node['@type'] = profile.schema;
       if (node.address?.streetAddress && place.address) node.address.streetAddress = place.address;
+      if (!hasMapPoint(place)) delete node.geo;
       if (place.cover) node.image = new URL(place.cover.src, node.url).href;
       else delete node.image;
       return start + JSON.stringify(data).replaceAll('<', '\\u003c') + end;

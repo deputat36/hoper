@@ -55,14 +55,21 @@ export function createTrip(places, getStorage) {
   };
 }
 
+export function hasMapPoint(place) {
+  return (place.precision === 'place' || place.precision === 'locality') &&
+    Number.isFinite(place.lat) && Math.abs(place.lat) <= 90 &&
+    Number.isFinite(place.lon) && Math.abs(place.lon) <= 180;
+}
+
 export function canNavigate(place) {
   if (place.precision !== 'place' || place.nav === false || place.access === 'restricted' ||
-    !Number.isFinite(place.lat) || !Number.isFinite(place.lon)) return false;
+    !hasMapPoint(place)) return false;
   return place.nav === true || place.access !== 'verify';
 }
 
 export function navigationLabel(place) {
   if (canNavigate(place)) return 'Точка для навигатора';
+  if (!hasMapPoint(place)) return 'Точная метка неизвестна';
   if (place.access === 'restricted') return 'Особый режим посещения';
   if (place.precision === 'locality') return 'Ориентир по населённому пункту';
   return 'Вход или подъезд уточняется';

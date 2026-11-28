@@ -160,7 +160,7 @@ export function placeType(place) {
     case 'leisure':
       if (/пляж/iu.test(name)) return types.beach;
       if (/кинотеатр/iu.test(name)) return types.cinema;
-      if (/конноспортивн|ипподром|спорт|ледовый|ролик|самокат/iu.test(name)) return types.activity;
+      if (/конноспортивн|ипподром|спорт|ледов|ролик|самокат/iu.test(name)) return types.activity;
       if (/спа|база отдыха|крутопарк/iu.test(name)) return types.leisure;
       return types.park;
     case 'stay':
