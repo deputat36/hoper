@@ -6,6 +6,13 @@ import { fields, placeType } from './place-types.mjs';
 const { sources: sourceIndex, places: editorial } = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
 const formatDistance = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const formatDate = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeZone: 'UTC' });
+const photoRequests = {
+  'bsk-crafts': 'Ищем фото входа и вывески Дома ремёсел со стороны Народной улицы.',
+  'bsk-wooden-architecture-museum': 'Ищем общий вид стены с резными наличниками и входа в Дом ремёсел.',
+  'bsk-museum': 'Ищем фото фасада и входа в музей на Советской, 5.',
+  'bsk-city-park': 'Ищем фото входа или узнаваемой аллеи городского парка у Вороны.',
+  'bsk-chkalovtsy': 'Ищем общий вид мемориала со стороны улицы Чкалова. На снимке должен быть виден самолёт на постаменте.',
+};
 const accessLabels = {
   booking: 'По предварительной записи', schedule: 'По расписанию', outdoor: 'На открытом воздухе',
   restricted: 'Особые правила доступа', verify: 'Условия посещения уточняются',
@@ -211,7 +218,9 @@ function renderCard(source, place, edit, profile) {
     html = html.replace(sourceMarker, `${sourceMarker}\n<!-- place-citations:start --><!-- place-citations:end -->`);
   }
   html = marked(html, 'place-citations', links);
-  const editLink = `<p class="place-editor-link"><a href="/pomoch/?place=${place.id}">Предложить уточнение</a></p>`;
+  const photoLink = Object.hasOwn(photoRequests, place.id)
+    ? ` <a href="/pomoch/?place=${place.id}&amp;topic=photo">Предложить фото</a>` : '';
+  const editLink = `<p class="place-editor-link"><a href="/pomoch/?place=${place.id}">Предложить уточнение</a>${photoLink}</p>`;
   html = marked(html, 'place-editor-link', editLink, /<ul class="guide-tags">/);
   return withSchema(html, profile, place);
 }
@@ -243,3 +252,14 @@ for (const place of catalog.places) {
 }
 for (const [path, html] of changes) await writeFile(path, html);
 console.log(`Карточек проверено: ${cardIds.size}. Обновлено: ${changes.length}.`);
+
+const formPath = new URL('../pomoch/index.html', import.meta.url);
+const formHtml = await readFile(formPath, 'utf8');
+const placeOptions = [...catalog.places]
+  .sort((a, b) => a.locality.localeCompare(b.locality, 'ru') || a.name.localeCompare(b.name, 'ru'))
+  .map(place => {
+    const hint = Object.hasOwn(photoRequests, place.id) ? ` data-photo-hint="${escape(photoRequests[place.id])}"` : '';
+    return `<option value="${escape(place.id)}"${hint}>${escape(place.name)} · ${escape(place.locality)}</option>`;
+  });
+const updatedForm = marked(formHtml, 'contribution-places', ['<option value="">Выберите место</option>', ...placeOptions].join('\n'));
+if (updatedForm !== formHtml) await writeFile(formPath, updatedForm);
