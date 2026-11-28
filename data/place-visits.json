@@ -659,6 +659,21 @@
       "url": "https://ok.ru/group/60777950281785/topic/156910900953145",
       "label": "Минсоцзащиты Воронежской области — отчёт об экскурсии 2024 года",
       "checked": "2026-11-29"
+    },
+    "volkonsky-lamp-report": {
+      "label": "«Мой Борисоглебск» — установка фонаря и адрес",
+      "url": "https://mybsk.ru/u-doma-knyazya-volkonskogo-poyavilsya-znak-pamyati/",
+      "checked": "2026-11-29"
+    },
+    "chkalovtsy-composition": {
+      "label": "РИА Воронеж — состав мемориала",
+      "url": "https://borisoglebsk.riavrn.ru/news/v-borisoglebske-otkryli-memorialnyy-kompleks-chkalovtsy-geroi-otechestva/",
+      "checked": "2026-11-29"
+    },
+    "chkalovtsy-map-address": {
+      "label": "АвтоТурист — адрес памятника-самолёта",
+      "url": "https://autotravel.ru/excite.php/1658/1",
+      "checked": "2026-11-29"
     }
   },
   "places": {
@@ -1301,8 +1316,8 @@
     "bsk-volkonsky-lamp": {
       "facts": {
         "viewpoint": {
-          "text": "Исторический дом со стороны улицы Свободы. Его адрес — № 186.",
-          "source": "volkonsky-house"
+          "text": "Фонарь и информационный стенд «Свет памяти» установлены у дома № 186 по улице Свободы. Их можно осмотреть со стороны улицы.",
+          "source": "volkonsky-lamp-report"
         }
       },
       "questions": [
@@ -2928,6 +2943,18 @@
       "action": {
         "label": "Проверить даты и цены",
         "source": "bgo-2026-vorona-booking"
+      }
+    },
+    "bsk-chkalovtsy": {
+      "facts": {
+        "viewpoint": {
+          "text": "Ищите самолёт на постаменте. В композицию мемориала также входят бюсты лётчиков и плиты с именами выпускников.",
+          "source": "chkalovtsy-composition"
+        },
+        "location": {
+          "text": "Ближайший адрес к памятнику-самолёту — улица Чкалова, 16Б.",
+          "source": "chkalovtsy-map-address"
+        }
       }
     }
   }
