@@ -111,6 +111,8 @@ function visitCard(place, profile, edit, quickFacts) {
   const website = action ? external(sources[action.source].url, action.label, mapFirst ? 'button outline' : 'button primary') :
     place.official && validWebUrl(place.official) ? external(place.official, profile.sourceLabel, 'button outline') : '';
   const buttons = mapFirst ? [map, website] : [website, map];
+  const phone = facts.booking?.phone ?? facts.contacts?.phone;
+  const call = phone ? `<a class="button outline" href="tel:${escape(phone.number)}" aria-label="Позвонить по номеру ${escape(phone.label)}">Позвонить</a>` : '';
 
   return `<aside class="guide-aside place-visit" aria-labelledby="visit-h">
 <h2 id="visit-h">${escape(profile.visit)}</h2>
@@ -118,7 +120,7 @@ function visitCard(place, profile, edit, quickFacts) {
 <dl class="place-key-details">
 ${row(addressLabel, escape(address))}
 </dl>
-<div class="guide-actions place-visit-actions">${buttons.join('')}
+<div class="guide-actions place-visit-actions">${buttons.join('')}${call}
 <button class="button outline" data-guide-trip="${place.id}" type="button" aria-pressed="false" hidden>${icon('route')}<span>В маршрут</span></button>
 <button class="button outline guide-save" data-guide-save="${place.id}" type="button" aria-pressed="false" aria-label="В избранное" title="В избранное" hidden>${icon('bookmark')}</button>
 <button class="button outline guide-save" data-guide-share type="button" aria-label="Поделиться карточкой" title="Поделиться карточкой" hidden>${icon('share')}</button>
