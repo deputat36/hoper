@@ -269,13 +269,13 @@ def main():
     base = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     with tempfile.TemporaryDirectory(prefix='hoper-release-') as tmp:
         files = Path(tmp)
-        for directory in ['data', 'scripts', 'mesta']:
+        for directory in ['data', 'scripts', 'mesta', 'pomoch']:
             shutil.copytree(ROOT / directory, files / directory)
         for file in ['sitemap.xml', 'trip.js']:
             shutil.copyfile(ROOT / file, files / file)
         directories = apply_patch(files, patch)
         subprocess.run(['node', 'scripts/build-place-cards.mjs'], cwd=files, check=True)
-        outputs = [files / 'sitemap.xml', *list((files / 'data').iterdir()),
+        outputs = [files / 'sitemap.xml', files / 'pomoch/index.html', *list((files / 'data').iterdir()),
                    *list((files / 'mesta').glob('*/index.html')), *(files / i / 'index.html' for i in directories)]
         changes = []
         for path in outputs:
