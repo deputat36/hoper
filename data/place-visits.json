@@ -119,6 +119,151 @@
       "label": "Т—Ж · прогулка по Урюпинску и музейные площадки",
       "url": "https://t-j.ru/uryupinsk-one-day/",
       "checked": "2026-11-28"
+    },
+    "novohop-museum": {
+      "label": "Новохопёрский краеведческий музей · история и коллекции",
+      "url": "https://www.novohopmuzei.ru/",
+      "checked": "2026-11-28"
+    },
+    "novohop-hours": {
+      "label": "Новохопёрский краеведческий музей · расписание",
+      "url": "https://www.novohopmuzei.ru/vremya-raboty",
+      "checked": "2026-11-28"
+    },
+    "novohop-contact": {
+      "label": "Новохопёрский краеведческий музей · адрес и телефон",
+      "url": "https://www.novohopmuzei.ru/kontakty",
+      "checked": "2026-11-28"
+    },
+    "popov-collection": {
+      "label": "Новохопёрский краеведческий музей · галерея А. В. Попова",
+      "url": "https://www.novohopmuzei.ru/popov/khudozhestvennaya-galereya-im-a-v-popova",
+      "checked": "2026-11-28"
+    },
+    "povorino-museum": {
+      "label": "ВМузей · карточка Поворинского музея и афиша",
+      "url": "https://vmuzey.com/museum/istoriko-kraevedcheskiy-muzey-povorinskogo-rayona",
+      "checked": "2026-11-28"
+    },
+    "balashov-museum": {
+      "label": "Администрация Балашова · график и афиша краеведческого музея",
+      "url": "https://balashovadmin.ru/balashov/afisha/kraevedcheskij-muzej/",
+      "checked": "2026-11-28"
+    },
+    "balashov-museum-tours": {
+      "label": "Администрация Балашова · экскурсии и контакты музея",
+      "url": "https://balashovadmin.ru/balashov/afisha/kraevedcheskij-muzej/636-tematicheskie-vystavki-i-peshekhodnye-ekskursii-po-istoricheskomu-tsentru-goroda/",
+      "checked": "2026-11-28"
+    },
+    "balashov-military": {
+      "label": "Культура.РФ · отдел воинской славы и адрес",
+      "url": "https://www.culture.ru/institutes/102178/otdel-voinskoi-slavy-g-balashova",
+      "checked": "2026-11-28"
+    },
+    "griban-museum": {
+      "label": "Культура.РФ · Грибановский краеведческий музей",
+      "url": "https://www.culture.ru/institutes/27261/gribanovskii-kraevedcheskii-muzei",
+      "checked": "2026-11-28"
+    },
+    "griban-rdk": {
+      "label": "Грибановский районный дом культуры · афиша и билеты",
+      "url": "https://gribrdk.ru/",
+      "checked": "2026-11-28"
+    },
+    "hotel-bsk-rooms": {
+      "label": "Гостиница «Борисоглебск» · категории номеров",
+      "url": "https://www.hotelborisoglebsk.ru/about/",
+      "checked": "2026-11-28"
+    },
+    "hotel-bsk-rules": {
+      "label": "Гостиница «Борисоглебск» · условия размещения",
+      "url": "https://www.hotelborisoglebsk.ru/services/usloviya_razmeweniya/",
+      "checked": "2026-11-28"
+    },
+    "hotel-bsk-contact": {
+      "label": "Гостиница «Борисоглебск» · контакты для бронирования",
+      "url": "https://hotelborisoglebsk.ru/contacts/",
+      "checked": "2026-11-28"
+    },
+    "hotel-russia-visit": {
+      "label": "Гостиница «Россия» · номера, питание и парковка",
+      "url": "https://russia-bg.ru/about/",
+      "checked": "2026-11-28"
+    },
+    "hotel-russia-rules": {
+      "label": "Гостиница «Россия» · правила заселения",
+      "url": "https://russia-bg.ru/about/pravila-prozhivaniya.php",
+      "checked": "2026-11-28"
+    },
+    "hotel-povorino": {
+      "label": "Гостиница «Поворино» · номера, бронь и стоянка",
+      "url": "https://vpovorino.ru/index.html",
+      "checked": "2026-11-28"
+    },
+    "bsk-berezki": {
+      "label": "РИА «Воронеж» · благоустройство сквера «Берёзки»",
+      "url": "https://borisoglebsk.riavrn.ru/news/v-borisoglebske-skver-berezki-blagoustroili-za-30-mln-rublej/",
+      "checked": "2026-11-28"
+    },
+    "bsk-plaque-news": {
+      "label": "«Мой Борисоглебск» · открытие памятной доски и связь с музеем",
+      "url": "https://mybsk.ru/v-borisoglebske-ustanovili-memorialnuyu-dosku-knyazyu-sergeyu-volkonskomu/",
+      "checked": "2026-11-28"
+    },
+    "balash-cinema": {
+      "label": "Яндекс Афиша · «Победа» в Балашове, сеансы и адрес",
+      "url": "https://afisha.yandex.ru/balashev/cinema/places/pobeda?place-schedule-preset=today",
+      "checked": "2026-11-28"
+    },
+    "balash-archangel-photo": {
+      "label": "Wikimedia Commons · снимок кафедрального собора",
+      "url": "https://commons.wikimedia.org/wiki/File:Собор_Архангела_Михаила_(Балашов).jpg",
+      "checked": "2026-11-28"
+    },
+    "balash-mill-photo": {
+      "label": "Wikimedia Commons · мельзавод на Советской, 188",
+      "url": "https://commons.wikimedia.org/wiki/File:Мельзавод._Балашов.jpg",
+      "checked": "2026-11-28"
+    },
+    "olshanka-parish": {
+      "label": "Уваровская епархия · храм в Старой Ольшанке",
+      "url": "https://uvar-eparhia.ru/index.php/blagochinnye-okruga/uvarovskoe-blagochinie/hram-voskreseniya-hristova-s-staraya-olshanka-uvarovskogo-rajona/",
+      "checked": "2026-11-28"
+    },
+    "griban-oaks": {
+      "label": "Дирекция ООПТ · памятник природы «Питомцы столетий»",
+      "url": "https://ooptvrn.ru/oopt/pitomczy-stoletij/",
+      "checked": "2026-11-28"
+    },
+    "karachan-oaks": {
+      "label": "Дирекция ООПТ · памятник природы «Золотой фонд»",
+      "url": "https://ooptvrn.ru/oopt/zolotoj-fond/",
+      "checked": "2026-11-28"
+    },
+    "griban-pond": {
+      "label": "РИА «Воронеж» · работы на набережной Машзаводского пруда",
+      "url": "https://riavrn.ru/districts/gribanovsky/komfortnoe-preobrazhenie-kak-v-gribanovskom-rajone-blagoustraivayut-ulicy-parki-skvery-i-dvory/",
+      "checked": "2026-11-28"
+    },
+    "goat-photo": {
+      "label": "Wikimedia Commons · памятник козе, снимок и место съёмки",
+      "url": "https://commons.wikimedia.org/wiki/File:Памятник_Козе_в_Урюпинске_-_panoramio.jpg",
+      "checked": "2026-11-28"
+    },
+    "goat-walk": {
+      "label": "Т—Ж · прогулка по Урюпинску и памятники",
+      "url": "https://t-j.ru/uryupinsk-one-day/",
+      "checked": "2026-11-28"
+    },
+    "balash-archangel-parish": {
+      "label": "Кафедральный собор Архангела Михаила · приходская справка",
+      "url": "https://sobor-balashov.cerkov.ru/main-page/",
+      "checked": "2026-11-28"
+    },
+    "hotel-russia-reservation": {
+      "label": "Гостиница «Россия» · онлайн-бронирование и телефон",
+      "url": "https://russia-bg.ru/reservation/",
+      "checked": "2026-11-28"
     }
   },
   "places": {
@@ -761,6 +906,485 @@
           "question": "Можно ли продолжить прогулку рядом?",
           "answer": "В центре можно совместить музей с памятником козе и скульптурой по «Судьбе человека».",
           "source": "goat-visit"
+        }
+      ]
+    },
+    "novohopersk-museum": {
+      "facts": {
+        "hours": {
+          "text": "Будни 09:00–18:00, перерыв 12:00–13:00. Группы на выходных принимают по записи.",
+          "source": "novohop-hours"
+        },
+        "exhibition": {
+          "text": "Один из сюжетов музея — связи Новохопёрска с Чехословакией в военные и послевоенные годы.",
+          "source": "novohop-museum"
+        },
+        "contacts": {
+          "text": "Музей и заказ экскурсий",
+          "source": "novohop-contact",
+          "phone": {
+            "number": "+74735331395",
+            "label": "+7 (47353) 3-13-95"
+          }
+        }
+      },
+      "action": {
+        "label": "Расписание музея",
+        "source": "novohop-hours"
+      },
+      "questions": [
+        {
+          "question": "Можно ли приехать в субботу или воскресенье?",
+          "answer": "На выходных музей указывает заказные экскурсии только для организованных групп. Перед поездкой согласуйте дату по телефону учреждения.",
+          "source": "novohop-hours"
+        }
+      ]
+    },
+    "novohopersk-popov-gallery": {
+      "facts": {
+        "exhibition": {
+          "text": "В первую экспозицию вошли 27 работ Попова и произведения других художников. Состав зала на дату визита уточните в музее.",
+          "source": "popov-collection"
+        },
+        "location": {
+          "text": "Галерея работает при краеведческом музее на Дзержинского, 7.",
+          "source": "popov-collection"
+        },
+        "booking": {
+          "text": "Время осмотра галереи уточняйте в музее.",
+          "source": "novohop-contact",
+          "phone": {
+            "number": "+74735331395",
+            "label": "+7 (47353) 3-13-95"
+          }
+        }
+      },
+      "action": {
+        "label": "Коллекция и галерея",
+        "source": "popov-collection"
+      },
+      "questions": [
+        {
+          "question": "Откуда взялась коллекция графики и живописи?",
+          "answer": "Музей создал галерею после персональной выставки Попова в 2014 году. Художник затем ещё несколько раз передавал городу новые работы, в том числе картины маслом и графику.",
+          "source": "popov-collection"
+        }
+      ]
+    },
+    "povorino-local-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "Два зала с разделами о станции Поворино, истории города, природе, этнографии и быте СССР.",
+          "source": "povorino-museum"
+        },
+        "location": {
+          "text": "При музее на Советской, 28А билетная площадка отмечает бесплатную парковку.",
+          "source": "povorino-museum"
+        },
+        "tickets": {
+          "text": "Даты выставок и экскурсионные билеты появляются в афише музея на ВМузей.",
+          "source": "povorino-museum"
+        }
+      },
+      "action": {
+        "label": "Экскурсии и билеты",
+        "source": "povorino-museum"
+      },
+      "questions": [
+        {
+          "question": "Что посмотреть после железнодорожного вокзала?",
+          "answer": "В музее есть отдельный раздел о городе железнодорожников. В других зонах можно посмотреть, как менялась повседневная жизнь района.",
+          "source": "povorino-museum"
+        }
+      ]
+    },
+    "balashov-local-museum": {
+      "facts": {
+        "hours": {
+          "text": "По городской афише 09:00–16:00. Понедельник и последняя пятница месяца — выходные.",
+          "source": "balashov-museum"
+        },
+        "booking": {
+          "text": "Контакт основного здания для вопросов об экскурсии",
+          "source": "balashov-museum-tours",
+          "phone": {
+            "number": "+78454541244",
+            "label": "+7 (84545) 4-12-44"
+          }
+        },
+        "location": {
+          "text": "Основная площадка находится в парке имени Куйбышева.",
+          "source": "balashov-museum"
+        }
+      },
+      "action": {
+        "label": "График и афиша музея",
+        "source": "balashov-museum"
+      },
+      "questions": [
+        {
+          "question": "Есть ли экскурсии по городу?",
+          "answer": "Краеведческий музей публикует пешеходные экскурсии по историческому центру. Узнайте у музея дату программы и адрес встречи.",
+          "source": "balashov-museum-tours"
+        }
+      ]
+    },
+    "balashov-military-museum": {
+      "facts": {
+        "location": {
+          "text": "Выбирайте отдел на проспекте Космонавтов, 18/11.",
+          "source": "balashov-military"
+        },
+        "format": {
+          "text": "Отдельная музейная площадка, посвящённая военной истории. Актуальные выставки уточняйте у отдела.",
+          "source": "balashov-military"
+        },
+        "exhibition": {
+          "text": "Четыре зала с документами и личными вещами жителей Балашова. Среди тем — Великая Отечественная война и история местных участников других конфликтов.",
+          "source": "balashov-military"
+        }
+      },
+      "action": {
+        "label": "Страница отдела",
+        "source": "balashov-military"
+      },
+      "questions": [
+        {
+          "question": "По какому адресу проходит экскурсия отдела воинской славы?",
+          "answer": "В карточке отдела указан проспект Космонавтов, 18/11. Для отдельной программы сверьте место встречи по билету или у организатора.",
+          "source": "balashov-military"
+        }
+      ]
+    },
+    "griban-local-museum": {
+      "facts": {
+        "location": {
+          "text": "Музей указан по адресу Советская, 161 в посёлке Грибановском.",
+          "source": "griban-museum"
+        }
+      },
+      "action": {
+        "label": "Часы и контакты музея",
+        "source": "griban-museum"
+      }
+    },
+    "griban-district-culture": {
+      "facts": {
+        "program": {
+          "text": "На сайте учреждения есть новости кружков и переход к билетам по «Пушкинской карте».",
+          "source": "griban-rdk"
+        },
+        "location": {
+          "text": "Площадка районного Дома культуры находится на Мебельной, 3.",
+          "source": "griban-rdk"
+        }
+      },
+      "action": {
+        "label": "Афиша и билеты",
+        "source": "griban-rdk"
+      },
+      "questions": [
+        {
+          "question": "Где искать события по «Пушкинской карте»?",
+          "answer": "На главной странице есть отдельный переход к покупке. Дату, возраст и условия уточняйте в карточке конкретной программы.",
+          "source": "griban-rdk"
+        }
+      ]
+    },
+    "bsk-stay-borisoglebsk": {
+      "facts": {
+        "rooms": {
+          "text": "На сайте есть эконом, стандарт, бизнес и люкс. Дополнительное место предусмотрено в части номеров.",
+          "source": "hotel-bsk-rooms"
+        },
+        "checkin": {
+          "text": "Расчётный час по правилам гостиницы — 12:00. Время раннего заезда согласуйте с администратором.",
+          "source": "hotel-bsk-rules"
+        },
+        "booking": {
+          "text": "Для бронирования сообщите даты и состав гостей.",
+          "source": "hotel-bsk-contact",
+          "phone": {
+            "number": "+74735464314",
+            "label": "+7 (47354) 6-43-14"
+          }
+        }
+      },
+      "action": {
+        "label": "Контакты и бронь",
+        "source": "hotel-bsk-contact"
+      },
+      "questions": [
+        {
+          "question": "Можно ли поставить дополнительную кровать?",
+          "answer": "Гостиница указывает дополнительное размещение взрослых или детей в некоторых номерах. Уточните свободную категорию и цену места при брони.",
+          "source": "hotel-bsk-rooms"
+        }
+      ]
+    },
+    "bsk-stay-russia": {
+      "facts": {
+        "checkin": {
+          "text": "На сайте указаны заезд с 14:00 и выезд до 12:00. Отклонение от времени согласуйте с администратором.",
+          "source": "hotel-russia-rules"
+        },
+        "parking": {
+          "text": "Гостиница указывает бесплатную стоянку.",
+          "source": "hotel-russia-visit"
+        },
+        "food": {
+          "text": "Завтрак в формате шведского стола 07:00–11:00 по данным гостиницы. Условия питания зависят от тарифа.",
+          "source": "hotel-russia-visit"
+        },
+        "booking": {
+          "text": "На сайте есть онлайн-бронь и телефон стойки размещения.",
+          "source": "hotel-russia-reservation",
+          "phone": {
+            "number": "+74735460260",
+            "label": "+7 (47354) 6-02-60"
+          }
+        }
+      },
+      "action": {
+        "label": "Онлайн-бронирование",
+        "source": "hotel-russia-reservation"
+      },
+      "questions": [
+        {
+          "question": "Можно ли заехать утром?",
+          "answer": "Ранний заезд гостиница согласует отдельно. Перед дорогой уточните доступность номера и стоимость на ваше время.",
+          "source": "hotel-russia-rules"
+        }
+      ]
+    },
+    "povorino-stay": {
+      "facts": {
+        "rooms": {
+          "text": "На сайте можно сравнить номера и посмотреть оснащение, в том числе душ и холодильник.",
+          "source": "hotel-povorino"
+        },
+        "parking": {
+          "text": "На странице гостиницы указана бесплатная стоянка для гостей.",
+          "source": "hotel-povorino"
+        },
+        "booking": {
+          "text": "Гостиница предлагает заранее уточнить наличие номеров по телефону.",
+          "source": "hotel-povorino",
+          "phone": {
+            "number": "+79521093777",
+            "label": "+7 (952) 109-37-77"
+          }
+        }
+      },
+      "action": {
+        "label": "Узнать о номерах",
+        "source": "hotel-povorino"
+      }
+    },
+    "bsk-berezki": {
+      "facts": {
+        "facilities": {
+          "text": "При благоустройстве установили игровые комплексы, качели, турники и скамейки.",
+          "source": "bsk-berezki"
+        },
+        "parking": {
+          "text": "Рядом со сквером оборудовали стоянку. Основные дорожки вымощены плиткой.",
+          "source": "bsk-berezki"
+        }
+      },
+      "questions": [
+        {
+          "question": "Что здесь есть для разных прогулок?",
+          "answer": "Площадку разделили на игровые места и дорожки со скамейками. Детям подойдёт игровая часть, а короткую прогулку можно провести по плиточным дорожкам.",
+          "source": "bsk-berezki"
+        }
+      ]
+    },
+    "bsk-volkonsky-plaque": {
+      "facts": {
+        "period": {
+          "text": "Доска открыта 22 октября 2026 года.",
+          "source": "bsk-plaque-news"
+        },
+        "viewpoint": {
+          "text": "Памятную доску разместили на фасаде школы № 5.",
+          "source": "bsk-plaque-news"
+        }
+      },
+      "questions": [
+        {
+          "question": "Где подробнее узнать о связи Волконского с городом?",
+          "answer": "Историко-художественный музей подготовил экспозицию «Сибирский коридор». Там рассказывали о Волконском через книги, личные вещи и воссозданный кабинет. Проверьте, когда доступен зал.",
+          "source": "bsk-plaque-news"
+        }
+      ]
+    },
+    "balashov-film-pobeda": {
+      "facts": {
+        "program": {
+          "text": "В афише можно выбрать дату и посмотреть сеансы кинотеатра на улице Ленина, 5.",
+          "source": "balash-cinema"
+        },
+        "contacts": {
+          "text": "Справочная кинотеатра",
+          "source": "balash-cinema",
+          "phone": {
+            "number": "+78454542443",
+            "label": "+7 (84545) 4-24-43"
+          }
+        }
+      },
+      "action": {
+        "label": "Сеансы «Победы»",
+        "source": "balash-cinema"
+      }
+    },
+    "balashov-archangel-cathedral": {
+      "facts": {
+        "location": {
+          "text": "Приход указывает адрес Советская улица, 126.",
+          "source": "balash-archangel-parish"
+        },
+        "contacts": {
+          "text": "Номер прихода для уточнения служб и времени посещения",
+          "source": "balash-archangel-parish",
+          "phone": {
+            "number": "+78454543003",
+            "label": "+7 (84545) 4-30-03"
+          }
+        }
+      },
+      "action": {
+        "label": "Контакты прихода",
+        "source": "balash-archangel-parish"
+      },
+      "questions": [
+        {
+          "question": "Из какого времени этот вид собора?",
+          "answer": "Фото сделано в 2010 году. Для поездки ориентируйтесь на нынешний адрес и информацию прихода.",
+          "source": "balash-archangel-photo"
+        }
+      ]
+    },
+    "balashov-second-mill": {
+      "facts": {
+        "viewpoint": {
+          "text": "Фасад мельзавода можно искать с Советской улицы, ориентир — дом 188.",
+          "source": "balash-mill-photo"
+        }
+      },
+      "questions": [
+        {
+          "question": "Что показывает фотография?",
+          "answer": "На ней мельзавод на Советской, 188. Снимок сделан в 2018 году и помогает узнать историческое здание со стороны улицы.",
+          "source": "balash-mill-photo"
+        }
+      ]
+    },
+    "tambov-olshanka-resurrection": {
+      "facts": {
+        "period": {
+          "text": "По данным епархии, храм строили в 1843–1860 годах на средства Веры Воейковой.",
+          "source": "olshanka-parish"
+        },
+        "interior": {
+          "text": "Епархия указывает реставрацию. Возможность входа на территорию и внутрь проверяйте перед поездкой.",
+          "source": "olshanka-parish"
+        },
+        "location": {
+          "text": "Современное название села в епархиальной справке — Красное Знамя.",
+          "source": "olshanka-parish"
+        }
+      },
+      "action": {
+        "label": "Справка епархии",
+        "source": "olshanka-parish"
+      },
+      "questions": [
+        {
+          "question": "Какие детали хорошо видны снаружи?",
+          "answer": "По сторонам крупного центрального купола стоят две шатровые колокольни. Эту симметрию удобно заметить на общем виде храма.",
+          "source": "olshanka-parish"
+        }
+      ]
+    },
+    "griban-veteran-oaks": {
+      "facts": {
+        "restrictions": {
+          "text": "Дубравы относятся к памятнику природы. Перед выходом уточните у дирекции, где есть разрешённый подход.",
+          "source": "griban-oaks"
+        },
+        "location": {
+          "text": "Описание охватывает несколько лесных кварталов, в том числе в Грибановском и Пригородном лесничествах.",
+          "source": "griban-oaks"
+        }
+      },
+      "action": {
+        "label": "Описание охраняемых участков",
+        "source": "griban-oaks"
+      },
+      "questions": [
+        {
+          "question": "Почему место называется «Питомцы столетий»?",
+          "answer": "Дирекция отмечает здесь дубравы разных возрастов, в том числе участки с деревьями около 280–290 лет. Это сведения об участках, а возраст отдельного дерева уточняют по описанию лесничества.",
+          "source": "griban-oaks"
+        }
+      ]
+    },
+    "karachan-golden-fund": {
+      "facts": {
+        "restrictions": {
+          "text": "Старовозрастная дубрава имеет статус памятника природы. Общественный подход уточняйте у дирекции.",
+          "source": "karachan-oaks"
+        },
+        "location": {
+          "text": "Участок относится к Теллермановскому лесничеству в Верхнекарачанском сельском поселении.",
+          "source": "karachan-oaks"
+        }
+      },
+      "action": {
+        "label": "Описание памятника природы",
+        "source": "karachan-oaks"
+      },
+      "questions": [
+        {
+          "question": "Что здесь охраняют?",
+          "answer": "Дирекция указывает старую дубраву черешчатого дуба со средним возрастом около 250 лет. Под пологом растут лещина, вяз и полевой клён.",
+          "source": "karachan-oaks"
+        }
+      ]
+    },
+    "griban-mashzavod-embankment": {
+      "facts": {
+        "facilities": {
+          "text": "В ходе благоустройства сделали деревянный настил, места для отдыха и освещение.",
+          "source": "griban-pond"
+        },
+        "location": {
+          "text": "Набережная находится у пруда в Машзаводском микрорайоне.",
+          "source": "griban-pond"
+        }
+      },
+      "questions": [
+        {
+          "question": "На что ориентироваться для прогулки?",
+          "answer": "Ищите благоустроенный берег с настилом и лестницами. Основной сценарий здесь — прогулка вдоль воды.",
+          "source": "griban-pond"
+        }
+      ]
+    },
+    "vg-kozya-skulptura": {
+      "facts": {
+        "viewpoint": {
+          "text": "Начните с переулка Дзержинского. Напротив находится композиция «Судьба человека».",
+          "source": "goat-walk"
+        }
+      },
+      "questions": [
+        {
+          "question": "Какой кадр здесь опубликован?",
+          "answer": "Снимок памятника сделал Антон Носик в 2010 году. Источник указывает место съёмки в центре Урюпинска.",
+          "source": "goat-photo"
         }
       ]
     }
