@@ -674,6 +674,16 @@
       "label": "АвтоТурист — адрес памятника-самолёта",
       "url": "https://autotravel.ru/excite.php/1658/1",
       "checked": "2026-11-29"
+    },
+    "kaverin-register": {
+      "label": "Перечень объектов наследия Воронежской области, позиция 693",
+      "url": "https://www.ostrogozhsk.ru/history/dvizhok/data/attach/243/perechen.pdf",
+      "checked": "2026-11-29"
+    },
+    "kaverin-family": {
+      "label": "«Борисоглебский вестник» — история семьи Кавериных",
+      "url": "https://ok.ru/novostiborisoglebska/topic/158824902165495",
+      "checked": "2026-11-29"
     }
   },
   "places": {
@@ -2954,6 +2964,22 @@
         "location": {
           "text": "Ближайший адрес к памятнику-самолёту — улица Чкалова, 16Б.",
           "source": "chkalovtsy-map-address"
+        }
+      }
+    },
+    "bsk-kaverin-estate": {
+      "facts": {
+        "location": {
+          "text": "Особняк и типография указаны в областном перечне по адресу: улица Ленинская, 61, 63.",
+          "source": "kaverin-register"
+        },
+        "period": {
+          "text": "Перечень объектов наследия датирует особняк с типографией началом XX века.",
+          "source": "kaverin-register"
+        },
+        "format": {
+          "text": "Особняк построил Фёдор Каверин. По материалам «Борисоглебского вестника», семейная типография первоначально работала в этом доме.",
+          "source": "kaverin-family"
         }
       }
     }

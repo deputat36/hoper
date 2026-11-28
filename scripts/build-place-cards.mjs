@@ -164,14 +164,17 @@ function withSchema(html, profile, place) {
 function withCover(html, cover) {
   if (!cover || html.includes('id="place-photo"')) return html;
   const original = /<figure class="guide-figure">[\s\S]*?<\/figure>/;
-  if (!original.test(html)) throw new Error(`No cover to replace: ${cover.asset}`);
+  const content = '<div class="guide-main place-content">';
+  if (!original.test(html) && !html.includes(content)) throw new Error(`No place for cover: ${cover.asset}`);
   const figure = `<figure class="guide-figure guide-photo" id="place-photo">
 <a href="${escape(cover.src)}" aria-label="Открыть снимок «${escape(cover.caption)}»">
 <img src="${escape(cover.src)}" srcset="${escape(cover.thumb)} ${cover.thumbWidth}w, ${escape(cover.src)} ${cover.width}w" sizes="(max-width: 860px) calc(100vw - 32px), 60vw" width="${cover.width}" height="${cover.height}" fetchpriority="high" decoding="async" alt="${escape(cover.alt)}"></a>
 <figcaption><span class="photo-title">${escape(cover.caption)} · ${cover.year}</span>
 <span>Фото ${escape(cover.author)} · ${external(cover.source, 'Оригинал')} · ${external(cover.licenseUrl, cover.license)} · Размер изменён</span></figcaption>
 </figure>`;
-  return html.replace(original, () => figure)
+  const withFigure = original.test(html) ? html.replace(original, () => figure) :
+    html.replace(content, () => content + '\n' + figure);
+  return withFigure
     .replace(/(<meta property="og:image" content=")[^"]+(">)/, (_, start, end) => {
       const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
       return start + escape(new URL(cover.src, canonical).href) + end;
