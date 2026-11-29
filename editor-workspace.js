@@ -1,7 +1,8 @@
 import {prepareFactChange} from './editor-core.js';
 import {parseResearch,reviewResearch,matchResearchPlace} from './research-import.js';
 import {recordedFeatures} from './features.js';
-import {fields} from './scripts/place-types.mjs';
+import {fields,placeType,resolvePlaceProfileKey} from './scripts/place-types.mjs';
+import {canNavigate} from './trip.js';
 import registry from './data/entity-registry.js';
 
 const own=(o,k)=>Object.hasOwn(o,k);
@@ -76,4 +77,121 @@ export function newPlaceDraft(input,catalog){
   if(!sourceUrl)warnings.push('Не указан источник.');
   warnings.push('Проверить существование, географию, тип карточки, посещение и источники.');
   return {kind:'internal_place_draft',schemaVersion:1,publication_allowed:false,place,localityId:locality.id,sourceUrl,notes:String(input.notes??'').slice(0,10000),candidates:matchResearchPlace(place,catalog),warnings,precision:'unknown',nav:false};
+}
+
+
+const coverageCategoryLabels = {
+  museums:'Музеи', culture:'Культура', history:'История',
+  leisure:'Досуг', nature:'Природа', stay:'Ночлег',
+};
+
+/**
+ * Build a non-publishing editorial coverage report.
+ * Missing profile fields are research prompts, not claims that a service is absent.
+ */
+export function editorialCoverage(catalog, visits, {asOf} = {}) {
+  const categories = new Map();
+  const profiles = new Map();
+  const questions = [];
+  let factsTotal = 0;
+  let featureRecordsTotal = 0;
+  let placesWithFacts = 0;
+  let placesWithFeatures = 0;
+  let navigablePlaces = 0;
+  const uniqueSources = new Set();
+
+  for (const place of catalog.places) {
+    const facts = visits.places[place.id]?.facts ?? {};
+    const factEntries = Object.entries(facts).filter(([,fact]) => typeof fact?.text === 'string' && fact.text.trim());
+    const features = recordedFeatures(place, {asOf});
+    const profileKey = resolvePlaceProfileKey(place);
+    const profile = placeType(place);
+    const category = categories.get(place.category) ?? {
+      key:place.category,
+      label:coverageCategoryLabels[place.category] ?? place.category,
+      total:0, withFacts:0, withFeatures:0, navigable:0,
+      facts:0, features:0, missingQuestions:0,
+    };
+    category.total++;
+    category.facts += factEntries.length;
+    category.features += features.length;
+    if (factEntries.length) {
+      category.withFacts++;
+      placesWithFacts++;
+    }
+    if (features.length) {
+      category.withFeatures++;
+      placesWithFeatures++;
+    }
+    if (canNavigate(place)) {
+      category.navigable++;
+      navigablePlaces++;
+    }
+    factsTotal += factEntries.length;
+    featureRecordsTotal += features.length;
+    for (const [,fact] of factEntries) uniqueSources.add(fact.source);
+
+    const profileSummary = profiles.get(profileKey) ?? {
+      key:profileKey,label:profile.label,category:place.category,
+      total:0,withFacts:0,missingQuestions:0,
+    };
+    profileSummary.total++;
+    if (factEntries.length) profileSummary.withFacts++;
+
+    const answered = new Set(factEntries.map(([field]) => field));
+    for (const field of profile.priorities) {
+      if (answered.has(field)) continue;
+      const check = profile.checks.find(([key]) => key === field);
+      const label = fields[field] ?? field;
+      questions.push({
+        place_id:place.id,
+        name:place.name,
+        locality:place.locality,
+        category:place.category,
+        profileKey,
+        profileLabel:profile.label,
+        field,
+        label,
+        question:check?.[1] ?? 'Уточнить: ' + label.toLowerCase() + '.',
+        sourceLabel:profile.sourceLabel,
+        focus:Boolean(check),
+      });
+      category.missingQuestions++;
+      profileSummary.missingQuestions++;
+    }
+    categories.set(place.category, category);
+    profiles.set(profileKey, profileSummary);
+  }
+
+  const byCategory = [...categories.values()].map(item => ({
+    ...item,
+    factsCoverage:Math.round(item.withFacts / item.total * 100),
+    featuresCoverage:Math.round(item.withFeatures / item.total * 100),
+    navigationCoverage:Math.round(item.navigable / item.total * 100),
+  }));
+  const byProfile = [...profiles.values()].sort((a,b) => a.label.localeCompare(b.label,'ru'));
+  questions.sort((a,b) =>
+    Number(b.focus)-Number(a.focus) ||
+    a.category.localeCompare(b.category) ||
+    a.name.localeCompare(b.name,'ru') ||
+    a.field.localeCompare(b.field)
+  );
+
+  return {
+    kind:'internal_editorial_coverage',
+    schemaVersion:1,
+    publication_allowed:false,
+    totalPlaces:catalog.places.length,
+    placesWithFacts,
+    placesWithFeatures,
+    navigablePlaces,
+    factsTotal,
+    featureRecordsTotal,
+    uniqueSources:uniqueSources.size,
+    missingQuestionCount:questions.length,
+    focusQuestionCount:questions.filter(q=>q.focus).length,
+    byCategory,
+    byProfile,
+    questions,
+  };
 }
