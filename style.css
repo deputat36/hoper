@@ -452,3 +452,15 @@ dialog.filter-dialog { position: fixed; inset: 0 0 0 auto; width: min(480px, 100
   .catalog-toolbar .view-toggle .icon { display: none; }
   .filter-footer-actions .button { padding-inline: 9px; font-size: .86rem; }
 }
+
+/* Smart collections use the existing travel-start visual language. */
+#smart-collections { padding-top: clamp(28px, 4vw, 44px); }
+#smart-collections .trip-start > span { min-width: 0; overflow-wrap: anywhere; }
+#feature-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 2px 14px; }
+#feature-options .filter-check { align-items: flex-start; padding-block: 10px; }
+#feature-options .filter-check input { margin-top: 2px; }
+@media (max-width: 480px) {
+  #smart-collections .trip-starts { grid-template-columns: 1fr; }
+  #smart-collections .trip-start small { display: block; }
+  #feature-options { grid-template-columns: 1fr; }
+}
