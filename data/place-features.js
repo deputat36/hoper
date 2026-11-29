@@ -910,6 +910,116 @@ export default {
           "checked": "2026-11-28"
         }
       }
+    },
+    "balashov-stay-kozyr": {
+      "food": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "food",
+          "source": "nov29-kozyr",
+          "text": "Комплекс предлагает питание в ресторане по заказу. Завтрак можно заказать дополнительно.",
+          "checked": "2026-11-29"
+        }
+      },
+      "parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "nov29-kozyr",
+          "text": "По данным комплекса, проживание включает стоянку с охраной и видеонаблюдением.",
+          "checked": "2026-11-29"
+        }
+      }
+    },
+    "balashov-stay-zefir": {
+      "parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "nov29-zefir-map",
+          "text": "В карточке гостевого дома указана открытая парковка. Условия и наличие свободных мест уточняйте при бронировании.",
+          "checked": "2026-11-29"
+        }
+      }
+    },
+    "makashevka-dvoriki": {
+      "sauna": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "nov29-dvoriki-yandex",
+          "text": "На Яндекс Путешествиях перечислены русская баня, зона барбекю и детская площадка. Уточните работу услуг на свои даты.",
+          "checked": "2026-11-29"
+        }
+      },
+      "grill_area": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "nov29-dvoriki-yandex",
+          "text": "На Яндекс Путешествиях перечислены русская баня, зона барбекю и детская площадка. Уточните работу услуг на свои даты.",
+          "checked": "2026-11-29"
+        }
+      },
+      "playground": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "nov29-dvoriki-yandex",
+          "text": "На Яндекс Путешествиях перечислены русская баня, зона барбекю и детская площадка. Уточните работу услуг на свои даты.",
+          "checked": "2026-11-29"
+        }
+      },
+      "parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "nov29-dvoriki-yandex",
+          "text": "Яндекс Путешествия указывают парковку на территории. Условия въезда и стоимость уточняйте у базы.",
+          "checked": "2026-11-29"
+        }
+      },
+      "kitchen": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "food",
+          "source": "nov29-dvoriki-catalog",
+          "text": "Каталог турбаз указывает общую кухню, где гости могут готовить из своих продуктов. Меню и возможность заказа питания уточняйте у базы.",
+          "checked": "2026-11-29"
+        }
+      }
+    },
+    "uvarovo-stay": {
+      "parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "nov29-uvarovo-map",
+          "text": "В карточке World Hotel по этому адресу указана парковка. Платность и условия въезда уточняйте у гостиницы.",
+          "checked": "2026-11-29"
+        }
+      }
+    },
+    "bsk-stay-luch": {
+      "pets_allowed": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "pets",
+          "source": "nov29-luch-tutu",
+          "text": "В разделе вопросов Туту указано, что мотель принимает гостей с питомцами. Условия и доплату согласуйте с администрацией.",
+          "checked": "2026-11-29"
+        }
+      }
     }
   }
 };
