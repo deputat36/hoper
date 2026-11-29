@@ -27,4 +27,11 @@ for (const change of [
   change(invalid);
   assert.throws(() => validateFeatures(catalog, visits, invalid));
 }
+for (const [id,key,value] of [["hoper-reserve-hotel","kitchen",true],["hoper-reserve-hotel","pets_allowed",false],["hoper-serebryanka","pets_allowed",false],["hoper-kutikha","pets_allowed",false],["bsk-stay-russia","parking",true],["bsk-stay-russia","free_parking",true],["povorino-stay","parking",true],["povorino-stay","free_parking",true],["hoper-legends-trail","distance_km",5],["hoper-ecosystems-tour","distance_km",50],["hoper-russian-desman-trail","distance_km",0.78],["lomovskoy-eco-trail","distance_km",5],["lomovskoy-eco-trail","guided_tours",true],["tambov-ivanovka-rachmaninov","guided_tours",true],["balashov-dyakov-house","guided_tours",true],["novohopersk-museum","guided_tours",true],["tambov-olshanka-museum","guided_tours",true]]) {
+  const record=featureState(id,key,options);
+  assert.equal(record.state,'reported',id+'/'+key);
+  assert.equal(record.value,value,id+'/'+key);
+}
+assert(!matchesFeatures(get('hoper-reserve-hotel'),{pets_allowed:true},options));
+assert(!matchesFeatures(get('povorino-stay'),{shower:true},options));
 console.log('Feature core: ' + count + ' records, typed values, source snapshots, historical and stale exclusion.');
