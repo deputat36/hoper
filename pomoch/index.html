@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FAF8EF">
 <title>Как предложить место или поправку | Прихопёрье</title>
-<meta name="description" content="Подготовьте предложение о месте или фотографию для карточки. Готовый черновик можно скопировать или скачать.">
+<meta name="description" content="Отправьте редакции «Прихопёрья» поправку к карточке, ссылку на фотографию или предложение о новом месте.">
 
 <link rel="canonical" href="https://prikhoperye.tosborisoglebsk.ru/pomoch/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Прихопёрье — народный путеводитель">
 <meta property="og:title" content="Как предложить место или поправку | Прихопёрье">
-<meta property="og:description" content="Подготовьте предложение о месте или фотографию для карточки. Готовый черновик можно скопировать или скачать.">
+<meta property="og:description" content="Отправьте редакции «Прихопёрья» поправку к карточке, ссылку на фотографию или предложение о новом месте.">
 <meta property="og:url" content="https://prikhoperye.tosborisoglebsk.ru/pomoch/">
 <meta property="og:image" content="https://prikhoperye.tosborisoglebsk.ru/media/hero.webp">
 <meta property="og:image:alt" content="Авторская иллюстрация «Прихопёрья»">
@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/guide.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Прихопёрье", "item": "https://prikhoperye.tosborisoglebsk.ru/"}, {"@type": "ListItem", "position": 2, "name": "Как помочь путеводителю", "item": "https://prikhoperye.tosborisoglebsk.ru/pomoch/"}]}]}</script>
 
-<script type="module" src="/contribution.js?v=photo-2"></script>
+<script type="module" src="/contribution.js?v=intake-19"></script>
 </head>
 <body>
 <a class="skip-link" href="#guide-content">К содержанию</a>
@@ -54,7 +54,11 @@
 <nav class="site-nav" aria-label="Основная навигация"><a href="/mesta/">Места</a><a href="/#routes">Маршруты</a><a href="/afisha/">Афиша</a><a href="/pomoch/" aria-current="page">Помочь</a></nav>
 <a class="header-trip" href="/#planner" aria-label="Мой маршрут"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><span>Мой маршрут</span></a>
 </div></header>
-<main id="guide-content" class="guide wrap"><nav class="breadcrumbs" aria-label="Путь по сайту"><ol><li><a href="/">Прихопёрье</a></li><li aria-current="page">Как помочь путеводителю</li></ol></nav><div class="guide-heading"><p class="guide-kicker">Участие жителей</p><h1>Как помочь путеводителю</h1><p class="guide-lead">Подготовьте предложение о месте или фотографию для карточки. Готовый черновик можно скопировать или скачать.</p><div class="guide-actions"><a class="button outline" href="#photo-requests">Посмотреть, какие фото нужны</a></div></div><div class="guide-narrow"><form class="contribution-form" id="contribution-form" hidden>
+<main id="guide-content" class="guide wrap"><nav class="breadcrumbs" aria-label="Путь по сайту"><ol><li><a href="/">Прихопёрье</a></li><li aria-current="page">Как помочь путеводителю</li></ol></nav>
+<div class="guide-heading"><p class="guide-kicker">Участие жителей</p><h1>Как помочь путеводителю</h1>
+<p class="guide-lead">Предложите новое место, поправку к карточке или снимок. Редакция проверяет предложения перед публикацией.</p>
+<div class="guide-actions"><a class="button outline" href="https://forms.yandex.ru/u/6b0c42012c4f89eb232c82ff/" target="_blank" rel="noopener noreferrer">Написать редакции напрямую</a><a class="button outline" href="#photo-requests">Посмотреть, какие фото нужны</a></div></div>
+<div class="guide-narrow"><form class="contribution-form" id="contribution-form" hidden>
 <div class="contribution-fields">
 <label>Тема<select id="contribution-topic" name="topic">
 <option value="visit">Часы и условия визита</option>
@@ -362,13 +366,14 @@
 <button class="button primary" value="draft" type="submit">Подготовить черновик</button>
 </div>
 </form>
-<noscript><p>Для подготовки черновика в форме включите JavaScript. В сообщении редакции укажите место, поправку и источник.</p></noscript>
+<noscript><p>Откройте ссылку «Написать редакции напрямую» выше. В сообщении укажите место, поправку и источник, если он есть.</p></noscript>
 <section class="contribution-result" id="contribution-result" aria-labelledby="contribution-result-title" hidden>
 <h2 id="contribution-result-title" tabindex="-1">Черновик для редакции</h2>
 <label class="sr-only" for="contribution-text">Текст для редакции</label><textarea id="contribution-text" rows="7" readonly></textarea>
-<p class="contribution-note">Вы можете передать текст выбранному получателю. Черновик готовится на вашем устройстве.</p>
-<div class="guide-actions"><button class="button primary" id="contribution-share" type="button" hidden>Поделиться черновиком</button>
-<button class="button outline" id="contribution-copy" type="button">Скопировать текст</button>
+<p class="contribution-note">Скопируйте текст, откройте Яндекс Форму, вставьте текст в поле предложения и нажмите «Отправить».</p>
+<div class="guide-actions"><button class="button primary" id="contribution-copy" type="button">Скопировать текст</button>
+<a class="button outline" id="contribution-send" href="https://forms.yandex.ru/u/6b0c42012c4f89eb232c82ff/" target="_blank" rel="noopener noreferrer">Открыть Яндекс Форму</a>
+<button class="button outline" id="contribution-share" type="button" hidden>Поделиться черновиком</button>
 <button class="button outline" id="contribution-download" type="button">Скачать JSON</button></div>
 <p id="contribution-status" role="status"></p></section>
 <section class="guide-section" id="photo-requests" aria-labelledby="photo-requests-title">
