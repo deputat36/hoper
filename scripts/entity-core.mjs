@@ -1,10 +1,11 @@
+import {validateRelations,relationLabels} from '../relation-core.js';
 import defaultRegistry from '../data/entity-registry.js';
 import { resolvePlaceProfileKey } from './place-types.mjs';
 
 const fail = message => { throw new Error('Entity core: ' + message); };
 const key = (...parts) => JSON.stringify(parts);
 const validId = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
-const relationTypes = new Set(['contains', 'located_in', 'related_activity', 'historical_connection', 'nearby']);
+const relationTypes = new Set(Object.keys(relationLabels));
 const symmetric = new Set(['related_activity', 'historical_connection', 'nearby']);
 
 /**
@@ -13,6 +14,7 @@ const symmetric = new Set(['related_activity', 'historical_connection', 'nearby'
  * Geographic nodes reproduce catalogue labels, not verified municipal registers.
  */
 export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { strict = false } = {}) {
+  validateRelations(catalog,visits);
   if (registry.schemaVersion !== 1) fail('unsupported schema version');
   const nodes = new Map(), edges = [], edgeKeys = new Set(), issues = [];
   const regions = new Map(), areas = new Map(), localities = new Map();
