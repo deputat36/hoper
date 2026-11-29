@@ -461,7 +461,8 @@ function render() {
   $('empty-title').textContent = state.savedOnly && !saved.size ? 'Избранное пока пусто' : 'Места не найдены';
   $('empty-copy').textContent = state.savedOnly && !saved.size
     ? 'Нажмите на закладку возле понравившейся карточки.'
-    : 'Проверьте запрос или снимите часть условий.';
+    : appliedFilters.feature ? 'Нет мест, для которых подтверждены все выбранные условия. Уберите один фильтр или расширьте область поиска: неизвестные характеристики не учитываются.'
+      : 'Проверьте запрос или снимите часть условий.';
   $('empty-reset').hidden = state.tripOnly || (state.savedOnly && !saved.size);
   syncFilterUrl();
   $('card-grid').hidden = !listMode || !count;
@@ -720,7 +721,7 @@ $('smart-collection-links').innerHTML = smartCollections.map(item =>
   '<a class="trip-start" href="' + html(item.href) + '">' + icon(item.icon) +
   '<span><strong>' + html(item.title) + '</strong><small>' + item.count + ' ' +
   plural(item.count, ['место','места','мест']) + ' · ' + html(item.description) +
-  '</small></span>' + icon('arrow') + '</a>').join('');
+  '</small></span><svg class="icon start-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>').join('');
 $('routes-grid').innerHTML = catalog.routes.map(routeCard).join('');
 $('about-count').textContent = catalog.places.length + ' ' + plural(catalog.places.length, ['место', 'места', 'мест']);
 document.addEventListener('click', event => {
