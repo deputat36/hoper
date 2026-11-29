@@ -4,7 +4,8 @@ import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, pla
 import { createTripView } from './trip-view.js';
 import { requestRoadPath, routeRequest } from './routing.js';
 import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js';
-import { availableFeatures, featureDefinitions, matchesFeatures } from './features.js?v=features-v1';
+import { availableFeatures, featureDefinitions, featureKeys, featureRequirements, matchesFeatures } from './features.js?v=features-v2';
+import { buildCollections } from './collections.js?v=features-v2';
 
 const $ = id => document.getElementById(id);
 const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
@@ -26,7 +27,7 @@ const collator = new Intl.Collator('ru');
 const kmFormat = new Intl.NumberFormat('ru', { maximumFractionDigits: 1 });
 const pageSize = 12;
 const filterDefaults = { region: '', locality: '', radius: '100', access: '', lodging: '', feature: '', navigable: false, 'has-photo': false };
-const filterParams = { region: 'region', locality: 'town', radius: 'radius', access: 'access', lodging: 'lodging', feature: 'feature' };
+const filterParams = { region: 'region', locality: 'town', radius: 'radius', access: 'access', lodging: 'lodging' };
 const checkboxFilters = { navigable: 'nav', 'has-photo': 'photo' };
 const appearance = new Map(catalog.featured.map((id, index) => [id, index]));
 
@@ -106,30 +107,32 @@ function fillLocalities() {
   }
 }
 
-function featureAllowed(key) {
-  const definition = featureDefinitions[key];
-  return Object.hasOwn(featureDefinitions, key) && definition.type === 'boolean' &&
-    (state.category === 'all' || !definition.categories || definition.categories.includes(state.category));
-}
-
 function fillFeatureOptions(selected = '') {
-  const field = $('feature');
+  const field = $('feature-options');
   const places = catalog.places.filter(place => state.category === 'all' || place.category === state.category);
   const available = availableFeatures(places);
-  field.replaceChildren(new Option('Любые характеристики', ''));
-  for (const item of available) field.add(new Option(item.label + ' (' + item.count + ')', item.key));
-  // Keep valid saved/shared filters even after evidence expires, rather than
-  // silently broadening a user's query to unrelated places.
-  if (selected && featureAllowed(selected) && !available.some(item => item.key === selected))
-    field.add(new Option(featureDefinitions[selected].label + ' (0)', selected));
-  field.value = featureAllowed(selected) ? selected : '';
-  $('feature-control').hidden = !available.length && !field.value;
+  const chosen = featureKeys(selected, state.category);
+  // Preserve selected conditions with zero matches, including expired evidence.
+  for (const key of chosen) {
+    if (!available.some(item => item.key === key))
+      available.push({ key, label: featureDefinitions[key].label, count: 0 });
+  }
+  field.innerHTML = available.map(item => '<label class="filter-check"><input type="checkbox" name="feature" value="' +
+    html(item.key) + '"' + (chosen.includes(item.key) ? ' checked' : '') + '> <span>' +
+    html(item.label) + ' (' + item.count + ')</span></label>').join('');
+  $('feature-control').hidden = !available.length;
+}
+
+function readFeatureFields() {
+  return featureKeys([...$('feature-options').querySelectorAll('input:checked')]
+    .map(input => input.value).join(','), state.category).join(',');
 }
 
 function readFilterFields() {
   const selection = {};
   for (const id of Object.keys(filterParams)) selection[id] = $(id).value;
   for (const id of Object.keys(checkboxFilters)) selection[id] = $(id).checked;
+  selection.feature = readFeatureFields();
   return selection;
 }
 
@@ -153,7 +156,7 @@ function readFilterUrl() {
   $('region').value = nearby?.region || selectValue('region', params.get('region'), filterDefaults.region);
   fillLocalities();
   fillFeatureOptions(params.get('feature') || '');
-  for (const id of ['locality', 'radius', 'access', 'lodging', 'feature']) {
+  for (const id of ['locality', 'radius', 'access', 'lodging']) {
     const value = id === 'locality' && nearby ? localityKey(nearby) : params.get(filterParams[id]);
     $(id).value = selectValue(id, value, filterDefaults[id]);
   }
@@ -171,6 +174,7 @@ function filterUrl() {
   for (const [key, value] of [
     ...Object.entries(filterParams).map(([id, param]) => [param, appliedFilters[id] === filterDefaults[id] ? '' : appliedFilters[id]]),
     ...Object.entries(checkboxFilters).map(([id, param]) => [param, appliedFilters[id] ? '1' : '']),
+    ['feature', appliedFilters.feature],
     ['q', $('query').value.trim()],
     ['sort', $('sort').value === 'featured' ? '' : $('sort').value],
     ['cat', state.category === 'all' ? '' : state.category],
@@ -340,6 +344,7 @@ function filtered(selection = appliedFilters) {
   if (state.tripOnly) return { results: trip.places(), approximate: false };
   const { region, locality, radius, access, lodging, feature, navigable, 'has-photo': hasPhoto } = selection;
   const maxDistance = Number(radius);
+  const requiredFeatures = featureRequirements(feature, state.category);
   const eligible = prepared.filter(({ place }) =>
     (state.category === 'all' || place.category === state.category) &&
     (!state.savedOnly || saved.has(place.id)) &&
@@ -348,7 +353,7 @@ function filtered(selection = appliedFilters) {
     (Number.isFinite(place.distanceKm) ? place.distanceKm <= maxDistance : radius === filterDefaults.radius) &&
     (!access || access === place.access) &&
     (!lodging || lodging === place.lodgingType) &&
-    (!feature || matchesFeatures(place, { [feature]: true })) &&
+    matchesFeatures(place, requiredFeatures) &&
     (!navigable || canNavigate(place)) &&
     (!hasPhoto || place.cover));
   const terms = queryTerms($('query').value);
@@ -389,7 +394,7 @@ function activeFilterLabels() {
     ['radius', radius === filterDefaults.radius ? '' : 'До ' + radius + ' км'],
     ['access', accessLabels[access]],
     ['lodging', catalog.lodgingTypes[lodging]],
-    ['feature', feature && featureDefinitions[feature]?.label],
+    ...featureKeys(feature, state.category).map(key => ['feature:' + key, featureDefinitions[key].label]),
     ['navigable', navigable ? 'Точка для навигатора' : ''],
     ['has-photo', hasPhoto ? 'С фото' : '']
   ].filter(([, label]) => label);
@@ -709,6 +714,13 @@ for (const [type, label] of Object.entries(catalog.lodgingTypes)) {
   if (catalog.places.some(place => place.lodgingType === type)) $('lodging').add(new Option(label, type));
 }
 readFilterUrl();
+const smartCollections = buildCollections(catalog.places);
+$('smart-collections').hidden = !smartCollections.length;
+$('smart-collection-links').innerHTML = smartCollections.map(item =>
+  '<a class="trip-start" href="' + html(item.href) + '">' + icon(item.icon) +
+  '<span><strong>' + html(item.title) + '</strong><small>' + item.count + ' ' +
+  plural(item.count, ['место','места','мест']) + ' · ' + html(item.description) +
+  '</small></span>' + icon('arrow') + '</a>').join('');
 $('routes-grid').innerHTML = catalog.routes.map(routeCard).join('');
 $('about-count').textContent = catalog.places.length + ' ' + plural(catalog.places.length, ['место', 'места', 'мест']);
 document.addEventListener('click', event => {
@@ -742,7 +754,8 @@ document.addEventListener('click', event => {
   if (categoryButton) {
     state.category = categoryButton.dataset.category;
     if (state.category !== 'stay' && appliedFilters.lodging) appliedFilters = { ...appliedFilters, lodging: '' };
-    if (appliedFilters.feature && !featureAllowed(appliedFilters.feature)) appliedFilters = { ...appliedFilters, feature: '' };
+    const feature = featureKeys(appliedFilters.feature, state.category).join(',');
+    if (feature !== appliedFilters.feature) appliedFilters = { ...appliedFilters, feature };
     refreshCatalog();
     return;
   }
@@ -801,7 +814,9 @@ $('applied-filters').addEventListener('click', event => {
   if (!chip) return;
   const index = [...$('applied-filters').children].indexOf(chip);
   const id = chip.dataset.removeFilter;
-  appliedFilters = { ...appliedFilters, [id]: filterDefaults[id] };
+  if (id.startsWith('feature:')) {
+    appliedFilters = { ...appliedFilters, feature: featureKeys(appliedFilters.feature, state.category).filter(key => key !== id.slice(8)).join(',') };
+  } else if (Object.hasOwn(filterDefaults, id)) appliedFilters = { ...appliedFilters, [id]: filterDefaults[id] };
   if (id === 'region') appliedFilters.locality = '';
   refreshCatalog();
   const chips = $('applied-filters').children;
