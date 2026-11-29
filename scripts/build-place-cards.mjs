@@ -23,13 +23,8 @@ const accessLabels = {
   booking: 'По предварительной записи', schedule: 'По расписанию', outdoor: 'На открытом воздухе',
   restricted: 'Особые правила доступа', verify: 'Условия посещения уточняются',
 };
-const relationLabels = {
-  contains: ['На территории', 'Где находится'],
-  located_in: ['Где находится', 'На территории'],
-  related_activity: ['Связано с ремеслом', 'Связано с ремеслом'],
-  historical_connection: ['Связано с историей места', 'Связано с историей места'],
-  nearby: ['Рядом', 'Рядом'],
-};
+import {relationLabels,validateRelations} from '../relation-core.js';
+validateRelations(catalog,{sources:sourceIndex,relations});
 
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
