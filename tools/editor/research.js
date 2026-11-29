@@ -1,6 +1,7 @@
 import catalog from '../../data/catalog.js';
 import {parseResearch,reviewResearch,compareResearchFact,researchTasks} from '../../research-import.js';
 import {normalize} from '../../search.js';
+import {restoreResearchReview} from '../../editor-workspace.js';
 const $=id=>document.getElementById(id);
 const set=(id,text)=>{$(id).textContent=text};
 const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text??'';return n};
@@ -16,6 +17,7 @@ else try{
   let parsed=null, model=null,current=null,decisions=new Map(),originalText='';
   const statuses={missing:'Новое поле',same:'Совпадает по тексту',different:'Отличается — проверить',mapping_required:'Требуется сопоставление поля'};
   function renderList(){
+    if(!model)return;
     const q=normalize($('search').value),scope=$('scope').value;
     $('rows').replaceChildren(...model.rows.filter(r=>(scope==='all'||scope===r.state)&&normalize([r.name,r.location,r.id].join(' ')).includes(q)).map(r=>{
       const b=node('button',r.name);b.type='button';b.className='result';b.setAttribute('aria-pressed',String(current?.id===r.id));
@@ -45,11 +47,20 @@ else try{
     if(decisions.size&&!confirm('Загрузить другой пакет? Несохранённые отметки текущего пакета будут потеряны.')){$('file').value='';return;}
     try{
       if(file.size>16000000)throw Error('Файл превышает 16 МБ.');
-      const input=await file.text(),next=parseResearch(input),nextModel=reviewResearch(next,catalog,visits);
-      parsed=next;model=nextModel;originalText=input;decisions=new Map();current=null;
+      const input=await file.text();let report=null;
+      try{report=JSON.parse(input)}catch{}
+      if(report?.kind==='internal_research_review'){
+        const restored=restoreResearchReview(report,catalog,visits);
+        if(restored.blocked.length)throw Error('Отчёт содержит '+restored.blocked.length+' недействительных отметок. Исправьте их в копии файла; прежняя очередь сохранена.');
+        ({parsed,model,decisions,originalText}=restored);
+      }else{
+        const next=parseResearch(input),nextModel=reviewResearch(next,catalog,visits);
+        parsed=next;model=nextModel;originalText=input;decisions=new Map();
+      }
+      current=null;
       set('places-count',model.rows.length);set('match-count',model.rows.filter(r=>r.candidates.length).length);set('new-count',model.rows.filter(r=>!r.candidates.length).length);
       set('package-meta',model.packageId+' · фактов вне массива places: '+model.unmatchedFacts+' (сохранены в исходнике) · другие разделы: '+model.retainedSections.join(', '));
-      set('title','Выберите запись');set('description','');set('location','');$('review').hidden=true;$('package').hidden=false;renderList();set('import-status','Пакет загружен локально. Публикация не выполнялась.');
+      set('title','Выберите запись');set('description','');set('location','');$('review').hidden=true;$('package').hidden=false;renderList();set('import-status','Пакет загружен локально. Отметок восстановлено: '+decisions.size+'. Публикация не выполнялась.');
     }catch(e){set('import-status',e.message)}
   });
   $('search').addEventListener('input',renderList);$('scope').addEventListener('change',renderList);$('target').addEventListener('change',renderFacts);
