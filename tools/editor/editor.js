@@ -1,5 +1,6 @@
 import catalog from '../../data/catalog.js';
 import {editorRows,editableFields,prepareFactChange,buildFactPatch} from '../../editor-core.js';
+import {restoreFactDraft} from '../../editor-workspace.js';
 const $=id=>document.getElementById(id);
 const set=(id,text)=>{$(id).textContent=text};
 const message=(id,text,error=false)=>{set(id,text);$(id).classList.toggle('error',error)};
@@ -66,6 +67,26 @@ if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
           reviewed:$('reviewed').checked});
         queue.set(c.id+'/'+c.field,c);renderQueue();renderList();message('form-status','Изменение в очереди. Сайт не изменён.');$('reviewed').checked=false;
       }catch(e){message('form-status',e.message,true)}
+    });
+    $('save-draft').addEventListener('click',()=>{
+      const report={kind:'internal_fact_draft',schemaVersion:1,publication_allowed:false,changes:[...queue.values()]};
+      const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'}));
+      const a=el('a');a.href=url;a.download='internal-fact-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      message('draft-status','Черновик сохранён в файл. Не публиковать.');
+    });
+    $('restore-draft').addEventListener('change',async()=>{
+      const file=$('restore-draft').files[0];if(!file)return;
+      try{
+        if(file.size>16000000)throw Error('Файл превышает 16 МБ.');
+        const result=restoreFactDraft(JSON.parse(await file.text()),catalog,visits);
+        if(result.blocked.length){
+          message('draft-status','Восстановление заблокировано: '+result.blocked.map(b=>(b.entry?.id??'?')+'/'+(b.entry?.field??'?')+' — '+b.reason).join('; '),true);
+          return;
+        }
+        if(!confirm('Сравните сведения и источники перед восстановлением. Подтверждаете повторную проверку '+result.changes.length+' записей? Текущая очередь будет заменена.'))return;
+        queue.clear();for(const c of result.changes)queue.set(c.id+'/'+c.field,c);
+        $('base').value='';renderQueue();renderList();message('draft-status','Очередь восстановлена. Укажите актуальный SHA перед экспортом.');
+      }catch(e){message('draft-status',e.message,true)}finally{$('restore-draft').value=''}
     });
     $('export').addEventListener('click',()=>{
       try{
