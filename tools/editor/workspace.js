@@ -2,6 +2,7 @@ import catalog from '../../data/catalog.js';
 import registry from '../../data/entity-registry.js';
 import {refreshTasks,newPlaceDraft,editorialCoverage} from '../../editor-workspace.js';
 import {normalize} from '../../search.js';
+import {researchBatches,researchPrompt} from '../../research-batches.js';
 const $=id=>document.getElementById(id);
 const set=(id,value)=>{$(id).textContent=value};
 const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text??'';return n};
@@ -29,7 +30,24 @@ else try{
     const percent=el('strong',item.factsCoverage+'%');percent.className='coverage-percent';
     row.append(heading,track,percent);return row;
   }));
-  let questionSelection=coverage.questions;
+  let questionSelection=coverage.questions,batches=[];
+  function renderBatch(){
+    const batch=batches[Number($('batch-number').value)-1];
+    $('batch-prompt').value=batch?researchPrompt(batch):'';
+    set('batch-status',batch?'Партия '+batch.number+' из '+batches.length+' · '+batch.items.length+' мест · '+batch.question_count+' вопросов':'Нет заданий по текущей выборке.');
+    $('download-prompt').disabled=!batch;
+    $('download-assignment').disabled=!batch;
+  }
+  function rebuildBatches(){
+    batches=researchBatches(questionSelection,catalog,visits,{size:Number($('batch-size').value),focusOnly:$('batch-focus').checked});
+    $('batch-number').replaceChildren(...batches.map(b=>new Option('Партия '+b.number+' · '+b.items.length+' мест',String(b.number))));
+    renderBatch();
+  }
+  $('batch-size').addEventListener('change',rebuildBatches);
+  $('batch-focus').addEventListener('change',rebuildBatches);
+  $('batch-number').addEventListener('change',renderBatch);
+  $('download-assignment').addEventListener('click',()=>{const b=batches[Number($('batch-number').value)-1];if(b)download(b.package_id+'-assignment.json',b)});
+  $('download-prompt').addEventListener('click',()=>{const b=batches[Number($('batch-number').value)-1];if(!b)return;const url=URL.createObjectURL(new Blob([researchPrompt(b)],{type:'text/plain;charset=utf-8'}));const a=el('a');a.href=url;a.download=b.package_id+'-prompt.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
   function renderQuestions(){
     const category=$('question-category').value,q=normalize($('question-query').value);
     questionSelection=coverage.questions.filter(item=>(category==='all'||item.category===category)&&
@@ -42,6 +60,7 @@ else try{
     }));
     if(questionSelection.length>100)$('coverage-questions-list').append(el('p','Показаны первые 100 записей. Экспорт содержит всю выборку.'));
     $('download-questions').disabled=questionSelection.length===0;
+    rebuildBatches();
   }
   $('question-category').addEventListener('change',renderQuestions);
   $('question-query').addEventListener('input',renderQuestions);
