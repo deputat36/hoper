@@ -7,10 +7,11 @@ const tokens=x=>new Set(normalize(x).split(' ').filter(Boolean));
 const locality=x=>normalize(x).replace(/^(село|поселок|деревня|город|с|п|д|г) /,'');
 const ids=x=>Array.isArray(x)?x.filter(v=>typeof v==='string'):[];
 const generic=new Set(['храм','церковь','музей','памятник','село','поселок','школа','могила','братская','имени']);
-function overlap(a,b){
+function overlap(a,b,location){
+  const excluded=new Set([...generic,...tokens(location)]);
   const A=tokens(a),B=tokens(b);let n=0;
-  for(const x of A)if(B.has(x)&&!generic.has(x))n++;
-  return n/Math.max(1,new Set([...A,...B].filter(x=>!generic.has(x))).size);
+  for(const x of A)if(B.has(x)&&!excluded.has(x))n++;
+  return n/Math.max(1,new Set([...A,...B].filter(x=>!excluded.has(x))).size);
 }
 export function matchResearchPlace(record,catalog){
   const name=str(record.name), location=str(record.locality)||str(record.location), area=str(record.area)||str(record.admin);
@@ -20,7 +21,7 @@ export function matchResearchPlace(record,catalog){
     const sameLocality=!!location&&locality(location)===locality(p.locality);
     const sameArea=!!area&&normalize(area)===normalize(p.area);
     const nameExact=!!name&&[p.name,...(p.aliases??[])].some(n=>normalize(n)===normalize(name));
-    const score=Math.max(...[p.name,...(p.aliases??[])].map(n=>overlap(name,n)));
+    const score=Math.max(...[p.name,...(p.aliases??[])].map(n=>overlap(name,n,location)));
     const idMatch=explicit===p.id;
     if(idMatch||nameExact||sameLocality&&score>=.25)
       candidates.push({id:p.id,name:p.name,locality:p.locality,area:p.area,score:idMatch?100:nameExact?(sameLocality?90:60):Math.round(score*40)+(sameArea?10:0),reason:idMatch?'Указан ID — проверить идентичность':nameExact?'Совпадение названия':'Похожие слова в том же населённом пункте'});
@@ -52,7 +53,11 @@ export function parseResearch(text){
 export function reviewResearch(parsed,catalog,visits){
   const {raw,packageId}=parsed;
   const sources=raw.sources??[];
-  const sourceMap=new Map(Array.isArray(sources)?sources.filter(object).map(s=>[str(s.source_id)||str(s.id),s]):Object.entries(sources));
+  const sourceMap=new Map();
+  for(const [id,source] of (Array.isArray(sources)?sources.filter(object).map(s=>[str(s.source_id)||str(s.id),s]):Object.entries(sources))){
+    if(!id||!object(source)||sourceMap.has(id))throw Error('Некорректный или повторный ID источника: '+id);
+    sourceMap.set(id,source);
+  }
   const factsById=new Map();
   for(const f of raw.facts??[]){
     if(!object(f)||!str(f.entity_id))continue;
@@ -67,7 +72,8 @@ export function reviewResearch(parsed,catalog,visits){
     return {id,name:p.name,location:str(p.locality)||str(p.location),description:str(p.description),candidates,
       state:candidates.length?'match_review':'new_candidate',facts,sourceRefs:refs.map(id=>({id,found:sourceMap.has(id),source:sourceMap.get(id)??null}))};
   });
-  return {packageId,rows,unmatchedFacts:(raw.facts??[]).filter(f=>!rows.some(r=>r.id===f?.entity_id)).length,
+  const rowIds=new Set(rows.map(r=>r.id));
+  return {packageId,rows,unmatchedFacts:(raw.facts??[]).filter(f=>!rowIds.has(f?.entity_id)).length,
     retainedSections:Object.keys(raw).filter(k=>!['places','facts','sources'].includes(k))};
 }
 export function compareResearchFact(f,place,visits){
