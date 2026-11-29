@@ -1,4 +1,4 @@
-import {prepareFactChange,sourceMetadata,editableFields} from './editor-core.js';
+import {prepareFactChange} from './editor-core.js';
 import {parseResearch,reviewResearch,matchResearchPlace} from './research-import.js';
 import {recordedFeatures} from './features.js';
 import {fields} from './scripts/place-types.mjs';
@@ -21,7 +21,7 @@ export function restoreFactDraft(report,catalog,visits,options={}){
       seen.add(k);
       if(!same(visits.places[entry.id]?.facts?.[entry.field]??null,entry.previous))fail('Исходный факт изменился. Сравните его заново.');
       // Restored data are never automatically approved for export.
-      const change=prepareFactChange({catalog,visits,id:entry.id,field:entry.field,text:entry.next.text,sourceId:entry.next.source,source:entry.source,reviewed:true,...options});
+      const change=prepareFactChange({catalog,visits,id:entry.id,field:entry.field,text:entry.next.text,sourceId:entry.next.source,source:entry.source,reviewed:true,today:options.today});
       changes.push(change);
     }catch(e){blocked.push({entry,reason:e.message});}
   }
@@ -59,7 +59,7 @@ export function refreshTasks(catalog,visits,{asOf=new Date().toISOString().slice
   items.sort((a,b)=>rank(a)-rank(b)||(a.due??'').localeCompare(b.due??'')||a.place_id.localeCompare(b.place_id));
   return {kind:'internal_refresh_tasks',schemaVersion:1,publication_allowed:false,asOf,items};
 }
-export function newPlaceDraft(input,catalog,visits){
+export function newPlaceDraft(input,catalog){
   if(!object(input))fail('Некорректный черновик.');
   const id=String(input.id??'').trim(),name=String(input.name??'').trim();
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)||id.length>100||!name||name.length>250)fail('Укажите название и постоянный ID латиницей.');
@@ -70,7 +70,7 @@ export function newPlaceDraft(input,catalog,visits){
   if(!['nature','museums','history','culture','leisure','stay'].includes(input.category))fail('Выберите категорию.');
   const place={id,name,category:input.category,region:region.name,area:area.name,locality:locality.name,address:String(input.address??'').trim(),intro:String(input.intro??'').trim(),see:String(input.see??'').trim(),visit:String(input.visit??'').trim(),access:'verify'};
   const sourceUrl=String(input.sourceUrl??'').trim();
-  if(sourceUrl&&(!/^https:\/\//i.test(sourceUrl)||sourceUrl.length>3000))fail('Источник должен быть HTTPS-ссылкой.');
+  if(sourceUrl){let url;try{url=new URL(sourceUrl)}catch{fail('Некорректная ссылка источника.')}if(url.protocol!=='https:'||!url.hostname||url.username||url.password||sourceUrl.length>3000)fail('Источник должен быть HTTPS-ссылкой без учётных данных.');}
   const warnings=[];
   for(const k of ['intro','see','visit'])if(!place[k])warnings.push('Не заполнено: '+k);
   if(!sourceUrl)warnings.push('Не указан источник.');
