@@ -71,3 +71,16 @@ export function validateFeatures(catalog, visits, dataset = data) {
   }
   return count;
 }
+
+// Canonical, backward-compatible URL representation: feature=pool,sauna.
+export function featureKeys(value, category = 'all', dataset = data) {
+  return [...new Set(String(value ?? '').split(',').map(key => key.trim()))]
+    .filter(key => Object.hasOwn(dataset.definitions, key) &&
+      dataset.definitions[key].type === 'boolean' &&
+      (category === 'all' || !dataset.definitions[key].categories || dataset.definitions[key].categories.includes(category)))
+    .sort();
+}
+
+export function featureRequirements(value, category = 'all', dataset = data) {
+  return Object.fromEntries(featureKeys(value, category, dataset).map(key => [key, true]));
+}
