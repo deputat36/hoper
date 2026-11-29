@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8EF">
+<title>Сравнить места для ночлега | Прихопёрье</title>
+<meta name="description" content="Сравните гостиницы, базы отдыха, гостевые дома и кемпинги по проверенным условиям проживания.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://prikhoperye.tosborisoglebsk.ru/sravnenie/">
+<link rel="icon" type="image/png" sizes="64x64" href="/media/mark.png?v=3">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/guide.css">
+<link rel="stylesheet" href="/compare.css">
+<script type="module" src="/compare-lodging.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-content">К содержанию</a>
+<header class="site-head"><div class="wrap header-row">
+<a class="wordmark" href="/" aria-label="Прихопёрье, главная"><img class="brand-icon" src="/media/brand-mark.png?v=3" width="96" height="96" alt=""><span>Прихопёрье<small>Народный путеводитель</small></span></a>
+<nav class="site-nav" aria-label="Основная навигация"><a href="/mesta/">Места</a><a href="/marshruty/">Маршруты</a><a href="/afisha/">Афиша</a><a href="/pomoch/">Помочь</a></nav>
+<a class="header-trip" href="/#planner">Мой маршрут</a>
+</div></header>
+<main id="guide-content" class="guide wrap">
+<nav class="breadcrumbs" aria-label="Путь по сайту"><ol><li><a href="/">Прихопёрье</a></li><li><a href="/temy/nochleg/">Ночлег</a></li><li aria-current="page">Сравнение</li></ol></nav>
+<div class="guide-heading"><h1>Сравнить места для ночлега</h1><p class="guide-lead">Выберите до трёх мест. Сравните условия и откройте источники, чтобы уточнить детали перед поездкой.</p></div>
+<form class="comparison-form" id="comparison-form" hidden>
+<label for="comparison-place">Гостиница, база отдыха или кемпинг</label>
+<div class="comparison-picker"><select id="comparison-place" required></select><button class="button primary" type="submit">Добавить к сравнению</button></div>
+<p id="comparison-feedback" role="status"></p>
+</form>
+<noscript><p>Для сравнения нужен JavaScript. <a href="/temy/nochleg/">Открыть список мест для ночлега</a>.</p></noscript>
+<ul class="comparison-places" id="comparison-places" aria-label="Выбранные места"></ul>
+<section class="guide-section comparison-section" id="comparison-section" aria-labelledby="comparison-title" hidden>
+<h2 id="comparison-title">Условия проживания</h2>
+<div id="comparison-conditions"></div>
+</section>
+<div class="guide-actions"><a class="button outline" href="/temy/nochleg/">Все места для ночлега</a><a class="button outline" href="/podborki/">Подборки</a></div>
+</main>
+<footer class="site-foot"><div class="wrap footer-row"><a class="wordmark" href="/">Прихопёрье</a><nav aria-label="Навигация внизу страницы"><a href="/mesta/">Каталог мест</a><a href="/podborki/">Подборки</a><a href="/pomoch/">Как помочь</a></nav></div></footer>
+</body>
+</html>

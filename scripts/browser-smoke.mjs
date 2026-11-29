@@ -99,7 +99,29 @@ try {
   await go(page,'/podborki/pool/');
   await visible(page,'#collection-results [data-place-id="kalinino-solnechny"]');
   assert.equal(await page.locator('#collection-results li').count(),2);
+  assert(!await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname==='/data/catalog.js')));
+  await go(page,'/marshruty/');
+  assert.equal(await page.locator('.route-card').count(),13);
+  await page.locator('.route-card a[href="/marshruty/varvarino-nature/"]').click();
+  await visible(page,'.breadcrumbs a[href="/marshruty/"]');
+  await go(page,'/?q='+encodeURIComponent('куда пойти с детьми в Борисоглебске')+'#catalog');
+  await visible(page,'#card-grid h3 a[href="/mesta/bsk-crafts/"]');
+  await go(page,'/mesta/kalinino-solnechny/');
+  await page.locator('a[href="/sravnenie/?add=kalinino-solnechny"]').click();
+  await visible(page,'#comparison-places [data-remove="kalinino-solnechny"]');
+  await page.locator('#comparison-place').selectOption('hoper-reserve-camping');
+  await page.locator('#comparison-form button').click();
+  assert.equal(await page.locator('#comparison-places li').count(),2);
+  assert((await page.locator('#comparison-conditions').innerText()).includes('Условия доступа зависят от тарифа'));
+  await visible(page,'.comparison-state.no');
+  await visible(page,'.comparison-state.neutral');
+  await page.reload();
+  await visible(page,'#comparison-places [data-remove="hoper-reserve-camping"]');
+  await page.locator('[data-remove="hoper-reserve-camping"]').click();
+  assert.equal(await page.locator('#comparison-places li').count(),1);
   await page.clock.setFixedTime(new Date('2028-01-01T12:00:00Z'));
+  await go(page,'/sravnenie/');
+  await page.getByText('Требует сверки',{exact:true}).first().waitFor({state:'visible'});
   await go(page,'/podborki/pool/');
   await page.waitForFunction(()=>document.getElementById('collection-status').textContent.includes('Сейчас нет мест'));
   assert.equal(await page.locator('#collection-results li').count(),0);
@@ -125,7 +147,29 @@ try {
   await go(phone,'/mesta/kalinino-solnechny/');
   await visible(phone,'#insights-h');
   await overflow(phone);
+  await go(phone,'/sravnenie/?add=hoper-reserve-camping');
+  await visible(phone,'#comparison-conditions .comparison-metric');
+  await phone.locator('#comparison-place').selectOption('kalinino-solnechny');
+  await phone.locator('#comparison-form button').click();
+  await overflow(phone);
   await mobile.close();
+  for (const width of [360,430,768,1024,1920]) {
+    const context = await browser.newContext({viewport:{width,height:880},deviceScaleFactor:1});
+    await localOnly(context);
+    const view = await context.newPage();watch(view);
+    await view.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
+    for (const [path, selector] of [
+      ['/','#catalog-title'],['/marshruty/','.route-card'],['/podborki/parking/','#collection-results li'],
+      ['/sravnenie/?add=kalinino-solnechny','.comparison-metric'], ['/mesta/hoper-reserve/','#visit-h'],
+      ['/mesta/bsk-museum/','#visit-h'],['/mesta/bsk-drama/','#visit-h'],
+      ['/mesta/bsk-city-park/','#visit-h'],['/afisha/','#guide-content'],['/pomoch/','#contribution-form'],
+    ]) {
+      await go(view,path);
+      await visible(view,selector);
+      await overflow(view);
+    }
+    await context.close();
+  }
   const nojs = await browser.newContext({javaScriptEnabled:false});
   await localOnly(nojs);
   const staticPage = await nojs.newPage();watch(staticPage);
@@ -135,6 +179,8 @@ try {
   await go(staticPage,'/podborki/pool/');
   await visible(staticPage,'#collection-results [data-place-id="kalinino-solnechny"]');
   assert((await staticPage.locator('#collection-status').innerText()).includes('Редакционный снимок'));
+  await go(staticPage,'/marshruty/');
+  assert.equal(await staticPage.locator('.route-card a').count(),13);
   await nojs.close();
   assert.deepEqual(problems,[]);
   console.log('Browser smoke: desktop filters, search, map, trip, favorites, draft, all local editor entry points, mobile overflow and static card passed.');

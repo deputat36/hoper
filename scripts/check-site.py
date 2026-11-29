@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Offline site integrity audit. No external network requests or dependencies."""
-from collections import Counter
+from collections import Counter, defaultdict, deque
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
+from urllib.robotparser import RobotFileParser
 import csv
 import json
 import sys
@@ -30,8 +31,12 @@ class Page(HTMLParser):
         self.links = []
         self.canonicals = []
         self.title = 0
+        self.title_text = []
         self.h1 = 0
         self.description = []
+        self.meta = {}
+        self.schema = []
+        self.capture = None
         self.feed(path.read_text(encoding='utf-8'))
         self.close()
 
@@ -41,15 +46,33 @@ class Page(HTMLParser):
             self.ids.append(a['id'])
         if tag == 'title':
             self.title += 1
+            self.capture = self.title_text
         if tag == 'h1':
             self.h1 += 1
         if tag == 'meta' and a.get('name', '').lower() == 'description':
             self.description.append(a.get('content', ''))
+        if tag == 'meta' and (key := a.get('property') or a.get('name')):
+            self.meta[key.lower()] = a.get('content', '')
+        if tag == 'script' and a.get('type') == 'application/ld+json':
+            self.schema.append([])
+            self.capture = self.schema[-1]
         if tag == 'link' and 'canonical' in a.get('rel', '').lower().split():
             self.canonicals.append(a.get('href', ''))
         for key in ('href', 'src', 'poster'):
             if a.get(key):
                 self.links.append((tag, a[key]))
+        for entry in a.get('srcset', '').split(','):
+            parts = entry.split()
+            if parts:
+                self.links.append((tag, parts[0]))
+
+    def handle_data(self, data):
+        if self.capture is not None:
+            self.capture.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ('title', 'script'):
+            self.capture = None
 
 def public_path(file):
     relative = file.relative_to(ROOT).as_posix()
@@ -73,6 +96,12 @@ for file in ROOT.rglob('*.html'):
         continue
     pages[file.resolve()] = Page(file)
 
+robots = RobotFileParser()
+robots.parse((ROOT / 'robots.txt').read_text().splitlines())
+if DOMAIN + '/sitemap.xml' not in (robots.site_maps() or []):
+    fail('robots.txt does not reference the canonical sitemap')
+indexable = {}
+titles, descriptions = defaultdict(list), defaultdict(list)
 for url in urls:
     if not url or not url.startswith(DOMAIN + '/'):
         fail('Invalid sitemap URL: ' + str(url))
@@ -82,12 +111,52 @@ for url in urls:
         fail('Missing sitemap HTML: ' + url)
         continue
     page = pages[target]
+    indexable[target] = url
     if page.canonicals != [url]:
         fail('Canonical mismatch: ' + url)
     if page.title != 1 or page.h1 != 1 or len(page.description) != 1 or not page.description[0].strip():
         fail('Missing/duplicate title, H1 or description: ' + url)
+    title = ' '.join(''.join(page.title_text).split())
+    if not title:
+        fail('Empty title: ' + url)
+    titles[title].append(url)
+    if page.description:
+        descriptions[' '.join(page.description[0].split())].append(url)
+    if page.meta.get('og:url') != url:
+        fail('Open Graph URL mismatch: ' + url)
+    og_image = urlsplit(page.meta.get('og:image', ''))
+    if og_image.scheme != 'https' or og_image.netloc != HOST or not target_file(og_image.path):
+        fail('Open Graph image missing: ' + url)
+    if 'noindex' in page.meta.get('robots', '').lower() or any(
+        not robots.can_fetch(bot, url) for bot in ('Googlebot', 'YandexBot')
+    ):
+        fail('Sitemap URL is blocked: ' + url)
+    for script in page.schema:
+        try:
+            schema = json.loads(''.join(script))
+            if not isinstance(schema, dict) or not schema.get('@context'):
+                raise ValueError('Missing context')
+            for item in schema.get('@graph', [schema]):
+                if item.get('@type') != 'BreadcrumbList':
+                    continue
+                crumbs = item['itemListElement']
+                if [crumb['position'] for crumb in crumbs] != list(range(1, len(crumbs) + 1)):
+                    raise ValueError('Invalid breadcrumb order')
+                for crumb in crumbs:
+                    if (link := crumb.get('item')) and (
+                        urlsplit(link).netloc != HOST or not target_file(urlsplit(link).path)
+                    ):
+                        raise ValueError('Invalid breadcrumb URL')
+        except (ValueError, TypeError, KeyError, AttributeError) as error:
+            fail(f'Invalid structured data: {url} ({error})')
+
+for label, groups in [('title', titles), ('description', descriptions)]:
+    for group in groups.values():
+        if len(group) > 1:
+            fail(f'Duplicate {label}: ' + ', '.join(group))
 
 links = 0
+edges = defaultdict(set)
 for file, page in pages.items():
     address = DOMAIN + public_path(file)
     duplicates = [key for key, n in Counter(page.ids).items() if n > 1]
@@ -104,11 +173,22 @@ for file, page in pages.items():
         target = target_file(resolved.path)
         if target is None:
             fail(f'{public_path(file)}: missing local resource {value}')
-        elif resolved.fragment and target in pages:
-            fragment = unquote(resolved.fragment)
-            if fragment not in pages[target].ids:
-                # Some JS views create anchors only after loading. Keep visible, not a release blocker.
-                warnings.append(f'{public_path(file)}: unresolved static fragment {value}')
+            continue
+        if tag == 'a' and target in indexable:
+            edges[file].add(target)
+        if resolved.fragment and target in pages and unquote(resolved.fragment) not in pages[target].ids:
+            # Some JS views create anchors only after loading. Keep visible, not a release blocker.
+            warnings.append(f'{public_path(file)}: unresolved static fragment {value}')
+
+reached = {ROOT / 'index.html'}
+queue = deque(reached)
+while queue:
+    for target in edges[queue.popleft()]:
+        if target not in reached:
+            reached.add(target)
+            queue.append(target)
+for url in sorted(indexable[file] for file in indexable.keys() - reached):
+    fail('No static navigation path from home: ' + url)
 
 catalog = module('data/catalog.js')
 sources = module('data/place-sources.js')

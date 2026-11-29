@@ -223,3 +223,5 @@
   .place-page .guide-lead { font-size: .99rem; }
   .place-verified-facts { grid-template-columns: 1fr; }
 }
+
+.routes-grid .route-card h3 a { text-decoration-color: #9eaf9e; text-underline-offset: .17em; }

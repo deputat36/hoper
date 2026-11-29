@@ -1,5 +1,5 @@
 import catalog from '../../data/catalog.js';
-import {editorRows,editableFields,prepareFactChange,buildFactPatch} from '../../editor-core.js';
+import {editorRows,editableFields,prepareFactChange,buildFactPatch,factDependencies} from '../../editor-core.js';
 import {restoreFactDraft} from '../../editor-workspace.js';
 const $=id=>document.getElementById(id);
 const set=(id,text)=>{$(id).textContent=text};
@@ -36,7 +36,13 @@ if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
       $('reviewed').checked=false;
     }
     function fieldChanged(){
-      const old=visits.places[current.place.id]?.facts?.[$('field').value];
+      const field = $('field').value;
+      const old=visits.places[current.place.id]?.facts?.[field];
+      const affected = factDependencies(current.place.id, field);
+      const dependencies = $('fact-dependencies');
+      dependencies.hidden = !affected.length;
+      dependencies.textContent = affected.length ?
+        'На этот факт опираются характеристики «' + affected.join('», «') + '». Сверяйте их вместе с фактом.' : '';
       set('old-fact',old?old.text+'\nИсточник: '+old.source:'Сведения отсутствуют');
       $('new-fact').value=old?.text??'';sourceSelect.value=old?.source??'';renderSource();
       set('form-status','');

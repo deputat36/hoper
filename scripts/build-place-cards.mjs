@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
 import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
 import { fields, placeType } from './place-types.mjs';
+import { buildPublicGuides } from './public-guides.mjs';
 import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
 import featureData from '../data/place-features.js';
 
@@ -145,7 +146,7 @@ ${row(addressLabel, escape(address))}
 <div class="guide-actions place-visit-actions">${buttons.join('')}${call}
 <button class="button outline" data-guide-trip="${place.id}" type="button" aria-pressed="false" hidden>${icon('route')}<span>В маршрут</span></button>
 <button class="button outline guide-save" data-guide-save="${place.id}" type="button" aria-pressed="false" aria-label="В избранное" title="В избранное" hidden>${icon('bookmark')}</button>
-<button class="button outline guide-save" data-guide-share type="button" aria-label="Поделиться карточкой" title="Поделиться карточкой" hidden>${icon('share')}</button>
+<button class="button outline guide-save" data-guide-share type="button" aria-label="Поделиться карточкой" title="Поделиться карточкой" hidden>${icon('share')}</button>${place.category === 'stay' ? '\n<a class="button outline" href="/sravnenie/?add=' + escape(place.id) + '">Сравнить жильё</a>' : ''}
 </div>
 ${exact ? '' : `<p class="place-location-note">${escape(precisionNote)}</p>`}
 ${quickFacts.length ? `<dl class="place-key-details place-quick-facts">${quickFacts.map(id => factRow(id, facts[id])).join('\n')}</dl>` : ''}
@@ -318,3 +319,4 @@ const requestCards = Object.entries(photoRequests).map(([id, hint]) => {
 const withPlaces = marked(formHtml, 'contribution-places', ['<option value="">Выберите место</option>', ...placeOptions].join('\n'));
 const updatedForm = marked(withPlaces, 'photo-requests', requestCards.join('\n'));
 if (updatedForm !== formHtml) await writeFile(formPath, updatedForm);
+await buildPublicGuides(catalog, sourceIndex);

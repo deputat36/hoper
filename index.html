@@ -13,7 +13,8 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./media/mark.png?v=3">
   <link rel="stylesheet" href="./style.css?v=insights-v1">
   <link rel="stylesheet" href="./guide.css">
-  <script type="module" src="./app.js?v=insights-v1"></script>
+  <link rel="modulepreload" href="./data/catalog.js?v=places-18">
+  <script type="module" src="./app.js?v=guide-31"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -51,7 +52,7 @@
       </a>
       <nav class="site-nav" aria-label="Основная навигация">
         <a href="#catalog">Места</a>
-        <a href="#routes">Маршруты</a>
+        <a href="/marshruty/">Маршруты</a>
         <a href="/afisha/">Афиша</a>
         <a href="/pomoch/">Помочь</a>
       </nav>
@@ -75,16 +76,16 @@
           <form id="hero-form" class="hero-search" role="search">
             <label class="sr-only" for="hero-search">Найти место</label>
             <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-            <input id="hero-search" type="search" placeholder="Место или город" autocomplete="off" maxlength="120">
+            <input id="hero-search" type="search" placeholder="Место, город или занятие" autocomplete="off" maxlength="120">
             <button type="submit">Найти</button>
           </form>
           <div class="hero-actions">
             <button id="open-map" class="hero-action" type="button"><svg class="icon"><use href="#i-map"/></svg> Открыть карту</button>
-            <a href="#routes" class="hero-action"><svg class="icon"><use href="#i-route"/></svg> Выбрать маршрут</a>
+            <a href="/marshruty/" class="hero-action"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg> Выбрать маршрут</a>
           </div>
         </div>
         <figure class="hero-figure">
-          <img src="./media/hero.webp" srcset="./media/hero-800.webp 800w, ./media/hero.webp 1536w" sizes="(max-width: 880px) calc(100vw - 32px), 55vw" width="1536" height="1024" alt="Излучина реки среди лесистых холмов" fetchpriority="high">
+          <img src="./media/hero-800.webp" srcset="./media/hero-800.webp 800w, ./media/hero-1120.webp 1120w, ./media/hero.webp 1536w" sizes="(max-width: 725px) calc(100vw - 32px), (max-width: 1264px) 44vw, 545px" width="1536" height="1024" alt="Излучина реки среди лесистых холмов" fetchpriority="high">
           <figcaption>Долина Хопра · иллюстрация</figcaption>
         </figure>
       </div>
@@ -144,6 +145,7 @@
         </div>
       </div>
       <div id="category-options" class="categories" role="group" aria-label="Категории мест"></div>
+      <div id="compare-catalog" class="guide-actions" hidden><a href="/sravnenie/" class="button outline">Сравнить жильё</a></div>
       <div class="catalog-applied" id="catalog-applied" hidden>
         <div id="applied-filters" class="applied-filters" role="group" aria-label="Активные фильтры"></div>
         <button id="reset-filters" class="text-button" type="button">Сбросить всё</button>
@@ -245,9 +247,16 @@
     <section id="routes" class="route-section" aria-labelledby="routes-title">
       <div class="wrap">
         <div class="section-heading">
-          <div><h2 id="routes-title">Идеи для поездок</h2><p>Городские прогулки, музеи и природа. Подберите остановки под свой день.</p></div>
+          <div><h2 id="routes-title">Маршруты по Прихопёрью</h2><p>Городские прогулки и поездки к музеям, усадьбам и экотропам.</p></div>
+          <a class="button outline" href="/marshruty/">Все маршруты</a>
         </div>
-        <div id="routes-grid" class="routes-grid"></div>
+        <div id="routes-grid" class="routes-grid">
+<!-- home-routes:start -->
+<article class="route-card"><div class="route-label"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Борисоглебск · пешком</div><h3><a href="/marshruty/borisoglebsk-center/">Исторический центр Борисоглебска</a></h3><p>От купеческих залов музея и городских фасадов до фонаря у дома Волконского. Если хочется остаться до вечера, посмотрите афишу драмтеатра.</p><p class="route-meta">5 остановок · 4 для навигатора</p></article>
+<article class="route-card"><div class="route-label"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Борисоглебск · пешком</div><h3><a href="/marshruty/borisoglebsk-narodnaya-family/">Борисоглебск с детьми: Дом ремёсел, парк и театр</a></h3><p>Начните с резных наличников у Дома ремёсел на Народной, 13. Добавьте мастер-класс по записи, прогулку в городском парке и спектакль по афише.</p><p class="route-meta">3 остановки · 3 для навигатора</p></article>
+<article class="route-card"><div class="route-label"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Новохопёрский район · природа</div><h3><a href="/marshruty/varvarino-nature/">Музей и экотропа в Варварино</a></h3><p>Сначала музей природы. Продолжить знакомство с долиной Хопра можно на открытой экотропе, которую рекомендует заповедник.</p><p class="route-meta caution">3 остановки · 1 для навигатора</p></article>
+<!-- home-routes:end -->
+        </div>
       </div>
     </section>
 
