@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
+import { buildEntityGraph } from './entity-core.mjs';
 import publicSources from '../data/place-sources.js';
 import { canNavigate, hasMapPoint, routePoints } from '../trip.js';
 import { prepareSearch, queryTerms, searchPlaces } from '../search.js';
@@ -9,6 +10,8 @@ const siteFile = path => new URL('..' + path, import.meta.url);
 const domain = 'https://' + (await readFile(siteFile('/CNAME'), 'utf8')).trim();
 const sitemap = await readFile(siteFile('/sitemap.xml'), 'utf8');
 const visits = JSON.parse(await readFile(siteFile('/data/place-visits.json'), 'utf8'));
+const entityGraph = buildEntityGraph(catalog, visits);
+if (entityGraph.issues.length) console.warn('Entity registry needs updates:', JSON.stringify(entityGraph.issues));
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 assert.equal(urls.length, new Set(urls).size);
 const ids = new Set(catalog.places.map(place => place.id));
