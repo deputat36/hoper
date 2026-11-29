@@ -71,6 +71,14 @@ try {
     await go(page,path);
     await visible(page,selector);
   }
+  await page.clock.setFixedTime(new Date('2028-01-01T12:00:00Z'));
+  await go(page,'/mesta/kalinino-solnechny/');
+  await visible(page,'#insights-h');
+  await page.getByText('Требует повторной проверки',{exact:true}).first().waitFor({state:'visible'});
+  assert.equal(await page.locator('.insight-collections').count(),0);
+  await go(page,'/?cat=stay&feature=pool#catalog');
+  await visible(page,'#empty-state');
+  assert.equal(await page.locator('#card-grid .place-card').count(),0);
   await desktop.close();
   const mobile = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,locale:'ru-RU'});
   await localOnly(mobile);

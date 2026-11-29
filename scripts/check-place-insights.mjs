@@ -4,7 +4,9 @@ import catalog from '../data/catalog.js';
 import data from '../data/place-features.js';
 import context from '../data/place-insights-context.js';
 import { placeInsights, renderPlaceInsights } from '../place-insights.js';
-import { patchPlaceInsightsPage } from './place-insights-page.mjs';
+import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
+assert.equal(snapshotDate({a:{checked:'2026-11-28'},b:{checked:'2026-11-29'},c:{checked:'2026-02-30'}}),'2026-11-29');
+assert.throws(()=>snapshotDate({}),/without dated sources/);
 
 const asOf='2026-11-29';
 const options={asOf};

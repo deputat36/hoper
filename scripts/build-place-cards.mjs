@@ -2,10 +2,11 @@ import { readFile, writeFile } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
 import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
 import { fields, placeType } from './place-types.mjs';
-import { patchPlaceInsightsPage } from './place-insights-page.mjs';
+import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
 import featureData from '../data/place-features.js';
 
 const { sources: sourceIndex, places: editorial, relations = [] } = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
+const snapshotAsOf = snapshotDate(sourceIndex);
 const formatDistance = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const formatDate = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeZone: 'UTC' });
 const photoRequests = {
@@ -250,7 +251,7 @@ function renderCard(source, place, edit, profile) {
     ? ` <a href="/pomoch/?place=${place.id}&amp;topic=photo">Предложить фото</a>` : '';
   const editLink = `<p class="place-editor-link"><a href="/pomoch/?place=${place.id}">Предложить уточнение</a>${photoLink}</p>`;
   html = marked(html, 'place-editor-link', editLink, /<ul class="guide-tags">/);
-  return patchPlaceInsightsPage(withSchema(html, profile, place), place);
+  return patchPlaceInsightsPage(withSchema(html, profile, place), place, { asOf: snapshotAsOf });
 }
 
 const placesById = new Map(catalog.places.map(place => [place.id, place]));
