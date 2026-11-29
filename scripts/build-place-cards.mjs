@@ -2,6 +2,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
 import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
 import { fields, placeType } from './place-types.mjs';
+import { patchPlaceInsightsPage } from './place-insights-page.mjs';
+import featureData from '../data/place-features.js';
 
 const { sources: sourceIndex, places: editorial, relations = [] } = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
 const formatDistance = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
@@ -253,7 +255,7 @@ function renderCard(source, place, edit, profile) {
     ? ` <a href="/pomoch/?place=${place.id}&amp;topic=photo">Предложить фото</a>` : '';
   const editLink = `<p class="place-editor-link"><a href="/pomoch/?place=${place.id}">Предложить уточнение</a>${photoLink}</p>`;
   html = marked(html, 'place-editor-link', editLink, /<ul class="guide-tags">/);
-  return withSchema(html, profile, place);
+  return patchPlaceInsightsPage(withSchema(html, profile, place), place);
 }
 
 const placesById = new Map(catalog.places.map(place => [place.id, place]));
@@ -297,6 +299,10 @@ for (const place of catalog.places) {
   if (before !== after) changes.push([path, after]);
 }
 for (const [path, html] of changes) await writeFile(path, html);
+const context = Object.fromEntries(catalog.places.filter(p=>Object.hasOwn(featureData.records,p.id))
+  .map(p=>[p.id,{id:p.id,category:p.category,distanceKm:p.distanceKm??null}]));
+await writeFile(new URL('../data/place-insights-context.js',import.meta.url),
+  '// Generated from catalogue and feature records.\nexport default '+JSON.stringify(context,null,2)+';\n');
 console.log(`Карточек проверено: ${placesById.size}. Обновлено: ${changes.length}.`);
 
 const formPath = new URL('../pomoch/index.html', import.meta.url);
