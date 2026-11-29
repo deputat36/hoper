@@ -139,6 +139,22 @@ $('contribution-copy').addEventListener('click', async () => {
   }
 });
 
+const shareButton = $('contribution-share');
+if (typeof navigator.share === 'function') {
+  shareButton.hidden = false;
+  shareButton.addEventListener('click', async () => {
+    if (!draft) return;
+    status.textContent = '';
+    try {
+      await navigator.share({ text: text.value });
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        status.textContent = 'Не удалось открыть отправку. Попробуйте скопировать текст.';
+      }
+    }
+  });
+}
+
 $('contribution-download').addEventListener('click', () => {
   if (!draft) return;
   const file = new Blob([JSON.stringify(draft, null, 2) + '\n'], {type: 'application/json'});
@@ -152,3 +168,4 @@ $('contribution-download').addEventListener('click', () => {
 
 showFields();
 form.hidden = false;
+if (location.hash === '#contribution-form') form.scrollIntoView();

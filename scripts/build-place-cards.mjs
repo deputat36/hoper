@@ -261,5 +261,12 @@ const placeOptions = [...catalog.places]
     const hint = Object.hasOwn(photoRequests, place.id) ? ` data-photo-hint="${escape(photoRequests[place.id])}"` : '';
     return `<option value="${escape(place.id)}"${hint}>${escape(place.name)} · ${escape(place.locality)}</option>`;
   });
-const updatedForm = marked(formHtml, 'contribution-places', ['<option value="">Выберите место</option>', ...placeOptions].join('\n'));
+const requestCards = Object.entries(photoRequests).map(([id, hint]) => {
+  const place = catalog.places.find(item => item.id === id);
+  if (!place) throw new Error(`Неизвестное место в списке для съёмки: ${id}`);
+  const name = escape(place.name);
+  return `<li class="guide-list-item" style="--tone:var(--${place.category})"><span class="guide-list-icon">${icon('pin')}</span><div><h3><a href="${escape(place.path)}">${name}</a></h3><p>${escape(hint)}</p><a href="/pomoch/?place=${id}&amp;topic=photo#contribution-form">Предложить снимок<span class="sr-only"> — ${name}</span></a></div></li>`;
+});
+const withPlaces = marked(formHtml, 'contribution-places', ['<option value="">Выберите место</option>', ...placeOptions].join('\n'));
+const updatedForm = marked(withPlaces, 'photo-requests', requestCards.join('\n'));
 if (updatedForm !== formHtml) await writeFile(formPath, updatedForm);
