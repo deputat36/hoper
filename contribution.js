@@ -131,11 +131,11 @@ form.addEventListener('submit', event => {
 $('contribution-copy').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(text.value);
-    status.textContent = 'Текст скопирован.';
+    status.textContent = 'Текст скопирован. Вставьте его в Яндекс Форму.';
   } catch {
     text.focus();
     text.select();
-    status.textContent = 'Текст выделен. Скопируйте его из поля.';
+    status.textContent = 'Текст выделен. Скопируйте его из поля, затем откройте Яндекс Форму.';
   }
 });
 
