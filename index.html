@@ -11,9 +11,9 @@
   <!-- guide-origin-start --><link rel="canonical" href="https://prikhoperye.tosborisoglebsk.ru/"><meta property="og:url" content="https://prikhoperye.tosborisoglebsk.ru/"><meta property="og:image" content="https://prikhoperye.tosborisoglebsk.ru/media/hero.webp"><meta property="og:site_name" content="Прихопёрье — народный путеводитель"><!-- guide-origin-end -->
   <title>Куда сходить в Борисоглебске и куда поехать до 100 км | Прихопёрье</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./media/mark.png?v=3">
-  <link rel="stylesheet" href="./style.css?v=catalog-3">
+  <link rel="stylesheet" href="./style.css?v=insights-v1">
   <link rel="stylesheet" href="./guide.css">
-  <script type="module" src="./app.js?v=places-18"></script>
+  <script type="module" src="./app.js?v=insights-v1"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -196,6 +196,11 @@
       <noscript><p class="empty"><a href="/mesta/">Открыть все места и описания</a> · <a href="./data/places.csv">Скачать каталог</a></p></noscript>
     </section>
 
+    <section id="smart-collections" class="wrap" aria-labelledby="smart-collections-title" hidden>
+      <div class="section-heading"><div><h2 id="smart-collections-title">Подберите отдых по интересам</h2><p>Места с нужными условиями по актуальным сведениям каталога. Перед визитом уточняйте детали.</p></div></div>
+      <div class="trip-starts" id="smart-collection-links"></div>
+    </section>
+
     <!-- guide-links-start --><section class="wrap guide-home-directory" aria-labelledby="guide-directory-h">
 <div class="section-heading"><div><h2 id="guide-directory-h">Куда съездить</h2><p>Выберите населённый пункт или тему поездки.</p></div><a href="/mesta/" class="button outline">Все места каталога</a></div><ul class="guide-tags"><li><a href="/podborki/borisoglebsk-po-puti/">Проездом через Борисоглебск</a></li><li><a href="/podborki/borisoglebsk-s-detmi/">С детьми в Борисоглебске</a></li><li><a href="/podborki/parki-i-skvery/">Парки и скверы Прихопёрья</a></li><li><a href="/podborki/s-palatkoy-na-hopre/">С палаткой на Хопре</a></li><li><a href="/goroda/borisoglebsk/">Борисоглебск</a></li><li><a href="/goroda/balashov/">Балашов</a></li><li><a href="/goroda/uryupinsk/">Урюпинск</a></li><li><a href="/goroda/novokhopersk/">Новохопёрск</a></li><li><a href="/goroda/varvarino/">Варварино</a></li><li><a href="/goroda/uvarovo/">Уварово</a></li><li><a href="/goroda/zherdevka/">Жердевка</a></li><li><a href="/goroda/povorino/">Поворино</a></li><li><a href="/temy/istoriya/">История</a></li><li><a href="/temy/muzei/">Музеи</a></li><li><a href="/temy/priroda/">Природа</a></li><li><a href="/temy/kultura/">Культура</a></li><li><a href="/temy/dosug/">Досуг</a></li><li><a href="/temy/nochleg/">Ночлег</a></li></ul></section><!-- guide-links-end -->
 
@@ -295,6 +300,14 @@
           <legend>Посещение</legend>
           <label>Условия посещения<select id="access"><option value="">Любые условия</option><option value="outdoor">Под открытым небом</option><option value="schedule">По расписанию</option><option value="booking">По записи</option><option value="restricted">Особый режим</option><option value="verify">Доступ уточнить</option></select></label>
           <label class="filter-lodging" id="lodging-control" hidden>Вариант ночлега<select id="lodging"><option value="">Любой ночлег</option></select></label>
+        </fieldset>
+        <fieldset id="feature-control" aria-describedby="feature-help" hidden>
+          <legend>Что для вас важно?</legend>
+          <p class="filter-note" id="feature-help">Можно выбрать несколько условий. Место должно соответствовать каждому из них. Числа показаны по категории до остальных фильтров. Неизвестные и устаревшие сведения не учитываются.</p>
+          <div id="feature-options"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Дополнительно</legend>
           <label class="filter-check"><input id="navigable" type="checkbox"> Есть точка для навигатора</label>
           <label class="filter-check"><input id="has-photo" type="checkbox"> Есть фотография</label>
         </fieldset>

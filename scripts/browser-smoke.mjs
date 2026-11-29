@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+
+const base = 'http://127.0.0.1:8765';
+const browser = await chromium.launch({headless:true});
+const problems = [];
+const visible = async (page, selector) => page.locator(selector).first().waitFor({state:'visible'});
+const go = async (page, path) => {
+  const response = await page.goto(base+path, {waitUntil:'domcontentloaded'});
+  assert.equal(response.status(),200,path);
+};
+const localOnly = async context => {
+  await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+};
+const watch = page => {
+  page.on('pageerror',error=>problems.push(String(error)));
+  page.on('response',r=>{if(r.url().startsWith(base+'/')&&r.status()>=400)problems.push(r.status()+' '+r.url())});
+};
+const overflow = async page => {
+  const result = await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+  assert(result.scroll<=result.width+2, 'Horizontal overflow at '+page.url()+': '+JSON.stringify(result));
+};
+try {
+  const desktop = await browser.newContext({viewport:{width:1440,height:900},locale:'ru-RU',timezoneId:'Europe/Moscow'});
+  await localOnly(desktop);
+  const page = await desktop.newPage();watch(page);
+  // A fixed editorial date makes tests independent of later evidence expiry.
+  await page.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
+  await go(page,'/?cat=stay&feature=pool%2Cheated_pool#catalog');
+  await visible(page,'#card-grid a[href="/mesta/kalinino-solnechny/"]');
+  await visible(page,'[data-remove-filter="feature:pool"]');
+  await visible(page,'[data-remove-filter="feature:heated_pool"]');
+  await page.locator('#open-filters').click();
+  assert(await page.locator('#feature-options input[value="pool"]').isChecked());
+  assert(await page.locator('#feature-options input[value="heated_pool"]').isChecked());
+  await page.locator('#close-filters').click();
+  await page.locator('[data-remove-filter="feature:heated_pool"]').click();
+  assert.equal(new URL(page.url()).searchParams.get('feature'),'pool');
+  await go(page,'/?q=Aysberg#catalog');
+  await visible(page,'#card-grid a[href="/mesta/bsk-iceberg/"]');
+  await page.locator('#clear-query').click();
+  await page.locator('#map-view').click();
+  await visible(page,'#map-panel');
+  await visible(page,'#map-pins button');
+  await page.locator('#list-view').click();
+  await visible(page,'#card-grid .place-card');
+  await go(page,'/mesta/kalinino-solnechny/');
+  await visible(page,'#insights-h');
+  assert.equal(await page.locator('#insights-h').count(),1);
+  await page.locator('[data-guide-trip]').click();
+  assert.equal(await page.locator('[data-guide-trip]').getAttribute('aria-pressed'),'true');
+  await page.locator('[data-guide-save]').click();
+  assert.equal(await page.locator('[data-guide-save]').getAttribute('aria-pressed'),'true');
+  await go(page,'/#planner');
+  await visible(page,'#trip-stops li');
+  assert((await page.locator('#trip-stops').innerText()).includes('Солнечн'));
+  await go(page,'/pomoch/?place=kalinino-solnechny&topic=visit');
+  await visible(page,'#contribution-form');
+  assert.equal(await page.locator('#contribution-place').inputValue(),'kalinino-solnechny');
+  await page.locator('#contribution-message').fill('Тестовый черновик. Не отправлять.');
+  await page.locator('#contribution-form button[type=submit]').click();
+  await visible(page,'#contribution-result');
+  assert((await page.locator('#contribution-text').inputValue()).includes('Тестовый черновик'));
+  // Never submit a real proposal to the external service.
+  for(const [path,selector] of [
+    ['/tools/editor/','#editor'],
+    ['/tools/editor/research.html','#research'],
+    ['/tools/editor/relations.html','#workspace'],
+    ['/tools/editor/workspace.html','#workspace']
+  ]){
+    await go(page,path);
+    await visible(page,selector);
+  }
+  await desktop.close();
+  const mobile = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,locale:'ru-RU'});
+  await localOnly(mobile);
+  const phone = await mobile.newPage();watch(phone);
+  await phone.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
+  await go(phone,'/');
+  await visible(phone,'#card-grid .place-card');
+  await overflow(phone);
+  await phone.locator('#open-filters').click();
+  await visible(phone,'#filter-dialog');
+  await overflow(phone);
+  await phone.locator('#close-filters').click();
+  await go(phone,'/mesta/kalinino-solnechny/');
+  await visible(phone,'#insights-h');
+  await overflow(phone);
+  await mobile.close();
+  const nojs = await browser.newContext({javaScriptEnabled:false});
+  await localOnly(nojs);
+  const staticPage = await nojs.newPage();watch(staticPage);
+  await go(staticPage,'/mesta/kalinino-solnechny/');
+  await visible(staticPage,'#insights-h');
+  await visible(staticPage,'#sources-h');
+  await nojs.close();
+  assert.deepEqual(problems,[]);
+  console.log('Browser smoke: desktop filters, search, map, trip, favorites, draft, all local editor entry points, mobile overflow and static card passed.');
+} finally { await browser.close(); }

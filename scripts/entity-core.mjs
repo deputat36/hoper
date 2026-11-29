@@ -1,0 +1,92 @@
+import {validateRelations,relationLabels} from '../relation-core.js';
+import defaultRegistry from '../data/entity-registry.js';
+import { resolvePlaceProfileKey } from './place-types.mjs';
+
+const fail = message => { throw new Error('Entity core: ' + message); };
+const key = (...parts) => JSON.stringify(parts);
+const validId = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+const relationTypes = new Set(Object.keys(relationLabels));
+const symmetric = new Set(['related_activity', 'historical_connection', 'nearby']);
+
+/**
+ * Read-only projection over the existing catalogue and editorial facts.
+ * The graph is not a publication manifest: preserve route publication flags.
+ * Geographic nodes reproduce catalogue labels, not verified municipal registers.
+ */
+export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { strict = false } = {}) {
+  validateRelations(catalog,visits);
+  if (registry.schemaVersion !== 1) fail('unsupported schema version');
+  const nodes = new Map(), edges = [], edgeKeys = new Set(), issues = [];
+  const regions = new Map(), areas = new Map(), localities = new Map();
+  const addNode = node => {
+    if (!validId(node.id) || nodes.has(node.id) || !node.label?.trim()) fail('invalid or duplicate node ' + node.id);
+    nodes.set(node.id, node);
+  };
+  const addEdge = edge => {
+    if (!nodes.has(edge.from) || !nodes.has(edge.to) || edge.from === edge.to) fail('invalid edge ' + JSON.stringify(edge));
+    const endpoints = symmetric.has(edge.type) ? [edge.from, edge.to].sort() : [edge.from, edge.to];
+    const edgeKey = key(edge.type, ...endpoints, edge.position ?? null);
+    if (edgeKeys.has(edgeKey)) fail('duplicate edge ' + edgeKey);
+    edgeKeys.add(edgeKey);
+    edges.push(edge);
+  };
+  const addLookup = (lookup, k, id) => {
+    if (lookup.has(k)) fail('duplicate geographic label tuple ' + k);
+    lookup.set(k, id);
+  };
+
+  for (const region of registry.regions) {
+    addNode({ id: region.id, kind: 'region', label: region.name });
+    addLookup(regions, region.name, region.id);
+  }
+  for (const area of registry.areas) {
+    if (nodes.get(area.regionId)?.kind !== 'region') fail('invalid region parent for ' + area.id);
+    addNode({ id: area.id, kind: 'area', label: area.name });
+    addLookup(areas, key(area.regionId, area.name), area.id);
+    addEdge({ from: area.id, to: area.regionId, type: 'part_of', origin: 'catalogue' });
+  }
+  for (const locality of registry.localities) {
+    if (nodes.get(locality.areaId)?.kind !== 'area' || locality.kind !== 'catalog_label') fail('invalid locality parent/type for ' + locality.id);
+    addNode({ id: locality.id, kind: 'catalog_locality', label: locality.name });
+    addLookup(localities, key(locality.areaId, locality.name), locality.id);
+    addEdge({ from: locality.id, to: locality.areaId, type: 'part_of', origin: 'catalogue' });
+  }
+
+  const placeIds = new Set(catalog.places.map(place => place.id));
+  for (const id of Object.keys(registry.placeProfiles)) {
+    if (!placeIds.has(id)) issues.push({ code: 'orphan_profile', id });
+  }
+  for (const place of catalog.places) {
+    const profileKey = resolvePlaceProfileKey(place, registry);
+    if (!Object.hasOwn(registry.placeProfiles, place.id) && place.profileKey === undefined) issues.push({ code: 'implicit_profile', id: place.id });
+    addNode({ id: place.id, kind: 'place', label: place.name, category: place.category, profileKey, path: place.path });
+    const regionId = regions.get(place.region);
+    const areaId = areas.get(key(regionId, place.area));
+    const localityId = localities.get(key(areaId, place.locality));
+    if (!localityId) issues.push({ code: 'unregistered_geography', id: place.id });
+    else addEdge({ from: place.id, to: localityId, type: 'part_of', origin: 'catalogue' });
+  }
+  for (const route of catalog.routes) {
+    addNode({ id: route.id, kind: 'route', label: route.name, path: route.path, published: route.published === true });
+    for (const [index, stop] of route.stops.entries()) {
+      if (!placeIds.has(stop)) fail('unknown route stop ' + stop);
+      addEdge({ from: route.id, to: stop, type: 'route_stop', position: index + 1, origin: 'catalogue' });
+    }
+  }
+  for (const relation of visits.relations ?? []) {
+    const { from, to, type, source } = relation;
+    if (!placeIds.has(from) || !placeIds.has(to) || !relationTypes.has(type) || !Object.hasOwn(visits.sources, source)) {
+      fail('invalid editorial relation ' + JSON.stringify(relation));
+    }
+    addEdge({ from, to, type, source, origin: 'editorial' });
+  }
+  if (strict && issues.length) fail(JSON.stringify(issues));
+  return { nodes: [...nodes.values()], edges, issues };
+}
+
+/** Return outgoing and incoming edges without storing duplicate inverse links. */
+export function relatedEntities(graph, id, type) {
+  const index = new Map(graph.nodes.map(node => [node.id, node]));
+  return graph.edges.filter(edge => (edge.from === id || edge.to === id) && (!type || type === edge.type))
+    .map(edge => ({ entity: index.get(edge.from === id ? edge.to : edge.from), edge, direction: edge.from === id ? 'outgoing' : 'incoming' }));
+}

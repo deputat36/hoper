@@ -308,9 +308,10 @@ def main():
         files = Path(tmp)
         for directory in ['data', 'scripts', 'mesta', 'pomoch']:
             shutil.copytree(ROOT / directory, files / directory)
-        for file in ['sitemap.xml', 'trip.js']:
+        for file in ['sitemap.xml', 'trip.js', 'features.js', 'collections.js', 'place-insights.js', 'relation-core.js']:
             shutil.copyfile(ROOT / file, files / file)
         directories = apply_patch(files, patch)
+        subprocess.run(['node', '--input-type=module', '-e', "import catalog from './data/catalog.js'; import {validateFeatures} from './features.js'; import {validateRelations} from './relation-core.js'; import {readFile} from 'node:fs/promises'; const visits=JSON.parse(await readFile('./data/place-visits.json','utf8')); validateFeatures(catalog, visits); validateRelations(catalog, visits);"], cwd=files, check=True)
         subprocess.run(['node', 'scripts/build-place-cards.mjs'], cwd=files, check=True)
         outputs = [files / 'sitemap.xml', files / 'pomoch/index.html', *list((files / 'data').iterdir()),
                    *list((files / 'mesta').glob('*/index.html')), *(files / i / 'index.html' for i in directories)]

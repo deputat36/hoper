@@ -83,3 +83,30 @@ if (shareButton && (navigator.share || navigator.clipboard?.writeText)) {
 window.addEventListener('storage', sync);
 window.addEventListener('pageshow', sync);
 sync();
+
+const insightPlaceId = document.querySelector('.place-page [data-guide-trip]')?.dataset.guideTrip;
+if (insightPlaceId) {
+  import('./data/place-insights-context.js?v=insights-v1').then(async ({default:context})=>{
+    if (!Object.hasOwn(context,insightPlaceId)) return;
+    const {renderPlaceInsights} = await import('./place-insights.js?v=insights-v1');
+    const nav = document.querySelector('.place-sections');
+    let current = document.querySelector('[data-place-insights]');
+    if (!nav && !current) return;
+    const refresh = () => {
+      const markup = renderPlaceInsights(context[insightPlaceId]);
+      if (!markup) { if(current) current.hidden=true; return; }
+      const template = document.createElement('template');
+      template.innerHTML = markup;
+      const element = template.content.firstElementChild;
+      if (!element || current?.outerHTML===element.outerHTML) return;
+      if (current) current.replaceWith(element);
+      else nav.after(element);
+      current=element;
+      if (nav && !nav.querySelector('a[href="#insights-h"]')) {
+        const link=document.createElement('a');link.href='#insights-h';link.textContent='Условия и удобства';nav.append(link);
+      }
+    };
+    refresh();
+    window.addEventListener('pageshow',refresh);
+  }).catch(()=>{ /* Existing dated facts remain available. */ });
+}

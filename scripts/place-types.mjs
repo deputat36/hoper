@@ -1,3 +1,5 @@
+import entityRegistry from '../data/entity-registry.js';
+
 export const fields = {
   format: 'Формат визита', exhibition: 'Экспозиция', hours: 'Режим работы', tickets: 'Билеты',
   booking: 'Запись', duration: 'Продолжительность', accessibility: 'Доступность', age: 'Возраст',
@@ -145,45 +147,75 @@ const types = {
     ], 'Условия кемпинга', 'Campground'),
 };
 
-export function placeType(place) {
+export function inferPlaceProfileKey(place) {
   const { category, name, id, lodgingType } = place;
   switch (category) {
     case 'museums':
-      if (id === 'bsk-wooden-architecture-museum') return types.outdoorExhibition;
-      if (/школьн|школы/iu.test(name)) return types.schoolMuseum;
-      if (/усадьба|ивановка/iu.test(name)) return types.estateMuseum;
-      if (/галерея|выставочный зал/iu.test(name)) return types.gallery;
-      return types.museum;
+      if (id === 'bsk-wooden-architecture-museum') return 'outdoorExhibition';
+      if (/школьн|школы/iu.test(name)) return 'schoolMuseum';
+      if (/усадьба|ивановка/iu.test(name)) return 'estateMuseum';
+      if (/галерея|выставочный зал/iu.test(name)) return 'gallery';
+      return 'museum';
     case 'nature':
-      if (/экотропа|^тропа|маршрут|автоэкскурсия/iu.test(name)) return types.trail;
-      if (/заповедник|заказник|памятник природы/iu.test(name) || place.access === 'restricted') return types.reserve;
-      return types.nature;
+      if (/экотропа|^тропа|маршрут|автоэкскурсия/iu.test(name)) return 'trail';
+      if (/заповедник|заказник|памятник природы/iu.test(name) || place.access === 'restricted') return 'reserve';
+      return 'nature';
     case 'history':
-      if (id === 'povorino-railway-station') return types.station;
-      if (/храм|церковь|собор|монастырь|часовня/iu.test(name) && id !== 'bsk-station') return types.church;
-      if (/мемориал|памятник|скульптура|могила|место памяти|парк победы/iu.test(name)) return types.memorial;
-      return types.architecture;
+      if (id === 'povorino-railway-station') return 'station';
+      if (/храм|церковь|собор|монастырь|часовня/iu.test(name) && id !== 'bsk-station') return 'church';
+      if (/мемориал|памятник|скульптура|могила|место памяти|парк победы/iu.test(name)) return 'memorial';
+      return 'architecture';
     case 'culture':
-      if (/театр/iu.test(name) && id !== 'vg-yubileinyi-stage') return types.stage;
-      if (/библиотек/iu.test(name)) return types.library;
-      if (/галерея/iu.test(name)) return types.gallery;
-      if (/ремёсел|семейная арт-поляна/iu.test(name)) return types.workshop;
-      if (/портрет|скульптурн/iu.test(name)) return types.art;
-      return types.culture;
+      if (/театр/iu.test(name) && id !== 'vg-yubileinyi-stage') return 'stage';
+      if (/библиотек/iu.test(name)) return 'library';
+      if (/галерея/iu.test(name)) return 'gallery';
+      if (/ремёсел|семейная арт-поляна/iu.test(name)) return 'workshop';
+      if (/портрет|скульптурн/iu.test(name)) return 'art';
+      return 'culture';
     case 'leisure':
-      if (id === 'bsk-ferris-wheel') return types.attraction;
-      if (/пляж/iu.test(name)) return types.beach;
-      if (/кинотеатр/iu.test(name)) return types.cinema;
-      if (/конноспортивн|ипподром|спорт|ледов|ролик|самокат/iu.test(name)) return types.activity;
-      if (/спа|база отдыха|крутопарк/iu.test(name)) return types.leisure;
-      return types.park;
+      if (id === 'bsk-ferris-wheel') return 'attraction';
+      if (/пляж/iu.test(name)) return 'beach';
+      if (/кинотеатр/iu.test(name)) return 'cinema';
+      if (/конноспортивн|ипподром|спорт|ледов|ролик|самокат/iu.test(name)) return 'activity';
+      if (/спа|база отдыха|крутопарк/iu.test(name)) return 'leisure';
+      return 'park';
     case 'stay':
-      return lodgingType === 'camping' ? types.campsite : {
-        ...types.stay,
-        label: { hotel: /^Мотель/u.test(name) ? 'Мотель' : 'Гостиница', guesthouse: 'Гостевой дом', base: 'База отдыха' }[lodgingType] || types.stay.label,
-        schema: lodgingType === 'hotel' ? (/^Мотель/u.test(name) ? 'Motel' : 'Hotel') : types.stay.schema,
-      };
+      return lodgingType === 'camping' ? 'campsite' : 'stay';
     default:
       throw new Error(`Unknown category ${category} for ${id}`);
   }
+}
+
+/** An explicit registry entry wins over name heuristics. New legacy records can
+ * still build; check-entity-core --strict flags missing registrations. */
+export function resolvePlaceProfileKey(place, registry = entityRegistry) {
+  const declared = registry.placeProfiles[place.id];
+  const inline = place.profileKey;
+  if (inline !== undefined && declared !== undefined && inline !== declared) {
+    throw new Error(`${place.id}: conflicting explicit profile keys`);
+  }
+  const key = inline ?? declared ?? inferPlaceProfileKey(place);
+  const allowed = {
+    museums: ['museum','outdoorExhibition','schoolMuseum','gallery','estateMuseum'],
+    nature: ['nature','reserve','trail'],
+    history: ['station','church','architecture','memorial'],
+    culture: ['stage','library','gallery','workshop','art','culture'],
+    leisure: ['park','attraction','beach','cinema','activity','leisure'],
+    stay: ['stay','campsite']
+  };
+  if (!Object.hasOwn(types, key) || !allowed[place.category]?.includes(key)) {
+    throw new Error(`${place.id}: invalid profile ${key} for ${place.category}`);
+  }
+  return key;
+}
+
+export function placeType(place) {
+  const key = resolvePlaceProfileKey(place);
+  if (key !== 'stay') return types[key];
+  const { name, lodgingType } = place;
+  return {
+    ...types.stay,
+    label: { hotel: /^Мотель/u.test(name) ? 'Мотель' : 'Гостиница', guesthouse: 'Гостевой дом', base: 'База отдыха' }[lodgingType] || types.stay.label,
+    schema: lodgingType === 'hotel' ? (/^Мотель/u.test(name) ? 'Motel' : 'Hotel') : types.stay.schema,
+  };
 }
