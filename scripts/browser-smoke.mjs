@@ -70,6 +70,21 @@ try {
   ]){
     await go(page,path);
     await visible(page,selector);
+    if(path==='/tools/editor/workspace.html'){
+      await visible(page,'#coverage-categories .coverage-row');
+      await visible(page,'#coverage-questions-list .queue-item');
+      await page.locator('#question-category').selectOption('stay');
+      assert(await page.locator('#coverage-questions-list .queue-item').count()>0,'Stay question queue is empty');
+      await page.locator('#question-query').fill('Хопёр');
+      assert(await page.locator('#coverage-questions-list .queue-item').count()>0,'Editorial question search failed');
+      await page.locator('#question-query').fill('');
+      const questionsDownload=page.waitForEvent('download');
+      await page.locator('#download-questions').click();
+      assert.equal((await questionsDownload).suggestedFilename(),'internal-editorial-questions.json');
+      const coverageDownload=page.waitForEvent('download');
+      await page.locator('#download-coverage').click();
+      assert.equal((await coverageDownload).suggestedFilename(),'internal-editorial-coverage.json');
+    }
   }
   await page.clock.setFixedTime(new Date('2028-01-01T12:00:00Z'));
   await go(page,'/mesta/kalinino-solnechny/');

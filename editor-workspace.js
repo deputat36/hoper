@@ -131,7 +131,8 @@ export function editorialCoverage(catalog, visits, {asOf} = {}) {
     featureRecordsTotal += features.length;
     for (const [,fact] of factEntries) uniqueSources.add(fact.source);
 
-    const profileSummary = profiles.get(profileKey) ?? {
+    const profileId = place.category + '/' + profileKey;
+    const profileSummary = profiles.get(profileId) ?? {
       key:profileKey,label:profile.label,category:place.category,
       total:0,withFacts:0,missingQuestions:0,
     };
@@ -160,7 +161,7 @@ export function editorialCoverage(catalog, visits, {asOf} = {}) {
       profileSummary.missingQuestions++;
     }
     categories.set(place.category, category);
-    profiles.set(profileKey, profileSummary);
+    profiles.set(profileId, profileSummary);
   }
 
   const byCategory = [...categories.values()].map(item => ({

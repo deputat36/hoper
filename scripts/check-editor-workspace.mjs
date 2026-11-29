@@ -41,4 +41,5 @@ assert.equal(new Set(coverage.questions.map(q=>q.place_id+'/'+q.field)).size,cov
 assert(coverage.questions.every(q=>catalog.places.some(p=>p.id===q.place_id)&&q.question&&q.label&&q.sourceLabel));
 assert(coverage.byCategory.every(item=>item.factsCoverage>=0&&item.factsCoverage<=100&&item.featuresCoverage>=0&&item.featuresCoverage<=100));
 assert.equal(JSON.stringify(visits),original);
+console.log('Editorial coverage: '+coverage.placesWithFacts+'/'+coverage.totalPlaces+' places with facts; '+coverage.placesWithFeatures+' with structured features; '+coverage.missingQuestionCount+' open profile questions; '+coverage.focusQuestionCount+' focus questions.');
 console.log('Editorial workspace: portable draft recovery, stale data tasks, new candidate validation and immutable published facts.');
