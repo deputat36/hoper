@@ -1,6 +1,6 @@
 import { createTileLayer, earthRadiusKm, rangeRing, worldPosition } from './basemap.js';
 
-import { hasMapPoint } from './trip.js?v=geo-1';
+import { hasMapPoint } from './trip.js?v=geo-2';
 
 export function createMap({ canvas, tiles, pins, out, attribution, status, center, placeLink, escape, icon }) {
   const ctx = canvas.getContext('2d');

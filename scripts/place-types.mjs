@@ -7,7 +7,8 @@ export const fields = {
   program: 'Программа', audience: 'Для кого', location: 'Где искать', parking: 'Парковка',
   swimming: 'Статус купания', facilities: 'Что есть на месте', rooms: 'Размещение',
   checkin: 'Заезд и выезд', pets: 'С животными', food: 'Питание', price: 'Стоимость',
-  arrival: 'Подъезд', contacts: 'Контакты',
+  arrival: 'Подъезд', contacts: 'Контакты', protectedArea: 'Площадь памятника природы',
+  interiorDetails: 'Исторический интерьер',
 };
 
 const profile = (label, headings, priorities, checks, sourceLabel, schema = 'Place') => ({
@@ -49,12 +50,12 @@ const types = {
       ['terrain', 'Как меняется проходимость тропы в этот сезон?'],
     ], 'Страница природного места'),
   reserve: profile('Охраняемая территория', ['Проверить доступ', 'Что охраняют', 'Что можно увидеть'],
-    'permit restrictions season start hours booking', [
+    'permit restrictions season start hours booking price protectedArea', [
       ['permit', 'На какие участки можно попасть и нужно ли разрешение?'],
       ['season', 'Какие маршруты действуют на выбранную дату?'],
     ], 'Сайт охраняемой территории'),
   trail: profile('Маршрут на природе', ['Подготовиться к маршруту', 'Как проходит маршрут', 'Что встретится по пути'],
-    'distance duration start hours terrain permit season restrictions equipment age booking', [
+    'distance duration start hours terrain permit season restrictions equipment age booking price', [
       ['start', 'Где точный старт и как вернуться после финиша?'],
       ['season', 'На какую дату открыт маршрут?'],
       ['equipment', 'Что взять с собой и что можно получить на месте?'],
@@ -65,7 +66,7 @@ const types = {
       ['accessibility', 'Как заказать помощь при посадке?'],
     ], 'Услуги вокзала', 'TrainStation'),
   church: profile('Храм или монастырь', ['Уточнить посещение', 'История и архитектура', 'Что заметить в храме'],
-    'services interior hours period accessibility', [
+    'services interior hours period accessibility heritage interiorDetails', [
       ['interior', 'В какие часы храм открыт для посетителей?'],
       ['services', 'Когда идут службы?'],
     ], 'Страница прихода', 'PlaceOfWorship'),
@@ -154,7 +155,7 @@ export function placeType(place) {
       if (/галерея|выставочный зал/iu.test(name)) return types.gallery;
       return types.museum;
     case 'nature':
-      if (/экотропа|маршрут|автоэкскурсия/iu.test(name)) return types.trail;
+      if (/экотропа|^тропа|маршрут|автоэкскурсия/iu.test(name)) return types.trail;
       if (/заповедник|заказник|памятник природы/iu.test(name) || place.access === 'restricted') return types.reserve;
       return types.nature;
     case 'history':
