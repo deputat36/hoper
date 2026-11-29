@@ -18,8 +18,11 @@ CATEGORIES = dict(nature=('Природа', 'priroda'), museums=('Музеи', '
                   leisure=('Досуг', 'dosug'), stay=('Ночлег', 'nochleg'))
 REGIONS = {'Воронежская область': 'voronezhskaya-oblast', 'Тамбовская область': 'tambovskaya-oblast',
            'Саратовская область': 'saratovskaya-oblast', 'Волгоградская область': 'volgogradskaya-oblast'}
+BGO_INDEXES = {'Борисоглебск': 'borisoglebsk', 'Чигорак': 'chigorak', 'Губари': 'gubari',
+               'село Калинино': 'kalinino-selo', 'Макашевка': 'makashevka', 'Третьяки': 'tretyaki',
+               'Тюковка': 'tyukovka'}
 ACCESS = {'outdoor': 'На открытом воздухе', 'schedule': 'По расписанию',
-          'booking': 'По записи', 'verify': 'Условия посещения уточняются'}
+          'booking': 'По записи', 'restricted': 'Особый режим', 'verify': 'Условия посещения уточняются'}
 CARD_FIELDS = {'id', 'name', 'category', 'region', 'area', 'locality', 'address',
                'intro', 'see', 'visit', 'access'}
 KEY = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
@@ -72,8 +75,13 @@ def new_page(place, shell, domain, related):
     schema = {'@context': 'https://schema.org', '@graph': [{
         '@type': 'Place', '@id': canonical + '#place', 'url': canonical, 'name': place['name'],
         'description': place['intro'], 'address': {'@type': 'PostalAddress',
-        'addressLocality': place['locality'], 'addressRegion': place['region'], 'addressCountry': 'RU',
-        **({'streetAddress': place['address']} if place['address'] else {})}}]}
+        'addressRegion': place['region'], 'addressCountry': 'RU',
+        **({'addressLocality': place['locality']} if place['locality'] != place['area'] else {}),
+        **({'streetAddress': place['address']} if place['address'] else {})}}, {
+        '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i, 'name': title, 'item': domain + url}
+            for i, (title, url) in enumerate((('Прихопёрье', '/'), ('Места', '/mesta/'), (place['name'], path)), 1)
+        ]}]}
     prefix = shell.split('<main id="guide-content"', 1)[0]
     prefix = prefix.split('<head>', 1)[0] + '<head>' + head + '\n' + (
         f'<script type="application/ld+json">{json_text(schema, True)}</script>\n'
@@ -112,17 +120,32 @@ def append_directory(html, additions):
 
 
 def apply_patch(files, patch):
-    require(set(patch) == {'base', 'sources', 'create', 'update'}, 'Expected a publication-only patch')
+    required = {'base', 'sources', 'create', 'update'}
+    require(required <= set(patch) <= required | {'relations'}, 'Expected a publication-only patch')
     catalog = load_module(files / 'data/catalog.js')
     source_index = load_module(files / 'data/place-sources.js')
     visits = json.loads((files / 'data/place-visits.json').read_text())
     places = {p['id']: p for p in catalog['places']}
     require(len(places) == len(catalog['places']), 'Duplicate catalog IDs')
     entries = patch['create'] + patch['update']
-    require(all({'id', 'facts'} <= set(e) <= {'id', 'facts', 'action'} for e in patch['update']), 'Unsupported update fields')
+    require(all({'id', 'facts'} <= set(e) <= {'id', 'facts', 'action', 'previous_facts', 'search_terms'}
+                for e in patch['update']), 'Unsupported update fields')
     require(len({entry['id'] for entry in entries}) == len(entries), 'Duplicate patch IDs')
     used_sources = set()
     related_ids = {}
+
+    def attach_source(key, sid):
+        source = patch['sources'][sid]
+        require(KEY.fullmatch(sid) and set(source) == {'url', 'label', 'checked'} and url_ok(source['url']),
+                f'{key}: invalid public source')
+        existing = visits['sources'].get(sid)
+        require(existing is None or existing == source, f'{sid}: conflicting source metadata')
+        visits['sources'][sid] = source
+        public = source_index.setdefault(key, [])
+        if all(source['url'] != old['url'] for old in public):
+            public.append({k: source[k] for k in ('label', 'url')})
+        used_sources.add(sid)
+
     for entry in patch['create']:
         require(KEY.fullmatch(entry['id']), 'Invalid new place ID')
         require(set(entry) <= {'id', 'place', 'facts', 'related'}, 'Unsupported create fields')
@@ -145,10 +168,16 @@ def apply_patch(files, patch):
     for entry in entries:
         key = entry['id']
         require(isinstance(key, str) and KEY.fullmatch(key) and key in places, f'Unknown or invalid ID: {key}')
-        require(set(entry) <= {'id', 'facts', 'place', 'related', 'action'} and entry['facts'], f'{key}: missing facts')
-        entry_sources = []
+        require(entry['facts'], f'{key}: missing facts')
         editorial = visits['places'].setdefault(key, {})
         target = editorial.setdefault('facts', {})
+        previous_facts = entry.get('previous_facts', {})
+        require(set(previous_facts) <= set(entry['facts']), f'{key}: previous facts must have a replacement')
+        terms = entry.get('search_terms', [])
+        require(isinstance(terms, list) and all(isinstance(term, str) and term.strip() for term in terms),
+                f'{key}: invalid search terms')
+        if terms:
+            places[key]['intents'] = list(dict.fromkeys([*places[key].get('intents', []), *terms]))
         action = entry.get('action')
         if action is not None:
             require({'label', 'source'} <= set(action) <= {'label', 'source', 'kind'}
@@ -158,26 +187,28 @@ def apply_patch(files, patch):
             editorial['action'] = action
         referenced_sources = []
         for field, fact in entry['facts'].items():
-            require(set(fact) == {'text', 'source'} and fact['text'].strip(), f'{key}: invalid fact {field}')
+            require({'text', 'source'} <= set(fact) <= {'text', 'source', 'phone'} and fact['text'].strip(),
+                    f'{key}: invalid fact {field}')
             previous = target.get(field)
-            require(previous is None or previous == fact, f'{key}: conflicting fact {field}')
+            expected = previous_facts.get(field)
+            if field in previous_facts:
+                require(isinstance(expected, dict), f'{key}: invalid previous fact {field}')
+            require(previous == fact or previous == expected, f'{key}: conflicting fact {field}')
             target[field] = fact
             referenced_sources.append(fact['source'])
         if action is not None:
             referenced_sources.append(action['source'])
         for sid in dict.fromkeys(referenced_sources):
-            source = patch['sources'][sid]
-            require(KEY.fullmatch(sid) and set(source) == {'url', 'label', 'checked'} and url_ok(source['url']),
-                    f'{key}: invalid public source')
-            existing = visits['sources'].get(sid)
-            require(existing is None or existing == source, f'{sid}: conflicting source metadata')
-            visits['sources'][sid] = source
-            entry_sources.append({k: source[k] for k in ('label', 'url')})
-            used_sources.add(sid)
-        public = source_index.setdefault(key, [])
-        for source in entry_sources:
-            if all(source['url'] != old['url'] for old in public):
-                public.append(source)
+            attach_source(key, sid)
+    for relation in patch.get('relations', []):
+        require(set(relation) == {'from', 'to', 'type', 'source'}, 'Invalid public relation')
+        start, end = relation['from'], relation['to']
+        require(start in places and end in places and start != end, 'Unknown or identical related places')
+        relations = visits.setdefault('relations', [])
+        if relation not in relations:
+            relations.append(relation)
+        for key in (start, end):
+            attach_source(key, relation['source'])
     require(used_sources == set(patch['sources']), 'Unreferenced public source')
     require(all(stop in places for r in catalog['routes'] for stop in r['stops']), 'Dangling route stop')
     require(all(len(ids) == len(set(ids)) and all(i in places and i != key for i in ids)
@@ -203,8 +234,10 @@ def apply_patch(files, patch):
         if location not in xml:
             xml = xml.replace('</urlset>', f'<url>{location}</url></urlset>')
         indexes = ['mesta', f'territorii/{REGIONS[place["region"]]}', f'temy/{CATEGORIES[place["category"]][1]}']
-        if place['region'] == 'Воронежская область' and place['locality'] == 'Борисоглебск':
-            indexes.append('goroda/borisoglebsk')
+        if place['region'] == 'Воронежская область' and place['area'] == 'Борисоглебский городской округ':
+            locality_index = BGO_INDEXES.get(place['locality'])
+            if locality_index:
+                indexes.append(f'goroda/{locality_index}')
         for index in indexes:
             directories.setdefault(index, []).append(place)
     sitemap.write_text(xml)
@@ -225,7 +258,9 @@ def apply_patch(files, patch):
     output = [lines[0]]
     previous = 1
     csv_ids = set()
-    changed_ids = {entry['id'] for entry in entries}
+    changed_ids = {entry['id'] for entry in entries} | {
+        relation[edge] for relation in patch.get('relations', []) for edge in ('from', 'to')
+    }
 
     def csv_row(values):
         stream = io.StringIO(newline='')

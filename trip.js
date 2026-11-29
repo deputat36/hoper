@@ -58,7 +58,8 @@ export function createTrip(places, getStorage) {
 export function hasMapPoint(place) {
   return (place.precision === 'place' || place.precision === 'locality') &&
     Number.isFinite(place.lat) && Math.abs(place.lat) <= 90 &&
-    Number.isFinite(place.lon) && Math.abs(place.lon) <= 180;
+    Number.isFinite(place.lon) && Math.abs(place.lon) <= 180 &&
+    (place.lat !== 0 || place.lon !== 0);
 }
 
 export function canNavigate(place) {

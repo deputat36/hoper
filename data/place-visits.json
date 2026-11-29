@@ -764,6 +764,161 @@
       "label": "РИА «Воронеж» — набережная «Теллермановский шумок»",
       "url": "https://riavrn.ru/news/na-borisoglebskoj-naberezhnoj-oformili-fotozonu/",
       "checked": "2026-11-29"
+    },
+    "release18-vorona-bridge": {
+      "url": "https://mybsk.ru/mosty-borisoglebskogo-okruga/",
+      "label": "«Мой Борисоглебск» · история мостов на Вороне",
+      "checked": "2026-11-29"
+    },
+    "release18-trail-warning": {
+      "url": "https://mybsk.ru/na-trope-kornakovskogo-zamenyat-avarijnyj-mostik-borisoglebtsev-prosyat-vybirat-drugoj-marshrut/",
+      "label": "«Мой Борисоглебск» · состояние мостика на тропе 19 ноября 2026",
+      "checked": "2026-11-29"
+    },
+    "release18-tellerman-heritage": {
+      "url": "https://smartik.ru/borisoglebsk/post/261765954",
+      "label": "«Паблик Борисоглебска» · работы на тропе и наследие Корнаковского",
+      "checked": "2026-11-29"
+    },
+    "release18-tayozhnitsy": {
+      "url": "https://ooptvrn.ru/oopt/alleya-tayozhnitsy/",
+      "label": "Дирекция ООПТ · паспорт аллеи «Таёжницы»",
+      "checked": "2026-11-29"
+    },
+    "release18-gorelka-ash": {
+      "url": "https://ooptvrn.ru/oopt/vulkanicheskij-pepel-u-s-gorelka/",
+      "label": "Дирекция ООПТ · вулканический пепел у Горелки",
+      "checked": "2026-11-29"
+    },
+    "release18-karachan-section": {
+      "url": "https://ooptvrn.ru/oopt/verhnij-karachan/",
+      "label": "Дирекция ООПТ · геологический разрез «Верхний Карачан»",
+      "checked": "2026-11-29"
+    },
+    "release18-savala-site": {
+      "url": "https://vrnency.ru/vol-3/natural-territories/ppv-0047",
+      "label": "Воронежская энциклопедия · участок реки Савалы",
+      "checked": "2026-11-29"
+    },
+    "release18-monastery-story": {
+      "url": "https://serafims.ru/about/",
+      "label": "Серафимо-Саровский монастырь · история обители",
+      "checked": "2026-11-29"
+    },
+    "release18-monastery-contacts": {
+      "url": "https://serafims.ru/contacts/",
+      "label": "Серафимо-Саровский монастырь · адрес и контакты",
+      "checked": "2026-11-29"
+    },
+    "release18-bogana-parish": {
+      "url": "https://pokrov-bogana.ru/",
+      "label": "Покровский приход Боганы · адрес и приходские новости",
+      "checked": "2026-11-29"
+    },
+    "release18-bgo-parks": {
+      "url": "https://riavrn.ru/news/gorod-dlya-lyudej-kak-v-borisoglebske-blagoustraivayut-territorii-dlya-massovogo-otdyha/",
+      "label": "РИА «Воронеж» · реализованные проекты благоустройства БГО",
+      "checked": "2026-11-29"
+    },
+    "release18-makhrovka-church": {
+      "url": "https://hrammahrovka.ru/church/about/",
+      "label": "Казанский приход Махровки · история и освящение",
+      "checked": "2026-11-29"
+    },
+    "release18-makhrovka-contact": {
+      "url": "https://hrammahrovka.ru/contacts/",
+      "label": "Казанский приход Махровки · контакты",
+      "checked": "2026-11-29"
+    },
+    "release18-bgo-parishes": {
+      "url": "https://borisoglebsk.blagochin.ru/xramy/",
+      "label": "Борисоглебское благочиние · список храмов и адреса",
+      "checked": "2026-11-29"
+    },
+    "release18-tretyaki-gift": {
+      "url": "https://bloknotborisoglebsk.ru/news/nikolay-tretyakov-peredal-v-dar-novomu-kulturno-do-1065719",
+      "label": "«Блокнот Борисоглебск» · дар Николая Третьякова культурному центру",
+      "checked": "2026-11-29"
+    },
+    "release18-tretyaki-rah": {
+      "url": "https://rah.ru/exhibitions/detail.php?ID=21683",
+      "label": "Российская академия художеств · выставки и Третьяковский пленэр",
+      "checked": "2026-11-29"
+    },
+    "release18-school-catalog": {
+      "url": "https://orioncentr.ru/documents/school-museum/katalog-shkolnyh-muzeev/borisoglebskij-rajon/",
+      "label": "Центр «Орион» · каталог школьных музеев Борисоглебского округа",
+      "checked": "2026-11-29"
+    },
+    "release18-petrovskoe-museum": {
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-bgo-sosh-6-s-petrovskoe/",
+      "label": "Музей Победы · профиль музея истории села Петровское",
+      "checked": "2026-11-29"
+    },
+    "release18-petrovskoe-history": {
+      "url": "https://vrnency.ru/vol-1/ve-1-p/a-00013-p",
+      "label": "Воронежская энциклопедия · село Петровское",
+      "checked": "2026-11-29"
+    },
+    "release18-petrovskoe-estate": {
+      "url": "https://ria-glas.ru/2021/novosti/potomok-dvoryan-zveginczovyh-posetil-rodovoe-gnezdo/",
+      "label": "«Глас-Медиа» · усадьба Звегинцовых и архивные снимки",
+      "checked": "2026-11-29"
+    },
+    "release18-tyukovka-condition": {
+      "url": "https://mybsk.ru/o-tserkvi-v-tyukovke/",
+      "label": "«Мой Борисоглебск» · состояние деревянной церкви в Тюковке",
+      "checked": "2026-11-29"
+    },
+    "release18-tyukovka-wood": {
+      "url": "https://sobory.ru/article/?object=15584",
+      "label": "«Соборы.ру» · деревянная Никольская церковь в Тюковке",
+      "checked": "2026-11-29"
+    },
+    "release18-lepota": {
+      "url": "https://www.spa-lepota.ru/",
+      "label": "«Лепота» · услуги комплекса и проживание в Чигораке",
+      "checked": "2026-11-29"
+    },
+    "release18-hoper-prices": {
+      "url": "https://hoperzap.ru/price",
+      "label": "Хопёрский заповедник · тарифы и льготы",
+      "checked": "2026-11-29"
+    },
+    "release18-golden-fund": {
+      "url": "https://ooptvrn.ru/oopt/zolotoj-fond/",
+      "label": "Дирекция ООПТ · дубрава «Золотой фонд»",
+      "checked": "2026-11-29"
+    },
+    "release18-demidov-log": {
+      "url": "https://ooptvrn.ru/oopt/urochishhe-demidov-log/",
+      "label": "Дирекция ООПТ · урочище «Демидов лог»",
+      "checked": "2026-11-29"
+    },
+    "release18-studenikin": {
+      "url": "https://riavrn.ru/districts/gribanovsky/v-gribanovskom-sele-obshestvenniki-obustroili-alleyu-schastya/",
+      "label": "РИА «Воронеж» · «Аллея счастья» в парке Студеникина",
+      "checked": "2026-11-29"
+    },
+    "release18-gubari-sports": {
+      "url": "https://borisoglebsk.riavrn.ru/news/ploshadku-s-ulichnymi-trenazherami-otkryli-v-borisoglebskom-sele-gubari/",
+      "label": "РИА «Воронеж» · открытие площадки ТОС «Шаг к здоровью»",
+      "checked": "2026-11-29"
+    },
+    "release18-samodurovka-altar": {
+      "url": "https://samodurovka.cerkov.ru/",
+      "label": "Приход Самодуровки · история храма и иконостаса",
+      "checked": "2026-11-29"
+    },
+    "release18-mirolyubie-rollers": {
+      "url": "https://borisoglebsk.riavrn.ru/news/v-borisoglebskom-poselke-mirolyubie-blagoustroili-ploshadku-dlya-kataniya-na-rolikah/",
+      "label": "РИА «Воронеж» · площадка ТОС «Миролюбие»",
+      "checked": "2026-11-29"
+    },
+    "release18-tretyaki-church": {
+      "url": "https://b-eparhia.cerkov.ru/xramy/",
+      "label": "Борисоглебская епархия · адрес прихода в Третьяках",
+      "checked": "2026-11-29"
     }
   },
   "places": {
@@ -945,7 +1100,7 @@
     "bsk-pesochki": {
       "facts": {
         "swimming": {
-          "text": "«Песочки» указаны в опубликованном перечне за лето 2026 года. Статус на следующий сезон уточняйте у администрации.",
+          "text": "«Песочки» фигурируют в перечне пляжей за лето 2026 года. Для купания сверяйте санитарный допуск именно на выбранный сезон.",
           "source": "beaches-2026"
         }
       },
@@ -957,7 +1112,7 @@
     "bsk-railway-beach": {
       "facts": {
         "swimming": {
-          "text": "Берег у железнодорожного моста указан в перечне за лето 2026 года. Статус на следующий сезон уточняйте у администрации.",
+          "text": "В опубликованном перечне за лето 2026 года указан участок у железнодорожного моста. Перед купанием проверяйте санитарный допуск на новый сезон.",
           "source": "beaches-2026"
         },
         "location": {
@@ -1010,6 +1165,10 @@
         "season": {
           "text": "С 1 июня по 30 сентября экотропы работают ежедневно с 08:00 до 16:00. У отдельных маршрутов свои сезонные условия.",
           "source": "hoper-routes"
+        },
+        "price": {
+          "text": "В прейскуранте заповедника посещение территории, экскурсии, размещение и прокат указаны отдельно. Проверяйте тариф и льготы для выбранной программы.",
+          "source": "release18-hoper-prices"
         }
       },
       "action": {
@@ -1050,6 +1209,10 @@
         "equipment": {
           "text": "Заповедник рекомендует закрытую обувь, длинные брюки, воду и защиту от насекомых.",
           "source": "hoper-routes"
+        },
+        "price": {
+          "text": "Заповедник публикует отдельные тарифы на самостоятельный проход, экскурсию для группы и посещение территории.",
+          "source": "release18-hoper-prices"
         }
       },
       "action": {
@@ -1089,6 +1252,10 @@
         "permit": {
           "text": "Оформите разрешение перед поездкой.",
           "source": "hoper-routes"
+        },
+        "price": {
+          "text": "Посещение велотропы, сопровождение экскурсоводом и прокат велосипедов идут отдельными строками в прейскуранте.",
+          "source": "release18-hoper-prices"
         }
       },
       "action": {
@@ -1117,6 +1284,10 @@
         "season": {
           "text": "Май — сентябрь по программе заповедника.",
           "source": "hoper-routes"
+        },
+        "price": {
+          "text": "Условия оплаты зависят от варианта поездки. Заповедник отдельно указывает групповой тариф на своём УАЗе и вариант на транспорте партнёров.",
+          "source": "release18-hoper-prices"
         }
       },
       "action": {
@@ -1139,8 +1310,16 @@
           "source": "hoper-routes"
         },
         "restrictions": {
-          "text": "Заповедник принимает только плавсредства без мотора. Остановки сверяйте с опубликованной схемой.",
+          "text": "Проход возможен на безмоторных судах с разрешением. Стоянки для участников сплава и подъезд к кемпингам проверяйте отдельно.",
           "source": "hoper-routes"
+        },
+        "contacts": {
+          "text": "Даты прохода и стоянки уточняйте в отделе охраны.",
+          "source": "hoper-routes",
+          "phone": {
+            "number": "+74735348119",
+            "label": "+7 (47353) 4-81-19"
+          }
         }
       },
       "action": {
@@ -1172,6 +1351,10 @@
         "booking": {
           "text": "Экскурсию с сотрудником заказывают заранее.",
           "source": "hoper-routes"
+        },
+        "age": {
+          "text": "Для экскурсии с понтонной переправой заповедник указывает возраст от 12 лет.",
+          "source": "release18-hoper-prices"
         }
       },
       "action": {
@@ -1194,8 +1377,12 @@
           "source": "hoper-museum"
         },
         "booking": {
-          "text": "Для заказа экскурсии музей указывает телефон +7 473 534-81-50.",
-          "source": "hoper-museum"
+          "text": "Экскурсию можно согласовать с отделом экологического просвещения.",
+          "source": "hoper-museum",
+          "phone": {
+            "number": "+74735348150",
+            "label": "+7 (47353) 4-81-50"
+          }
         }
       },
       "action": {
@@ -1227,6 +1414,14 @@
         "pets": {
           "text": "По правилам гостиницы размещение с домашними животными закрыто.",
           "source": "hoper-stay"
+        },
+        "booking": {
+          "text": "Заявки на гостиницу обрабатывают по будням с 08:00 до 16:00. Проверьте, какой корпус доступен на ваши даты.",
+          "source": "hoper-stay"
+        },
+        "price": {
+          "text": "В прейскуранте есть отдельные тарифы для гостиницы и летнего корпуса. Уточните итоговую стоимость при бронировании.",
+          "source": "release18-hoper-prices"
         }
       },
       "action": {
@@ -1256,8 +1451,12 @@
           "source": "hoper-stay"
         },
         "restrictions": {
-          "text": "При 4-м и 5-м классе пожарной опасности заповедник запрещает открытый огонь.",
+          "text": "Рыбалка и размещение с животными запрещены. Открытый огонь запрещают при IV и V классе пожарной опасности.",
           "source": "hoper-stay"
+        },
+        "price": {
+          "text": "Прейскурант выделяет плату за оборудованное место в кемпинге с человека. Уточните правила въезда и ночёвки в заявке.",
+          "source": "release18-hoper-prices"
         }
       },
       "action": {
@@ -1285,6 +1484,14 @@
         "permit": {
           "text": "Запросите разрешение на посещение заповедника вместе с бронированием.",
           "source": "hoper-permit"
+        },
+        "rooms": {
+          "text": "По данным заповедника, в гостевом доме шесть спальных мест в двух комнатах. Есть кухня и туалет. Проверьте наличие мест на выбранную дату.",
+          "source": "hoper-stay"
+        },
+        "pets": {
+          "text": "Размещение с домашними животными запрещено.",
+          "source": "hoper-stay"
         }
       },
       "action": {
@@ -1312,6 +1519,14 @@
         "permit": {
           "text": "Запросите разрешение на посещение заповедника вместе с бронированием.",
           "source": "hoper-permit"
+        },
+        "rooms": {
+          "text": "На сайте заповедника сведения о числе мест и расположении комнат расходятся. Вместимость для вашей группы подтвердите при бронировании.",
+          "source": "hoper-stay"
+        },
+        "pets": {
+          "text": "Размещение с домашними животными запрещено.",
+          "source": "hoper-stay"
         }
       },
       "action": {
@@ -1853,6 +2068,10 @@
         "location": {
           "text": "Описание охватывает несколько лесных кварталов, в том числе в Грибановском и Пригородном лесничествах.",
           "source": "griban-oaks"
+        },
+        "protectedArea": {
+          "text": "239,5 га. Охраняемые участки расположены в трёх участковых лесничествах.",
+          "source": "griban-oaks"
         }
       },
       "action": {
@@ -1876,6 +2095,10 @@
         "location": {
           "text": "Участок относится к Теллермановскому лесничеству в Верхнекарачанском сельском поселении.",
           "source": "karachan-oaks"
+        },
+        "protectedArea": {
+          "text": "245,7 га в Теллермановском лесничестве.",
+          "source": "release18-golden-fund"
         }
       },
       "action": {
@@ -2921,6 +3144,10 @@
         "equipment": {
           "text": "На момент открытия были установлены уличные тренажёры, рукоход и брусья.",
           "source": "bgo-release-gubari23"
+        },
+        "format": {
+          "text": "Площадку создали активисты ТОС «Губари». В публикации об открытии отмечены рукоход, брусья и уличные тренажёры.",
+          "source": "release18-gubari-sports"
         }
       }
     },
@@ -2969,6 +3196,22 @@
         "rooms": {
           "text": "На сайте базы описаны отапливаемые коттеджи и отдельные двухместные домики. Доступность конкретного варианта подтверждайте на выбранные даты.",
           "source": "bgo-release-q-zaton"
+        },
+        "facilities": {
+          "text": "На сайте базы указаны кедровая баня, купель и гриль-домики. Возможность дневного визита уточняйте у базы.",
+          "source": "bgo-release-q-zaton"
+        },
+        "food": {
+          "text": "Сайт базы упоминает самостоятельное приготовление еды и общие холодильники.",
+          "source": "bgo-release-q-zaton"
+        },
+        "contacts": {
+          "text": "Наличие жилья и условия пользования баней уточняйте у базы.",
+          "source": "bgo-release-q-zaton",
+          "phone": {
+            "number": "+74951282527",
+            "label": "+7 (495) 128-25-27"
+          }
         }
       }
     },
@@ -2985,6 +3228,18 @@
         "restrictions": {
           "text": "По опубликованным правилам комплекса гости младше 18 лет могут посещать бассейн только со взрослыми.",
           "source": "visit-spa-rules"
+        },
+        "facilities": {
+          "text": "Комплекс описывает крытую термальную зону и подогреваемый открытый бассейн. Условия доступа зависят от тарифа.",
+          "source": "visit-spa-rules"
+        },
+        "contacts": {
+          "text": "Отдел бронирования комплекса. Уточните тариф и доступ в СПА на дату визита.",
+          "source": "visit-spa-rules",
+          "phone": {
+            "number": "+79009334888",
+            "label": "+7 (900) 933-48-88"
+          }
         }
       },
       "action": {
@@ -3192,6 +3447,298 @@
           "source": "release17-deribezov-auction"
         }
       }
+    },
+    "bsk-vorona-suspension-bridge": {
+      "facts": {
+        "period": {
+          "text": "По сведениям местного издания, мост построен в 1970-х годах и несколько раз перестраивался.",
+          "source": "release18-vorona-bridge"
+        }
+      }
+    },
+    "tellerman-kornakovsky-trail": {
+      "facts": {
+        "restrictions": {
+          "text": "Через овраг по старому мостику проходить опасно. Открытие нового перехода пока требует подтверждения.",
+          "source": "release18-trail-warning"
+        },
+        "format": {
+          "text": "В последующем сообщении о работах организаторы просили временно выбрать другой путь.",
+          "source": "release18-tellerman-heritage"
+        }
+      }
+    },
+    "tellerman-tayozhnitsy-alley": {
+      "facts": {
+        "protectedArea": {
+          "text": "0,7 га по данным Дирекции ООПТ.",
+          "source": "release18-tayozhnitsy"
+        },
+        "location": {
+          "text": "Аллея находится у административного здания лесничества в посёлке Теллермановский.",
+          "source": "release18-tayozhnitsy"
+        }
+      }
+    },
+    "tellerman-kornakovsky-house": {
+      "facts": {
+        "period": {
+          "text": "По краеведческой публикации, Корнаковский жил и работал в этом доме с 1886 года.",
+          "source": "release18-tellerman-heritage"
+        }
+      }
+    },
+    "gorelka-volcanic-ash": {
+      "facts": {
+        "protectedArea": {
+          "text": "8,83 га по данным Дирекции ООПТ.",
+          "source": "release18-gorelka-ash"
+        },
+        "format": {
+          "text": "Геологический памятник природы. Толщина слоя пепла в описании Дирекции ООПТ достигает примерно 2,5 м.",
+          "source": "release18-gorelka-ash"
+        }
+      }
+    },
+    "verkhny-karachan-geological-section": {
+      "facts": {
+        "protectedArea": {
+          "text": "30,2 га по данным Дирекции ООПТ.",
+          "source": "release18-karachan-section"
+        },
+        "format": {
+          "text": "Геологический памятник природы с полным для региона разрезом нижнемеловых отложений.",
+          "source": "release18-karachan-section"
+        }
+      }
+    },
+    "griban-savala-river": {
+      "facts": {
+        "protectedArea": {
+          "text": "55,72 га. В справочнике отдельно указана охранная зона площадью 231,48 га.",
+          "source": "release18-savala-site"
+        }
+      }
+    },
+    "novomakarovo-serafim-monastery": {
+      "facts": {
+        "period": {
+          "text": "Обитель ведёт свою историю с 1995 года, когда район выделил земельный участок.",
+          "source": "release18-monastery-story"
+        },
+        "location": {
+          "text": "Монастырь указывает адрес: Новомакарово, Серафимовская улица, дом 1.",
+          "source": "release18-monastery-contacts"
+        }
+      }
+    },
+    "bogana-pokrov-church": {
+      "facts": {
+        "location": {
+          "text": "Приход указывает адрес: Ленинская улица, дом 54.",
+          "source": "release18-bogana-parish"
+        }
+      }
+    },
+    "bogana-war-memorial": {
+      "facts": {
+        "format": {
+          "text": "РИА «Воронеж» сообщало о благоустройстве мемориала и прилегающей территории.",
+          "source": "release18-bgo-parks"
+        }
+      }
+    },
+    "makhrovka-kazan-church": {
+      "facts": {
+        "period": {
+          "text": "Первый деревянный храм освятили в 1904 году. Нынешний храм освятили в июле 2017 года.",
+          "source": "release18-makhrovka-church"
+        },
+        "location": {
+          "text": "Приход указывает село Махровка. Номер здания уточните перед визитом.",
+          "source": "release18-makhrovka-contact"
+        }
+      }
+    },
+    "makhrovka-health-park": {
+      "facts": {
+        "facilities": {
+          "text": "По сообщению об открытии, площадку оборудовали турниками и тренажёрами.",
+          "source": "release18-bgo-parks"
+        }
+      }
+    },
+    "gubari-znamensky-church": {
+      "facts": {
+        "location": {
+          "text": "В списке благочиния указан адрес: Советская улица, дом 140.",
+          "source": "release18-bgo-parishes"
+        }
+      }
+    },
+    "tretyaki-art-gallery": {
+      "facts": {
+        "exhibition": {
+          "text": "В 2019 году культурно-досуговому центру передали 58 картин Николая Третьякова.",
+          "source": "release18-tretyaki-gift"
+        },
+        "format": {
+          "text": "Российская академия художеств сообщает о Малой Третьяковской галерее, открытой в селе в 2004 году, и Третьяковском пленэре.",
+          "source": "release18-tretyaki-rah"
+        }
+      }
+    },
+    "tretyaki-native-land": {
+      "facts": {
+        "exhibition": {
+          "text": "В каталоге «Ориона» указаны краеведческие разделы музея и дата открытия — 17 января 2006 года.",
+          "source": "release18-school-catalog"
+        }
+      }
+    },
+    "chigorak-russian-hut": {
+      "facts": {
+        "exhibition": {
+          "text": "Этнографический музей Чигоракской школы открыт 5 февраля 2001 года по данным каталога «Ориона».",
+          "source": "release18-school-catalog"
+        }
+      }
+    },
+    "petrovskoe-history-museum": {
+      "facts": {
+        "location": {
+          "text": "В каталоге школьных музеев указан адрес: село Петровское, Садовая улица, 31А.",
+          "source": "release18-petrovskoe-museum"
+        }
+      }
+    },
+    "petrovskoe-zvegintsov-estate": {
+      "facts": {
+        "period": {
+          "text": "С середины XIX века село принадлежало Звегинцовым.",
+          "source": "release18-petrovskoe-history"
+        },
+        "interior": {
+          "text": "В репортаже 2021 года дом отдыха описан как закрытый с 2009 года. Допуск в здание не подтверждён.",
+          "source": "release18-petrovskoe-estate"
+        }
+      }
+    },
+    "tantsyrey-memory": {
+      "facts": {
+        "exhibition": {
+          "text": "Каталог «Ориона» указывает дату открытия 1 октября 2004 года и свидетельство от марта 2006 года.",
+          "source": "release18-school-catalog"
+        }
+      }
+    },
+    "tyukovka-old-nikolsky-church": {
+      "facts": {
+        "interior": {
+          "text": "Местная публикация описывает здание как аварийное. Осмотр внутри небезопасен.",
+          "source": "release18-tyukovka-condition"
+        },
+        "period": {
+          "text": "В каталоге «Соборы.ру» датой постройки указан 1859 год.",
+          "source": "release18-tyukovka-wood"
+        }
+      }
+    },
+    "chigorak-lepota": {
+      "facts": {
+        "facilities": {
+          "text": "Комплекс предлагает русскую баню и хамам с бассейнами. Тип бани и время визита согласуйте при бронировании.",
+          "source": "release18-lepota"
+        },
+        "format": {
+          "text": "На сайте комплекса также указаны кафе и варианты ночлега. Условия размещения и отдельного банного визита уточняются у площадки.",
+          "source": "release18-lepota"
+        }
+      }
+    },
+    "griban-demidov-ravine": {
+      "facts": {
+        "protectedArea": {
+          "text": "0,6 га по данным Дирекции ООПТ.",
+          "source": "release18-demidov-log"
+        },
+        "format": {
+          "text": "На месте вырубок сохранились посадки сибирской лиственницы, заложенные лесоводом Григорием Корнаковским в 1902–1903 годах.",
+          "source": "release18-demidov-log"
+        }
+      }
+    },
+    "listopadovka-studenikin-park": {
+      "facts": {
+        "facilities": {
+          "text": "Активисты ТОС «Помощь» обустроили «Аллею счастья» внутри парка. При открытии на аллее были фонтан и фигуры сказочных героев.",
+          "source": "release18-studenikin"
+        },
+        "format": {
+          "text": "В том же парке находится «Аллея памяти». Парк носит имя педиатра и уроженца села Митрофана Студеникина.",
+          "source": "release18-studenikin"
+        }
+      }
+    },
+    "tretyaki-dk": {
+      "facts": {
+        "program": {
+          "text": "В 2019 году центр принял в дар картины Николая Третьякова. На момент публикации работы разместили на втором этаже.",
+          "source": "release18-tretyaki-gift"
+        }
+      }
+    },
+    "tantsyrey-dimitri": {
+      "facts": {
+        "location": {
+          "text": "В списке благочиния указан адрес: село Танцырей, Колхозоградская улица, дом 6.",
+          "source": "release18-bgo-parishes"
+        }
+      }
+    },
+    "chigorak-mikhail": {
+      "facts": {
+        "location": {
+          "text": "Благочиние указывает адрес: Центральная улица, дом 16. Точное время службы уточняйте у прихода.",
+          "source": "release18-bgo-parishes"
+        }
+      }
+    },
+    "petrovskoe-pavel": {
+      "facts": {
+        "location": {
+          "text": "Борисоглебское благочиние указывает дом 11А на улице Свободы. Перед поездкой проверьте вход у прихода.",
+          "source": "release18-bgo-parishes"
+        }
+      }
+    },
+    "samodurovka-nativity-church": {
+      "facts": {
+        "period": {
+          "text": "По истории прихода, сохранившееся здание построили и освятили в 1827 году. Самодуровка относится к Поворинскому району.",
+          "source": "release18-samodurovka-altar"
+        },
+        "interiorDetails": {
+          "text": "По сведениям прихода, двухъярусный иконостас перенесли сюда в 1938 году из Никольского храма Александро-Невского Хренникова монастыря в Борисоглебске.",
+          "source": "release18-samodurovka-altar"
+        }
+      }
+    },
+    "mirolyubie-roller-park": {
+      "facts": {
+        "format": {
+          "text": "ТОС «Миролюбие» обустроил площадку в центре посёлка. Она рассчитана на ролики, самокаты и скейтборды.",
+          "source": "release18-mirolyubie-rollers"
+        }
+      }
+    },
+    "tretyaki-church": {
+      "facts": {
+        "location": {
+          "text": "В справочнике Борисоглебской епархии указана Ленинская улица в Третьяках. Номер здания и расписание уточняйте у прихода.",
+          "source": "release18-tretyaki-church"
+        }
+      }
     }
   },
   "relations": [
@@ -3230,6 +3777,42 @@
       "type": "nearby",
       "to": "bsk-vorona-embankment",
       "source": "bsk-riverwalk"
+    },
+    {
+      "from": "tellerman-kornakovsky-house",
+      "to": "tellerman-tayozhnitsy-alley",
+      "type": "historical_connection",
+      "source": "release18-tellerman-heritage"
+    },
+    {
+      "from": "tellerman-kornakovsky-trail",
+      "to": "bsk-vorona-suspension-bridge",
+      "type": "historical_connection",
+      "source": "release18-tellerman-heritage"
+    },
+    {
+      "from": "tellerman-kornakovsky-house",
+      "to": "griban-demidov-ravine",
+      "type": "historical_connection",
+      "source": "release18-demidov-log"
+    },
+    {
+      "from": "tellerman-tayozhnitsy-alley",
+      "to": "bsk-kornakovsky-square",
+      "type": "historical_connection",
+      "source": "release18-tellerman-heritage"
+    },
+    {
+      "from": "tretyaki-dk",
+      "to": "tretyaki-art-gallery",
+      "type": "contains",
+      "source": "release18-tretyaki-gift"
+    },
+    {
+      "from": "tour-de-hoper",
+      "to": "hoper-serebryanka",
+      "type": "nearby",
+      "source": "hoper-stay"
     }
   ]
 }

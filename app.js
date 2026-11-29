@@ -1,8 +1,9 @@
-import catalog from './data/catalog.js?v=places-11';
-import { createMap } from './map.js?v=geo-1';
-import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-1';
+import catalog from './data/catalog.js?v=places-18';
+import { createMap } from './map.js?v=geo-2';
+import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-2';
 import { createTripView } from './trip-view.js';
 import { requestRoadPath, routeRequest } from './routing.js';
+import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js';
 
 const $ = id => document.getElementById(id);
 const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
@@ -50,10 +51,6 @@ function html(value) {
   return String(value ?? '').replace(/[&<>"']/g, match => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[match]);
-}
-
-function normalize(value) {
-  return String(value || '').toLocaleLowerCase('ru').replaceAll('ё', 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
 function plural(n, forms) {
@@ -314,30 +311,13 @@ const tripView = createTripView({
   onMode: refreshItinerary
 });
 
-const queryFillers = new Set('где куда когда что посмотреть посещение сходить съездить поехать недалеко рядом возле в во на из от до для с со по и как можно есть добраться находится находиться расположен расположена располагается достопримечательности поставить'.split(' '));
-const wordPrefixes = /^(?:борисоглебск|новохоперск|урюпинск|балашов|музе(?=[йеяию])|дет(?=ьми$|ей$)|экскурси|выходн|экотроп|хоп(?=ер|р)|палат(?=к|оч)|кемпинг|лошад)/u;
-function queryTerms(value) {
-  return normalize(value).split(' ').filter(word => word && !queryFillers.has(word))
-    .map(word => word.match(wordPrefixes)?.[0] || word);
-}
-
-function matchesTerm(words, term) {
-  return words.some(word => word.startsWith(term) && (term !== 'дет' || !word.startsWith('детал')));
-}
-
-const prepared = catalog.places.map(place => ({
-  place,
-  name: normalize(place.name).split(' '),
-  words: [...new Set(normalize([place.name, place.locality, place.area, place.region, place.address, place.visual,
-    categories[place.category].label, place.lead, place.intro, place.see, ...(place.aliases || []), ...(place.intents || [])].join(' ')).split(' '))]
-}));
+const prepared = catalog.places.map(place => prepareSearch(place, categories[place.category].label));
 
 function filtered(selection = appliedFilters) {
-  if (state.tripOnly) return trip.places();
-  const terms = queryTerms($('query').value);
+  if (state.tripOnly) return { results: trip.places(), approximate: false };
   const { region, locality, radius, access, lodging, navigable, 'has-photo': hasPhoto } = selection;
   const maxDistance = Number(radius);
-  const matched = prepared.filter(({ place, words }) =>
+  const eligible = prepared.filter(({ place }) =>
     (state.category === 'all' || place.category === state.category) &&
     (!state.savedOnly || saved.has(place.id)) &&
     (!region || region === place.region) &&
@@ -346,19 +326,21 @@ function filtered(selection = appliedFilters) {
     (!access || access === place.access) &&
     (!lodging || lodging === place.lodgingType) &&
     (!navigable || canNavigate(place)) &&
-    (!hasPhoto || place.cover) &&
-    terms.every(term => term === 'палат' || term === 'кемпинг'
-      ? place.lodgingType === 'camping' : matchesTerm(words, term)));
-  const relevance = new Map(matched.map(({ place, name }) => [place.id, terms.filter(term => matchesTerm(name, term)).length]));
-  const results = matched.map(({ place }) => place);
+    (!hasPhoto || place.cover));
+  const terms = queryTerms($('query').value);
+  const { matches, approximate } = searchPlaces(eligible, terms);
+  const results = matches.map(({ place }) => place);
   const byName = (a, b) => collator.compare(a.name, b.name);
   const byDistance = (a, b) => (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity) || byName(a, b);
   const sort = $('sort').value;
-  if (sort === 'name') return results.sort(byName);
-  if (sort === 'nearest') return results.sort(byDistance);
-  return results.sort((a, b) =>
-    relevance.get(b.id) - relevance.get(a.id) ||
-    (appearance.get(a.id) ?? 1000) - (appearance.get(b.id) ?? 1000) || byDistance(a, b));
+  if (sort === 'name') results.sort(byName);
+  else if (sort === 'nearest') results.sort(byDistance);
+  else {
+    const relevance = new Map(matches.map(entry => [entry.place.id, nameRelevance(entry, terms)]));
+    results.sort((a, b) => relevance.get(b.id) - relevance.get(a.id) ||
+      (appearance.get(a.id) ?? 1000) - (appearance.get(b.id) ?? 1000) || byDistance(a, b));
+  }
+  return { results, approximate };
 }
 
 function updateSaved() {
@@ -423,7 +405,7 @@ function renderFilters(listMode) {
 
 function updateFilterPreview() {
   const selection = readFilterFields();
-  const count = filtered(selection).length;
+  const count = filtered(selection).results.length;
   const label = count + ' ' + plural(count, ['место', 'места', 'мест']);
   $('filter-preview').textContent = count ? 'Подходит ' + label : 'С этими условиями ничего не найдено.';
   $('filter-preview').classList.toggle('sr-only', count > 0);
@@ -433,7 +415,7 @@ function updateFilterPreview() {
 }
 
 function render() {
-  const results = filtered();
+  const { results, approximate } = filtered();
   const listMode = state.view === 'list';
   const count = results.length;
   const visible = Math.min(count, state.limit);
@@ -443,7 +425,7 @@ function render() {
   $('exit-itinerary').hidden = !state.tripOnly && !state.savedOnly;
   $('list-view').setAttribute('aria-pressed', String(listMode));
   $('map-view').setAttribute('aria-pressed', String(!listMode));
-  const status = count + ' ' + noun;
+  const status = approximate ? 'Похожие по названию · ' + count + ' ' + noun : count + ' ' + noun;
   if ($('result-status').textContent !== status) $('result-status').textContent = status;
   $('empty-state').hidden = !!count;
   $('empty-title').textContent = state.savedOnly && !saved.size ? 'Избранное пока пусто' : 'Места не найдены';

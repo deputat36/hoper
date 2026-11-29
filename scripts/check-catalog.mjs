@@ -3,6 +3,7 @@ import { access, readFile } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
 import publicSources from '../data/place-sources.js';
 import { canNavigate, hasMapPoint, routePoints } from '../trip.js';
+import { prepareSearch, queryTerms, searchPlaces } from '../search.js';
 
 const siteFile = path => new URL('..' + path, import.meta.url);
 const domain = 'https://' + (await readFile(siteFile('/CNAME'), 'utf8')).trim();
@@ -13,9 +14,13 @@ assert.equal(urls.length, new Set(urls).size);
 const ids = new Set(catalog.places.map(place => place.id));
 assert.equal(ids.size, catalog.places.length);
 assert.equal(Object.keys(publicSources).length, ids.size);
+const categories = new Set(['nature', 'museums', 'history', 'culture', 'leisure', 'stay']);
+const accessModes = new Set(['outdoor', 'schedule', 'booking', 'restricted', 'verify']);
 assert(!hasMapPoint({ precision: 'unknown', lat: 0, lon: 0 }));
+assert(!hasMapPoint({ precision: 'place', lat: 0, lon: 0 }));
 assert(!hasMapPoint({ precision: 'place', lat: null, lon: null }));
 assert(!canNavigate({ precision: 'locality', lat: 51.36, lon: 42.07 }));
+assert(!canNavigate({ precision: 'place', access: 'restricted', nav: true, lat: 51.36, lon: 42.07 }));
 
 const relatedById = new Map(catalog.places.map(place => [place.id, []]));
 for (const { from, to, source } of visits.relations ?? []) {
@@ -27,6 +32,7 @@ for (const { from, to, source } of visits.relations ?? []) {
 for (const place of catalog.places) {
   assert.equal(place.path, '/mesta/' + place.id + '/');
   assert.notEqual(place.region, 'Ярославская область');
+  assert(categories.has(place.category) && accessModes.has(place.access), place.id);
   assert(urls.includes(domain + place.path), place.id);
   assert(Array.isArray(publicSources[place.id]), place.id);
   if (place.precision === 'unknown') {
@@ -65,4 +71,13 @@ for (const route of catalog.routes) {
   assert(route.stops.every(id => ids.has(id)), route.id);
 }
 assert.equal(routePoints(catalog.places.filter(p => p.precision === 'unknown')).length, 0);
+const searchIndex = catalog.places.map(place => prepareSearch(place, ''));
+const find = query => searchPlaces(searchIndex, queryTerms(query));
+for (const [query, id] of [['Aysberg', 'bsk-iceberg'], ['где покататься на лошадях', 'bsk-equestrian'],
+  ['кемпинг на Хопре', 'hoper-reserve-camping'], ['база отдыха с бассейном', 'kalinino-solnechny']]) {
+  const { matches, approximate } = find(query);
+  assert(!approximate && matches.some(({ place }) => place.id === id), query);
+}
+assert(find('кемпинг').matches.every(({ place }) => place.lodgingType === 'camping'));
+assert(find('Корнаковскго').approximate);
 console.log(`Каталог: ${ids.size} мест, ${urls.length} URL sitemap, ${catalog.routes.length} маршрутов.`);

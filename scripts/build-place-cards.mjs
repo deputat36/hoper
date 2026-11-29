@@ -121,8 +121,11 @@ function visitCard(place, profile, edit, quickFacts) {
   const distance = !Number.isFinite(place.distanceKm) ? null : place.distanceKm < 1 ? 'Менее 1 км' : `${approximate ? '≈ ' : ''}${formatDistance.format(place.distanceKm)} км`;
   const access = place.access === 'outdoor' && place.category === 'history' ? 'Осмотр снаружи' : accessLabels[place.access];
   const addressLabel = !place.address ? 'Населённый пункт' : exact ? 'Адрес' : 'Адрес или ориентир';
+  const unknownPlaceNote = place.locality === place.area
+    ? 'Подтверждён район. Точный подход к месту требует проверки.'
+    : 'Подтверждён населённый пункт. Точный вход и расстояние не установлены.';
   const precisionNote = externalMap ? 'Ориентир указан на внешней карте. Точка входа уточняется.' :
-    !hasMapPoint(place) ? 'Подтверждён населённый пункт. Точный вход и расстояние не установлены.' : restricted ? 'Карта показывает общий ориентир. Точку входа сверяйте с правилами посещения.' :
+    !hasMapPoint(place) ? unknownPlaceNote : restricted ? 'Карта показывает общий ориентир. Точку входа сверяйте с правилами посещения.' :
     approximate ? 'Метка на карте указывает населённый пункт. Точный вход уточняйте перед поездкой.' :
     'Вход или подъезд требует уточнения.';
   const mapLabel = exact ? 'На карте' : (approximate || restricted) ? 'Ориентир на карте' : 'Поиск на карте';
