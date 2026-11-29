@@ -1,6 +1,7 @@
-import { featureKeys, featureRequirements, matchesFeatures } from './features.js?v=features-v2';
+import { featureKeys, featureRequirements, matchesFeatures } from './features.js?v=insights-v1';
 
 export const collectionDefinitions = [
+  {"id":"day-visit","title":"Отдых без ночёвки","description":"Дневное посещение предусмотрено по опубликованным условиям.","feature":"day_visit","category":"all","icon":"leisure","minResults":1},
   {
     "id": "pool",
     "title": "Отдых с бассейном",
