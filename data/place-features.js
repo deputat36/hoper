@@ -463,6 +463,16 @@ export default {
           "text": "По данным заповедника, в гостевом доме шесть спальных мест в двух комнатах. Есть кухня и туалет. Проверьте наличие мест на выбранную дату.",
           "checked": "2026-11-28"
         }
+      },
+      "pets_allowed": {
+        "value": false,
+        "status": "reported",
+        "evidence": {
+          "fact": "pets",
+          "source": "hoper-stay",
+          "text": "Размещение с домашними животными запрещено.",
+          "checked": "2026-11-28"
+        }
       }
     },
     "hoper-kutikha": {
@@ -475,6 +485,16 @@ export default {
           "text": "Запросите разрешение на посещение заповедника вместе с бронированием.",
           "checked": "2026-11-28"
         }
+      },
+      "pets_allowed": {
+        "value": false,
+        "status": "reported",
+        "evidence": {
+          "fact": "pets",
+          "source": "hoper-stay",
+          "text": "Размещение с домашними животными запрещено.",
+          "checked": "2026-11-28"
+        }
       }
     },
     "hoper-legends-trail": {
@@ -485,6 +505,16 @@ export default {
           "fact": "permit",
           "source": "hoper-routes",
           "text": "Нужно разрешение на посещение маршрута.",
+          "checked": "2026-11-28"
+        }
+      },
+      "distance_km": {
+        "value": 5,
+        "status": "reported",
+        "evidence": {
+          "fact": "distance",
+          "source": "hoper-routes",
+          "text": "5 км пешком.",
           "checked": "2026-11-28"
         }
       }
@@ -577,6 +607,26 @@ export default {
           "fact": "food",
           "source": "hotel-russia-visit",
           "text": "Завтрак в формате шведского стола 07:00–11:00 по данным гостиницы. Условия питания зависят от тарифа.",
+          "checked": "2026-11-28"
+        }
+      },
+      "parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "hotel-russia-visit",
+          "text": "Гостиница указывает бесплатную стоянку.",
+          "checked": "2026-11-28"
+        }
+      },
+      "free_parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "hotel-russia-visit",
+          "text": "Гостиница указывает бесплатную стоянку.",
           "checked": "2026-11-28"
         }
       }
@@ -720,6 +770,144 @@ export default {
           "source": "release18-bgo-parks",
           "text": "По сообщению об открытии, площадку оборудовали турниками и тренажёрами.",
           "checked": "2026-11-29"
+        }
+      }
+    },
+    "hoper-reserve-hotel": {
+      "kitchen": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "hoper-stay",
+          "text": "Есть кухня и общая зона отдыха. Заповедник сообщает, что Wi-Fi отсутствует.",
+          "checked": "2026-11-28"
+        }
+      },
+      "pets_allowed": {
+        "value": false,
+        "status": "reported",
+        "evidence": {
+          "fact": "pets",
+          "source": "hoper-stay",
+          "text": "По правилам гостиницы размещение с домашними животными закрыто.",
+          "checked": "2026-11-28"
+        }
+      }
+    },
+    "povorino-stay": {
+      "parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "hotel-povorino",
+          "text": "На странице гостиницы указана бесплатная стоянка для гостей.",
+          "checked": "2026-11-28"
+        }
+      },
+      "free_parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "hotel-povorino",
+          "text": "На странице гостиницы указана бесплатная стоянка для гостей.",
+          "checked": "2026-11-28"
+        }
+      }
+    },
+    "hoper-ecosystems-tour": {
+      "distance_km": {
+        "value": 50,
+        "status": "reported",
+        "evidence": {
+          "fact": "distance",
+          "source": "hoper-routes",
+          "text": "50 км на экскурсионном автомобиле.",
+          "checked": "2026-11-28"
+        }
+      }
+    },
+    "hoper-russian-desman-trail": {
+      "distance_km": {
+        "value": 0.78,
+        "status": "reported",
+        "evidence": {
+          "fact": "distance",
+          "source": "hoper-routes",
+          "text": "780 м по описанию заповедника.",
+          "checked": "2026-11-28"
+        }
+      }
+    },
+    "lomovskoy-eco-trail": {
+      "distance_km": {
+        "value": 5,
+        "status": "reported",
+        "evidence": {
+          "fact": "distance",
+          "source": "lomy-trail",
+          "text": "5 км по описанию Дирекции ООПТ.",
+          "checked": "2026-11-28"
+        }
+      },
+      "guided_tours": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "format",
+          "source": "lomy-trail",
+          "text": "Можно пройти самостоятельно с картой и аудиогидом или с экскурсоводом.",
+          "checked": "2026-11-28"
+        }
+      }
+    },
+    "tambov-ivanovka-rachmaninov": {
+      "guided_tours": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "booking",
+          "source": "ivanovka-faq",
+          "text": "Порядок записи на экскурсию и телефоны есть в справке для посетителей.",
+          "checked": "2026-11-28"
+        }
+      }
+    },
+    "balashov-dyakov-house": {
+      "guided_tours": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "exhibition",
+          "source": "dyakov",
+          "text": "Обзорная экскурсия посвящена истории дома и деталям его архитектуры.",
+          "checked": "2026-11-28"
+        }
+      }
+    },
+    "novohopersk-museum": {
+      "guided_tours": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "contacts",
+          "source": "novohop-contact",
+          "text": "Музей и заказ экскурсий",
+          "checked": "2026-11-28"
+        }
+      }
+    },
+    "tambov-olshanka-museum": {
+      "guided_tours": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "booking",
+          "source": "olshanka-groups",
+          "text": "Запись на экскурсию в отделе в селе Красное Знамя",
+          "checked": "2026-11-28"
         }
       }
     }
