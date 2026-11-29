@@ -164,7 +164,11 @@ export function createMap({ canvas, tiles, pins, out, attribution, status, cente
       const first = items[0];
       const cluster = items.length > 1;
       const approximate = items.every(place => place.precision === 'locality');
-      const caption = (cluster ? first.locality + ' · ' + items.length + ' мест' : first.name) + (approximate ? ' · ориентир' : '');
+      const localities = new Set(items.map(place => [place.region, place.area, place.locality].join('|')));
+      const count = items.length;
+      const noun = count % 100 >= 11 && count % 100 <= 14 ? 'мест' : count % 10 === 1 ? 'место' : count % 10 >= 2 && count % 10 <= 4 ? 'места' : 'мест';
+      const groupLabel = count + ' ' + noun;
+      const caption = (cluster ? (localities.size === 1 ? first.locality + ' · ' : '') + groupLabel : first.name) + (approximate ? ' · ориентир' : '');
       const css = ['map-pin',cluster?'cluster':'',approximate?'approximate':'',order.size?'itinerary':''].filter(Boolean).join(' ');
       return '<button type="button" class="' + css + '" style="left:' + Math.round(x) + 'px;top:' + Math.round(y) +
         'px;--tone:var(--' + first.category + ')" data-pin="' + index + '" aria-label="' + escape(caption) +
