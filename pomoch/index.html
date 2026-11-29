@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/guide.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Прихопёрье", "item": "https://prikhoperye.tosborisoglebsk.ru/"}, {"@type": "ListItem", "position": 2, "name": "Как помочь путеводителю", "item": "https://prikhoperye.tosborisoglebsk.ru/pomoch/"}]}]}</script>
 
-<script type="module" src="/contribution.js?v=photo-1"></script>
+<script type="module" src="/contribution.js?v=photo-2"></script>
 </head>
 <body>
 <a class="skip-link" href="#guide-content">К содержанию</a>
@@ -54,7 +54,7 @@
 <nav class="site-nav" aria-label="Основная навигация"><a href="/mesta/">Места</a><a href="/#routes">Маршруты</a><a href="/afisha/">Афиша</a><a href="/pomoch/" aria-current="page">Помочь</a></nav>
 <a class="header-trip" href="/#planner" aria-label="Мой маршрут"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><span>Мой маршрут</span></a>
 </div></header>
-<main id="guide-content" class="guide wrap"><nav class="breadcrumbs" aria-label="Путь по сайту"><ol><li><a href="/">Прихопёрье</a></li><li aria-current="page">Как помочь путеводителю</li></ol></nav><div class="guide-heading"><p class="guide-kicker">Участие жителей</p><h1>Как помочь путеводителю</h1><p class="guide-lead">Подготовьте предложение о месте или фотографию для карточки. Готовый черновик можно скопировать или скачать.</p></div><div class="guide-narrow"><form class="contribution-form" id="contribution-form" hidden>
+<main id="guide-content" class="guide wrap"><nav class="breadcrumbs" aria-label="Путь по сайту"><ol><li><a href="/">Прихопёрье</a></li><li aria-current="page">Как помочь путеводителю</li></ol></nav><div class="guide-heading"><p class="guide-kicker">Участие жителей</p><h1>Как помочь путеводителю</h1><p class="guide-lead">Подготовьте предложение о месте или фотографию для карточки. Готовый черновик можно скопировать или скачать.</p><div class="guide-actions"><a class="button outline" href="#photo-requests">Посмотреть, какие фото нужны</a></div></div><div class="guide-narrow"><form class="contribution-form" id="contribution-form" hidden>
 <div class="contribution-fields">
 <label>Тема<select id="contribution-topic" name="topic">
 <option value="visit">Часы и условия визита</option>
@@ -342,10 +342,24 @@
 <section class="contribution-result" id="contribution-result" aria-labelledby="contribution-result-title" hidden>
 <h2 id="contribution-result-title" tabindex="-1">Черновик для редакции</h2>
 <label class="sr-only" for="contribution-text">Текст для редакции</label><textarea id="contribution-text" rows="7" readonly></textarea>
-<p class="contribution-note">Черновик готов. Его можно скопировать или скачать, чтобы передать редакции.</p>
-<div class="guide-actions"><button class="button primary" id="contribution-copy" type="button">Скопировать текст</button>
+<p class="contribution-note">Вы можете передать текст выбранному получателю. Черновик готовится на вашем устройстве.</p>
+<div class="guide-actions"><button class="button primary" id="contribution-share" type="button" hidden>Поделиться черновиком</button>
+<button class="button outline" id="contribution-copy" type="button">Скопировать текст</button>
 <button class="button outline" id="contribution-download" type="button">Скачать JSON</button></div>
-<p id="contribution-status" role="status"></p></section></div></main>
+<p id="contribution-status" role="status"></p></section>
+<section class="guide-section" id="photo-requests" aria-labelledby="photo-requests-title">
+<h2 id="photo-requests-title">Какие фото нужны</h2>
+<p>Ищем снимки, которые помогут найти вход или узнать место по дороге. Выберите место, чтобы открыть форму с подсказкой.</p>
+<ul class="guide-list">
+<!-- photo-requests:start -->
+<li class="guide-list-item" style="--tone:var(--culture)"><span class="guide-list-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><h3><a href="/mesta/bsk-crafts/">Борисоглебский Дом ремёсел</a></h3><p>Ищем фото входа и вывески Дома ремёсел со стороны Народной улицы.</p><a href="/pomoch/?place=bsk-crafts&amp;topic=photo#contribution-form">Предложить снимок<span class="sr-only"> — Борисоглебский Дом ремёсел</span></a></div></li>
+<li class="guide-list-item" style="--tone:var(--museums)"><span class="guide-list-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><h3><a href="/mesta/bsk-wooden-architecture-museum/">Музей «Русское деревянное зодчество»</a></h3><p>Ищем общий вид стены с резными наличниками и входа в Дом ремёсел.</p><a href="/pomoch/?place=bsk-wooden-architecture-museum&amp;topic=photo#contribution-form">Предложить снимок<span class="sr-only"> — Музей «Русское деревянное зодчество»</span></a></div></li>
+<li class="guide-list-item" style="--tone:var(--museums)"><span class="guide-list-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><h3><a href="/mesta/bsk-museum/">Борисоглебский историко-художественный музей</a></h3><p>Ищем фото фасада и входа в музей на Советской, 5.</p><a href="/pomoch/?place=bsk-museum&amp;topic=photo#contribution-form">Предложить снимок<span class="sr-only"> — Борисоглебский историко-художественный музей</span></a></div></li>
+<li class="guide-list-item" style="--tone:var(--leisure)"><span class="guide-list-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><h3><a href="/mesta/bsk-city-park/">Городской парк культуры и отдыха</a></h3><p>Ищем фото входа или узнаваемой аллеи городского парка у Вороны.</p><a href="/pomoch/?place=bsk-city-park&amp;topic=photo#contribution-form">Предложить снимок<span class="sr-only"> — Городской парк культуры и отдыха</span></a></div></li>
+<li class="guide-list-item" style="--tone:var(--history)"><span class="guide-list-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><h3><a href="/mesta/bsk-chkalovtsy/">Мемориал «Чкаловцы — Герои Отечества»</a></h3><p>Ищем общий вид мемориала со стороны улицы Чкалова. На снимке должен быть виден самолёт на постаменте.</p><a href="/pomoch/?place=bsk-chkalovtsy&amp;topic=photo#contribution-form">Предложить снимок<span class="sr-only"> — Мемориал «Чкаловцы — Герои Отечества»</span></a></div></li>
+<!-- photo-requests:end -->
+</ul>
+</section></div></main>
 <footer class="site-foot"><div class="wrap footer-row"><a class="wordmark" href="/" aria-label="Прихопёрье, главная"><img class="brand-icon" src="/media/brand-mark.png?v=3" width="96" height="96" alt=""><span>Прихопёрье<small>Народный путеводитель</small></span></a><nav aria-label="Навигация внизу страницы"><a href="/mesta/">Каталог мест</a><a href="/#about">О путеводителе</a><a href="/pomoch/">Как помочь</a><a href="/partneram/">Партнёрам</a></nav></div></footer>
 <div id="guide-toast" class="toast" role="status" hidden></div>
 </body>
