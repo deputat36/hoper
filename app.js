@@ -4,8 +4,9 @@ import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, pla
 import { createTripView } from './trip-view.js';
 import { requestRoadPath, routeRequest } from './routing.js';
 import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js';
-import { availableFeatures, featureDefinitions, featureKeys, featureRequirements, matchesFeatures } from './features.js?v=features-v2';
-import { buildCollections } from './collections.js?v=features-v2';
+import { availableFeatures, featureDefinitions, featureKeys, featureRequirements, matchesFeatures } from './features.js?v=insights-v1';
+import { buildCollections } from './collections.js?v=insights-v1';
+import { renderPlaceInsights } from './place-insights.js?v=insights-v1';
 
 const $ = id => document.getElementById(id);
 const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
@@ -296,6 +297,7 @@ function placeDetail(place) {
     '<h3>На что обратить внимание</h3><p>' + html(place.see) + '</p>' +
     '<h3>Как посетить</h3><p><span class="access-label" data-kind="' + place.access + '">' + html(accessLabels[place.access]) + '</span> ' + positionTag(place) + '</p>' +
     '<p style="margin-top:7px">' + html([place.address, place.visit].filter(Boolean).join('. ')) + '</p>' +
+    renderPlaceInsights(place, { mode: 'detail' }) +
     '<h3>Источники</h3><div id="legacy-place-sources"><a href="' + html(place.path + '#sources-h') + '">Источники на странице места</a></div>' +
     nearby + relatedRoutes +
     '<p class="detail-footnote">' + html([place.locationNote, positionNote].filter(Boolean).join(' ')) + ' Расстояние по прямой от Борисоглебска.</p></article>';
