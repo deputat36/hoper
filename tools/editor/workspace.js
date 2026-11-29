@@ -1,6 +1,6 @@
 import catalog from '../../data/catalog.js';
 import registry from '../../data/entity-registry.js';
-import {refreshTasks,newPlaceDraft} from '../../editor-workspace.js';
+import {refreshTasks,newPlaceDraft,editorialCoverage} from '../../editor-workspace.js';
 import {normalize} from '../../search.js';
 const $=id=>document.getElementById(id);
 const set=(id,value)=>{$(id).textContent=value};
@@ -13,6 +13,41 @@ else try{
   const visits=await response.json();
   let selection=null,draft=null;
   $('as-of').value=new Date().toISOString().slice(0,10);
+  const coverage=editorialCoverage(catalog,visits,{asOf:$('as-of').value});
+  set('coverage-total',coverage.totalPlaces);
+  set('coverage-facts',coverage.placesWithFacts+' / '+coverage.totalPlaces);
+  set('coverage-features',coverage.placesWithFeatures+' / '+coverage.totalPlaces);
+  set('coverage-questions',coverage.missingQuestionCount);
+  set('coverage-sources',coverage.uniqueSources);
+  set('coverage-navigation',coverage.navigablePlaces);
+  $('coverage-categories').replaceChildren(...coverage.byCategory.map(item=>{
+    const row=el('div');row.className='coverage-row';
+    const heading=el('div');heading.className='coverage-heading';
+    heading.append(el('strong',item.label),el('small',item.withFacts+' из '+item.total+' мест с фактами · '+item.withFeatures+' с характеристиками · '+item.navigable+' с навигацией'));
+    const track=el('div');track.className='coverage-track';
+    const fill=el('span');fill.style.width=item.factsCoverage+'%';track.append(fill);
+    const percent=el('strong',item.factsCoverage+'%');percent.className='coverage-percent';
+    row.append(heading,track,percent);return row;
+  }));
+  let questionSelection=coverage.questions;
+  function renderQuestions(){
+    const category=$('question-category').value,q=normalize($('question-query').value);
+    questionSelection=coverage.questions.filter(item=>(category==='all'||item.category===category)&&
+      normalize([item.name,item.locality,item.label,item.question,item.profileLabel].join(' ')).includes(q));
+    set('question-count','Найдено: '+questionSelection.length+' · контрольных вопросов: '+questionSelection.filter(x=>x.focus).length);
+    $('coverage-questions-list').replaceChildren(...questionSelection.slice(0,100).map(item=>{
+      const box=el('div');box.className='queue-item';
+      box.append(el('h4',item.name+' · '+item.label),el('p',item.question),el('small',item.locality+' · '+item.profileLabel+' · '+(item.focus?'Контрольный вопрос':'Дополнительное поле')+' · Источник для проверки: '+item.sourceLabel));
+      const link=el('a','Открыть карточку');link.href='/mesta/'+encodeURIComponent(item.place_id)+'/';link.target='_blank';link.rel='noopener';box.append(link);return box;
+    }));
+    if(questionSelection.length>100)$('coverage-questions-list').append(el('p','Показаны первые 100 записей. Экспорт содержит всю выборку.'));
+    $('download-questions').disabled=questionSelection.length===0;
+  }
+  $('question-category').addEventListener('change',renderQuestions);
+  $('question-query').addEventListener('input',renderQuestions);
+  $('download-questions').addEventListener('click',()=>download('internal-editorial-questions.json',{kind:'internal_editorial_questions',schemaVersion:1,publication_allowed:false,items:questionSelection}));
+  $('download-coverage').addEventListener('click',()=>download('internal-editorial-coverage.json',coverage));
+  renderQuestions();
   function render(){
     try{
       const all=refreshTasks(catalog,visits,{asOf:$('as-of').value}),due=all.items.filter(x=>x.state!=='scheduled');
