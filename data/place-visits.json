@@ -684,6 +684,51 @@
       "label": "«Борисоглебский вестник» — история семьи Кавериных",
       "url": "https://ok.ru/novostiborisoglebska/topic/158824902165495",
       "checked": "2026-11-29"
+    },
+    "release16-prok-squares": {
+      "label": "«Мой Борисоглебск» — скверы на Советской и за драмтеатром",
+      "url": "https://mybsk.ru/podborka-skverov-borisoglebska/",
+      "checked": "2026-11-29"
+    },
+    "release16-prok-history": {
+      "label": "«TV Губерния» — история бюста Алексея Прохорова",
+      "url": "https://tv-gubernia.ru/novosti/obwestvo/speczproekt-tv-gubernii-neznakomyj-gorod-dvazhdy-geroj-sovetskogo-soyuza-aleksej-prohorov/",
+      "checked": "2026-11-29"
+    },
+    "release16-prok-landscaping": {
+      "label": "РИА «Воронеж» — благоустройство Прохоровского сквера",
+      "url": "https://riavrn.ru/news/gorod-dlya-lyudej-kak-v-borisoglebske-blagoustraivayut-territorii-dlya-massovogo-otdyha/",
+      "checked": "2026-11-29"
+    },
+    "release16-ice-sessions": {
+      "label": "«Мой Борисоглебск» — пример недельного расписания массовых сеансов",
+      "url": "https://smartik.ru/borisoglebsk/post/257711130",
+      "checked": "2026-11-29"
+    },
+    "release16-kruto-activities": {
+      "label": "Публикация о «Круто Парке» от 20 ноября 2026 года",
+      "url": "https://rutube.ru/video/e6df2abe9d99fcd78740900862e68794/",
+      "checked": "2026-11-29"
+    },
+    "release16-kruto-facilities": {
+      "label": "«Мой Борисоглебск» — обзор зон семейного центра",
+      "url": "https://mybsk.ru/krutopark/",
+      "checked": "2026-11-29"
+    },
+    "release16-kruto-map": {
+      "label": "Яндекс Карты — «Круто Парк» на Проходной улице",
+      "url": "https://yandex.ru/maps/org/kruto_park/94511577685/",
+      "checked": "2026-11-29"
+    },
+    "release16-crafts-open-day": {
+      "label": "РИА «Глас-Медиа» — День открытых дверей Дома ремёсел",
+      "url": "https://ria-glas.ru/2024/novosti/dom-remesel-otkryl-svoi-dveri-dlya-budushhih-masterov/",
+      "checked": "2026-11-29"
+    },
+    "release16-wood-tour": {
+      "label": "«Культура.РФ» — экскурсия по уличной экспозиции, 2024 год",
+      "url": "https://www.culture.ru/events/4967082/ekskursiya-po-narodnomu-muzeyu-derevyannoe-zodchestvo-borisoglebska",
+      "checked": "2026-11-29"
     }
   },
   "places": {
@@ -770,6 +815,10 @@
             "number": "+74735462092",
             "label": "+7 (47354) 6-20-92"
           }
+        },
+        "booking": {
+          "text": "На Дне открытых дверей в 2024 году были пробные мастер-классы. Уточните запись и возраст участников на выбранное занятие.",
+          "source": "release16-crafts-open-day"
         }
       },
       "action": {
@@ -2720,11 +2769,20 @@
         "format": {
           "text": "Арена проводила семейные мероприятия на льду. Перед поездкой уточните массовый сеанс на нужную дату: у тренировок и открытого катания разное расписание.",
           "source": "visit-ice-event"
+        },
+        "hours": {
+          "text": "В опубликованной афише массовые катания шли отдельными сеансами. Сверьте актуальное расписание на выбранную дату.",
+          "source": "release16-ice-sessions"
+        },
+        "equipment": {
+          "text": "При открытии арены в феврале 2024 года работал прокат коньков. Перед визитом уточните работу проката и наличие вашего размера.",
+          "source": "bgo-release-fc-ice-local"
         }
       },
       "action": {
         "label": "Метка арены на Яндекс Картах",
-        "source": "visit-ice-location"
+        "source": "visit-ice-location",
+        "kind": "map"
       }
     },
     "bsk-kornakovsky-square": {
@@ -2796,6 +2854,10 @@
         "tickets": {
           "text": "На открытии второй части в июне 2025 года вход обозначили как свободный. Условия посещения на нужную дату уточняйте у Дома ремёсел.",
           "source": "visit-wood-extension"
+        },
+        "booking": {
+          "text": "В афише площадки была отдельная экскурсия по экспозиции. Если хотите прийти с экскурсоводом, обратитесь в Дом ремёсел.",
+          "source": "release16-wood-tour"
         }
       },
       "action": {
@@ -2852,6 +2914,10 @@
         "location": {
           "text": "В областном реестре конноспортивная площадка указана на Свердлова, 38. Точку входа на площадку уточните при записи.",
           "source": "bgo-2024-tourism-register"
+        },
+        "format": {
+          "text": "Адрес спортивной школы в областном реестре — Народная, 59. Адрес конноспортивной площадки и пункт приёма заявлений указаны отдельно.",
+          "source": "bgo-release-fc-school"
         }
       },
       "action": {
@@ -2982,6 +3048,85 @@
           "source": "kaverin-family"
         }
       }
+    },
+    "bsk-prokhorovsky-square": {
+      "facts": {
+        "location": {
+          "text": "Сквер имени А. Н. Прохорова находится на Советской улице. Ориентир — бронзовый бюст лётчика.",
+          "source": "release16-prok-squares"
+        },
+        "format": {
+          "text": "Бюст открыли в 1953 году за драмтеатром. В 1980 году его перенесли в сквер на Советской улице.",
+          "source": "release16-prok-history"
+        },
+        "facilities": {
+          "text": "В 2022 году РИА «Воронеж» описывало в сквере скамейки, детские игровые зоны и фигуры сказочных персонажей.",
+          "source": "release16-prok-landscaping"
+        }
+      }
+    },
+    "bsk-ferris-wheel": {
+      "facts": {
+        "location": {
+          "text": "Аттракцион находится на территории Городского парка культуры и отдыха.",
+          "source": "bgo-release-fc-wheel-2023"
+        },
+        "facilities": {
+          "text": "В августе 2023 года высота нового колеса составляла 30 метров. У него было 15 застеклённых кабин.",
+          "source": "bgo-release-fc-wheel-2023"
+        }
+      }
+    },
+    "bsk-krutopark": {
+      "facts": {
+        "program": {
+          "text": "В публикации от 20 ноября 2026 года указаны батутная арена, детские лабиринты, карусель и игры в виртуальной реальности.",
+          "source": "release16-kruto-activities"
+        },
+        "booking": {
+          "text": "В ноябре 2026 года площадка предлагала аренду залов для праздников. Для обычного визита уточните, нужна ли запись.",
+          "source": "release16-kruto-activities"
+        },
+        "facilities": {
+          "text": "В городском справочнике также описан скалодром с поролоновой ямой. Его работу и возрастные условия стоит уточнить.",
+          "source": "release16-kruto-facilities"
+        },
+        "location": {
+          "text": "Адрес центра — Проходная улица, 4Б.",
+          "source": "release16-kruto-map"
+        }
+      },
+      "action": {
+        "label": "Площадка на Яндекс Картах",
+        "source": "release16-kruto-map",
+        "kind": "map"
+      }
     }
-  }
+  },
+  "relations": [
+    {
+      "type": "contains",
+      "to": "bsk-ferris-wheel",
+      "source": "bgo-release-fc-wheel-2023",
+      "from": "bsk-city-park"
+    },
+    {
+      "type": "located_in",
+      "to": "bsk-crafts",
+      "source": "bgo-release-wood24",
+      "from": "bsk-wooden-architecture-museum"
+    },
+    {
+      "type": "related_activity",
+      "to": "bsk-crafts",
+      "source": "bgo-release-clay24",
+      "from": "bsk-clay-toy-zamanka"
+    },
+    {
+      "type": "historical_connection",
+      "to": "bsk-theatre-park",
+      "source": "release16-prok-history",
+      "from": "bsk-prokhorovsky-square"
+    }
+  ]
 }

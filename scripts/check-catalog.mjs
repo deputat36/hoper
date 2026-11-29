@@ -7,6 +7,7 @@ import { canNavigate, hasMapPoint, routePoints } from '../trip.js';
 const siteFile = path => new URL('..' + path, import.meta.url);
 const domain = 'https://' + (await readFile(siteFile('/CNAME'), 'utf8')).trim();
 const sitemap = await readFile(siteFile('/sitemap.xml'), 'utf8');
+const visits = JSON.parse(await readFile(siteFile('/data/place-visits.json'), 'utf8'));
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 assert.equal(urls.length, new Set(urls).size);
 const ids = new Set(catalog.places.map(place => place.id));
@@ -15,6 +16,13 @@ assert.equal(Object.keys(publicSources).length, ids.size);
 assert(!hasMapPoint({ precision: 'unknown', lat: 0, lon: 0 }));
 assert(!hasMapPoint({ precision: 'place', lat: null, lon: null }));
 assert(!canNavigate({ precision: 'locality', lat: 51.36, lon: 42.07 }));
+
+const relatedById = new Map(catalog.places.map(place => [place.id, []]));
+for (const { from, to, source } of visits.relations ?? []) {
+  assert(from !== to && ids.has(from) && ids.has(to) && Object.hasOwn(visits.sources, source));
+  relatedById.get(from).push({ id: to, source });
+  relatedById.get(to).push({ id: from, source });
+}
 
 for (const place of catalog.places) {
   assert.equal(place.path, '/mesta/' + place.id + '/');
@@ -26,7 +34,21 @@ for (const place of catalog.places) {
     assert(!hasMapPoint(place) && !canNavigate(place), place.id);
   }
   const card = await readFile(siteFile(place.path + 'index.html'), 'utf8');
-  assert(card.includes('<link rel="canonical" href="' + domain + place.path + '">'), place.id);
+  const canonical = [...card.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(match => match[1]);
+  assert.deepEqual(canonical, [domain + place.path], place.id);
+  const related = relatedById.get(place.id);
+  if (related.length) {
+    const section = card.split('<!-- place-relations:start -->')[1]?.split('<!-- place-relations:end -->')[0];
+    assert(section?.includes('id="relations-h"'), place.id);
+    for (const { id, source } of related) {
+      assert(section.includes(`href="/mesta/${id}/"`) && section.includes(`href="#evidence-${source}"`), place.id);
+      assert(card.includes(`id="evidence-${source}"`), place.id);
+    }
+  }
+  if (visits.places[place.id]?.action?.kind === 'map') {
+    const buttons = card.match(/<div class="guide-actions place-visit-actions">([\s\S]*?)<\/div>/)?.[1];
+    assert.equal([...buttons.matchAll(/href="https?:\/\/[^"]+"/g)].length, 1, place.id);
+  }
   if (place.precision === 'unknown') {
     const schema = card.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
     assert(!JSON.parse(schema[1])['@graph'][0].geo, place.id);

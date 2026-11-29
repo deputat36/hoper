@@ -22,6 +22,11 @@ const types = {
       ['tickets', 'Как купить билет и есть ли льготы?'],
       ['accessibility', 'Есть ли ступени у входа и в выставочных залах?'],
     ], 'Сайт музея', 'Museum'),
+  outdoorExhibition: profile('Уличная экспозиция', ['Спланировать осмотр', 'История экспозиции', 'Что рассмотреть'],
+    'exhibition tickets booking hours accessibility', [
+      ['hours', 'Можно ли осмотреть экспозицию в день визита?'],
+      ['accessibility', 'Какое покрытие у подхода к экспозиции?'],
+    ], 'Справка об экспозиции', 'Museum'),
   schoolMuseum: profile('Школьный музей', ['Договориться о визите', 'История коллекции', 'Что увидеть в музее'],
     'booking hours exhibition audience accessibility', [
       ['booking', 'Принимает ли школа гостей и с кем согласовать время?'],
@@ -100,6 +105,12 @@ const types = {
       ['facilities', 'Какие зоны и услуги работают в день визита?'],
       ['accessibility', 'Какое покрытие у дорожек, есть ли ступени?'],
     ], 'Страница площадки'),
+  attraction: profile('Аттракцион', ['Спланировать посещение', 'История аттракциона', 'Что увидеть'],
+    'location hours price age facilities accessibility', [
+      ['hours', 'Работает ли аттракцион на выбранную дату?'],
+      ['price', 'Сколько стоит билет и где его купить?'],
+      ['age', 'Какие правила действуют для детей?'],
+    ], 'Условия посещения'),
   beach: profile('Пляж', ['Проверить условия на берегу', 'Как устроен берег', 'Берег и ориентиры'],
     'swimming season location facilities restrictions arrival', [
       ['swimming', 'Включён ли этот берег в официальный перечень на ваш сезон?'],
@@ -137,6 +148,7 @@ export function placeType(place) {
   const { category, name, id, lodgingType } = place;
   switch (category) {
     case 'museums':
+      if (id === 'bsk-wooden-architecture-museum') return types.outdoorExhibition;
       if (/школьн|школы/iu.test(name)) return types.schoolMuseum;
       if (/усадьба|ивановка/iu.test(name)) return types.estateMuseum;
       if (/галерея|выставочный зал/iu.test(name)) return types.gallery;
@@ -158,6 +170,7 @@ export function placeType(place) {
       if (/портрет|скульптурн/iu.test(name)) return types.art;
       return types.culture;
     case 'leisure':
+      if (id === 'bsk-ferris-wheel') return types.attraction;
       if (/пляж/iu.test(name)) return types.beach;
       if (/кинотеатр/iu.test(name)) return types.cinema;
       if (/конноспортивн|ипподром|спорт|ледов|ролик|самокат/iu.test(name)) return types.activity;

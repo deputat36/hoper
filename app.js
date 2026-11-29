@@ -1,4 +1,4 @@
-import catalog from './data/catalog.js?v=places-9';
+import catalog from './data/catalog.js?v=places-10';
 import { createMap } from './map.js?v=geo-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-1';
 import { createTripView } from './trip-view.js';

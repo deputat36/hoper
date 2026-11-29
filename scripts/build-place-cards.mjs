@@ -3,7 +3,7 @@ import catalog from '../data/catalog.js';
 import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
 import { fields, placeType } from './place-types.mjs';
 
-const { sources: sourceIndex, places: editorial } = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
+const { sources: sourceIndex, places: editorial, relations = [] } = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
 const formatDistance = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const formatDate = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeZone: 'UTC' });
 const photoRequests = {
@@ -11,11 +11,19 @@ const photoRequests = {
   'bsk-wooden-architecture-museum': 'Ищем общий вид стены с резными наличниками и входа в Дом ремёсел.',
   'bsk-museum': 'Ищем фото фасада и входа в музей на Советской, 5.',
   'bsk-city-park': 'Ищем фото входа или узнаваемой аллеи городского парка у Вороны.',
+  'bsk-ferris-wheel': 'Ищем общий вид нового колеса обозрения с дорожки Городского парка.',
+  'bsk-prokhorovsky-square': 'Ищем общий план сквера на Советской с бюстом Алексея Прохорова и подходом к нему.',
   'bsk-chkalovtsy': 'Ищем общий вид мемориала со стороны улицы Чкалова. На снимке должен быть виден самолёт на постаменте.',
 };
 const accessLabels = {
   booking: 'По предварительной записи', schedule: 'По расписанию', outdoor: 'На открытом воздухе',
   restricted: 'Особые правила доступа', verify: 'Условия посещения уточняются',
+};
+const relationLabels = {
+  contains: ['На территории', 'Где находится'],
+  located_in: ['Где находится', 'На территории'],
+  related_activity: ['Связано с ремеслом', 'Связано с ремеслом'],
+  historical_connection: ['Связано с историей места', 'Связано с историей места'],
 };
 
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
@@ -57,7 +65,8 @@ function validateEditorial(place, edit, profile) {
       throw new Error(`${place.id}: invalid question`);
     }
   }
-  if (action && (!action.label?.trim() || !Object.hasOwn(sources, action.source))) {
+  if (action && (!action.label?.trim() || !Object.hasOwn(sources, action.source) ||
+      (action.kind !== undefined && action.kind !== 'map'))) {
     throw new Error(`${place.id}: invalid visit link`);
   }
 }
@@ -101,6 +110,7 @@ ${checked || ''}
 function visitCard(place, profile, edit, quickFacts) {
   const { facts = {}, sources = {}, action } = edit;
   const exact = canNavigate(place);
+  const externalMap = action?.kind === 'map';
   const restricted = place.access === 'restricted';
   const approximate = place.precision === 'locality';
   const address = place.address || place.locality;
@@ -108,16 +118,17 @@ function visitCard(place, profile, edit, quickFacts) {
   const distance = !Number.isFinite(place.distanceKm) ? null : place.distanceKm < 1 ? 'Менее 1 км' : `${approximate ? '≈ ' : ''}${formatDistance.format(place.distanceKm)} км`;
   const access = place.access === 'outdoor' && place.category === 'history' ? 'Осмотр снаружи' : accessLabels[place.access];
   const addressLabel = !place.address ? 'Населённый пункт' : exact ? 'Адрес' : 'Адрес или ориентир';
-  const precisionNote = !hasMapPoint(place) ? 'Подтверждён населённый пункт. Точный вход и расстояние не установлены.' : restricted ? 'Карта показывает общий ориентир. Точку входа сверяйте с правилами посещения.' :
+  const precisionNote = externalMap ? 'Ориентир указан на внешней карте. Точка входа уточняется.' :
+    !hasMapPoint(place) ? 'Подтверждён населённый пункт. Точный вход и расстояние не установлены.' : restricted ? 'Карта показывает общий ориентир. Точку входа сверяйте с правилами посещения.' :
     approximate ? 'Метка на карте указывает населённый пункт. Точный вход уточняйте перед поездкой.' :
     'Вход или подъезд требует уточнения.';
   const mapLabel = exact ? 'На карте' : (approximate || restricted) ? 'Ориентир на карте' : 'Поиск на карте';
   const reservationsFirst = action && (place.category === 'stay' || ['MovieTheater', 'PerformingArtsTheater'].includes(profile.schema));
   const mapFirst = exact && !reservationsFirst;
   const map = external(placeMapUrl(place), mapLabel, mapFirst ? 'button primary' : 'button outline');
-  const website = action ? external(sources[action.source].url, action.label, mapFirst ? 'button outline' : 'button primary') :
+  const website = action ? external(sources[action.source].url, action.label, mapFirst && !externalMap ? 'button outline' : 'button primary') :
     place.official && validWebUrl(place.official) ? external(place.official, profile.sourceLabel, 'button outline') : '';
-  const buttons = mapFirst ? [map, website] : [website, map];
+  const buttons = externalMap ? [website] : mapFirst ? [map, website] : [website, map];
   const phone = facts.booking?.phone ?? facts.contacts?.phone;
   const call = phone ? `<a class="button outline" href="tel:${escape(phone.number)}" aria-label="Позвонить по номеру ${escape(phone.label)}">Позвонить</a>` : '';
 
@@ -152,6 +163,15 @@ ${questions.map(({ question, answer, source }) => `<details class="place-questio
   const links = cited.length ? `<ul class="place-cited-sources">${cited.map(([id, { label, url, checked }]) =>
     `<li id="evidence-${id}">${external(url, label)} <small>Сверено <time datetime="${checked}">${escape(formatDate.format(new Date(checked)))}</time></small></li>`).join('\n')}</ul>` : '';
   return { factsHtml, faq, checksHtml, links };
+}
+
+function relatedPlaces(links) {
+  return `<section class="guide-section" aria-labelledby="relations-h">
+<h2 id="relations-h">Связанные места</h2>
+<ul class="guide-list">${links.map(({ place, label, source }) =>
+    `<li class="guide-list-item" style="--tone:var(--${place.category})"><span class="guide-list-icon">${icon(place.category)}</span>
+<div><h3><a href="${escape(place.path)}">${escape(place.name)}</a></h3><p>${escape(label)} · ${evidenceLink(source)}</p></div></li>`).join('\n')}</ul>
+</section>`;
 }
 
 function withSchema(html, profile, place) {
@@ -203,7 +223,8 @@ function renderCard(source, place, edit, profile) {
 
   html = marked(html, 'place-visit', visitCard(place, profile, edit, quickFacts));
   const photo = html.includes('id="place-photo"') ? '<a href="#place-photo">Фото</a>' : '';
-  const navigation = `<nav class="place-sections" aria-label="Разделы карточки"><a href="#highlights-h">${escape(profile.highlights)}</a><a href="#planning-h">Перед поездкой</a>${photo}<a href="#sources-h">Источники</a></nav>`;
+  const related = edit.relations.length ? '<a href="#relations-h">Связанные места</a>' : '';
+  const navigation = `<nav class="place-sections" aria-label="Разделы карточки"><a href="#highlights-h">${escape(profile.highlights)}</a><a href="#planning-h">Перед поездкой</a>${photo}${related}<a href="#sources-h">Источники</a></nav>`;
   html = marked(html, 'place-sections', navigation, /<section class="guide-section" aria-labelledby="story-h">/);
 
   const factMarker = '<h2 id="planning-h">Перед поездкой</h2>';
@@ -212,6 +233,10 @@ function renderCard(source, place, edit, profile) {
   }
   html = marked(html, 'place-facts', factsHtml);
   html = marked(html, 'place-questions', faq + checksHtml, /<section class="guide-section" aria-labelledby="sources-h">/);
+  if (edit.relations.length || html.includes('<!-- place-relations:start -->')) {
+    html = marked(html, 'place-relations', edit.relations.length ? relatedPlaces(edit.relations) : '',
+      /<ul class="guide-tags">/);
+  }
 
   const sourceMarker = '<h2 id="sources-h">Источники и ссылки</h2>';
   if (!html.includes('<!-- place-citations:start -->')) {
@@ -225,25 +250,40 @@ function renderCard(source, place, edit, profile) {
   return withSchema(html, profile, place);
 }
 
-const cardIds = new Set(catalog.places.map(place => place.id));
+const placesById = new Map(catalog.places.map(place => [place.id, place]));
+const linksById = new Map(catalog.places.map(place => [place.id, []]));
+const pairs = new Set();
+for (const { from, to, type, source } of relations) {
+  const pair = JSON.stringify([[from, to].sort(), type]);
+  if (from === to || !placesById.has(from) || !placesById.has(to) || !Object.hasOwn(relationLabels, type) ||
+      !Object.hasOwn(sourceIndex, source) || pairs.has(pair)) {
+    throw new Error(`Invalid or repeated place relation: ${from}, ${type}, ${to}`);
+  }
+  pairs.add(pair);
+  const [forward, reverse] = relationLabels[type];
+  linksById.get(from).push({ place: placesById.get(to), label: forward, source });
+  linksById.get(to).push({ place: placesById.get(from), label: reverse, source });
+}
 for (const id of Object.keys(editorial)) {
-  if (!cardIds.has(id)) throw new Error(`Unknown place ${id}`);
+  if (!placesById.has(id)) throw new Error(`Unknown place ${id}`);
 }
 
 const changes = [];
 for (const place of catalog.places) {
   const profile = placeType(place);
   const draft = editorial[place.id] ?? {};
+  const linkedPlaces = linksById.get(place.id);
   const sourceIds = new Set([
     ...Object.values(draft.facts ?? {}).map(fact => fact.source),
     ...(draft.questions ?? []).map(question => question.source),
     ...(draft.action ? [draft.action.source] : []),
+    ...linkedPlaces.map(link => link.source),
   ]);
   const sources = Object.fromEntries([...sourceIds].map(id => {
     if (!Object.hasOwn(sourceIndex, id)) throw new Error(`${place.id}: unknown source ${id}`);
     return [id, sourceIndex[id]];
   }));
-  const edit = { ...draft, sources };
+  const edit = { ...draft, sources, relations: linkedPlaces };
   validateEditorial(place, edit, profile);
   const path = new URL(`../mesta/${place.id}/index.html`, import.meta.url);
   const before = await readFile(path, 'utf8');
@@ -251,7 +291,7 @@ for (const place of catalog.places) {
   if (before !== after) changes.push([path, after]);
 }
 for (const [path, html] of changes) await writeFile(path, html);
-console.log(`Карточек проверено: ${cardIds.size}. Обновлено: ${changes.length}.`);
+console.log(`Карточек проверено: ${placesById.size}. Обновлено: ${changes.length}.`);
 
 const formPath = new URL('../pomoch/index.html', import.meta.url);
 const formHtml = await readFile(formPath, 'utf8');

@@ -151,7 +151,9 @@ def apply_patch(files, patch):
         target = editorial.setdefault('facts', {})
         action = entry.get('action')
         if action is not None:
-            require(set(action) == {'label', 'source'} and action['label'].strip(), f'{key}: invalid action')
+            require({'label', 'source'} <= set(action) <= {'label', 'source', 'kind'}
+                    and action['label'].strip() and ('kind' not in action or action['kind'] == 'map'),
+                    f'{key}: invalid action')
             require(editorial.get('action', action) == action, f'{key}: conflicting action')
             editorial['action'] = action
         referenced_sources = []
