@@ -25,8 +25,8 @@ for (const edge of visits.relations ?? []) {
 }
 if (visits.relations?.length) {
   const first = visits.relations[0];
-  assert.throws(() => buildEntityGraph(catalog, { ...visits, relations: [...visits.relations, first] }, registry), /duplicate edge/);
-  assert.throws(() => buildEntityGraph(catalog, { ...visits, relations: [{ ...first, source: '__missing_source__' }] }, registry), /invalid editorial relation/);
+  assert.throws(() => buildEntityGraph(catalog, { ...visits, relations: [...visits.relations, first] }, registry), /duplicate or inverse relation/);
+  assert.throws(() => buildEntityGraph(catalog, { ...visits, relations: [{ ...first, source: '__missing_source__' }] }, registry), /invalid endpoints, type or source/);
 }
 const registered = catalog.places.find(place => Object.hasOwn(registry.placeProfiles, place.id) && place.profileKey === undefined);
 if (registered) {
