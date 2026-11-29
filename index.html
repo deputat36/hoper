@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./media/mark.png?v=3">
   <link rel="stylesheet" href="./style.css?v=catalog-3">
   <link rel="stylesheet" href="./guide.css">
-  <script type="module" src="./app.js?v=features-v1"></script>
+  <script type="module" src="./app.js?v=features-v2"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -121,6 +121,11 @@
         <span><strong>Афиша Борисоглебска</strong><small>Спектакли и мастер-классы</small></span>
         <svg class="icon start-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
+    </section>
+
+    <section id="smart-collections" class="wrap" aria-labelledby="smart-collections-title" hidden>
+      <div class="section-heading"><div><h2 id="smart-collections-title">Подберите отдых по интересам</h2><p>Места с нужными условиями по актуальным сведениям каталога. Перед визитом уточняйте детали.</p></div></div>
+      <div class="trip-starts" id="smart-collection-links"></div>
     </section>
 
     <section id="catalog" class="wrap catalog" aria-labelledby="catalog-title">
@@ -295,10 +300,14 @@
           <legend>Посещение</legend>
           <label>Условия посещения<select id="access"><option value="">Любые условия</option><option value="outdoor">Под открытым небом</option><option value="schedule">По расписанию</option><option value="booking">По записи</option><option value="restricted">Особый режим</option><option value="verify">Доступ уточнить</option></select></label>
           <label class="filter-lodging" id="lodging-control" hidden>Вариант ночлега<select id="lodging"><option value="">Любой ночлег</option></select></label>
-          <div id="feature-control" hidden>
-            <label>Характеристика<select id="feature" aria-describedby="feature-help"><option value="">Любые характеристики</option></select></label>
-            <p class="filter-note" id="feature-help">По опубликованным сведениям. Числа показывают наличие сведений в категории до остальных фильтров. Неизвестные и устаревшие характеристики исключены. Условия визита уточняйте у площадки.</p>
-          </div>
+        </fieldset>
+        <fieldset id="feature-control" aria-describedby="feature-help" hidden>
+          <legend>Что для вас важно?</legend>
+          <p class="filter-note" id="feature-help">Можно выбрать несколько условий. Место должно соответствовать каждому из них. Числа показаны по категории до остальных фильтров. Неизвестные и устаревшие сведения не учитываются.</p>
+          <div id="feature-options"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Дополнительно</legend>
           <label class="filter-check"><input id="navigable" type="checkbox"> Есть точка для навигатора</label>
           <label class="filter-check"><input id="has-photo" type="checkbox"> Есть фотография</label>
         </fieldset>
