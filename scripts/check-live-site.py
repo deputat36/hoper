@@ -47,7 +47,7 @@ class Page(HTMLParser):
         if self._title:
             self.title.append(data)
 
-def fetch(path, expected=200, retries=8):
+def fetch(path, expected=200, retries=3):
     url = BASE + path
     last = None
     for attempt in range(retries):
@@ -82,14 +82,14 @@ def check_html(path):
     return page
 
 def main():
-    body, content_type = fetch("/")
+    body, content_type = fetch("/", retries=8)
     if "text/html" not in content_type.lower():
         raise RuntimeError(f"Homepage is not HTML: {content_type}")
     home = Page(body)
     if not "".join(home.title).strip() or home.h1 != 1 or home.canonical != [BASE + "/"]:
         raise RuntimeError("Homepage metadata or canonical mismatch")
 
-    sitemap_body, _ = fetch("/sitemap.xml")
+    sitemap_body, _ = fetch("/sitemap.xml", retries=8)
     root = ET.fromstring(sitemap_body)
     urls = [node.text for node in root.findall(".//{*}loc")]
     if len(urls) < 100 or len(urls) != len(set(urls)):
