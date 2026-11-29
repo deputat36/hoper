@@ -61,6 +61,11 @@
 .guide-list-item h3 a:hover { color: var(--tone); }
 .guide-list-item p { color: var(--muted); font-size: .92rem; margin-top: 5px; }
 .guide-list-item .guide-list-location { color: var(--tone); font-weight: 600; }
+.city-walks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.city-walks > .guide-list-item { display: block; padding: 0; }
+.city-walks .guide-list-item > a { display: flex; gap: 12px; align-items: flex-start; height: 100%; padding: 14px 16px; color: var(--ink); text-decoration: none; border-radius: inherit; }
+.city-walks .guide-list-item > a:hover { background: var(--leaf); }
+.city-walks .guide-list-item h3 { text-decoration: underline; text-decoration-color: #abb29d; text-underline-offset: 3px; }
 .guide-main > .guide-section > .guide-list { grid-template-columns: 1fr; }
 .guide-home-directory { padding-top: 37px; }
 .guide-home-directory .section-heading { align-items: center; }

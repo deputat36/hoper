@@ -3,7 +3,7 @@ export const fields = {
   booking: 'Запись', duration: 'Продолжительность', accessibility: 'Доступность', age: 'Возраст',
   start: 'Начало маршрута', distance: 'Протяжённость', terrain: 'Характер пути', season: 'Сезон',
   permit: 'Разрешение', restrictions: 'Ограничения', equipment: 'Снаряжение',
-  period: 'Датировка', interior: 'Вход внутрь', services: 'Богослужения', viewpoint: 'Откуда смотреть',
+  period: 'Датировка', heritage: 'Охранный статус', interior: 'Вход внутрь', services: 'Богослужения', viewpoint: 'Откуда смотреть',
   program: 'Программа', audience: 'Для кого', location: 'Где искать', parking: 'Парковка',
   swimming: 'Статус купания', facilities: 'Что есть на месте', rooms: 'Размещение',
   checkin: 'Заезд и выезд', pets: 'С животными', food: 'Питание', price: 'Стоимость',
@@ -70,7 +70,7 @@ const types = {
       ['services', 'Когда идут службы?'],
     ], 'Страница прихода', 'PlaceOfWorship'),
   architecture: profile('Историческое место', ['Найти место', 'История места', 'Какие детали рассмотреть'],
-    'interior viewpoint period location restrictions', [
+    'interior viewpoint period heritage location restrictions', [
       ['viewpoint', 'Откуда виден фасад или памятная доска?'],
     ], 'Страница объекта'),
   memorial: profile('Памятное место', ['Найти памятное место', 'Кому и чему посвящено', 'Что увидеть на месте'],

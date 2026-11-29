@@ -729,6 +729,41 @@
       "label": "«Культура.РФ» — экскурсия по уличной экспозиции, 2024 год",
       "url": "https://www.culture.ru/events/4967082/ekskursiya-po-narodnomu-muzeyu-derevyannoe-zodchestvo-borisoglebska",
       "checked": "2026-11-29"
+    },
+    "release17-uprava-history": {
+      "label": "«Исторический багаж» — здание городской управы",
+      "url": "https://xn--80aabjhkiabkj9b0amel2g.xn--p1ai/post/gorodskaya-uprava-3858",
+      "checked": "2026-11-29"
+    },
+    "release17-uprava-heritage": {
+      "label": "Приказ областного управления по охране ОКН от 29 октября 2024 года",
+      "url": "https://base.garant.ru/410727514/",
+      "checked": "2026-11-29"
+    },
+    "release17-uprava-university": {
+      "label": "Борисоглебский филиал ВГУ — адреса учебных корпусов",
+      "url": "https://bsk.vsu.ru/sveden/common/",
+      "checked": "2026-11-29"
+    },
+    "release17-modern-history": {
+      "label": "«Исторический багаж» — электротеатр «Модерн»",
+      "url": "https://xn--80aabjhkiabkj9b0amel2g.xn--p1ai/post/elektroteatr-modern-3857",
+      "checked": "2026-11-29"
+    },
+    "release17-deribezov-history": {
+      "label": "«Исторический багаж» — фасады и история торгового дома",
+      "url": "https://xn--80aabjhkiabkj9b0amel2g.xn--p1ai/post/torgovyy-dom-deribezova-3859",
+      "checked": "2026-11-29"
+    },
+    "release17-deribezov-auction": {
+      "label": "«Известия Воронеж» — результат аукциона в апреле 2026 года",
+      "url": "https://izvrn.ru/news/11214-torgi-na-restavraciyu-starinnogo-zdanija-muzykalnogo-uchilischa-v-borisoglebske-provalilis.html",
+      "checked": "2026-11-29"
+    },
+    "release17-shumok": {
+      "label": "РИА «Воронеж» — набережная «Теллермановский шумок»",
+      "url": "https://riavrn.ru/news/na-borisoglebskoj-naberezhnoj-oformili-fotozonu/",
+      "checked": "2026-11-29"
     }
   },
   "places": {
@@ -2194,6 +2229,10 @@
         "facilities": {
           "text": "В публикации о благоустройстве показана фотозона с названием Борисоглебска и силуэтом храма Бориса и Глеба.",
           "source": "bsk-riverwalk"
+        },
+        "format": {
+          "text": "«Теллермановский шумок» — название этой набережной в сообщениях о её благоустройстве.",
+          "source": "release17-shumok"
         }
       }
     },
@@ -3101,6 +3140,58 @@
         "source": "release16-kruto-map",
         "kind": "map"
       }
+    },
+    "bsk-gorodskaya-uprava": {
+      "facts": {
+        "period": {
+          "text": "Здание построили в конце XIX века. В 1918–1925 годах на первом этаже работала типография имени В. И. Ленина.",
+          "source": "release17-uprava-history"
+        },
+        "heritage": {
+          "text": "В областном приказе от 29 октября 2024 года здание указано как объект культурного наследия регионального значения «Управа городская».",
+          "source": "release17-uprava-heritage"
+        },
+        "viewpoint": {
+          "text": "С перекрёстка Свободы и Народной видны угловой балкон и фасады вдоль обеих улиц.",
+          "source": "release17-uprava-history"
+        },
+        "interior": {
+          "text": "ВГУ указывает этот адрес как место проведения занятий. Для знакомства с архитектурой достаточно осмотра с улицы.",
+          "source": "release17-uprava-university"
+        }
+      }
+    },
+    "bsk-modern-cinema": {
+      "facts": {
+        "period": {
+          "text": "Первые сеансы прошли в 1915 году. В 1945 году электротеатр получил название «Победа».",
+          "source": "release17-modern-history"
+        },
+        "viewpoint": {
+          "text": "Исторический фасад выходит к площади перед драмтеатром. Рядом находится здание городской управы.",
+          "source": "release17-modern-history"
+        },
+        "format": {
+          "text": "После пожара в конце XX века от первоначального облика здания сохранился главный фасад.",
+          "source": "release17-modern-history"
+        }
+      }
+    },
+    "bsk-deribezov": {
+      "facts": {
+        "period": {
+          "text": "Торговый дом построен в конце XIX века. Его корпуса образуют угол улиц Свободы и Советской.",
+          "source": "release17-deribezov-history"
+        },
+        "viewpoint": {
+          "text": "С тротуаров на Свободы и Советской видны фасады трёх частей комплекса.",
+          "source": "release17-deribezov-history"
+        },
+        "format": {
+          "text": "В апреле 2026 года аукцион на реставрацию здания не состоялся. Для прогулки запланируйте осмотр фасадов с улицы.",
+          "source": "release17-deribezov-auction"
+        }
+      }
     }
   },
   "relations": [
@@ -3127,6 +3218,18 @@
       "to": "bsk-theatre-park",
       "source": "release16-prok-history",
       "from": "bsk-prokhorovsky-square"
+    },
+    {
+      "from": "bsk-gorodskaya-uprava",
+      "type": "nearby",
+      "to": "bsk-modern-cinema",
+      "source": "release17-modern-history"
+    },
+    {
+      "from": "bsk-city-park",
+      "type": "nearby",
+      "to": "bsk-vorona-embankment",
+      "source": "bsk-riverwalk"
     }
   ]
 }
