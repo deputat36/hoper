@@ -1,0 +1,30 @@
+name: Site integrity
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Static pages and links
+        run: python scripts/check-site.py
+      - name: Catalog and all available regression suites
+        run: |
+          set -e
+          for script in scripts/check-*.mjs; do
+            node "$script"
+          done
+      - name: Generated cards must be reproducible
+        run: |
+          node scripts/build-place-cards.mjs
+          git diff --exit-code
