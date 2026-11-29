@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import catalog from '../data/catalog.js';
+import registry from '../data/entity-registry.js';
+import { resolvePlaceProfileKey } from './place-types.mjs';
+import { buildEntityGraph, relatedEntities } from './entity-core.mjs';
+
+const visits = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
+const graph = buildEntityGraph(catalog, visits, registry, { strict: true });
+assert.equal(graph.issues.length, 0);
+assert.equal(graph.nodes.filter(node => node.kind === 'place').length, catalog.places.length);
+assert.equal(graph.nodes.filter(node => node.kind === 'route').length, catalog.routes.length);
+for (const place of catalog.places) {
+  assert.equal(resolvePlaceProfileKey({ ...place, name: 'Новое название' }, registry), resolvePlaceProfileKey(place, registry), place.id);
+  assert.equal(relatedEntities(graph, place.id, 'part_of').length, 1, place.id);
+}
+for (const route of catalog.routes) {
+  const stops = relatedEntities(graph, route.id, 'route_stop').sort((a, b) => a.edge.position - b.edge.position);
+  assert.deepEqual(stops.map(stop => stop.entity.id), route.stops, route.id);
+  assert.equal(graph.nodes.find(node => node.id === route.id).published, route.published === true, route.id);
+}
+for (const edge of visits.relations ?? []) {
+  assert(relatedEntities(graph, edge.from, edge.type).some(item => item.entity.id === edge.to && item.direction === 'outgoing'));
+  assert(relatedEntities(graph, edge.to, edge.type).some(item => item.entity.id === edge.from && item.direction === 'incoming'));
+}
+if (visits.relations?.length) {
+  const first = visits.relations[0];
+  assert.throws(() => buildEntityGraph(catalog, { ...visits, relations: [...visits.relations, first] }, registry), /duplicate edge/);
+  assert.throws(() => buildEntityGraph(catalog, { ...visits, relations: [{ ...first, source: '__missing_source__' }] }, registry), /invalid editorial relation/);
+}
+const registered = catalog.places.find(place => Object.hasOwn(registry.placeProfiles, place.id) && place.profileKey === undefined);
+if (registered) {
+  const incomplete = { ...registry, placeProfiles: { ...registry.placeProfiles } };
+  delete incomplete.placeProfiles[registered.id];
+  assert(buildEntityGraph(catalog, visits, incomplete).issues.some(issue => issue.id === registered.id && issue.code === 'implicit_profile'));
+  assert.throws(() => buildEntityGraph(catalog, visits, incomplete, { strict: true }), /implicit_profile/);
+  assert.throws(() => resolvePlaceProfileKey({ ...registered, profileKey: '__conflict__' }, registry), /conflicting explicit profile keys/);
+}
+console.log(`Entity core: ${graph.nodes.length} nodes, ${graph.edges.length} edges; strict coverage and regression checks passed.`);
