@@ -94,7 +94,15 @@ try {
       assert.equal((await coverageDownload).suggestedFilename(),'internal-editorial-coverage.json');
     }
   }
+  await go(page,'/podborki/');
+  await visible(page,'a[href="/podborki/pool/"]');
+  await go(page,'/podborki/pool/');
+  await visible(page,'#collection-results [data-place-id="kalinino-solnechny"]');
+  assert.equal(await page.locator('#collection-results li').count(),2);
   await page.clock.setFixedTime(new Date('2028-01-01T12:00:00Z'));
+  await go(page,'/podborki/pool/');
+  await page.waitForFunction(()=>document.getElementById('collection-status').textContent.includes('Сейчас нет мест'));
+  assert.equal(await page.locator('#collection-results li').count(),0);
   await go(page,'/mesta/kalinino-solnechny/');
   await visible(page,'#insights-h');
   await page.getByText('Требует повторной проверки',{exact:true}).first().waitFor({state:'visible'});
@@ -124,6 +132,9 @@ try {
   await go(staticPage,'/mesta/kalinino-solnechny/');
   await visible(staticPage,'#insights-h');
   await visible(staticPage,'#sources-h');
+  await go(staticPage,'/podborki/pool/');
+  await visible(staticPage,'#collection-results [data-place-id="kalinino-solnechny"]');
+  assert((await staticPage.locator('#collection-status').innerText()).includes('Редакционный снимок'));
   await nojs.close();
   assert.deepEqual(problems,[]);
   console.log('Browser smoke: desktop filters, search, map, trip, favorites, draft, all local editor entry points, mobile overflow and static card passed.');
