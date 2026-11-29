@@ -910,6 +910,134 @@ export default {
           "checked": "2026-11-28"
         }
       }
+    },
+    "balashov-stay-kozyr": {
+      "food": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "food",
+          "source": "nov29-kozyr",
+          "text": "При гостинице работает ресторан; питание можно заказать отдельно. Условия завтрака зависят от брони.",
+          "checked": "2026-11-29"
+        }
+      },
+      "parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "nov29-kozyr",
+          "text": "На сайте указана охраняемая стоянка с видеонаблюдением, входящая в стоимость проживания.",
+          "checked": "2026-11-29"
+        }
+      },
+      "free_parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "nov29-kozyr",
+          "text": "На сайте указана охраняемая стоянка с видеонаблюдением, входящая в стоимость проживания.",
+          "checked": "2026-11-29"
+        }
+      }
+    },
+    "balashov-stay-zefir": {
+      "kitchen": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "rooms",
+          "source": "nov29-zefir",
+          "text": "Гостевой дом описывает номера с собственным входом, оборудованной кухней и ванной комнатой; указаны кондиционер и отопление.",
+          "checked": "2026-11-29"
+        }
+      },
+      "grill_area": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "nov29-zefir",
+          "text": "На странице объекта перечислены детская площадка, тренажёрный зал, зона барбекю и доступ к прачечной.",
+          "checked": "2026-11-29"
+        }
+      },
+      "playground": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "nov29-zefir",
+          "text": "На странице объекта перечислены детская площадка, тренажёрный зал, зона барбекю и доступ к прачечной.",
+          "checked": "2026-11-29"
+        }
+      },
+      "parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "nov29-zefir",
+          "text": "По информации гостевого дома, предусмотрена освещённая парковка с видеонаблюдением; условия въезда и стоимость уточняйте.",
+          "checked": "2026-11-29"
+        }
+      }
+    },
+    "makashevka-dvoriki": {
+      "sauna": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "nov29-dvoriki-otello",
+          "text": "По описанию на Отелло, на территории предусмотрены русская баня, принадлежности для барбекю и Wi-Fi. Работу услуг на ваши даты следует подтвердить.",
+          "checked": "2026-11-29"
+        }
+      },
+      "grill_area": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "nov29-dvoriki-otello",
+          "text": "По описанию на Отелло, на территории предусмотрены русская баня, принадлежности для барбекю и Wi-Fi. Работу услуг на ваши даты следует подтвердить.",
+          "checked": "2026-11-29"
+        }
+      },
+      "parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "nov29-dvoriki-otello",
+          "text": "Отелло указывает бесплатную частную парковку. Перед поездкой уточните правила въезда у базы.",
+          "checked": "2026-11-29"
+        }
+      },
+      "free_parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "nov29-dvoriki-otello",
+          "text": "Отелло указывает бесплатную частную парковку. Перед поездкой уточните правила въезда у базы.",
+          "checked": "2026-11-29"
+        }
+      }
+    },
+    "uvarovo-stay": {
+      "parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "nov29-uvarovo",
+          "text": "В карточке гостиницы указана парковка; платность и условия въезда не уточнены.",
+          "checked": "2026-11-29"
+        }
+      }
     }
   }
 };

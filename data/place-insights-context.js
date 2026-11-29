@@ -35,6 +35,11 @@ export default {
     "category": "stay",
     "distanceKm": 16.164
   },
+  "makashevka-dvoriki": {
+    "id": "makashevka-dvoriki",
+    "category": "stay",
+    "distanceKm": 37.379
+  },
   "balashov-local-museum": {
     "id": "balashov-local-museum",
     "category": "museums",
@@ -45,6 +50,16 @@ export default {
     "category": "museums",
     "distanceKm": 75.16
   },
+  "balashov-stay-kozyr": {
+    "id": "balashov-stay-kozyr",
+    "category": "stay",
+    "distanceKm": 76.731
+  },
+  "balashov-stay-zefir": {
+    "id": "balashov-stay-zefir",
+    "category": "stay",
+    "distanceKm": 76.731
+  },
   "tambov-ivanovka-rachmaninov": {
     "id": "tambov-ivanovka-rachmaninov",
     "category": "museums",
@@ -54,6 +69,11 @@ export default {
     "id": "tambov-olshanka-museum",
     "category": "museums",
     "distanceKm": 81.879
+  },
+  "uvarovo-stay": {
+    "id": "uvarovo-stay",
+    "category": "stay",
+    "distanceKm": 69.215
   },
   "varvarino-nature-museum": {
     "id": "varvarino-nature-museum",
