@@ -1,4 +1,4 @@
-import {prepareFactChange} from './editor-core.js';
+import {prepareFactChange,editableFields} from './editor-core.js';
 import {parseResearch,reviewResearch,matchResearchPlace} from './research-import.js';
 import {recordedFeatures} from './features.js';
 import {fields,placeType,resolvePlaceProfileKey} from './scripts/place-types.mjs';
@@ -140,7 +140,7 @@ export function editorialCoverage(catalog, visits, {asOf} = {}) {
     if (factEntries.length) profileSummary.withFacts++;
 
     const answered = new Set(factEntries.map(([field]) => field));
-    for (const field of profile.priorities) {
+    for (const field of new Set([...profile.priorities,...profile.checks.map(([key])=>key)].filter(key=>editableFields(place).some(f=>f.key===key)))) {
       if (answered.has(field)) continue;
       const check = profile.checks.find(([key]) => key === field);
       const label = fields[field] ?? field;
@@ -148,6 +148,8 @@ export function editorialCoverage(catalog, visits, {asOf} = {}) {
         place_id:place.id,
         name:place.name,
         locality:place.locality,
+        area:place.area,
+        region:place.region,
         category:place.category,
         profileKey,
         profileLabel:profile.label,

@@ -81,6 +81,14 @@ try {
       const questionsDownload=page.waitForEvent('download');
       await page.locator('#download-questions').click();
       assert.equal((await questionsDownload).suggestedFilename(),'internal-editorial-questions.json');
+      await page.locator('#batch-size').selectOption('5');
+      assert((await page.locator('#batch-prompt').inputValue()).includes('metadata'));
+      const promptDownload=page.waitForEvent('download');
+      await page.locator('#download-prompt').click();
+      assert.match((await promptDownload).suggestedFilename(),/^editor-[0-9a-f]{8}-prompt\.txt$/);
+      const assignmentDownload=page.waitForEvent('download');
+      await page.locator('#download-assignment').click();
+      assert.match((await assignmentDownload).suggestedFilename(),/^editor-[0-9a-f]{8}-assignment\.json$/);
       const coverageDownload=page.waitForEvent('download');
       await page.locator('#download-coverage').click();
       assert.equal((await coverageDownload).suggestedFilename(),'internal-editorial-coverage.json');

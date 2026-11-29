@@ -40,6 +40,21 @@ export default {
     "category": "museums",
     "distanceKm": 75.416
   },
+  "balashov-dyakov-house": {
+    "id": "balashov-dyakov-house",
+    "category": "museums",
+    "distanceKm": 75.16
+  },
+  "tambov-ivanovka-rachmaninov": {
+    "id": "tambov-ivanovka-rachmaninov",
+    "category": "museums",
+    "distanceKm": 65.846
+  },
+  "tambov-olshanka-museum": {
+    "id": "tambov-olshanka-museum",
+    "category": "museums",
+    "distanceKm": 81.879
+  },
   "varvarino-nature-museum": {
     "id": "varvarino-nature-museum",
     "category": "museums",
@@ -55,15 +70,40 @@ export default {
     "category": "nature",
     "distanceKm": 31.923
   },
+  "hoper-ecosystems-tour": {
+    "id": "hoper-ecosystems-tour",
+    "category": "nature",
+    "distanceKm": 31.923
+  },
   "hoper-kayak-route": {
     "id": "hoper-kayak-route",
     "category": "nature",
     "distanceKm": 31.923
   },
+  "hoper-russian-desman-trail": {
+    "id": "hoper-russian-desman-trail",
+    "category": "nature",
+    "distanceKm": 31.923
+  },
+  "novohopersk-museum": {
+    "id": "novohopersk-museum",
+    "category": "museums",
+    "distanceKm": 44.91
+  },
   "povorino-local-museum": {
     "id": "povorino-local-museum",
     "category": "museums",
     "distanceKm": 22.535
+  },
+  "lomovskoy-eco-trail": {
+    "id": "lomovskoy-eco-trail",
+    "category": "nature",
+    "distanceKm": 93.398
+  },
+  "povorino-stay": {
+    "id": "povorino-stay",
+    "category": "stay",
+    "distanceKm": 21.552
   },
   "povorino-yubileyny-square": {
     "id": "povorino-yubileyny-square",
@@ -72,6 +112,11 @@ export default {
   },
   "hoper-reserve-camping": {
     "id": "hoper-reserve-camping",
+    "category": "stay",
+    "distanceKm": 31.923
+  },
+  "hoper-reserve-hotel": {
+    "id": "hoper-reserve-hotel",
     "category": "stay",
     "distanceKm": 31.923
   },
