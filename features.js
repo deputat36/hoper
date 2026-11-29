@@ -84,3 +84,14 @@ export function featureKeys(value, category = 'all', dataset = data) {
 export function featureRequirements(value, category = 'all', dataset = data) {
   return Object.fromEntries(featureKeys(value, category, dataset).map(key => [key, true]));
 }
+
+// Expose recorded values separately from their freshness. Unknown fields are omitted.
+export function recordedFeatures(place, options = {}) {
+  const dataset = options.dataset ?? data;
+  return Object.entries(dataset.records[place.id] ?? {}).map(([key, record]) => {
+    const definition = dataset.definitions[key];
+    if (!definition || definition.categories && !definition.categories.includes(place.category)) return null;
+    return { key, label: definition.label, unit: definition.unit, recordedValue: record.value,
+      evidence: record.evidence, observedPeriod: record.observedPeriod, ...featureState(place.id, key, options) };
+  }).filter(Boolean);
+}
