@@ -25,6 +25,11 @@ export default {
     "category": "leisure",
     "distanceKm": 11.242
   },
+  "bsk-stay-luch": {
+    "id": "bsk-stay-luch",
+    "category": "stay",
+    "distanceKm": 2.016
+  },
   "chigorak-lepota": {
     "id": "chigorak-lepota",
     "category": "leisure",
