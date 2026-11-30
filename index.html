@@ -11,10 +11,10 @@
   <!-- guide-origin-start --><link rel="canonical" href="https://prikhoperye.tosborisoglebsk.ru/"><meta property="og:url" content="https://prikhoperye.tosborisoglebsk.ru/"><meta property="og:image" content="https://prikhoperye.tosborisoglebsk.ru/media/photos/vorona-khoper-2024.webp"><meta property="og:site_name" content="Прихопёрье — народный путеводитель"><!-- guide-origin-end -->
   <title>Куда сходить в Борисоглебске и куда поехать до 100 км | Прихопёрье</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./media/mark.png?v=3">
-  <link rel="stylesheet" href="./style.css?v=guide-61">
+  <link rel="stylesheet" href="./style.css?v=guide-62">
   <link rel="stylesheet" href="./guide.css">
   <link rel="modulepreload" href="./data/catalog.js?v=places-18">
-  <script type="module" src="./app.js?v=guide-61"></script>
+  <script type="module" src="./app.js?v=guide-62"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -173,7 +173,7 @@
           <aside id="map-nearby-list" class="map-area-list" aria-labelledby="map-nearby-title" hidden><div class="map-area-header"><h3 id="map-nearby-title" tabindex="-1">Места поблизости</h3><button id="map-nearby-close" class="icon-button" type="button" aria-label="Закрыть ближайшие места"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="map-nearby-controls"><label for="map-nearby-radius">Радиус по прямой</label><select id="map-nearby-radius"><option value="1">1 км</option><option value="3">3 км</option><option value="5">5 км</option><option value="10">10 км</option><option value="20">20 км</option><option value="30" selected>30 км</option><option value="50">50 км</option><option value="100">100 км</option></select></div><p id="map-nearby-status" class="map-area-status" role="status"></p><ul id="map-nearby-results"></ul><button id="map-nearby-more" class="button outline map-nearby-more" type="button" hidden>Показать ещё</button></aside>
           <aside id="map-trip-editor" class="map-area-list map-trip-editor" aria-labelledby="map-trip-editor-title" hidden>
             <div class="map-area-header"><h3 id="map-trip-editor-title" tabindex="-1">Остановки маршрута</h3><button id="map-trip-editor-close" class="icon-button" type="button" aria-label="Закрыть остановки"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
-            <p id="map-trip-editor-status" class="map-area-status" role="status"></p><div class="trip-endpoint-fields"><label for="map-endpoint-start">Начальная остановка</label><select id="map-endpoint-start"></select><label class="trip-round-label"><input id="map-endpoint-round" type="checkbox"> Вернуться к начальной остановке</label><label for="map-endpoint-end">Конечная остановка</label><select id="map-endpoint-end"></select></div><p id="map-trip-time-summary" class="map-area-status"></p><button id="map-trip-print-open" class="button outline" type="button">Печатный путеводитель / PDF</button><button id="map-trip-days-open" class="button outline" type="button">План по дням</button><button id="map-trip-time-open" class="button outline" type="button">Запланировать время</button><button id="map-trip-optimize" class="button outline" type="button">Улучшить порядок</button><ol id="map-trip-editor-stops" aria-label="Порядок посещения мест"></ol>
+            <p id="map-trip-editor-status" class="map-area-status" role="status"></p><div class="trip-endpoint-fields"><label for="map-endpoint-start">Начальная остановка</label><select id="map-endpoint-start"></select><label class="trip-round-label"><input id="map-endpoint-round" type="checkbox"> Вернуться к начальной остановке</label><label for="map-endpoint-end">Конечная остановка</label><select id="map-endpoint-end"></select></div><p id="map-trip-time-summary" class="map-area-status"></p><button id="map-trip-library-open" class="button outline" type="button">Мои путешествия</button><button id="map-trip-print-open" class="button outline" type="button">Печатный путеводитель / PDF</button><button id="map-trip-days-open" class="button outline" type="button">План по дням</button><button id="map-trip-time-open" class="button outline" type="button">Запланировать время</button><button id="map-trip-optimize" class="button outline" type="button">Улучшить порядок</button><ol id="map-trip-editor-stops" aria-label="Порядок посещения мест"></ol>
           </aside>
           <aside id="map-preview" class="map-preview" aria-label="Выбранное место на карте" hidden></aside>
           <a id="map-attribution" class="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>&copy; OpenStreetMap</a>
@@ -240,6 +240,7 @@
       <div class="section-heading">
         <div><h2 id="planner-title" tabindex="-1">Мой маршрут</h2><p>Добавьте места из каталога или готовой подборки и расставьте их в порядке поездки.</p></div>
       </div>
+      <div class="trip-library-bar"><button id="trip-library-open" class="button outline" type="button">Мои путешествия <span id="trip-library-count"></span></button><span class="trip-note">Текущий маршрут — рабочий черновик.</span></div>
       <section id="incoming-trip" class="incoming-trip" aria-labelledby="incoming-trip-title" hidden>
         <h3 id="incoming-trip-title">Маршрут по ссылке</h3>
         <p id="incoming-trip-round" hidden>Круговой маршрут с возвращением к старту. Настройка применяется при добавлении в пустой план.</p><ol id="incoming-trip-stops"></ol>
@@ -324,6 +325,16 @@
       <nav aria-label="Навигация внизу страницы"><a href="#catalog">Места</a><a href="#about">О путеводителе</a><a href="/pomoch/">Как помочь</a><a href="/pomoch/#photo-requests">Нужны фотографии</a><a href="/partneram/">Партнёрам</a></nav>
     </div>
   </footer>
+  <dialog id="trip-library-dialog" class="trip-optimize-dialog trip-library-dialog" aria-labelledby="trip-library-title">
+    <div class="map-area-header"><h2 id="trip-library-title">Мои путешествия</h2><button id="trip-library-close" class="icon-button" type="button" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="trip-optimize-content">
+      <p>Сохраняйте отдельные копии маршрутов вместе со временем и планом по дням. Открытие копии не меняет сохранённый оригинал. Несохранённый черновик будет сохранён перед переключением.</p>
+      <label for="trip-library-name">Название путешествия</label><input id="trip-library-name" maxlength="100" placeholder="Например, выходные на Хопре">
+      <div class="trip-library-actions"><button id="trip-library-save" class="button primary" type="button">Сохранить копию</button><button id="trip-library-new" class="button outline" type="button">Новый черновик</button></div>
+      <p id="trip-library-status" role="status"></p><ul id="trip-library-list" aria-label="Сохранённые путешествия"></ul>
+      <p class="trip-note">До 40 копий в этом браузере. Избранное остаётся общим. Очистка данных браузера удалит сохранённые планы.</p>
+    </div>
+  </dialog>
   <dialog id="trip-print-dialog" class="trip-optimize-dialog trip-print-dialog" aria-label="Печатный путеводитель">
     <div class="map-area-header trip-print-controls"><h2>Печатный путеводитель</h2><button id="trip-print-close" class="icon-button" type="button" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div class="trip-print-controls trip-print-options"><label class="trip-round-label"><input type="checkbox" id="trip-print-days"> Разделить по дням</label><label class="trip-round-label"><input type="checkbox" id="trip-print-detail" checked> Включить описания мест</label><button id="trip-print-now" class="button primary" type="button">Печать / сохранить PDF</button><p class="trip-note">Для PDF выберите «Сохранить как PDF» в диалоге печати браузера. Сохранённый документ доступен без интернета; ссылки требуют подключения.</p></div>
