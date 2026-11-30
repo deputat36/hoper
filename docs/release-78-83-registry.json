@@ -1,0 +1,44 @@
+{
+  "placeProfiles": {
+    "tyukovka-immortal-feat": "memorial",
+    "chigorak-seraphim-spring": "nature",
+    "makashevka-school-museum": "schoolMuseum",
+    "makashevka-war-memorial": "memorial",
+    "makashevka-library": "library",
+    "bogana-heritage-museum": "schoolMuseum",
+    "gubari-memory-museum": "schoolMuseum",
+    "bsk-nature-privoronye-museum": "schoolMuseum",
+    "bsk-istoki-museum": "schoolMuseum",
+    "bsk-youth-history-museum": "schoolMuseum",
+    "bsk-patriot-school-museum": "schoolMuseum",
+    "bsk-vehi-school-museum": "schoolMuseum",
+    "bsk-obereg-school-museum": "schoolMuseum",
+    "bsk-rodnoi-dom-school-museum": "schoolMuseum",
+    "bsk-pavlovsky-school-museum": "schoolMuseum",
+    "bsk-nezh-photo-house": "architecture",
+    "bsk-voronezh-commercial-bank": "architecture",
+    "bsk-mutual-credit-house": "architecture",
+    "bsk-northern-bank": "architecture",
+    "bsk-smirnov-house-16": "architecture",
+    "bsk-childrens-library-tretyakov": "library",
+    "bsk-nedelin-birth-house": "architecture",
+    "povorino-ilmen-lake": "reserve",
+    "povorino-deryuzhkino-bog": "reserve",
+    "povorino-mokroe-bog": "reserve",
+    "povorino-peskovsky-reserve": "reserve"
+  },
+  "localities": [
+    {
+      "id": "geo-locality-074",
+      "areaId": "geo-area-008",
+      "name": "Мазурка",
+      "kind": "catalog_label"
+    },
+    {
+      "id": "geo-locality-075",
+      "areaId": "geo-area-008",
+      "name": "Поворинский район",
+      "kind": "catalog_label"
+    }
+  ]
+}
