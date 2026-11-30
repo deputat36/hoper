@@ -1,5 +1,5 @@
 import catalog from './data/catalog.js?v=places-18';
-import { createMap } from './map.js?v=preview-1';
+import { createMap } from './map.js?v=preview-2';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-2';
 import { createTripView } from './trip-view.js';
 import { requestRoadPath, routeRequest } from './routing.js';
@@ -327,10 +327,24 @@ function mapPlacePreview(place) {
     '</div></div>';
 }
 
+// Map state is local to this navigation entry, not part of a shareable search URL.
+const mapHistoryKey = () => location.pathname + location.search;
+function rememberMap(snapshot) {
+  if (state.view !== 'map' || state.tripOnly || state.savedOnly) return;
+  try { history.replaceState({...history.state,prikhoperyeMap:{key:mapHistoryKey(),snapshot}},'',location.href); } catch {}
+}
+function restoreMapHistory() {
+  if (state.view !== 'map' || state.tripOnly || state.savedOnly) return;
+  const savedMap=history.state?.prikhoperyeMap;
+  if (savedMap?.key!==mapHistoryKey() || !map.restore(savedMap.snapshot)) return;
+  $('layer-roads').setAttribute('aria-pressed',String(savedMap.snapshot.showBasemap));
+  $('layer-scheme').setAttribute('aria-pressed',String(!savedMap.snapshot.showBasemap));
+}
+
 const map = createMap({
   canvas: $('map-canvas'), tiles: $('map-tiles'), pins: $('map-pins'), out: $('map-items'), preview: $('map-preview'), renderPreview: mapPlacePreview,
   attribution: $('map-attribution'), status: $('map-layer-status'), center: catalog.center,
-  placeLink: place => linkPlace(place, html(place.name)), escape: html, icon
+  placeLink: place => linkPlace(place, html(place.name)), escape: html, icon, onViewChange: rememberMap
 });
 const tripView = createTripView({
   trip, icon, escape: html, linkPlace,
@@ -523,6 +537,7 @@ function refreshCatalog() {
   state.limit = pageSize;
   map.reset(false);
   render();
+  rememberMap(map.snapshot());
 }
 
 function resetFilters() {
@@ -954,9 +969,13 @@ window.addEventListener('storage', event => {
   if ([bookmarkKey, stopKey].includes(event.key)) syncPageLists();
 });
 window.addEventListener('pageshow', event => {
-  if (event.persisted) syncPageLists();
+  if (event.persisted) { syncPageLists(); restoreMapHistory(); }
+});
+$('map-preview').addEventListener('click',event=>{
+  if(event.target.closest('a[href^="/mesta/"]')) rememberMap(map.snapshot());
 });
 tripView.render();
 render();
+restoreMapHistory();
 revealHomeSection();
 renderDetailFromUrl();
