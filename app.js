@@ -7,6 +7,7 @@ import { proposeTripOrder } from './trip-optimize.js?v=2';
 import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=2';
 import { createExpenses, expenseKey, expenseCategories, parseExpense, formatExpense } from './trip-expenses.js?v=1';
 import { buildPrintPlan } from './trip-print.js?v=1';
+import { visitReadiness } from './trip-readiness.js?v=1';
 import { assessVisit } from './trip-schedule.js?v=1';
 import { createDayPlan, dayPlanKey } from './trip-days.js?v=2';
 import { createTimeBudget, recommendations, durationSource, parseMinutes, formatMinutes, timeKey } from './trip-time.js?v=1';
@@ -849,6 +850,50 @@ $('trip-library-list').addEventListener('click',event=>{
     libraryFeedback(tripLibrary.remove(id),'Копия удалена.');
   }
 });
+// Load a compact evidence index only when the visitor opens the pre-trip checklist.
+const readinessDialog=$('trip-readiness-dialog');
+let readinessData=null,readinessRequest=null,readinessFailed=false;
+function renderReadiness(){
+  if(!readinessDialog.open)return;
+  if(!readinessData){
+    $('trip-readiness-status').textContent=readinessFailed?'Не удалось загрузить сведения. Откройте карточки мест или попробуйте ещё раз.':'Загружаем условия посещения…';
+    $('trip-readiness-list').innerHTML=trip.places().map(p=>'<p>'+linkPlace(p,html(p.name))+'</p>').join('');
+    return;
+  }
+  const attentionOnly=$('trip-readiness-attention').checked;
+  const days=currentDays();
+  const grouped=days.map(d=>d.stops.map(p=>({p,info:visitReadiness(p,readinessData),schedule:scheduleFor(p,d),day:d})));
+  const all=grouped.flat(),attention=all.filter(row=>(row.info.attention||row.schedule.warnings.length)).length;
+  $('trip-readiness-status').textContent='Остановок: '+all.length+' · с предупреждениями: '+attention+' · с редакционными сведениями: '+all.filter(row=>row.info.hasEvidence).length+'. Отсутствие предупреждений не подтверждает доступность.';
+  const sourceLink=f=>{
+    let href='';try{const u=new URL(f.url);if(['https:','http:'].includes(u.protocol))href=u.href;}catch{}
+    const date=/^\d{4}-\d{2}-\d{2}$/.test(f.checked||'')?f.checked.split('-').reverse().join('.'):'дата не указана';
+    return '<small>Сверено: '+html(date)+(f.age==='recorded'?'':' · повторно уточнить')+(href?' · <a href="'+html(href)+'" target="_blank" rel="noopener noreferrer">'+html(f.label||'Источник')+'</a>':'')+'</small>';
+  };
+  $('trip-readiness-list').innerHTML=grouped.map((rows,i)=>{
+    const shown=rows.filter(row=>!attentionOnly||row.info.attention||row.schedule.warnings.length);
+    if(!shown.length)return '';
+    return '<section class="trip-readiness-group">'+(days.length>1?'<h3>День '+(i+1)+'</h3>':'')+shown.map(({p,info,schedule,day})=>
+      '<article class="trip-readiness-stop" data-readiness-stop="'+html(p.id)+'"><h4>'+linkPlace(p,html(p.name))+'</h4><p class="trip-note">'+html(p.locality)+' · '+html(accessLabels[p.access]||'Доступ уточнить')+'</p>'+
+      ((day.date||day.arrivals?.[p.id])?'<p class="trip-note">План: '+html(day.date||'дата не задана')+(day.arrivals?.[p.id]?' · прибытие '+html(day.arrivals[p.id]):'')+'</p>':'')+
+      (schedule.warnings.length?'<p class="trip-schedule-warning">'+html(schedule.warnings.join(' · '))+'</p>':'')+
+      (info.reasons.length?'<ul class="trip-readiness-warnings">'+info.reasons.map(reason=>'<li>'+html(reason)+'</li>').join('')+'</ul>':'<p class="trip-note">Специальные предупреждения в базе не указаны. Уточните условия при необходимости.</p>')+
+      (info.facts.length?'<dl>'+info.facts.map(f=>'<div><dt>'+html(f.title)+'</dt><dd>'+html(f.text)+(f.phone&&/^\+\d{10,15}$/.test(f.phone.number||'')?' <a href="tel:'+html(f.phone.number)+'">'+html(f.phone.label||f.phone.number)+'</a>':'')+sourceLink(f)+'</dd></div>').join('')+'</dl>':'<p class="trip-note">Дополнительных сведений пока нет.</p>')+
+      (p.visit?'<p><strong>Перед поездкой:</strong> '+html(p.visit)+'</p>':'')+'</article>').join('')+'</section>';
+  }).join('')||'<p>Нет остановок по выбранному фильтру.</p>';
+}
+async function openReadiness(){
+  if(!trip.places().length)return;
+  if(!readinessDialog.open)readinessDialog.showModal();
+  readinessFailed=false;renderReadiness();
+  if(readinessData)return;
+  if(!readinessRequest)readinessRequest=import('./data/visit-readiness.js?v=1').then(module=>{readinessData=module.default;}).catch(()=>{readinessFailed=true;}).finally(()=>{readinessRequest=null;});
+  await readinessRequest;renderReadiness();
+}
+$('trip-readiness-open').addEventListener('click',openReadiness);
+$('map-trip-readiness-open').addEventListener('click',openReadiness);
+$('trip-readiness-close').addEventListener('click',()=>readinessDialog.close());
+$('trip-readiness-attention').addEventListener('change',renderReadiness);
 function timeSignature(){
   return JSON.stringify([trip.places().map(p=>p.id),$('trip-mode').value,trip.isRoundTrip()]);
 }
@@ -857,6 +902,7 @@ function currentTimeBudget(){
 }
 function renderTimeSummary(){
   renderDays();
+  renderReadiness();
   renderExpenseSummary();
   renderPrintPlan();
   const t=currentTimeBudget();
@@ -1565,7 +1611,7 @@ window.addEventListener('storage', event => {
   if(event.key===expenseKey){expenses.reload();renderExpenseFields();renderExpenseSummary();renderPrintPlan();return;}
   if(event.key===libraryKey){renderTripLibrary();return;}
   if(event.key===tripModeKey){syncPageLists();return;}
-  if(event.key===dayPlanKey){dayPlan.reload();renderDays();renderPrintPlan();return;}
+  if(event.key===dayPlanKey){dayPlan.reload();renderDays();renderReadiness();renderPrintPlan();return;}
   if(event.key===timeKey){timeBudget.reload();renderTimeSummary();if(timeDialog.open)renderTimeStops();return;}
   if ([bookmarkKey, stopKey, roundTripKey].includes(event.key)) syncPageLists();
 });
