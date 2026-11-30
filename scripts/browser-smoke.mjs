@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import catalogSnapshot from '../data/catalog.js';
+const expectedCityPlaces=catalogSnapshot.places.filter(p=>p.locality==='Борисоглебск'&&p.area==='Борисоглебский городской округ'&&p.region==='Воронежская область').length;
 
 const base = 'http://127.0.0.1:8765';
 const browser = await chromium.launch({headless:true});
@@ -831,7 +833,7 @@ try {
   assert((await page.locator('#geo-count').textContent()).includes('Ничего не найдено'));
   await page.locator('#geo-query').fill('');
   assert.equal(await page.locator('.geo-locality li[hidden]').count(),0);
-  assert((await page.locator('#geo-count').textContent()).endsWith('мест: 273'));
+  assert((await page.locator('#geo-count').textContent()).endsWith('мест: '+catalogSnapshot.places.length));
   await page.locator('#geo-region').selectOption('Воронежская область');
   await page.locator('#geo-area').selectOption('Борисоглебский городской округ');
   const districtGroups=page.locator('.geo-locality:visible');
@@ -857,7 +859,7 @@ try {
   assert.equal(await page.locator('#geo-area').inputValue(),'');
   assert.equal(await page.locator('#geo-area option[value="Борисоглебский городской округ"]').count(),0);
   await page.locator('#geo-reset').click();
-  assert((await page.locator('#geo-count').textContent()).endsWith('мест: 273'));
+  assert((await page.locator('#geo-count').textContent()).endsWith('мест: '+catalogSnapshot.places.length));
   assert.equal(new URL(page.url()).search,'');
   await page.locator('#geo-region').selectOption('Воронежская область');
   await page.locator('#geo-area').selectOption('Борисоглебский городской округ');
@@ -882,7 +884,7 @@ try {
   await visible(page,'#geo-category');
   await page.locator('#geo-reset').click();
   assert.equal(await page.locator('#geo-category').inputValue(),'');
-  assert((await page.locator('#geo-count').textContent()).endsWith('мест: 273'));
+  assert((await page.locator('#geo-count').textContent()).endsWith('мест: '+catalogSnapshot.places.length));
   await overflow(page);
   await desktop.close();
   const mobile = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,locale:'ru-RU'});
@@ -992,11 +994,11 @@ try {
   await visible(staticPage,'[data-nearby-id]');
   await visible(staticPage,'#plans-h');
   await go(staticPage,'/territorii/');
-  assert.equal(await staticPage.locator('[data-geo-place]').count(),273);
+  assert.equal(await staticPage.locator('[data-geo-place]').count(),catalogSnapshot.places.length);
   await visible(staticPage,'.geo-locality summary');
   await go(staticPage,'/goroda/borisoglebsk/');
   await visible(staticPage,'#city-overview-h');
-  assert.equal(await staticPage.locator('[data-city-place]').count(),60);
+  assert.equal(await staticPage.locator('[data-city-place]').count(),expectedCityPlaces);
   await visible(staticPage,'#locality-routes-h');
   await go(staticPage,'/marshruty/');
   assert.equal(await staticPage.locator('.route-card a').count(),13);

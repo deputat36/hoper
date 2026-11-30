@@ -47,4 +47,35 @@ jobs:
           python scripts/check-site.py
           node scripts/build-place-cards.mjs
           python scripts/check-site.py
-          git status --short
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          file = Path('data/entity-registry.js')
+          text = file.read_text()
+          prefix, body = text.split('export default ', 1)
+          registry = json.loads(body.strip().removesuffix(';'))
+          for key, profile in {'bogana-olekh':'nature','tantsyrey-prorva':'nature','bsk-merchant-club':'architecture','bsk-bednov-house':'architecture','bsk-zabnina-gymnasium':'architecture'}.items():
+              assert key not in registry['placeProfiles']
+              registry['placeProfiles'][key] = profile
+          registry['placeProfiles'] = dict(sorted(registry['placeProfiles'].items()))
+          file.write_text(prefix + 'export default ' + json.dumps(registry, ensure_ascii=False, indent=2) + ';\n')
+          PY
+          node scripts/build-place-cards.mjs
+          python scripts/check-site.py
+          for script in scripts/check-*.mjs; do node "$script"; done
+          python - <<'PY'
+          import base64, json, subprocess
+          from pathlib import Path
+          names = set(subprocess.check_output(['git','ls-files','-m','-o','--exclude-standard','-z']).decode().split('\0'))
+          files = sorted(n for n in names if n and n.startswith(('data/','mesta/','goroda/','podborki/','pomoch/','temy/','territorii/','marshruty/','avtory/','video/')) or n == 'sitemap.xml')
+          print('RELEASE_MANIFEST ' + json.dumps(files))
+          for path in files:
+              raw = Path(path).read_bytes()
+              sha = subprocess.check_output(['git','hash-object',path],text=True).strip()
+              encoded = base64.b64encode(raw).decode()
+              chunks = [encoded[i:i+6000] for i in range(0,len(encoded),6000)]
+              print('RELEASE_FILE ' + json.dumps([path,sha,len(chunks)]))
+              for idx, chunk in enumerate(chunks):
+                  print('RELEASE_CHUNK ' + json.dumps([path,idx,chunk]))
+          print('RELEASE_COMPLETE')
+          PY

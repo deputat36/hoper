@@ -45,6 +45,36 @@
       "label": "Управление по охране ОКН · приказ 29.10.2024 № 71-01-07/509",
       "url": "https://base.garant.ru/410737844/",
       "checked": "2026-11-30"
+    },
+    "release77-kin-library": {
+      "label": "Борисоглебская ЦБС · литературная встреча 15 мая 2026 года",
+      "url": "https://bgocbs.ru/kraevedenie/meropriyatiya/2702-vstrecha-s-pisatelem-i-zhurnalistom-viktorom-kinom",
+      "checked": "2026-11-30"
+    },
+    "release77-gorky-house": {
+      "label": "Воронежские новости · проект восстановления дома Максима Горького (2021)",
+      "url": "https://voronezhnews.ru/fn_693357.html",
+      "checked": "2026-11-30"
+    },
+    "release77-gorky-baggage": {
+      "label": "Исторический багаж · Борисоглебск",
+      "url": "https://xn--80aabjhkiabkj9b0amel2g.xn--p1ai/city/borisoglebsk-278",
+      "checked": "2026-11-30"
+    },
+    "release77-bgo-parishes": {
+      "label": "Борисоглебское благочиние · перечень храмов",
+      "url": "https://borisoglebsk.blagochin.ru/xramy/",
+      "checked": "2026-11-30"
+    },
+    "release77-nikolai-history": {
+      "label": "Соборы.ру · Никольский храм Солдатской слободы, историческая справка",
+      "url": "https://sobory.ru/article/?object=17687",
+      "checked": "2026-11-30"
+    },
+    "release77-kleymenov": {
+      "label": "РИА Воронеж · проект сохранения усадьбы Клейменова, 29.11.2024",
+      "url": "https://borisoglebsk.riavrn.ru/news/v-voronezhskoj-oblasti-otrestavriruyut-starinnuyu-usadbu/",
+      "checked": "2026-11-30"
     }
   },
   "create": [
@@ -204,5 +234,75 @@
       ]
     }
   ],
-  "update": []
+  "update": [
+    {
+      "id": "bsk-kin-house",
+      "facts": {
+        "viewpoint": {
+          "text": "На доме по улице Ленинской, 36 установлена памятная доска Виктору Кину (Суровикину). В фондах городской библиотеки его имени есть фотографии, книги и материалы о писателе.",
+          "source": "release77-kin-library"
+        }
+      }
+    },
+    {
+      "id": "bsk-gorky-house",
+      "facts": {
+        "period": {
+          "text": "В 1888 году Алексей Пешков работал на товарной станции Борисоглебска и жил в доме купчихи Юмашевой.",
+          "source": "release77-gorky-baggage"
+        },
+        "interior": {
+          "text": "В публикации 2021 года о проекте реставрации говорится, что будущий писатель снимал небольшую комнату на втором этаже. Открытие помещений для экскурсий не подтверждено.",
+          "source": "release77-gorky-house"
+        }
+      }
+    },
+    {
+      "id": "bsk-nikolai",
+      "facts": {
+        "period": {
+          "text": "Нынешний каменный храм в Солдатской слободе завершён и освящён в 1895 году; его строительство началось в 1891 году.",
+          "source": "release77-nikolai-history"
+        },
+        "location": {
+          "text": "В перечне Борисоглебского благочиния указан адрес: Бланская, 156. Не путать с одноимённым храмом на улице 40 лет Октября.",
+          "source": "release77-bgo-parishes"
+        },
+        "contacts": {
+          "text": "В перечне благочиния для прихода указан телефон 8 (47354) 2-60-73. Расписание посещения необходимо уточнить.",
+          "source": "release77-bgo-parishes"
+        }
+      }
+    },
+    {
+      "id": "bsk-sign-cathedral",
+      "facts": {
+        "location": {
+          "text": "В перечне благочиния кафедральный собор иконы Божией Матери «Знамение» указан по адресу: 40 лет Октября, 35а.",
+          "source": "release77-bgo-parishes"
+        },
+        "contacts": {
+          "text": "Опубликованный в справочнике благочиния контакт: 8 (47354) 9-11-24. Актуальное расписание богослужений и возможность осмотра интерьера уточняются.",
+          "source": "release77-bgo-parishes"
+        }
+      }
+    },
+    {
+      "id": "bsk-kleymenov-estate",
+      "facts": {
+        "period": {
+          "text": "Усадьба относится к рубежу XIX–XX веков. В главном доме в 1915–1917 годах размещалось училище, где учился Иван Кузовков.",
+          "source": "release77-kleymenov"
+        },
+        "heritage": {
+          "text": "В ноябре 2024 года РИА Воронеж сообщило о разрешении на проект сохранения регионального памятника «Усадьба Клейменова». В ансамбль входят главный дом и флигель.",
+          "source": "release77-kleymenov"
+        },
+        "interior": {
+          "text": "По сообщению от 29 ноября 2024 года главный дом не использовался. Завершение работ и туристический доступ не подтверждены.",
+          "source": "release77-kleymenov"
+        }
+      }
+    }
+  ]
 }
