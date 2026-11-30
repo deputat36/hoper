@@ -824,3 +824,6 @@ dialog.trip-readiness-dialog { width:min(680px,calc(100% - 24px)); }
 .vk-video-credit { color:var(--muted); font-size:.78rem; }
 .vk-video-external { justify-self:start; color:var(--green); font-size:.82rem; font-weight:650; text-underline-offset:3px; }
 @media(max-width:620px){.vk-video-section .section-heading{align-items:start}.vk-video-grid{grid-template-columns:1fr}.vk-video-copy{padding:12px}}
+
+/* Direct video links: never reserve space on places without published videos. */
+.place-video-link{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;max-width:100%;min-height:32px;padding:4px 9px;border:1px solid var(--border);border-radius:8px;color:var(--green);font-size:.79rem;font-weight:650;text-decoration:none;background:var(--leaf)}.place-video-link:hover{text-decoration:underline;text-underline-offset:3px}.place-video-link .icon{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.map-preview-content .place-video-link{margin-block:4px;min-height:36px}#video-filter-control[hidden]{display:none!important}

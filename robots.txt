@@ -3,7 +3,7 @@ Allow: /
 
 User-agent: Yandex
 Allow: /
-Clean-param: place&route&q&region&town&radius&access&lodging&feature&sort&cat&nav&photo&view&trip&move&near /
+Clean-param: place&route&q&region&town&radius&access&lodging&feature&sort&cat&nav&photo&video&view&trip&move&near /
 Clean-param: place&topic /pomoch/
 
 Sitemap: https://prikhoperye.tosborisoglebsk.ru/sitemap.xml

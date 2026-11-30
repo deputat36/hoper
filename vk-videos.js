@@ -89,6 +89,16 @@ export function validateVideoCatalog(data,places,routes){
   return {videos:data.videos.length,published:data.videos.filter(v=>v.published).length,places:placeIds.size,routes:routeIds.size};
 }
 
+// Count only explicit place links from published videos, once per video/place.
+export function publishedPlaceVideoCounts(data){
+  const counts=new Map();
+  for(const video of data.videos){
+    if(video.published!==true)continue;
+    for(const id of new Set(video.placeIds||[]))counts.set(id,(counts.get(id)||0)+1);
+  }
+  return counts;
+}
+
 export function videosFor(kind,id,data){
   if(!['place','route','author'].includes(kind))return [];
   const key=kind==='place'?'placeIds':'routeIds';
