@@ -45,7 +45,7 @@ jobs:
           allowed_data = {'data/place-insights-context.js'}
           allowed_root = set()
           for path in paths:
-              assert path in allowed_data or re.fullmatch(r'(?:mesta|pomoch)/(?:[a-z0-9-]+/)?index\\.html|sitemap\\.xml', path), 'Unexpected output path: '+path
+              assert path in allowed_data or re.fullmatch(r'(?:mesta|goroda|podborki|pomoch|temy|territorii|marshruty|avtory|video)/(?:[a-z0-9-]+/)?index\\.html|sitemap\\.xml', path), 'Unexpected output path: '+path
               assert Path(path).is_file() and not Path(path).is_symlink()
           assert 2 <= len(paths) <= 40, f'Unexpected generated file count: {len(paths)}'
           assert sum(Path(p).stat().st_size for p in paths) <= 5_000_000
