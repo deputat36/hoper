@@ -677,7 +677,7 @@ $('trip-days-list').addEventListener('change',event=>{
   if(!valid||!dayPlan.set(id,key,v,d.signature)){field.value=d[key]??'';return;}
   updateDaySummaries();
 });
-timeDialog.addEventListener('close',renderDays);
+// Visit-time changes already refresh the day plan synchronously. Do not rebuild its inputs on the asynchronous dialog close event.
 // Create a local, readable print preview from the same route and time model.
 const printDialog=$('trip-print-dialog');
 function renderPrintPlan(){
