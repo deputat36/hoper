@@ -1,5 +1,5 @@
 import catalog from './data/catalog.js?v=places-18';
-import { createMap } from './map.js?v=geo-2';
+import { createMap } from './map.js?v=preview-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-2';
 import { createTripView } from './trip-view.js';
 import { requestRoadPath, routeRequest } from './routing.js';
@@ -314,8 +314,21 @@ function routeDetail(route) {
     '<p class="detail-footnote">' + (route.published ? 'Описание опубликованного маршрута доступно у организатора.' : 'Редакционная идея. Время в дороге и вход на каждую площадку планируйте отдельно.') + '</p></article>';
 }
 
+function mapPlacePreview(place) {
+  return '<div class="map-preview-content">'+
+    (place.cover ? '<div class="map-preview-photo">'+placeImage(place)+photoCredit(place.cover,'map-preview-credit')+'</div>' : '')+
+    tinyCategory(place)+'<h3>'+linkPlace(place,html(place.name))+'</h3>'+
+    addressLine(place)+positionTag(place)+
+    '<p class="map-preview-copy">'+html(place.lead||place.intro)+'</p>'+
+    '<p class="map-preview-access">'+html(accessLabels[place.access])+'</p>'+
+    '<div class="map-preview-actions">'+bookmark(place,'button outline')+tripButton(place)+'</div>'+
+    '<div class="map-preview-links">'+linkPlace(place,'Подробнее '+icon('arrow'))+
+    (canNavigate(place) ? '<a href="'+html(placeMapUrl(place))+'" target="_blank" rel="noopener noreferrer">Яндекс Карты '+icon('external')+'</a>' : '')+
+    '</div></div>';
+}
+
 const map = createMap({
-  canvas: $('map-canvas'), tiles: $('map-tiles'), pins: $('map-pins'), out: $('map-items'),
+  canvas: $('map-canvas'), tiles: $('map-tiles'), pins: $('map-pins'), out: $('map-items'), preview: $('map-preview'), renderPreview: mapPlacePreview,
   attribution: $('map-attribution'), status: $('map-layer-status'), center: catalog.center,
   placeLink: place => linkPlace(place, html(place.name)), escape: html, icon
 });
