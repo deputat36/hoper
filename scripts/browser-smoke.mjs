@@ -563,6 +563,15 @@ try {
   assert.equal(await readyPage.locator('[data-readiness-stop]').count(),3);
   await overflow(readyPage);
   await readyPage.locator('#trip-readiness-close').click();
+  await readyPage.locator('#trip-days-open').click();
+  await readyPage.locator('[data-day-field="date"]').fill('2026-12-05');await readyPage.locator('[data-day-field="date"]').press('Tab');
+  await readyPage.locator('[data-day-arrival="varvarino-nature-museum"]').fill('12:30');await readyPage.locator('[data-day-arrival="varvarino-nature-museum"]').press('Tab');
+  const warning=await readyPage.locator('[data-schedule-for="varvarino-nature-museum"] .trip-schedule-warning').innerText();
+  await readyPage.locator('#trip-days-close').click();
+  await readyPage.locator('#trip-readiness-open').click();
+  assert((await readyPage.locator('[data-readiness-stop="varvarino-nature-museum"]').innerText()).includes('2026-12-05'));
+  assert((await readyPage.locator('[data-readiness-stop="varvarino-nature-museum"] .trip-schedule-warning').innerText()).includes(warning));
+  await readyPage.locator('#trip-readiness-close').click();
   await readyPage.locator('#trip-map').click();
   await readyPage.locator('#map-fullscreen-toggle').click();
   await readyPage.locator('#map-trip-edit').click();
