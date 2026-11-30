@@ -17,8 +17,9 @@ import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } fro
 import { availableFeatures, featureDefinitions, featureKeys, featureRequirements, matchesFeatures } from './features.js?v=insights-v1';
 import { buildCollections } from './collections.js?v=insights-v1';
 import { renderPlaceInsights } from './place-insights.js?v=insights-v1';
-import videoCatalog from './data/videos.js?v=videos-1';
-import { renderVideoSection, installVkVideoPlayers } from './vk-videos.js?v=authors-1';
+import videoCatalog from './data/videos.js?v=video-catalog-1';
+import { renderVideoSection, installVkVideoPlayers, publishedPlaceVideoCounts } from './vk-videos.js?v=video-catalog-1';
+const placeVideoCounts=publishedPlaceVideoCounts(videoCatalog);
 
 const $ = id => document.getElementById(id);
 const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
@@ -39,9 +40,9 @@ const regionOrder = ['Воронежская область', 'Тамбовск�
 const collator = new Intl.Collator('ru');
 const kmFormat = new Intl.NumberFormat('ru', { maximumFractionDigits: 1 });
 const pageSize = 12;
-const filterDefaults = { region: '', locality: '', radius: '100', access: '', lodging: '', feature: '', navigable: false, 'has-photo': false };
+const filterDefaults = { region: '', locality: '', radius: '100', access: '', lodging: '', feature: '', navigable: false, 'has-photo': false, 'has-video': false };
 const filterParams = { region: 'region', locality: 'town', radius: 'radius', access: 'access', lodging: 'lodging' };
-const checkboxFilters = { navigable: 'nav', 'has-photo': 'photo' };
+const checkboxFilters = { navigable: 'nav', 'has-photo': 'photo', 'has-video': 'video' };
 const appearance = new Map(catalog.featured.map((id, index) => [id, index]));
 
 const state = { category: 'all', savedOnly: false, tripOnly: false, view: 'list', limit: pageSize };
@@ -266,12 +267,20 @@ function positionTag(place) {
   return '<span class="position-tag ' + style + '">' + navigationLabel(place) + '</span>';
 }
 
+function placeVideoLink(place) {
+  const count=placeVideoCounts.get(place.id)||0;
+  if(!count)return '';
+  const label=count===1?'Смотреть видео':'Видео: '+count;
+  return '<a class="place-video-link" href="'+html((place.path||detailUrl('place',place.id))+'#videos-h')+'" aria-label="'+html(label+' — '+place.name)+'">'+
+    '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>'+html(label)+'</span></a>';
+}
+
 function card(place) {
   return '<article class="place-card" style="--tone:var(--' + place.category + ')">' +
     '<div class="card-media' + (place.cover ? '' : ' no-photo') + '">' + linkPlace(place, placeImage(place)) +
     '<span class="card-photo-caption">' + (place.cover ? 'Фото' : 'Без фото') + '</span><div class="card-tools">' +
     tripButton(place, true) + bookmark(place, 'card-bookmark') + '</div></div>' + photoCredit(place.cover, 'card-photo-credit') +
-    '<div class="card-body">' + tinyCategory(place) + '<h3>' + linkPlace(place, html(place.name)) + '</h3>' + addressLine(place) + positionTag(place) +
+    '<div class="card-body">' + tinyCategory(place) + '<h3>' + linkPlace(place, html(place.name)) + '</h3>' + addressLine(place) + positionTag(place) + placeVideoLink(place) +
     '<p>' + html(place.lead || place.intro) + '</p><div class="card-bottom"><span class="access-label" data-kind="' + place.access + '">' +
     html(accessLabels[place.access]) + '</span>' + linkPlace(place, 'Подробнее ' + icon('arrow'), 'card-open') + '</div>' +
     (hasMapPoint(place) ? '<button class="card-map-link" type="button" data-focus-map="'+html(place.id)+'">'+icon('map')+'<span>Показать на карте</span></button>' : '') + '</div></article>';
@@ -338,7 +347,7 @@ function mapPlacePreview(place) {
   return '<div class="map-preview-content">'+
     (place.cover ? '<div class="map-preview-photo">'+placeImage(place)+photoCredit(place.cover,'map-preview-credit')+'</div>' : '')+
     tinyCategory(place)+'<h3>'+linkPlace(place,html(place.name))+'</h3>'+
-    addressLine(place)+positionTag(place)+
+    addressLine(place)+positionTag(place)+placeVideoLink(place)+
     '<p class="map-preview-copy">'+html(place.lead||place.intro)+'</p>'+
     '<p class="map-preview-access">'+html(accessLabels[place.access])+'</p>'+
     '<div class="map-preview-actions">'+bookmark(place,'button outline')+tripButton(place)+'</div>'+
@@ -397,7 +406,7 @@ function searchEntry(place) {
 
 function filtered(selection = appliedFilters) {
   if (state.tripOnly) return { results: trip.places(), approximate: false };
-  const { region, locality, radius, access, lodging, feature, navigable, 'has-photo': hasPhoto } = selection;
+  const { region, locality, radius, access, lodging, feature, navigable, 'has-photo': hasPhoto, 'has-video': hasVideo } = selection;
   const maxDistance = Number(radius);
   const requiredFeatures = featureRequirements(feature, state.category);
   let results = catalog.places.filter(place =>
@@ -410,7 +419,8 @@ function filtered(selection = appliedFilters) {
     (!lodging || lodging === place.lodgingType) &&
     matchesFeatures(place, requiredFeatures) &&
     (!navigable || canNavigate(place)) &&
-    (!hasPhoto || place.cover));
+    (!hasPhoto || place.cover) &&
+    (!hasVideo || placeVideoCounts.has(place.id)));
   const terms = queryTerms($('query').value);
   const relevance = new Map();
   let approximate = false;
@@ -449,7 +459,7 @@ function updateSaved() {
 }
 
 function activeFilterLabels() {
-  const { region, locality, radius, access, lodging, feature, navigable, 'has-photo': hasPhoto } = appliedFilters;
+  const { region, locality, radius, access, lodging, feature, navigable, 'has-photo': hasPhoto, 'has-video': hasVideo } = appliedFilters;
   return [
     ['region', region],
     ['locality', localities.get(locality)?.name],
@@ -458,13 +468,15 @@ function activeFilterLabels() {
     ['lodging', catalog.lodgingTypes[lodging]],
     ...featureKeys(feature, state.category).map(key => ['feature:' + key, featureDefinitions[key].label]),
     ['navigable', navigable ? 'Точка для навигатора' : ''],
-    ['has-photo', hasPhoto ? 'С фото' : '']
+    ['has-photo', hasPhoto ? 'С фото' : ''],
+    ['has-video', hasVideo ? 'С видео' : '']
   ].filter(([, label]) => label);
 }
 
 function renderFilters(listMode) {
   $('compare-catalog').hidden = state.category !== 'stay' || state.tripOnly || state.savedOnly;
   const labels = activeFilterLabels();
+  $('video-filter-control').hidden = !placeVideoCounts.size && !appliedFilters['has-video'];
   const query = $('query').value.trim();
   const hasChoices = Boolean(labels.length || query || state.category !== 'all' || $('sort').value !== 'featured');
   $('catalog-search').hidden = state.tripOnly;
@@ -498,6 +510,7 @@ function renderFilters(listMode) {
 
 function updateFilterPreview() {
   const selection = readFilterFields();
+  $('video-filter-control').hidden = !placeVideoCounts.size && !selection['has-video'];
   const count = filtered(selection).results.length;
   const label = count + ' ' + plural(count, ['место', 'места', 'мест']);
   $('filter-preview').textContent = count ? 'Подходит ' + label : 'С этими условиями ничего не найдено.';
@@ -525,7 +538,7 @@ function render() {
   $('empty-copy').textContent = state.savedOnly && !saved.size
     ? 'Нажмите на закладку возле понравившейся карточки.'
     : appliedFilters.feature ? 'Нет мест, для которых подтверждены все выбранные условия. Уберите один фильтр или расширьте область поиска: неизвестные характеристики не учитываются.'
-      : 'Проверьте запрос или снимите часть условий.';
+      : appliedFilters['has-video'] ? 'Нет мест с опубликованными видео при выбранных условиях. Снимите фильтр или измените поиск.' : 'Проверьте запрос или снимите часть условий.';
   $('empty-reset').hidden = state.tripOnly || (state.savedOnly && !saved.size);
   syncFilterUrl();
   $('card-grid').hidden = !listMode || !count;
