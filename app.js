@@ -1,5 +1,5 @@
 import catalog from './data/catalog.js?v=places-18';
-import { createMap } from './map.js?v=area-1';
+import { createMap } from './map.js?v=legend-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-2';
 import { createTripView } from './trip-view.js';
 import { requestRoadPath, routeRequest } from './routing.js';
@@ -346,6 +346,8 @@ const map = createMap({
   canvas: $('map-canvas'), tiles: $('map-tiles'), pins: $('map-pins'), out: $('map-items'), preview: $('map-preview'), renderPreview: mapPlacePreview,
   areaToggle: $('map-area-toggle'), areaList: $('map-area-list'), areaStatus: $('map-area-status'),
   areaResults: $('map-area-results'), areaClose: $('map-area-close'),
+  legendToggle: $('map-legend-toggle'), legend: $('map-legend'), legendOptions: $('map-legend-options'),
+  legendClose: $('map-legend-close'), categories,
   attribution: $('map-attribution'), status: $('map-layer-status'), center: catalog.center,
   placeLink: place => linkPlace(place, html(place.name)), escape: html, icon, onViewChange: rememberMap
 });
