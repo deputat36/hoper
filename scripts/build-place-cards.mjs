@@ -282,6 +282,8 @@ function renderCard(source, place, edit, profile) {
   const editLink = `<p class="place-editor-link"><a href="/pomoch/?place=${place.id}">Предложить уточнение</a>${photoLink}</p>`;
   html = marked(html, 'place-editor-link', editLink, /<ul class="guide-tags">/);
   html = marked(html,'place-territory-link',`<p class="geo-region-link"><a href="${escape(localityDirectoryUrl(place))}">Все места: ${escape(place.locality)} · ${escape(place.area)}</a></p>`,/<ul class="guide-tags">/);
+  html=html.replace('href="/guide.css?v=places-1"','href="/guide.css?v=videos-1"')
+    .replace('src="/guide-actions.js?v=places-1"','src="/guide-actions.js?v=videos-1"');
   return patchPlaceInsightsPage(withSchema(html, profile, place), place, { asOf: snapshotAsOf });
 }
 
