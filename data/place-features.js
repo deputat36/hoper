@@ -422,7 +422,7 @@ export default {
           "fact": "permit",
           "source": "hoper-permit",
           "text": "Перед ночёвкой оформите разрешение на размещение в заповеднике.",
-          "checked": "2026-11-28"
+          "checked": "2026-11-30"
         }
       }
     },
@@ -434,7 +434,7 @@ export default {
           "fact": "permit",
           "source": "hoper-permit",
           "text": "Запросите разрешение на посещение заповедника вместе с бронированием.",
-          "checked": "2026-11-28"
+          "checked": "2026-11-30"
         }
       },
       "beds": {
@@ -486,7 +486,7 @@ export default {
           "fact": "permit",
           "source": "hoper-permit",
           "text": "Запросите разрешение на посещение заповедника вместе с бронированием.",
-          "checked": "2026-11-28"
+          "checked": "2026-11-30"
         }
       },
       "pets_allowed": {
@@ -508,7 +508,7 @@ export default {
           "fact": "permit",
           "source": "hoper-routes",
           "text": "Нужно разрешение на посещение маршрута.",
-          "checked": "2026-11-28"
+          "checked": "2026-11-30"
         }
       },
       "distance_km": {
@@ -518,29 +518,29 @@ export default {
           "fact": "distance",
           "source": "hoper-routes",
           "text": "5 км пешком.",
-          "checked": "2026-11-28"
+          "checked": "2026-11-30"
         }
       }
     },
     "tour-de-hoper": {
-      "permit_required": {
-        "value": true,
-        "status": "reported",
-        "evidence": {
-          "fact": "permit",
-          "source": "hoper-routes",
-          "text": "Оформите разрешение перед поездкой.",
-          "checked": "2026-11-28"
-        }
-      },
       "distance_km": {
         "value": 26,
         "status": "reported",
         "evidence": {
           "fact": "distance",
           "source": "hoper-routes",
-          "text": "26 км на велосипеде.",
-          "checked": "2026-11-28"
+          "text": "26 км.",
+          "checked": "2026-11-30"
+        }
+      },
+      "permit_required": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "permit",
+          "source": "hoper-permit",
+          "text": "Для посещения туристических маршрутов заповедника требуется разрешение. Заявку можно оформить на официальном сайте или в визит-центре.",
+          "checked": "2026-11-30"
         }
       }
     },
@@ -549,10 +549,20 @@ export default {
         "value": true,
         "status": "reported",
         "evidence": {
-          "fact": "restrictions",
+          "fact": "permit",
           "source": "hoper-routes",
-          "text": "Проход возможен на безмоторных судах с разрешением. Стоянки для участников сплава и подъезд к кемпингам проверяйте отдельно.",
-          "checked": "2026-11-28"
+          "text": "Пропуск и оплату необходимо оформить заранее, не позднее чем за неделю до предполагаемого сплава. Заявка подаётся через сайт заповедника либо по электронной почте с данными старшего группы, датами, составом группы и количеством плавсредств.",
+          "checked": "2026-11-30"
+        }
+      },
+      "distance_km": {
+        "value": 50,
+        "status": "reported",
+        "evidence": {
+          "fact": "distance",
+          "source": "hoper-kayak-oopt",
+          "text": "Около 50 км по реке Хопёр в границах территории заповедника.",
+          "checked": "2026-11-30"
         }
       }
     },
@@ -828,7 +838,7 @@ export default {
           "fact": "distance",
           "source": "hoper-routes",
           "text": "50 км на экскурсионном автомобиле.",
-          "checked": "2026-11-28"
+          "checked": "2026-11-30"
         }
       }
     },
@@ -840,7 +850,7 @@ export default {
           "fact": "distance",
           "source": "hoper-routes",
           "text": "780 м по описанию заповедника.",
-          "checked": "2026-11-28"
+          "checked": "2026-11-30"
         }
       }
     },
