@@ -63,3 +63,28 @@ jobs:
           node scripts/build-place-cards.mjs
           python scripts/check-site.py
           for script in scripts/check-*.mjs; do node "$script"; done
+
+          # Export only generated public-site assets after all checks pass.
+          # The job remains read-only; publication is a separate verified commit.
+          python - <<'PY'
+          import base64, json, re, subprocess
+          from pathlib import Path
+          paths = sorted(set(subprocess.check_output(['git', 'ls-files', '-m', '-o', '--exclude-standard', '-z']).decode().split('\0')) - {''})
+          allowed_data = {'data/catalog.js','data/place-sources.js','data/place-visits.json','data/places.csv','data/visit-readiness.js','data/entity-registry.js'}
+          allowed_root = {'index.html','app.js','style.css','guide.css','guide-actions.js','vk-videos.js','sitemap.xml'}
+          for path in paths:
+              assert path in allowed_data or path in allowed_root or re.fullmatch(r'(?:mesta|goroda|podborki|pomoch|temy|territorii|marshruty|avtory|video)/(?:[a-z0-9-]+/)?index\.html',path), 'Unexpected output path: '+path
+              assert Path(path).is_file() and not Path(path).is_symlink()
+          assert 26 <= len(paths) <= 120
+          assert sum(Path(p).stat().st_size for p in paths) <= 8_000_000
+          print('RELEASE_MANIFEST '+json.dumps(paths))
+          for path in paths:
+              raw = Path(path).read_bytes()
+              sha = subprocess.check_output(['git','hash-object',path],text=True).strip()
+              encoded = base64.b64encode(raw).decode()
+              chunks = [encoded[i:i+6000] for i in range(0,len(encoded),6000)]
+              print('RELEASE_FILE '+json.dumps([path,sha,len(chunks)]))
+              for idx, chunk in enumerate(chunks):
+                  print('RELEASE_CHUNK '+json.dumps([path,idx,chunk]))
+          print('RELEASE_COMPLETE')
+          PY
