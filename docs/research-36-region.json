@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "kind": "editorial_video_research",
+  "publication_allowed": false,
+  "checkedAt": "2026-11-30",
+  "contributorId": "alisher-sharipov",
+  "project": "36 РЕГИОН",
+  "description": "Видеоблог о путешествиях, красивых местах и жизни в Воронежской области.",
+  "permission": {
+    "status": "reported-by-project-owner",
+    "scope": "VK video embedding",
+    "note": "Пользователь проекта сообщил о разрешении автора. Не распространять автоматически на фото, сторонние материалы и скачивание видео."
+  },
+  "platforms": [
+    {
+      "kind": "vk-playlists",
+      "ownerId": "-201963958",
+      "count": 12,
+      "status": "links-supplied-content-unverified"
+    },
+    {
+      "kind": "youtube-channel",
+      "url": "https://www.youtube.com/channel/UC_CmVZDra0IesBLecCdWspA",
+      "status": "matching-name-and-description-confirm-author-before-publication"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bloknot-beaches",
+      "date": "2021-09-06",
+      "url": "https://bloknotborisoglebsk.ru/news/ekskursiyu-po-dikim-plyazham-khopra-provel-borisog-1386570",
+      "fact": "Проект возник из личных видеосъёмок путешествий Алишера Шарипова; публикация о диком пляже Хопра."
+    },
+    {
+      "id": "bloknot-floodplain",
+      "date": "2021-10-22",
+      "url": "https://bloknotborisoglebsk.ru/news/krasiveyshie-mesta-v-poyme-khopra-pokazal-borisogl-1405763",
+      "fact": "Велопоездка через Танцырей и Петровское, посещение озера Прорва."
+    },
+    {
+      "id": "mybsk-gribanovka",
+      "date": "2024-06-30",
+      "url": "https://mybsk.ru/malaya-gribanovka-selo-s-bogatoj-istor/",
+      "fact": "Фильм о Малой Грибановке относится к циклу о Грибановском районе."
+    },
+    {
+      "id": "rosleshoz-soul",
+      "date": "2024-09-18",
+      "url": "https://rosleshoz.gov.ru/news/tsfo/v-tellermanovskom-lesnichestve-voronezhskoy-oblasti-ustanovili-art-obekt-tsfo-79248/",
+      "fact": "Алишер разработал эскиз скульптуры «Душа леса», установленной на территории конторы Теллермановского лесничества."
+    },
+    {
+      "id": "ria-soul",
+      "date": "2024-09-12",
+      "url": "https://riavrn.ru/amp/v-gribanovskom-poselke-tellermanovskij-ustanovili-art-obuekt-dusha-lesa/",
+      "fact": "Независимое подтверждение авторства эскиза."
+    },
+    {
+      "id": "mybsk-tourism",
+      "date": "2024-10-28",
+      "url": "https://mybsk.ru/razvitie-vnutrennego-turizma-obsudili-na-traditsionnyh-vstrechah-v-redaktsii/",
+      "fact": "Предложил концепции бренда города и туристической навигации. Участник проектов о Волконских и Теллермановском лесу."
+    },
+    {
+      "id": "mybsk-brand",
+      "date": null,
+      "url": "https://mybsk.ru/o-budushhem-borisoglebska-govorili-vmeste-kak-proshla-pervaya-vstrecha-po-brendu-goroda/",
+      "fact": "Участник инициативной группы, провёл первую рабочую встречу по бренду города."
+    },
+    {
+      "id": "smartik-volkonsky",
+      "date": null,
+      "url": "https://smartik.ru/borisoglebsk/post/225187540",
+      "fact": "Агрегатор публикации Мой Борисоглебск о фильме о семье Волконских; найти оригинал."
+    },
+    {
+      "id": "smartik-cycling",
+      "date": null,
+      "url": "https://smartik.ru/borisoglebsk/post/141232036",
+      "fact": "Агрегатор публикации о велопоездке через Богану, Миролюбие, Махровку, Власовку, Большие Алабухи; найти оригинал."
+    },
+    {
+      "id": "bloknot-olekh",
+      "date": null,
+      "url": "https://bloknotborisoglebsk.ru/news/mnogodetnuyu-semyu-lebedey-na-ozere-pod-borisogleb-1616655",
+      "fact": "Упоминается репортаж Шарипова об озере Олёх."
+    }
+  ],
+  "videoLeads": [
+    {
+      "topic": "Дикие пляжи Хопра",
+      "sourceId": "bloknot-beaches",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Iq2wFIKYECw",
+      "vkUrl": null,
+      "localities": [
+        "Борисоглебский городской округ"
+      ],
+      "candidatePlaceIds": [],
+      "status": "find-vk-and-check-location"
+    },
+    {
+      "topic": "Велопоездка через Танцырей и Петровское, озеро Прорва",
+      "sourceId": "bloknot-floodplain",
+      "youtubeUrl": "https://www.youtube.com/watch?v=7vdOT4TreZ4",
+      "vkUrl": null,
+      "localities": [
+        "Борисоглебск",
+        "Танцырей",
+        "Петровское"
+      ],
+      "candidatePlaceIds": [],
+      "status": "find-vk-and-check-location"
+    },
+    {
+      "topic": "Малая Грибановка",
+      "sourceId": "mybsk-gribanovka",
+      "youtubeUrl": "https://www.youtube.com/watch?v=hlPvbTPyOTs",
+      "vkUrl": null,
+      "localities": [
+        "Малая Грибановка"
+      ],
+      "candidatePlaceIds": [
+        "malaya-gribanovka-pokrov-church"
+      ],
+      "status": "candidate-only-check-footage"
+    },
+    {
+      "topic": "Семья Волконских",
+      "sourceId": "smartik-volkonsky",
+      "vkUrl": null,
+      "localities": [
+        "Борисоглебск"
+      ],
+      "candidatePlaceIds": [
+        "bsk-volkonsky-lamp",
+        "bsk-volkonsky-plaque"
+      ],
+      "status": "candidate-only-check-footage"
+    },
+    {
+      "topic": "Велопоездка через Богану, Миролюбие, Махровку, Власовку и Большие Алабухи",
+      "sourceId": "smartik-cycling",
+      "vkUrl": null,
+      "localities": [
+        "Богана",
+        "Миролюбие",
+        "Махровка",
+        "Власовка",
+        "Большие Алабухи"
+      ],
+      "candidatePlaceIds": [],
+      "status": "find-original"
+    },
+    {
+      "topic": "Озеро Олёх",
+      "sourceId": "bloknot-olekh",
+      "vkUrl": null,
+      "localities": [],
+      "candidatePlaceIds": [],
+      "status": "find-original-and-check-location"
+    }
+  ],
+  "placeLeads": [
+    {
+      "name": "Арт-объект «Душа леса»",
+      "locality": "Теллермановский",
+      "area": "Грибановский район",
+      "sourceIds": [
+        "rosleshoz-soul",
+        "ria-soul"
+      ],
+      "status": "check-duplicate-coordinates-and-public-access-before-creating"
+    }
+  ],
+  "notes": [
+    "Названия и количество видео в 12 плейлистах не получены. Web-доступ к VK недоступен. Не публиковать кандидатов и не считать YouTube-плееры проверенными.",
+    "Предложенные связи с карточками не означают, что объекты присутствуют в фильме."
+  ]
+}
