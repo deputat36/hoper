@@ -783,3 +783,8 @@ dialog.trip-library-dialog { width:min(620px,calc(100% - 24px)); }
 .trip-expense-row button { grid-column:2; min-height:44px; font-size:.75rem; }
 #trip-expense-total { padding:12px; background:var(--leaf); border-radius:8px; font-weight:650; }
 #map-trip-expense-open { margin:0 12px 10px; min-height:44px; font-size:.82rem; }
+
+/* User-entered arrival times are not auto-generated from daily road totals. */
+.trip-arrival-label { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:5px 0; font-size:.78rem; }
+.trip-arrival-label input { min-width:0; max-width:100%; min-height:44px; padding:6px; border:1px solid var(--border); border-radius:6px; color:var(--ink); background:#fff; font:inherit; }
+.trip-schedule-warning { color:#745128!important; margin:4px 0; }

@@ -546,6 +546,47 @@ try {
   await overflow(timing);
   await timing.locator('#trip-print-close').click();
   await timingContext.close();
+  // A published schedule is compared only with explicitly entered dates/times.
+  const scheduleContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  await localOnly(scheduleContext);
+  const schedulePage=await scheduleContext.newPage();watch(schedulePage);
+  await schedulePage.clock.setFixedTime(new Date('2026-11-30T12:00:00Z'));
+  await schedulePage.addInitScript(()=>{
+    if(localStorage.getItem('prikhoperye100.trip.v1')===null){
+      localStorage.setItem('prikhoperye100.trip.v1',JSON.stringify(['novohopersk-museum','bsk-museum']));
+      localStorage.setItem('prikhoperye100.trip.time.v1',JSON.stringify({visits:{'novohopersk-museum':90}}));
+    }
+  });
+  await go(schedulePage,'/#planner');
+  await schedulePage.locator('#trip-days-open').click();
+  const dayDate=schedulePage.locator('[data-day-field="date"]');
+  const arrival=schedulePage.locator('[data-day-arrival="novohopersk-museum"]');
+  const notice=schedulePage.locator('[data-schedule-for="novohopersk-museum"]');
+  assert.equal(await dayDate.inputValue(),'');
+  assert.equal(await arrival.inputValue(),'');
+  assert((await notice.innerText()).includes('Укажите дату'));
+  assert((await schedulePage.locator('[data-schedule-for="bsk-museum"]').innerText()).includes('не подтверждено'));
+  await dayDate.fill('2026-12-01');await dayDate.press('Tab');
+  await arrival.fill('11:30');await arrival.press('Tab');
+  assert((await notice.innerText()).includes('пересекает перерыв'));
+  await arrival.fill('13:30');await arrival.press('Tab');
+  assert(!(await notice.innerText()).includes('пересекает перерыв'));
+  await dayDate.fill('2026-12-05');await dayDate.press('Tab');
+  assert((await notice.innerText()).includes('по предварительной записи'));
+  await schedulePage.locator('#trip-days-close').click();
+  await schedulePage.locator('#trip-print-open').click();
+  assert((await schedulePage.locator('[data-print-stop="novohopersk-museum"]').innerText()).includes('2026-12-05'));
+  assert((await schedulePage.locator('[data-print-stop="novohopersk-museum"]').innerText()).includes('13:30'));
+  assert((await schedulePage.locator('[data-print-stop="novohopersk-museum"]').innerText()).includes('по предварительной записи'));
+  await schedulePage.locator('#trip-print-close').click();
+  await schedulePage.reload();
+  await go(schedulePage,'/#planner');
+  await schedulePage.locator('#trip-days-open').click();
+  assert.equal(await dayDate.inputValue(),'2026-12-05');
+  assert.equal(await arrival.inputValue(),'13:30');
+  await overflow(schedulePage);
+  await schedulePage.locator('#trip-days-close').click();
+  await scheduleContext.close();
   const libraryContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   await localOnly(libraryContext);
   const libraryPage=await libraryContext.newPage();watch(libraryPage);
