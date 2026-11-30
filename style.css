@@ -761,3 +761,15 @@ dialog.trip-print-dialog { width:min(760px,calc(100% - 24px)); }
 /* Provider-specific corrections are distinct from catalogue corrections. */
 .map-correction-link { font-size:.75rem; color:var(--muted); text-decoration:underline; text-underline-offset:2px; }
 .map-correction-link:hover { color:var(--green); }
+
+/* Saved route copies stay separate from the current working draft. */
+.trip-library-bar { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:0 0 14px; }
+dialog.trip-library-dialog { width:min(620px,calc(100% - 24px)); }
+#trip-library-name { min-height:44px; width:100%; min-width:0; border:1px solid var(--border); border-radius:8px; padding:8px 10px; color:var(--ink); background:#fff; }
+.trip-library-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.trip-library-actions .button { min-height:44px; font-size:.8rem; }
+#trip-library-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+#trip-library-list li { padding:12px; border:1px solid var(--border); border-radius:8px; display:grid; gap:9px; overflow-wrap:anywhere; }
+#trip-library-list small { display:block; font-size:.78rem; color:var(--muted); }
+#trip-library-status { min-height:1.3em; font-size:.82rem; }
+#map-trip-library-open { margin:0 12px 10px; min-height:44px; font-size:.82rem; }

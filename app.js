@@ -4,6 +4,7 @@ import { encodeMapView, decodeMapView } from './map-share.js?v=1';
 import { createMap } from './map.js?v=performance-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=endpoints-1';
 import { proposeTripOrder } from './trip-optimize.js?v=2';
+import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=1';
 import { buildPrintPlan } from './trip-print.js?v=1';
 import { createDayPlan, dayPlanKey } from './trip-days.js?v=1';
 import { createTimeBudget, recommendations, durationSource, parseMinutes, formatMinutes, timeKey } from './trip-time.js?v=1';
@@ -45,6 +46,10 @@ let shownFilters;
 let road = null;
 let roadRun = 0;
 const trip = createTrip(catalog.places, () => localStorage);
+const tripLibrary=createTripLibrary(()=>localStorage);
+function restoreTripMode(){try{$('trip-mode').value=localStorage.getItem(tripModeKey)==='pd'?'pd':'auto';}catch{}}
+function persistTripMode(){try{localStorage.setItem(tripModeKey,$('trip-mode').value);return true;}catch{return false;}}
+restoreTripMode();
 let saved;
 try {
   const ids = JSON.parse(localStorage.getItem(bookmarkKey) || '[]');
@@ -580,6 +585,7 @@ function updateIdeaButton() {
 }
 
 function refreshItinerary() {
+  persistTripMode();
   renderEndpointControls();
   resetRoad();
   renderTimeSummary();
@@ -719,6 +725,60 @@ $('trip-print-now').addEventListener('click',()=>{
 window.addEventListener('beforeprint',()=>{if(printDialog.open){renderPrintPlan();document.body.classList.add('trip-print-active');}});
 window.addEventListener('afterprint',()=>document.body.classList.remove('trip-print-active'));
 printDialog.addEventListener('close',()=>document.body.classList.remove('trip-print-active'));
+const libraryDialog=$('trip-library-dialog');
+const libraryMessages={name:'Введите название путешествия.',full:'Достигнут лимит сохранённых копий. Удалите ненужную копию; черновик не изменён.',missing:'Копия не найдена. Обновите список.',storage:'Не удалось записать данные в браузере. Проверьте доступность хранилища и свободное место.'};
+function renderTripLibrary(){
+  const result=tripLibrary.list();
+  $('trip-library-count').textContent=result.ok?'('+result.trips.length+')':'';
+  if(!libraryDialog.open)return;
+  $('trip-library-list').innerHTML=result.trips.map(t=>'<li><div><strong>'+html(t.name)+'</strong><small>Остановок: '+t.count+' · '+(t.mode==='pd'?'пешком':'на машине')+(t.round?' · круговой':'')+'</small></div><div class="trip-library-actions"><button class="button outline" type="button" data-library-action="open" data-library-id="'+html(t.id)+'">Открыть копию</button><button class="button outline" type="button" data-library-action="rename" data-library-id="'+html(t.id)+'">Переименовать</button><button class="button outline" type="button" data-library-action="remove" data-library-id="'+html(t.id)+'">Удалить</button></div></li>').join('');
+  if(!result.ok)$('trip-library-status').textContent=libraryMessages.storage;
+  else if(!result.trips.length)$('trip-library-list').innerHTML='<li>Пока нет сохранённых путешествий.</li>';
+}
+function openTripLibrary(){
+  if(!libraryDialog.open)libraryDialog.showModal();
+  $('trip-library-status').textContent='';
+  renderTripLibrary();
+}
+$('trip-library-open').addEventListener('click',openTripLibrary);
+$('map-trip-library-open').addEventListener('click',openTripLibrary);
+$('trip-library-close').addEventListener('click',()=>libraryDialog.close());
+function libraryFeedback(result,success){
+  $('trip-library-status').textContent=result.ok?success:libraryMessages[result.issue]||'Не удалось выполнить действие.';
+  renderTripLibrary();
+}
+function loadLibraryDraft(id){
+  if(!persistTripMode()){libraryFeedback({ok:false,issue:'storage'},'');return;}
+  const result=tripLibrary.open(id);
+  if(!result.ok){libraryFeedback(result,'');return;}
+  // Reload all independent plan stores together; never combine two trips.
+  restoreTripMode();trip.reload();timeBudget.reload();dayPlan.reload();
+  resetRoad();renderEndpointControls();tripView.render();updateIdeaButton();
+  if(state.tripOnly&&!trip.places().length)clearFilters();
+  render();
+  if(timeDialog.open)renderTimeStops();
+  libraryFeedback(result,(id===null?'Новый черновик готов.':'Копия открыта для редактирования.')+(result.backup?' Предыдущий черновик сохранён автоматически.':''));
+}
+$('trip-library-save').addEventListener('click',()=>{
+  if(!persistTripMode()){libraryFeedback({ok:false,issue:'storage'},'');return;}
+  const result=tripLibrary.save($('trip-library-name').value);
+  if(result.ok)$('trip-library-name').value='';
+  libraryFeedback(result,'Копия сохранена.');
+});
+$('trip-library-new').addEventListener('click',()=>loadLibraryDraft(null));
+$('trip-library-list').addEventListener('click',event=>{
+  const button=event.target.closest('[data-library-action]');if(!button)return;
+  const id=button.dataset.libraryId,action=button.dataset.libraryAction;
+  if(action==='open'){loadLibraryDraft(id);return;}
+  const entry=tripLibrary.list().trips.find(t=>t.id===id);
+  if(!entry){libraryFeedback({ok:false,issue:'missing'},'');return;}
+  if(action==='rename'){
+    const name=window.prompt('Название путешествия',entry.name);
+    if(name!==null)libraryFeedback(tripLibrary.rename(id,name),'Название обновлено.');
+  }else if(action==='remove'&&window.confirm('Удалить сохранённую копию «'+entry.name+'»? Текущий черновик не изменится.')){
+    libraryFeedback(tripLibrary.remove(id),'Копия удалена.');
+  }
+});
 function timeSignature(){
   return JSON.stringify([trip.places().map(p=>p.id),$('trip-mode').value,trip.isRoundTrip()]);
 }
@@ -1416,6 +1476,8 @@ function revealHomeSection() {
 window.addEventListener('hashchange', revealHomeSection);
 window.addEventListener('popstate', () => { revealHomeSection(); renderDetailFromUrl(); });
 function syncPageLists() {
+  restoreTripMode();
+  renderTripLibrary();
   dayPlan.reload();
   timeBudget.reload();
   saved = new Set(readIds(() => localStorage, bookmarkKey).filter(id => placeById.has(id)));
@@ -1428,6 +1490,8 @@ function syncPageLists() {
   if(timeDialog.open)renderTimeStops();
 }
 window.addEventListener('storage', event => {
+  if(event.key===libraryKey){renderTripLibrary();return;}
+  if(event.key===tripModeKey){syncPageLists();return;}
   if(event.key===dayPlanKey){dayPlan.reload();renderDays();renderPrintPlan();return;}
   if(event.key===timeKey){timeBudget.reload();renderTimeSummary();if(timeDialog.open)renderTimeStops();return;}
   if ([bookmarkKey, stopKey, roundTripKey].includes(event.key)) syncPageLists();
@@ -1440,6 +1504,7 @@ $('map-preview').addEventListener('click',event=>{
 });
 tripView.render();
 renderEndpointControls();
+renderTripLibrary();
 render();
 if(incomingMapView && state.view==='map' && !state.tripOnly && !state.savedOnly && map.restore(incomingMapView)){
   syncMapLayerButtons(incomingMapView);
