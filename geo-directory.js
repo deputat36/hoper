@@ -7,13 +7,22 @@ function apply(){
  const words=normal(input.value).split(/\s+/).filter(Boolean);
  let n=0,p=0;
  for(const d of details){
-  const text=normal([d.dataset.region,d.dataset.area,d.dataset.locality,d.querySelector('ul').textContent].join(' '));
-  const match=(!select.value||d.dataset.region===select.value)&&words.every(w=>text.includes(w));
-  d.hidden=!match;
-  if(match){n++;p+=d.querySelectorAll('[data-geo-place]').length;if(words.length)d.open=true;}
+  const geographicText=normal([d.dataset.region,d.dataset.area,d.dataset.locality].join(' '));
+  const inRegion=!select.value||d.dataset.region===select.value;
+  const links=[...d.querySelectorAll('[data-geo-place]')];
+  let matches=0;
+  for(const link of links){
+   const text=geographicText+' '+normal(link.textContent);
+   const match=inRegion&&words.every(w=>text.includes(w));
+   link.closest('li').hidden=!match;
+   if(match)matches++;
+  }
+  d.hidden=matches===0;
+  d.querySelector('summary span').textContent=matches===links.length?links.length+' мест':matches+' из '+links.length+' мест';
+  if(matches){n++;p+=matches;if(words.length)d.open=true;}
  }
  for(const r of regions){for(const a of r.querySelectorAll('.geo-area'))a.hidden=!a.querySelector('.geo-locality:not([hidden])');r.hidden=!r.querySelector('.geo-area:not([hidden])');}
- count.textContent='Территорий: '+n+' · мест: '+p;
+ count.textContent=p?'Территорий: '+n+' · мест: '+p:'Ничего не найдено. Измените запрос или выберите другую область.';
 }
 input.addEventListener('input',apply);select.addEventListener('change',apply);
 document.getElementById('geo-filters').hidden=false;

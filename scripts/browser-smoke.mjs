@@ -157,6 +157,17 @@ try {
   await page.locator('#geo-query').fill('Макашевка');
   await visible(page,'.geo-locality[data-locality="Макашевка"]');
   assert.equal(await page.locator('.geo-locality:visible').count(),1);
+  await page.locator('#geo-query').fill('Солнечный');
+  const visibleGeoNames=await page.locator('[data-geo-place]:visible').allTextContents();
+  assert(visibleGeoNames.length>0);
+  assert(visibleGeoNames.every(name=>name.toLocaleLowerCase('ru').includes('солнечный')));
+  assert((await page.locator('#geo-count').textContent()).endsWith('мест: '+visibleGeoNames.length));
+  await page.locator('#geo-query').fill('несуществующее-место-987654321');
+  assert.equal(await page.locator('.geo-locality:visible').count(),0);
+  assert((await page.locator('#geo-count').textContent()).includes('Ничего не найдено'));
+  await page.locator('#geo-query').fill('');
+  assert.equal(await page.locator('.geo-locality li[hidden]').count(),0);
+  assert((await page.locator('#geo-count').textContent()).endsWith('мест: 273'));
   await overflow(page);
   await desktop.close();
   const mobile = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,locale:'ru-RU'});
