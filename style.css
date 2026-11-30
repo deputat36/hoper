@@ -594,3 +594,12 @@ dialog.map-fullscreen-dialog { position:fixed; inset:0; width:100%; height:100%;
   .map-fullscreen-dialog .map-items { font-size:.8rem; padding:6px 10px; }
   .map-toolbar-actions .button { font-size:.78rem; padding:6px 8px; }
 }
+
+/* Embedded map leaves vertical touch scroll to the page. Expanded mode
+   deliberately captures gestures and supports two-finger pan/zoom. */
+@media (pointer:coarse) {
+  .map-pins { touch-action:pan-y; }
+  .map-fullscreen-dialog .map-pins { touch-action:none; }
+}
+.map-gesture-hint { color:var(--muted); font-size:.78rem; padding:6px 12px; border-bottom:1px solid var(--border); }
+.map-fullscreen-dialog .map-gesture-hint { flex:none; }
