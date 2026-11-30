@@ -2,7 +2,7 @@ import { createTileLayer, earthRadiusKm, rangeRing, worldPosition } from './base
 
 import { hasMapPoint } from './trip.js?v=geo-2';
 
-export function createMap({ canvas, tiles, pins, out, attribution, status, center, placeLink, escape, icon }) {
+export function createMap({ canvas, tiles, pins, out, preview, renderPreview, attribution, status, center, placeLink, escape, icon }) {
   const ctx = canvas.getContext('2d');
   const centerWorld = worldPosition(center);
   const worldKm = 2 * Math.PI * earthRadiusKm * Math.cos(center.lat * Math.PI / 180);
@@ -16,6 +16,10 @@ export function createMap({ canvas, tiles, pins, out, attribution, status, cente
   let order = new Map();
   let road = [];
   let selected = null;
+  let selectionIds = [];
+  let activePlace = null;
+  let dragMoved = false;
+  let needsFit = true;
   let drag = null;
   let pendingFrame;
   let showBasemap = true;
@@ -172,7 +176,7 @@ export function createMap({ canvas, tiles, pins, out, attribution, status, cente
       const css = ['map-pin',cluster?'cluster':'',approximate?'approximate':'',order.size?'itinerary':''].filter(Boolean).join(' ');
       return '<button type="button" class="' + css + '" style="left:' + Math.round(x) + 'px;top:' + Math.round(y) +
         'px;--tone:var(--' + first.category + ')" data-pin="' + index + '" aria-label="' + escape(caption) +
-        '" title="' + escape(caption) + '" aria-expanded="' + (first.id === selected) + '">' +
+        '" title="' + escape(caption) + '" aria-controls="map-preview" aria-expanded="' + items.some(place => place.id === selected) + '">' +
         (cluster ? items.length : order.get(first.id) || icon(first.category)) + '</button>';
     }).join('');
   }
@@ -186,6 +190,7 @@ export function createMap({ canvas, tiles, pins, out, attribution, status, cente
       width:f.width, height:f.height, enabled:showBasemap });
     drawPins(f);
     drawCanvas(f);
+    positionPreview(f);
   }
 
   function schedule() {
@@ -196,7 +201,7 @@ export function createMap({ canvas, tiles, pins, out, attribution, status, cente
   function selection(items = null) {
     const chosen = items || (order.size ? places : []);
     if (!chosen.length) {
-      out.innerHTML = '<h3>Места на карте</h3><p>Выберите метку, чтобы открыть карточки.</p>';
+      out.innerHTML = '<h3>Места на карте</h3><p>Выберите метку, чтобы посмотреть краткую информацию о месте.</p>';
       return;
     }
     const localities = [...new Set(chosen.map(place => place.locality))];
@@ -208,7 +213,8 @@ export function createMap({ canvas, tiles, pins, out, attribution, status, cente
 
   function reset(redraw = true) {
     Object.assign(view,{x:0,y:0,zoom:1});
-    selected = null;
+    closePreview();
+    needsFit = true;
     selection();
     if (redraw) refresh();
   }
@@ -239,16 +245,78 @@ export function createMap({ canvas, tiles, pins, out, attribution, status, cente
     schedule();
   }
 
+  function positionPreview(f = frame()) {
+    if (!selected) return;
+    const group = groups.find(g => g.items.some(place => place.id === selected));
+    if (!group) { preview.hidden = true; return; }
+    preview.hidden = false;
+    if (window.matchMedia('(max-width: 725px)').matches) {
+      preview.style.removeProperty('left');
+      preview.style.removeProperty('top');
+      return;
+    }
+    const pad = 12, bottom = 32;
+    const width = preview.offsetWidth, height = preview.offsetHeight;
+    const left = Math.max(pad, Math.min(f.width-width-pad, group.x-width/2));
+    const above = group.y-height-20;
+    const below = group.y+20;
+    const top = above >= pad ? above : Math.max(pad, Math.min(f.height-height-bottom, below));
+    preview.style.left = left+'px';
+    preview.style.top = top+'px';
+  }
+
+  function closePreview(restoreFocus = false) {
+    const index = groups.findIndex(g => g.items.some(p => p.id === selected));
+    selected = null;
+    selectionIds = [];
+    activePlace = null;
+    preview.hidden = true;
+    preview.replaceChildren();
+    pins.querySelectorAll('[data-pin]').forEach(button => button.setAttribute('aria-expanded','false'));
+    if (restoreFocus) (pins.querySelector('[data-pin="'+index+'"]') || pins).focus({preventScroll:true});
+  }
+
+  function showPreview(focus = false) {
+    const chosen = selectionIds.map(id => places.find(p => p.id === id)).filter(Boolean);
+    const place = chosen.find(p => p.id === activePlace);
+    if (!chosen.length) { closePreview(); return; }
+    const header = '<div class="map-preview-header">'+
+      (place && chosen.length>1 ? '<button type="button" data-preview-back>← Все места ('+chosen.length+')</button>' :
+        '<span>'+(place ? 'Место на карте' : 'Места на одной метке · '+chosen.length)+'</span>')+
+      '<button class="map-preview-close" type="button" data-preview-close aria-label="Закрыть карточку">'+icon('close')+'</button></div>';
+    preview.innerHTML = header+(place ? renderPreview(place) :
+      '<ul class="map-preview-group">'+chosen.map(p=>'<li><button type="button" data-preview-place="'+escape(p.id)+'">'+
+      icon(p.category)+'<span>'+escape(p.name)+'<small>'+escape(p.locality)+(p.precision==='locality'?' · ориентир':'')+'</small></span>'+icon('chevron')+'</button></li>').join('')+'</ul>');
+    positionPreview();
+    if (focus && !preview.hidden) (preview.querySelector('[data-preview-place], h3 a') || preview.querySelector('[data-preview-close]')).focus({preventScroll:true});
+  }
+
   pins.addEventListener('click', event => {
     const button = event.target.closest('[data-pin]');
-    if (!button) return;
+    if (!button) {
+      if (!dragMoved) closePreview();
+      dragMoved = false;
+      return;
+    }
     const group = groups[Number(button.dataset.pin)];
     if (!group) return;
     selected = group.items[0].id;
+    selectionIds = group.items.map(p=>p.id);
+    activePlace = group.items.length===1 ? selected : null;
     pins.querySelectorAll('[data-pin]').forEach(item => item.setAttribute('aria-expanded', String(item === button)));
-    selection(group.items);
-    if (group.items.length === 1) out.querySelector('a')?.click();
-    else if (event.detail) out.scrollIntoView({block:'nearest'});
+    showPreview(event.detail===0);
+  });
+  preview.addEventListener('click',event=>{
+    if(event.target.closest('[data-preview-close]')) { closePreview(true); return; }
+    if(event.target.closest('[data-preview-back]')) { activePlace=null; showPreview(true); return; }
+    const button=event.target.closest('[data-preview-place]');
+    if(button) { activePlace=button.dataset.previewPlace; selected=activePlace; showPreview(true); }
+  });
+  canvas.parentElement.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && selected) {
+      event.preventDefault();
+      closePreview(true);
+    }
   });
   pins.addEventListener('keydown', event => {
     if (event.target !== pins) return;
@@ -259,12 +327,14 @@ export function createMap({ canvas, tiles, pins, out, attribution, status, cente
   });
   pins.addEventListener('pointerdown', event => {
     if (event.button !== 0 || event.target.closest('button')) return;
+    dragMoved = false;
     drag = { x:event.clientX, y:event.clientY, id:event.pointerId };
     pins.setPointerCapture(event.pointerId);
     pins.classList.add('dragging');
   });
   pins.addEventListener('pointermove', event => {
     if (!drag || drag.id !== event.pointerId) return;
+    if (event.clientX!==drag.x || event.clientY!==drag.y) dragMoved = true;
     pan(event.clientX-drag.x, event.clientY-drag.y);
     drag.x = event.clientX;
     drag.y = event.clientY;
@@ -276,13 +346,17 @@ export function createMap({ canvas, tiles, pins, out, attribution, status, cente
 
   return {
     draw(rows,{itinerary=false,focus=false,roadPoints=[]}={}) {
-      places = rows.filter(hasMapPoint);
+      const next = rows.filter(hasMapPoint);
+      const changed = next.length !== places.length || next.some((p,i)=>p.id!==places[i]?.id);
+      places = next;
       order = itinerary ? new Map(rows.map((place,index) => [place.id,index+1])) : new Map();
       road = roadPoints.map(project);
-      selected = null;
+      if (selected && !places.some(p=>p.id===selected)) closePreview();
       selection();
-      if (focus) fit();
+      if (focus && (changed || needsFit || road.length)) fit();
+      needsFit = false;
       refresh();
+      if (selected && changed) showPreview();
     },
     reset,
     zoom(multiplier) { view.zoom = Math.min(48,Math.max(0.65,view.zoom*multiplier)); refresh(); },
