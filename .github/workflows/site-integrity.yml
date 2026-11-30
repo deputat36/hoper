@@ -42,7 +42,6 @@ jobs:
           patch['base'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
           Path('/tmp/release-78-82-check.json').write_text(json.dumps(patch, ensure_ascii=False))
           PY
-          python scripts/apply-release.py /tmp/release-78-82-check.json --write
           python - <<'PY'
           import json
           from pathlib import Path
@@ -56,6 +55,7 @@ jobs:
           registry['placeProfiles'] = dict(sorted(registry['placeProfiles'].items()))
           file.write_text(prefix + 'export default ' + json.dumps(registry, ensure_ascii=False, indent=2) + ';\n')
           PY
+          python scripts/apply-release.py /tmp/release-78-82-check.json --write
           node scripts/build-place-cards.mjs
           python scripts/check-site.py
           for script in scripts/check-*.mjs; do node "$script"; done
