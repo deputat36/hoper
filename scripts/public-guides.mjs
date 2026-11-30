@@ -95,13 +95,13 @@ async function updateRoutes(catalog) {
     const current = await readFile(detail, 'utf8');
     let updated = current.replaceAll('/#routes"', '/marshruty/"');
     const videoSection = renderVideoSection('route',route.id,videoCatalog);
-    const marker = /<!-- route-videos:start -->[\\s\\S]*?<!-- route-videos:end -->/;
-    const replacement = '<!-- route-videos:start -->\\n' + videoSection + '\\n<!-- route-videos:end -->';
+    const marker = /<!-- route-videos:start -->[\s\S]*?<!-- route-videos:end -->/;
+    const replacement = '<!-- route-videos:start -->\n' + videoSection + '\n<!-- route-videos:end -->';
     if(marker.test(updated)) updated=updated.replace(marker,()=>replacement);
     else {
       const insertion = '<section class="guide-section" aria-labelledby="stops-h">';
       if(!updated.includes(insertion)) throw new Error(route.id+': missing route stops section for video insertion');
-      updated=updated.replace(insertion,replacement+'\\n'+insertion);
+      updated=updated.replace(insertion,replacement+'\n'+insertion);
     }
     updated=updated.replace('src="/guide-actions.js"', 'src="/guide-actions.js?v=videos-1"');
     if (updated !== current) await writeFile(detail, updated);
