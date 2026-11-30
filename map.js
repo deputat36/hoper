@@ -3,7 +3,7 @@ import { createTileLayer, earthRadiusKm, rangeRing, worldPosition } from './base
 import { nearbyPlaces, validLocation, distanceBetween } from './map-location.js?v=1';
 import { hasMapPoint } from './trip.js?v=geo-2';
 
-export function createMap({ canvas, tiles, pins, out, preview, renderPreview, areaToggle, areaList, areaStatus, areaResults, areaClose, legendToggle, legend, legendOptions, legendClose, categories, nearbyToggle, nearbyList, nearbyResults, nearbyStatus, nearbyClose, attribution, status, center, placeLink, escape, icon, onViewChange = () => {} }) {
+export function createMap({ canvas, tiles, pins, out, preview, renderPreview, areaToggle, areaList, areaStatus, areaResults, areaClose, legendToggle, legend, legendOptions, legendClose, categories, nearbyToggle, nearbyList, nearbyResults, nearbyStatus, nearbyClose, nearbyRadius, nearbyMore, attribution, status, center, placeLink, escape, icon, onViewChange = () => {} }) {
   const ctx = canvas.getContext('2d');
   const centerWorld = worldPosition(center);
   const worldKm = 2 * Math.PI * earthRadiusKm * Math.cos(center.lat * Math.PI / 180);
@@ -33,6 +33,11 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
   let visitorLocation = null;
   let preLocationView = null;
   let nearbyKey = null;
+  let nearbyLimit = 12;
+  let nearbyMatches = [];
+  const radiusOptions = [1,3,5,10,20,30,50,100];
+  const nearbyDistanceFormat = new Intl.NumberFormat('ru',{maximumFractionDigits:1});
+  const formatNearbyDistance = km => km<0.1 ? 'менее 100 м' : nearbyDistanceFormat.format(km)+' км';
 
   function project(place) {
     const world = worldPosition(place);
@@ -228,13 +233,28 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
   }
   function updateNearby(){
     if(!visitorLocation||nearbyList.hidden) return;
-    const rows=nearbyPlaces(visitorLocation,places);
-    const key=rows.map(({place})=>place.id).join('|');
+    const requestedRadius=Number(nearbyRadius.value);
+    const radius=radiusOptions.includes(requestedRadius)?requestedRadius:30;
+    nearbyMatches=nearbyPlaces(visitorLocation,places,{radius,limit:places.length});
+    const rows=nearbyMatches.slice(0,nearbyLimit);
+    const key=radius+'|'+nearbyMatches.length+'|'+rows.map(({place,km})=>place.id+':'+km.toFixed(5)).join('|');
     if(nearbyKey===key) return;
     nearbyKey=key;
-    nearbyStatus.textContent=rows.length?'До 30 км по прямой · до 12 ближайших мест по текущим фильтрам. Для ориентиров расстояние приблизительное.':'По текущим фильтрам нет мест в пределах 30 км по прямой.';
-    nearbyResults.innerHTML=rows.map(({place,km})=>'<li><button type="button" data-nearby-place="'+escape(place.id)+'">'+icon(place.category)+'<span>'+escape(place.name)+'<small>'+escape(place.locality)+(place.precision==='locality'?' · ориентир':'')+'</small></span><small>'+escape(new Intl.NumberFormat('ru',{maximumFractionDigits:1}).format(km))+' км</small></button></li>').join('');
+    nearbyStatus.textContent=nearbyMatches.length?'Найдено: '+nearbyMatches.length+' · показано: '+rows.length+' · до '+radius+' км по прямой. Для ориентиров расстояние приблизительное.':'По текущим фильтрам нет мест в пределах '+radius+' км по прямой. Увеличьте радиус или измените фильтры карты.';
+    const focused=nearbyResults.contains(document.activeElement)?document.activeElement.dataset.nearbyPlace:null;
+    nearbyResults.innerHTML=rows.map(({place,km})=>'<li><button type="button" data-nearby-place="'+escape(place.id)+'">'+icon(place.category)+'<span>'+escape(place.name)+'<small>'+escape(place.locality)+(place.precision==='locality'?' · ориентир':'')+'</small></span><small>'+escape(formatNearbyDistance(km))+'</small></button></li>').join('');
+    nearbyMore.hidden=rows.length>=nearbyMatches.length;
+    nearbyMore.textContent='Показать ещё '+Math.min(12,nearbyMatches.length-rows.length);
+    if(focused) (nearbyResults.querySelector('[data-nearby-place="'+CSS.escape(focused)+'"]')||nearbyRadius).focus({preventScroll:true});
   }
+  nearbyRadius.addEventListener('change',()=>{
+    nearbyLimit=12;nearbyKey=null;updateNearby();nearbyResults.parentElement.scrollTop=0;
+  });
+  nearbyMore.addEventListener('click',()=>{
+    const previous=nearbyResults.children.length;
+    nearbyLimit+=12;updateNearby();
+    nearbyResults.children[previous]?.querySelector('button')?.focus({preventScroll:false});
+  });
   nearbyToggle.addEventListener('click',()=>{
     if(!visitorLocation) return;
     if(!nearbyList.hidden){closeNearby(true);return;}
@@ -247,7 +267,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     const button=event.target.closest('[data-nearby-place]');
     if(!button||!visitorLocation) return;
     const id=button.dataset.nearbyPlace;
-    if(!nearbyPlaces(visitorLocation,places).some(row=>row.place.id===id)) return;
+    if(!nearbyMatches.some(row=>row.place.id===id)) return;
     closeNearby();
     focusPlace(id);
     preview.querySelector('h3 a')?.focus({preventScroll:true});
@@ -264,7 +284,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
   function clearLocation(){
     const saved=preLocationView;
     visitorLocation=null;preLocationView=null;nearbyKey=null;closeNearby();
-    nearbyResults.replaceChildren();
+    nearbyResults.replaceChildren();nearbyMatches=[];nearbyLimit=12;nearbyRadius.value='30';nearbyMore.hidden=true;
     if(saved) restore(saved);
   }
 
