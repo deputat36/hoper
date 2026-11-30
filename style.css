@@ -773,3 +773,13 @@ dialog.trip-library-dialog { width:min(620px,calc(100% - 24px)); }
 #trip-library-list small { display:block; font-size:.78rem; color:var(--muted); }
 #trip-library-status { min-height:1.3em; font-size:.82rem; }
 #map-trip-library-open { margin:0 12px 10px; min-height:44px; font-size:.82rem; }
+
+/* Optional whole-party expenses. No estimated fuel or default prices. */
+#trip-expense-stops,#trip-expense-extras { display:grid; gap:8px; }
+.trip-expense-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(90px,130px); align-items:center; gap:8px; padding:9px 0; border-top:1px solid var(--border); min-width:0; }
+.trip-expense-row strong,.trip-expense-row span { font-size:.86rem; overflow-wrap:anywhere; }
+.trip-expense-row small { display:block; font-size:.75rem; color:var(--muted); margin-top:3px; }
+.trip-expense-row input { width:100%; min-width:0; min-height:44px; padding:8px; border:1px solid var(--border); border-radius:6px; background:#fff; color:var(--ink); }
+.trip-expense-row button { grid-column:2; min-height:44px; font-size:.75rem; }
+#trip-expense-total { padding:12px; background:var(--leaf); border-radius:8px; font-weight:650; }
+#map-trip-expense-open { margin:0 12px 10px; min-height:44px; font-size:.82rem; }
