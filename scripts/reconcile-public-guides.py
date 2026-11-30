@@ -42,7 +42,7 @@ save(p,original(MAIN,p)+'\n.routes-grid .route-card h3 a { text-decoration-color
 p='scripts/build-place-cards.mjs'
 s=original(MAIN,p)
 s=rep(s,"import { fields, placeType } from './place-types.mjs';","import { fields, placeType } from './place-types.mjs';\nimport { buildPublicGuides } from './public-guides.mjs';")
-s=rep(s,'aria-label="Поделиться карточкой" title="Поделиться карточкой" hidden>\${icon(\'share\')}</button>\n</div>','aria-label="Поделиться карточкой" title="Поделиться карточкой" hidden>\${icon(\'share\')}</button>\${place.category === \'stay\' ? \'\\n<a class="button outline" href="/sravnenie/?add=\' + escape(place.id) + \'">Сравнить жильё</a>\' : \'\'}\n</div>')
+s=rep(s,'aria-label="Поделиться карточкой" title="Поделиться карточкой" hidden>${icon(\'share\')}</button>\n</div>','aria-label="Поделиться карточкой" title="Поделиться карточкой" hidden>${icon(\'share\')}</button>${place.category === \'stay\' ? \'\\n<a class="button outline" href="/sravnenie/?add=\' + escape(place.id) + \'">Сравнить жильё</a>\' : \'\'}\n</div>')
 save(p,s+'\nawait buildPublicGuides(catalog, sourceIndex);\n')
 p='scripts/browser-smoke.mjs'
 s=original(MAIN,p)
