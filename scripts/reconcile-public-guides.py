@@ -76,6 +76,8 @@ for p in conflicts:
     if p in handled: continue
     if p.endswith('/index.html') and (p.startswith('mesta/') or p.startswith('marshruty/')):
         save(p,original(MAIN,p))
+    elif p in {'podborki/'+id+'/index.html' for id in ['bath','food','guided','parking','pool']}:
+        save(p,original(OLD,p))
     else: raise ValueError('Unexpected merge conflict: '+p)
 # Current photos and public queue must not regress.
 assert Path('scripts/photo-queue.mjs').is_file()
