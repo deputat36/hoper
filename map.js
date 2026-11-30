@@ -2,7 +2,7 @@ import { createTileLayer, earthRadiusKm, rangeRing, worldPosition } from './base
 
 import { hasMapPoint } from './trip.js?v=geo-2';
 
-export function createMap({ canvas, tiles, pins, out, preview, renderPreview, areaToggle, areaList, areaStatus, areaResults, areaClose, attribution, status, center, placeLink, escape, icon, onViewChange = () => {} }) {
+export function createMap({ canvas, tiles, pins, out, preview, renderPreview, areaToggle, areaList, areaStatus, areaResults, areaClose, legendToggle, legend, legendOptions, legendClose, categories, attribution, status, center, placeLink, escape, icon, onViewChange = () => {} }) {
   const ctx = canvas.getContext('2d');
   const centerWorld = worldPosition(center);
   const worldKm = 2 * Math.PI * earthRadiusKm * Math.cos(center.lat * Math.PI / 180);
@@ -12,6 +12,9 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
   const messages = { loading:'Загружаем карту дорог', unavailable:'Карта дорог недоступна. Показана схема', scheme:'Схема по координатам' };
   const basemap = createTileLayer(tiles, () => requestAnimationFrame(() => drawCanvas(frame())));
   let places = [];
+  let sourcePlaces = [];
+  let mapCategory = 'all';
+  let legendKey = null;
   let groups = [];
   let order = new Map();
   let road = [];
@@ -202,6 +205,54 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     pendingFrame = requestAnimationFrame(() => { pendingFrame = null; refresh(); });
   }
 
+  function closeLegend(restoreFocus=false) {
+    legend.hidden=true;
+    legendToggle.setAttribute('aria-expanded','false');
+    if(restoreFocus) legendToggle.focus({preventScroll:true});
+  }
+  function applyMapCategory() {
+    places=mapCategory==='all'?sourcePlaces:sourcePlaces.filter(p=>p.category===mapCategory);
+  }
+  function updateLegend() {
+    const counts=new Map();
+    for(const place of sourcePlaces) counts.set(place.category,(counts.get(place.category)||0)+1);
+    const label=mapCategory==='all'?'Категории карты':'На карте: '+categories[mapCategory].label;
+    legendToggle.querySelector('span').textContent=label;
+    if(legend.hidden) return;
+    const key=mapCategory+'|'+sourcePlaces.length+'|'+Object.keys(categories).map(id=>counts.get(id)||0).join(',');
+    if(key===legendKey) return;
+    legendKey=key;
+    const focused=legendOptions.contains(document.activeElement)?document.activeElement.dataset.mapCategory:null;
+    legendOptions.innerHTML=Object.entries(categories).map(([id,category])=>{
+      const count=id==='all'?sourcePlaces.length:counts.get(id)||0;
+      return '<button type="button" class="map-legend-option" data-map-category="'+escape(id)+'" aria-pressed="'+(mapCategory===id)+'"'+
+        (!count&&id!=='all'&&mapCategory!==id?' disabled':'')+'><span class="map-legend-symbol" style="--tone:var(--'+id+',var(--green))">'+icon(category.icon)+'</span><span>'+escape(category.label)+'</span><small>'+count+'</small></button>';
+    }).join('');
+    if(focused) (legendOptions.querySelector('[data-map-category="'+CSS.escape(focused)+'"]:not(:disabled)')||legendClose).focus({preventScroll:true});
+  }
+  legendToggle.addEventListener('click',()=>{
+    if(!legend.hidden){closeLegend(true);return;}
+    closeAreaList();
+    closePreview();
+    changedView();
+    legend.hidden=false;
+    legendToggle.setAttribute('aria-expanded','true');
+    legendKey=null;
+    updateLegend();
+    legend.querySelector('h3').focus({preventScroll:true});
+  });
+  legendClose.addEventListener('click',()=>closeLegend(true));
+  legendOptions.addEventListener('click',event=>{
+    const button=event.target.closest('[data-map-category]');
+    if(!button||button.disabled||!Object.hasOwn(categories,button.dataset.mapCategory)) return;
+    mapCategory=button.dataset.mapCategory;
+    closePreview();
+    applyMapCategory();
+    updateLegend();
+    refresh();
+    changedView();
+  });
+
   function closeAreaList(restoreFocus=false) {
     areaList.hidden=true;
     areaToggle.setAttribute('aria-expanded','false');
@@ -230,6 +281,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
   }
   areaToggle.addEventListener('click',()=>{
     if(!areaList.hidden){closeAreaList(true);return;}
+    closeLegend();
     closePreview();
     changedView();
     areaList.hidden=false;
@@ -271,6 +323,8 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     Object.assign(view,{x:0,y:0,zoom:1});
     closePreview();
     closeAreaList();
+    closeLegend();
+    if(!redraw){mapCategory='all';applyMapCategory();updateLegend();}
     needsFit = true;
     selection();
     if (redraw) refresh();
@@ -384,6 +438,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     const group = groups[Number(button.dataset.pin)];
     if (!group) return;
     closeAreaList();
+    closeLegend();
     selected = group.items[0].id;
     selectionIds = group.items.map(p=>p.id);
     activePlace = group.items.length===1 ? selected : null;
@@ -398,6 +453,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     if(button) { activePlace=button.dataset.previewPlace; selected=activePlace; showPreview(true); changedView(); }
   });
   canvas.parentElement.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && !legend.hidden){event.preventDefault();closeLegend(true);return;}
     if(event.key==='Escape' && !areaList.hidden){event.preventDefault();closeAreaList(true);return;}
     if(event.key==='Escape' && selected) {
       event.preventDefault();
@@ -477,7 +533,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
 
   // A snapshot belongs to this browser history entry, not to the shared URL.
   function snapshot() {
-    return {version:1,x:view.x,y:view.y,zoom:view.zoom,showBasemap,selected,selectionIds:[...selectionIds],activePlace};
+    return {version:1,x:view.x,y:view.y,zoom:view.zoom,showBasemap,selected,selectionIds:[...selectionIds],activePlace,mapCategory};
   }
 
   function restore(value) {
@@ -489,6 +545,10 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     showBasemap=value.showBasemap;
     needsFit=false;
     closePreview();
+    closeLegend();
+    mapCategory=Object.hasOwn(categories,value.mapCategory)&&!order.size?value.mapCategory:'all';
+    applyMapCategory();
+    updateLegend();
     const ids=new Set(places.map(p=>p.id));
     if (ids.has(value.selected)) {
       selected=value.selected;
@@ -508,8 +568,10 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     snapshot, restore,
     focusPlace(id) {
       closeAreaList();
-      const place=places.find(p=>p.id===id);
+      closeLegend();
+      const place=sourcePlaces.find(p=>p.id===id);
       if(!place) return false;
+      if(!places.some(p=>p.id===id)){mapCategory='all';applyMapCategory();updateLegend();}
       const point=project(place);
       Object.assign(view,{x:Math.max(-170,Math.min(170,-point.x)),y:Math.max(-170,Math.min(170,-point.y)),zoom:Math.max(7,view.zoom)});
       needsFit=false;
@@ -521,9 +583,13 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
       return true;
     },
     draw(rows,{itinerary=false,focus=false,roadPoints=[]}={}) {
-      const next = rows.filter(hasMapPoint);
-      const changed = next.length !== places.length || next.some((p,i)=>p.id!==places[i]?.id);
-      places = next;
+      const previous = places;
+      sourcePlaces=rows.filter(hasMapPoint);
+      if(itinerary){mapCategory='all';closeLegend();}
+      legendToggle.hidden=itinerary;
+      applyMapCategory();
+      updateLegend();
+      const changed = places.length !== previous.length || places.some((p,i)=>p.id!==previous[i]?.id);
       order = itinerary ? new Map(rows.map((place,index) => [place.id,index+1])) : new Map();
       road = roadPoints.map(project);
       if (selected && !places.some(p=>p.id===selected)) closePreview();
