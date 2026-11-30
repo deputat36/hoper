@@ -697,7 +697,7 @@ function scheduleFor(p,d){
 function scheduleMarkup(p,d){
   const result=scheduleFor(p,d),e=result.evidence;
   return (e?'<small>'+html(e.text)+' · <a href="'+html(e.url)+'" target="_blank" rel="noopener noreferrer">Источник ('+html(e.checked)+')</a></small>':'')+
-    (result.warnings.length?'<small class="trip-day-warning">'+html(result.warnings.join(' · '))+'</small>':'');
+    (result.warnings.length?'<small class="trip-schedule-warning">'+html(result.warnings.join(' · '))+'</small>':'');
 }
 function daySummary(d){
   const issues=[d.unknown?'Не задано время посещения: '+d.unknown:null,d.road===null?'Не задано время дороги':null,d.invalidWindow?'Конец дня должен быть позже начала':null,d.over?'Учтённое время превышает доступное на '+formatMinutes(d.known-d.window):null].filter(Boolean);
@@ -711,7 +711,7 @@ function updateDaySummaries(days=currentDays()){
     const summary=daySummary(d);
     card.querySelector('.trip-day-budget').textContent=summary.budget;
     for(const p of d.stops){const field=card.querySelector('[data-schedule-for="'+CSS.escape(p.id)+'"]');if(field)field.innerHTML=scheduleMarkup(p,d);}
-    const warning=card.querySelector('.trip-day-warning');
+    const warning=card.querySelector('p.trip-day-warning');
     warning.textContent=summary.warning;warning.hidden=!summary.warning;
   }
   const total=days.reduce((sum,d)=>sum+d.known,0);
