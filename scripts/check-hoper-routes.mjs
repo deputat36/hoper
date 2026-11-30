@@ -24,7 +24,7 @@ for (const key of ['distance','duration','start','terrain','season','age','permi
   assert.ok(visits.sources[bikeFacts[key].source], 'Missing cycling source: ' + key);
 }
 assert.match(bikeFacts.distance.text, /26 км/);
-assert.match(bikeFacts.duration.text, /4 часа/);
+assert.match(bikeFacts.duration.text, /4 часов/);
 assert.match(bikeFacts.start.text, /точная точка старта.*не указана/i);
 assert.match(bikeFacts.terrain.text, /грунтов/);
 assert.match(bikeFacts.age.text, /14 лет/);
