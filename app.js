@@ -4,6 +4,7 @@ import { encodeMapView, decodeMapView } from './map-share.js?v=1';
 import { createMap } from './map.js?v=trip-editor-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=endpoints-1';
 import { proposeTripOrder } from './trip-optimize.js?v=2';
+import { createDayPlan, dayPlanKey } from './trip-days.js?v=1';
 import { createTimeBudget, recommendations, durationSource, parseMinutes, formatMinutes, timeKey } from './trip-time.js?v=1';
 import { createTripView } from './trip-view.js?v=endpoints-1';
 import { requestRoadPath, routeRequest } from './routing.js?v=endpoints-1';
@@ -621,6 +622,47 @@ let pendingOptimization=null;
 // Personal estimates are stored independently from public editorial facts.
 const timeBudget=createTimeBudget(()=>localStorage);
 const timeDialog=$('trip-time-dialog');
+const dayPlan=createDayPlan(()=>localStorage);
+const daysDialog=$('trip-days-dialog');
+function currentDays(){
+  return dayPlan.days(trip.places(),id=>timeBudget.visit(id),{mode:$('trip-mode').value,round:trip.isRoundTrip()});
+}
+function renderDays(){
+  if(!daysDialog.open)return;
+  const days=currentDays();
+  const field=(d,key,label,type,value,extra='')=>'<label for="day-'+key+'-'+html(d.id)+'">'+label+'</label><input id="day-'+key+'-'+html(d.id)+'" type="'+type+'" data-day-id="'+html(d.id)+'" data-day-field="'+key+'" value="'+html(String(value??''))+'" '+extra+'>';
+  $('trip-days-list').innerHTML=days.map((d,i)=>{
+    const issues=[d.unknown?'Не задано время посещения: '+d.unknown:null,d.road===null?'Не задано время дороги':null,d.invalidWindow?'Конец дня должен быть позже начала':null,d.over?'Учтённое время превышает доступное на '+formatMinutes(d.known-d.window):null].filter(Boolean);
+    const remainder=d.complete&&d.window!==null&&!d.invalidWindow&&!d.over?' · свободно '+formatMinutes(d.window-d.known):'';
+    return '<section class="trip-day-card" data-day-card="'+html(d.id)+'"><h3>День '+(i+1)+'</h3><ol>'+d.stops.map((p,j)=>{
+      const v=timeBudget.visit(p.id);
+      return '<li><strong>'+html(p.name)+'</strong><small>'+html(v.minutes===null?'Время неизвестно':formatMinutes(v.minutes)+(v.kind==='recommended'?' · рекомендация':' · ваше время'))+'</small>'+
+      ((i===0&&j===0)?'':'<label class="trip-round-label"><input type="checkbox" data-day-split="'+html(p.id)+'"'+(j===0?' checked':'')+'> Начать новый день с этой остановки</label>')+'</li>';
+    }).join('')+'</ol><div class="trip-day-fields">'+field(d,'start','Начало дня','time',d.start)+field(d,'end','Конец дня','time',d.end)+field(d,'road','Время дороги (мин)','number',d.road,'min="0" max="10080" step="1" placeholder="Не определено"')+field(d,'breaks','Отдых и резерв (мин)','number',d.breaks,'min="0" max="10080" step="1"')+'</div>'+
+    (d.previous?'<p class="trip-note">Включите переезд от предыдущего дня.</p>':'')+(d.returns?'<p class="trip-note">Включите возвращение к первой остановке маршрута.</p>':'')+
+    '<p class="trip-day-budget">'+(d.complete?'Ориентировочно ':'Учтено ')+html(formatMinutes(d.known))+html(remainder)+'</p>'+(issues.length?'<p class="trip-day-warning">'+html(issues.join(' · '))+'</p>':'')+'</section>';
+  }).join('');
+  const total=days.reduce((sum,d)=>sum+d.known,0);
+  $('trip-days-total').textContent='Дней: '+days.length+' · '+(days.every(d=>d.complete)?'Ориентировочно ':'Учтено ')+formatMinutes(total)+(days.some(d=>!d.complete)?' · итог неполный':'');
+}
+function openDays(){if(!trip.places().length)return;if(!daysDialog.open)daysDialog.showModal();renderDays();}
+$('trip-days-open').addEventListener('click',openDays);
+$('map-trip-days-open').addEventListener('click',openDays);
+$('trip-days-close').addEventListener('click',()=>daysDialog.close());
+$('trip-days-edit-time').addEventListener('click',openTimeBudget);
+$('trip-days-list').addEventListener('change',event=>{
+  const field=event.target;
+  const split=field.dataset.daySplit;
+  if(split){dayPlan.split(split,field.checked);renderDays();$('trip-days-list').querySelector('[data-day-split="'+CSS.escape(split)+'"]')?.focus({preventScroll:true});return;}
+  const id=field.dataset.dayId,key=field.dataset.dayField;
+  if(!id||!key)return;
+  const d=currentDays().find(day=>day.id===id);if(!d)return;
+  const v=key==='start'||key==='end'?field.value:parseMinutes(field.value);
+  const valid=!field.validity.badInput&&(key==='road'&&field.value===''||v!==null);
+  if(valid)dayPlan.set(id,key,v,d.signature);
+  renderDays();$(field.id)?.focus({preventScroll:true});
+});
+timeDialog.addEventListener('close',renderDays);
 function timeSignature(){
   return JSON.stringify([trip.places().map(p=>p.id),$('trip-mode').value,trip.isRoundTrip()]);
 }
@@ -628,6 +670,7 @@ function currentTimeBudget(){
   return timeBudget.summary(trip.places(),{roadMinutes:road?.points?road.minutes:null,round:trip.isRoundTrip(),signature:timeSignature()});
 }
 function renderTimeSummary(){
+  renderDays();
   const t=currentTimeBudget();
   const status=t.complete?'Ориентировочно '+formatMinutes(t.knownMinutes):'Учтено '+formatMinutes(t.knownMinutes)+' · итог неполный';
   const details=[t.unknown?'Не задано время: '+t.unknown:null,t.road===null?'Время дороги неизвестно':null].filter(Boolean).join(' · ');
@@ -1316,6 +1359,7 @@ function revealHomeSection() {
 window.addEventListener('hashchange', revealHomeSection);
 window.addEventListener('popstate', () => { revealHomeSection(); renderDetailFromUrl(); });
 function syncPageLists() {
+  dayPlan.reload();
   timeBudget.reload();
   saved = new Set(readIds(() => localStorage, bookmarkKey).filter(id => placeById.has(id)));
   trip.reload();
@@ -1327,6 +1371,7 @@ function syncPageLists() {
   if(timeDialog.open)renderTimeStops();
 }
 window.addEventListener('storage', event => {
+  if(event.key===dayPlanKey){dayPlan.reload();renderDays();return;}
   if(event.key===timeKey){timeBudget.reload();renderTimeSummary();if(timeDialog.open)renderTimeStops();return;}
   if ([bookmarkKey, stopKey, roundTripKey].includes(event.key)) syncPageLists();
 });
