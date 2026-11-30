@@ -575,3 +575,22 @@ main > .route-section { background:var(--section-bg); border-block:1px solid var
   .map-preview-photo img { height:58px; }
   .map-preview-actions { clear:both; }
 }
+
+/* One map instance in a native modal: focus management and page scroll locking. */
+.map-toolbar-actions { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.map-toolbar-actions .button { font-size:.82rem; min-height:44px; padding:7px 10px; }
+.card-map-link { display:inline-flex; align-items:center; gap:6px; min-height:44px; color:var(--green); background:transparent; border:0; padding:4px 0; font-size:.83rem; cursor:pointer; text-align:left; }
+.card-map-link .icon { width:16px; height:16px; }
+.card-map-link:hover { text-decoration:underline; }
+dialog.map-fullscreen-dialog { position:fixed; inset:0; width:100%; height:100%; height:100dvh; max-width:none; max-height:none; margin:0; border:0; border-radius:0; overflow:hidden; box-shadow:none; }
+.map-fullscreen-dialog[open] > .map-panel { display:flex; flex-direction:column; height:100%; min-height:0; border:0; border-radius:0; padding-bottom:env(safe-area-inset-bottom,0px); }
+.map-fullscreen-dialog .map-stage { flex:1 1 0; height:auto; min-height:0; }
+.map-fullscreen-dialog .map-toolbar { flex:none; padding-top:max(8px,env(safe-area-inset-top,0px)); }
+.map-fullscreen-dialog .map-items { flex:none; max-height:16%; overflow:auto; }
+.map-fullscreen-dialog .map-note { flex:none; }
+.map-fullscreen-dialog .road-result { flex:none; max-height:22%; overflow:auto; }
+@media(max-width:725px) {
+  .map-fullscreen-dialog .map-note { font-size:.72rem; padding:5px 10px; min-height:0; }
+  .map-fullscreen-dialog .map-items { font-size:.8rem; padding:6px 10px; }
+  .map-toolbar-actions .button { font-size:.78rem; padding:6px 8px; }
+}

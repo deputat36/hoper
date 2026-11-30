@@ -105,6 +105,25 @@ try {
   await overflow(page);
   await go(page,'/?cat=stay&feature=pool%2Cheated_pool#catalog');
   await visible(page,'#card-grid a[href="/mesta/kalinino-solnechny/"]');
+  await page.locator('#card-grid [data-focus-map="kalinino-solnechny"]').click();
+  await visible(page,'#map-preview h3 a[href="/mesta/kalinino-solnechny/"]');
+  const focusedMap=await page.evaluate(()=>history.state.prikhoperyeMap.snapshot);
+  assert.equal(focusedMap.activePlace,'kalinino-solnechny');
+  await page.locator('#map-fullscreen-toggle').click();
+  await visible(page,'#map-fullscreen[open] #map-stage, #map-fullscreen[open] .map-stage');
+  assert.equal(await page.locator('#map-panel').count(),1);
+  assert.equal(await page.locator('#map-fullscreen-toggle').getAttribute('aria-expanded'),'true');
+  await visible(page,'#map-fullscreen #map-preview h3 a');
+  await page.locator('#map-back-list').click();
+  await visible(page,'#card-grid [data-focus-map="kalinino-solnechny"]');
+  assert(await page.locator('#map-fullscreen').isHidden());
+  assert.deepEqual(new URL(page.url()).searchParams.get('feature').split(',').sort(),['heated_pool','pool']);
+  await page.locator('#map-view').click();
+  await page.locator('#map-fullscreen-toggle').click();
+  await page.locator('#map-fullscreen-toggle').click();
+  assert(await page.locator('#map-fullscreen').isHidden());
+  await visible(page,'#catalog #map-panel');
+  await page.locator('#list-view').click();
   assert.equal(await page.locator('.hero-figure img').getAttribute('src'),'/media/photos/vorona-khoper-2024.webp');
   assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
   assert.equal(await page.locator('#card-grid img[src^="/media/places/"]').count(),0);
@@ -316,6 +335,12 @@ try {
   await visible(phone,'#map-pins .map-pin:not(.cluster)');
   await phone.locator('#map-pins .map-pin:not(.cluster)').first().click();
   await visible(phone,'#map-preview h3 a');
+  await phone.locator('#map-fullscreen-toggle').click();
+  await visible(phone,'#map-fullscreen[open] .map-stage');
+  assert(await phone.locator('#map-fullscreen').evaluate(el=>el.getBoundingClientRect().height>=innerHeight-2));
+  await visible(phone,'#map-preview h3 a');
+  await phone.locator('#map-fullscreen-toggle').click();
+  await visible(phone,'#catalog #map-panel');
   assert(await phone.locator('#map-preview').evaluate(el=>{
     const a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();
     return a.left>=b.left&&a.right<=b.right&&a.bottom<=b.bottom;

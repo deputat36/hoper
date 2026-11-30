@@ -378,6 +378,19 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
 
   return {
     snapshot, restore,
+    focusPlace(id) {
+      const place=places.find(p=>p.id===id);
+      if(!place) return false;
+      const point=project(place);
+      Object.assign(view,{x:Math.max(-170,Math.min(170,-point.x)),y:Math.max(-170,Math.min(170,-point.y)),zoom:Math.max(7,view.zoom)});
+      needsFit=false;
+      selected=id; activePlace=id; selectionIds=[id];
+      refresh();
+      const group=groups.find(g=>g.items.some(p=>p.id===id));
+      if(group) selectionIds=group.items.map(p=>p.id);
+      showPreview(); changedView();
+      return true;
+    },
     draw(rows,{itinerary=false,focus=false,roadPoints=[]}={}) {
       const next = rows.filter(hasMapPoint);
       const changed = next.length !== places.length || next.some((p,i)=>p.id!==places[i]?.id);

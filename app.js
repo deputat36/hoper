@@ -1,5 +1,5 @@
 import catalog from './data/catalog.js?v=places-18';
-import { createMap } from './map.js?v=preview-2';
+import { createMap } from './map.js?v=preview-3';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-2';
 import { createTripView } from './trip-view.js';
 import { requestRoadPath, routeRequest } from './routing.js';
@@ -256,7 +256,8 @@ function card(place) {
     tripButton(place, true) + bookmark(place, 'card-bookmark') + '</div></div>' + photoCredit(place.cover, 'card-photo-credit') +
     '<div class="card-body">' + tinyCategory(place) + '<h3>' + linkPlace(place, html(place.name)) + '</h3>' + addressLine(place) + positionTag(place) +
     '<p>' + html(place.lead || place.intro) + '</p><div class="card-bottom"><span class="access-label" data-kind="' + place.access + '">' +
-    html(accessLabels[place.access]) + '</span>' + linkPlace(place, 'Подробнее ' + icon('arrow'), 'card-open') + '</div></div></article>';
+    html(accessLabels[place.access]) + '</span>' + linkPlace(place, 'Подробнее ' + icon('arrow'), 'card-open') + '</div>' +
+    (hasMapPoint(place) ? '<button class="card-map-link" type="button" data-focus-map="'+html(place.id)+'">'+icon('map')+'<span>Показать на карте</span></button>' : '') + '</div></article>';
 }
 
 function external(url, label, className = '') {
@@ -498,6 +499,7 @@ function render() {
   syncFilterUrl();
   $('card-grid').hidden = !listMode || !count;
   $('card-grid').innerHTML = listMode ? results.slice(0, visible).map(card).join('') : '';
+  if(listMode || !count) setMapFullscreen(false,false);
   $('map-panel').hidden = listMode || !count;
   $('pagination').hidden = !listMode || count <= state.limit;
   if (!listMode && count) {
@@ -655,7 +657,48 @@ function moveToCatalog() {
   $('catalog-title').focus({ preventScroll: true });
 }
 
+// Move the existing map rather than creating a second map or duplicating controls.
+const fullscreenMap = $('map-fullscreen');
+const mapPanel = $('map-panel');
+const mapHome = document.createComment('map-panel-home');
+mapPanel.before(mapHome);
+function setMapFullscreen(open, restoreFocus=true) {
+  if (open && !fullscreenMap.open && !mapPanel.hidden) {
+    fullscreenMap.append(mapPanel);
+    $('map-fullscreen-toggle').setAttribute('aria-expanded','true');
+    $('map-fullscreen-toggle').querySelector('span').textContent='Свернуть карту';
+    $('map-back-list').hidden=false;
+    fullscreenMap.showModal();
+    $('map-fullscreen-toggle').focus({preventScroll:true});
+  } else if (!open && fullscreenMap.open) {
+    fullscreenMap.close();
+    mapHome.after(mapPanel);
+    $('map-fullscreen-toggle').setAttribute('aria-expanded','false');
+    $('map-fullscreen-toggle').querySelector('span').textContent='На весь экран';
+    $('map-back-list').hidden=true;
+    if(restoreFocus && !mapPanel.hidden) $('map-fullscreen-toggle').focus({preventScroll:true});
+  }
+}
+$('map-fullscreen-toggle').addEventListener('click',()=>setMapFullscreen(!fullscreenMap.open));
+fullscreenMap.addEventListener('cancel',event=>{event.preventDefault();setMapFullscreen(false);});
+$('map-back-list').addEventListener('click',()=>{
+  const selected=map.snapshot().activePlace;
+  setMapFullscreen(false,false);
+  showView('list');
+  if(selected){
+    const index=filtered().results.findIndex(p=>p.id===selected);
+    if(index>=0){
+      state.limit=Math.max(pageSize,Math.ceil((index+1)/pageSize)*pageSize);
+      render();
+      const card=$('card-grid').querySelector('[data-focus-map="'+CSS.escape(selected)+'"]');
+      if(card){card.closest('.place-card').scrollIntoView({block:'center'});card.focus({preventScroll:true});return;}
+    }
+  }
+  moveToCatalog();
+});
+
 function showView(view, scroll = false) {
+  if(view==='list') setMapFullscreen(false,false);
   state.view = view;
   state.limit = pageSize;
   render();
@@ -757,6 +800,8 @@ $('smart-collection-links').innerHTML = smartCollections.map(item =>
   '</small></span><svg class="icon start-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>').join('');
 $('about-count').textContent = catalog.places.length + ' ' + plural(catalog.places.length, ['место', 'места', 'мест']);
 document.addEventListener('click', event => {
+  const mapTarget=event.target.closest('[data-focus-map]');
+  if(mapTarget){showView('map',true);map.focusPlace(mapTarget.dataset.focusMap);return;}
   if ((state.tripOnly || state.savedOnly) && event.target.closest('a[href="#catalog"]')) {
     clearFilters();
     refreshCatalog();
