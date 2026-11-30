@@ -696,3 +696,16 @@ dialog.trip-optimize-dialog { width:min(520px,calc(100% - 24px)); max-height:cal
 .trip-round-label { display:flex; align-items:center; gap:7px; min-height:44px; }
 .trip-round-label input { width:18px; height:18px; flex:none; }
 .map-trip-editor .trip-endpoint-fields { margin:0 10px 10px; }
+
+/* Personal time estimates: unknown values stay visibly distinct from zero. */
+#trip-time-stops { list-style:none; padding:0; margin:0; display:grid; gap:9px; }
+#trip-time-stops li { display:grid; gap:6px; padding:10px; border:1px solid var(--border); border-radius:8px; }
+#trip-time-stops label { font-weight:650; overflow-wrap:anywhere; }
+#trip-time-stops small { color:var(--muted); line-height:1.4; }
+.trip-time-input-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+#trip-time-dialog input[type=number] { width:100%; min-width:0; min-height:44px; padding:8px; border:1px solid var(--border); border-radius:6px; color:var(--ink); background:#fff; }
+.trip-time-input-row input[type=number] { max-width:142px; }
+.trip-time-input-row span { flex:1; font-size:.78rem; color:var(--muted); }
+.trip-time-input-row button { min-height:44px; font-size:.78rem; padding:6px 9px; }
+#trip-time-total { padding:12px; background:var(--leaf); border-radius:8px; font-weight:650; line-height:1.5; }
+#map-trip-time-open { margin:0 12px 10px; min-height:44px; font-size:.82rem; }
