@@ -318,9 +318,10 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
   }
 
   pins.addEventListener('click', event => {
+    if(dragMoved && event.detail!==0) {dragMoved=false;return;}
     const button = event.target.closest('[data-pin]');
     if (!button) {
-      if (!dragMoved) { closePreview(); changedView(); }
+      closePreview(); changedView();
       dragMoved = false;
       return;
     }
@@ -359,8 +360,11 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
     changedView();
   });
   pins.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || event.target.closest('button') || pointers.size>=2) return;
-    if(!pointers.size) dragMoved=false;
+    if (event.button !== 0 || pointers.size>=2) return;
+    if(!pointers.size) {
+      dragMoved=false;
+      if(event.target.closest('button')) return;
+    }
     pointers.set(event.pointerId,localPoint(event));
     gestureStart=gesture();
     try {pins.setPointerCapture(event.pointerId);} catch {}
