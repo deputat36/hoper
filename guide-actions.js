@@ -1,3 +1,5 @@
+import { installVkVideoPlayers } from './vk-videos.js?v=videos-1';
+installVkVideoPlayers(document);
 import { bookmarkKey, stopKey, readIds, writeIds } from './trip.js';
 
 const buttons = [...document.querySelectorAll('[data-guide-trip], [data-guide-plan], [data-guide-save]')];

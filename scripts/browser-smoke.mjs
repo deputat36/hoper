@@ -975,6 +975,32 @@ try {
   await go(staticPage,'/marshruty/');
   assert.equal(await staticPage.locator('.route-card a').count(),13);
   await nojs.close();
+  const videoContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  await localOnly(videoContext);
+  const videoPage=await videoContext.newPage();watch(videoPage);
+  await go(videoPage,'/');
+  await videoPage.evaluate(async()=>{
+    const module=await import('/vk-videos.js?v=videos-1');
+    const fixture={contributors:{alisher:{name:'Алишер Шарипов'}},videos:[{
+      id:'browser-test-video',title:'Путешествие по Прихопёрью',description:'Проверка адаптивного VK-плеера.',
+      source:'https://vkvideo.ru/video_ext.php?oid=-139157852&id=456239750&hash=d79c769f2d5d3f53&hd=3',
+      contributorId:'alisher',placeIds:['bsk-museum'],routeIds:['borisoglebsk-center'],order:1,published:true
+    }]};
+    document.body.insertAdjacentHTML('beforeend',module.renderVideoSection('place','bsk-museum',fixture));
+    module.installVkVideoPlayers(document);
+  });
+  await visible(videoPage,'.vk-video-section');
+  assert.equal(await videoPage.locator('.vk-video-card iframe').count(),0,'VK iframe must not load before explicit click');
+  assert((await videoPage.locator('.vk-video-card').innerText()).includes('Видео: Алишер Шарипов'));
+  await videoPage.locator('[data-vk-video-play]').click();
+  const vkFrame=videoPage.locator('.vk-video-card iframe');
+  await visible(videoPage,'.vk-video-card iframe');
+  assert((await vkFrame.getAttribute('src')).startsWith('https://vkvideo.ru/video_ext.php?oid=-139157852'));
+  assert.equal(await vkFrame.getAttribute('title'),'Путешествие по Прихопёрью');
+  assert.equal(await vkFrame.getAttribute('allowfullscreen'),'');
+  assert.equal(await videoPage.locator('.vk-video-card iframe').count(),1);
+  await overflow(videoPage);
+  await videoContext.close();
   assert.deepEqual(problems,[]);
   console.log('Browser smoke: desktop filters, search, map, trip, favorites, draft, all local editor entry points, mobile overflow and static card passed.');
 } finally { await browser.close(); }
