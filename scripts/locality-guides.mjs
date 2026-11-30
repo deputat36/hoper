@@ -19,17 +19,20 @@ export async function buildLocalityPages(catalog){
   if(!places.length)throw Error('Empty locality '+slug);
   // Preserve originally curated places outside the exact territory as separate nearby options.
   const marker=/<!-- locality-directory:start -->[\s\S]*?<!-- locality-directory:end -->/;
+  const additions=page.match(/<!-- release-places:start -->[\s\S]*?<!-- release-places:end -->/);
+  const addedIds=additions?[...additions[0].matchAll(/href="\/mesta\/([^/"]+)\/"/g)].map(m=>m[1]):[];
+  if(additions)page=page.replace(additions[0],'');
   let extraIds;
   if(marker.test(page)){
     extraIds=[...page.matchAll(/data-locality-extra="([^"]+)"/g)].map(m=>m[1]);
   }else{
-    const sections=[...page.matchAll(/<section class="guide-section" aria-labelledby="list-[^"]+">[\s\S]*?<\/section>/g)];
+    const sections=[...page.matchAll(/<section class="guide-section" aria-labelledby="(?:list-[^"]+|[^"]+-places)">[\s\S]*?<\/section>/g)];
     if(!sections.length)throw Error('Missing old locality lists '+slug);
     extraIds=sections.flatMap(m=>[...m[0].matchAll(/href="\/mesta\/([^/"]+)\/"/g)].map(x=>x[1])).filter(id=>!ids.has(id));
     page=page.replace(sections[0][0],'<!-- locality-directory:start --><!-- locality-directory:end -->');
     for(const s of sections.slice(1))page=page.replace(s[0],'');
   }
-  const extra=[...new Set(extraIds)].map(id=>catalog.places.find(p=>p.id===id)).filter(p=>p&&!ids.has(p.id));
+  const extra=[...new Set([...extraIds,...addedIds])].map(id=>catalog.places.find(p=>p.id===id)).filter(p=>p&&!ids.has(p.id));
   const counts=Object.entries(labels).map(([key,label])=>({key,label,places:places.filter(p=>p.category===key)})).filter(g=>g.places.length);
   const routes=localityRoutes(catalog,places);
   const nav=places.filter(canNavigate).length,photos=places.filter(p=>p.cover).length;
