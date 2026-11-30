@@ -1,4 +1,5 @@
 import catalog from './data/catalog.js?v=places-18';
+import { encodeMapView, decodeMapView } from './map-share.js?v=1';
 import { createMap } from './map.js?v=legend-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-2';
 import { createTripView } from './trip-view.js';
@@ -171,6 +172,7 @@ function readFilterUrl() {
 
 function filterUrl() {
   const url = new URL(location.href);
+  url.searchParams.delete('mapview');
   url.searchParams.delete('near');
   for (const [key, value] of [
     ...Object.entries(filterParams).map(([id, param]) => [param, appliedFilters[id] === filterDefaults[id] ? '' : appliedFilters[id]]),
@@ -330,6 +332,7 @@ function mapPlacePreview(place) {
 
 // Map state is local to this navigation entry, not part of a shareable search URL.
 const mapHistoryKey = () => location.pathname + location.search;
+const incomingMapView = decodeMapView(new URLSearchParams(location.search).get('mapview'));
 function rememberMap(snapshot) {
   if (state.view !== 'map' || state.tripOnly || state.savedOnly) return;
   try { history.replaceState({...history.state,prikhoperyeMap:{key:mapHistoryKey(),snapshot}},'',location.href); } catch {}
@@ -338,8 +341,11 @@ function restoreMapHistory() {
   if (state.view !== 'map' || state.tripOnly || state.savedOnly) return;
   const savedMap=history.state?.prikhoperyeMap;
   if (savedMap?.key!==mapHistoryKey() || !map.restore(savedMap.snapshot)) return;
-  $('layer-roads').setAttribute('aria-pressed',String(savedMap.snapshot.showBasemap));
-  $('layer-scheme').setAttribute('aria-pressed',String(!savedMap.snapshot.showBasemap));
+  syncMapLayerButtons(savedMap.snapshot);
+}
+function syncMapLayerButtons(snapshot) {
+  $('layer-roads').setAttribute('aria-pressed',String(snapshot.showBasemap));
+  $('layer-scheme').setAttribute('aria-pressed',String(!snapshot.showBasemap));
 }
 
 const map = createMap({
@@ -505,6 +511,8 @@ function render() {
   $('card-grid').innerHTML = listMode ? results.slice(0, visible).map(card).join('') : '';
   if(listMode || !count) setMapFullscreen(false,false);
   $('map-panel').hidden = listMode || !count;
+  $('map-share-view').hidden = state.tripOnly || state.savedOnly;
+  if(listMode || state.tripOnly || state.savedOnly || !count) closeMapShare();
   $('pagination').hidden = !listMode || count <= state.limit;
   if (!listMode && count) {
     $('map-note-copy').textContent = state.tripOnly
@@ -923,6 +931,51 @@ $('catalog-share').addEventListener('click', async () => {
   }
 });
 
+// Generate links only when requested. A new search never inherits a stale shared viewport.
+function closeMapShare(restoreFocus=false) {
+  $('map-share-box').hidden=true;
+  $('map-share-view').setAttribute('aria-expanded','false');
+  if(restoreFocus) $('map-share-view').focus({preventScroll:true});
+}
+function mapShareUrl() {
+  const snapshot=map.snapshot();
+  const encoded=encodeMapView(snapshot);
+  if(!encoded) return '';
+  const url=filterUrl();
+  for(const name of ['place','route','trip','move']) url.searchParams.delete(name);
+  url.searchParams.set('view','map');
+  url.searchParams.set('mapview',encoded);
+  url.hash='catalog';
+  return url.href;
+}
+$('map-share-view').addEventListener('click',()=>{
+  if(state.tripOnly||state.savedOnly||state.view!=='map') return;
+  if(!$('map-share-box').hidden){closeMapShare(true);return;}
+  const href=mapShareUrl();
+  if(!href) return;
+  $('map-share-url').value=href;
+  $('map-share-status').textContent='Ссылка содержит состояние карты на момент открытия.';
+  $('map-share-box').hidden=false;
+  $('map-share-view').setAttribute('aria-expanded','true');
+  $('map-share-url').focus({preventScroll:true});
+  $('map-share-url').select();
+});
+$('map-share-copy').addEventListener('click',async()=>{
+  const field=$('map-share-url');
+  // Capture the current view at copy time, including changes while this panel was open.
+  const href=mapShareUrl();
+  if(!href) return;
+  field.value=href;
+  try {
+    await navigator.clipboard.writeText(href);
+    $('map-share-status').textContent='Ссылка скопирована.';
+  } catch {
+    field.focus({preventScroll:true});field.select();
+    $('map-share-status').textContent='Скопируйте выделенную ссылку вручную.';
+  }
+});
+$('map-share-close').addEventListener('click',()=>closeMapShare(true));
+
 const incoming = readSharedTrip(new URLSearchParams(location.search), placeById);
 if (incoming.places.length) {
   $('planner-disclosure').open = true;
@@ -1027,6 +1080,9 @@ $('map-preview').addEventListener('click',event=>{
 });
 tripView.render();
 render();
-restoreMapHistory();
+if(incomingMapView && state.view==='map' && !state.tripOnly && !state.savedOnly && map.restore(incomingMapView)){
+  syncMapLayerButtons(incomingMapView);
+  rememberMap(map.snapshot());
+} else restoreMapHistory();
 revealHomeSection();
 renderDetailFromUrl();
