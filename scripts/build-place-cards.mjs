@@ -4,6 +4,7 @@ import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
 import { fields, placeType } from './place-types.mjs';
 import { buildPublicGuides } from './public-guides.mjs';
 import {nearbyRecommendations,nearbyLabel} from '../nearby.js';
+import {localityDirectoryUrl} from './geographic-guides.mjs';
 import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
 import featureData from '../data/place-features.js';
 import {buildPhotoQueue,photoCategoryLabels} from './photo-queue.mjs';
@@ -274,6 +275,7 @@ function renderCard(source, place, edit, profile) {
     ? ` <a href="/pomoch/?place=${place.id}&amp;topic=photo">Предложить фото</a>` : '';
   const editLink = `<p class="place-editor-link"><a href="/pomoch/?place=${place.id}">Предложить уточнение</a>${photoLink}</p>`;
   html = marked(html, 'place-editor-link', editLink, /<ul class="guide-tags">/);
+  html = marked(html,'place-territory-link',`<p class="geo-region-link"><a href="${escape(localityDirectoryUrl(place))}">Все места: ${escape(place.locality)} · ${escape(place.area)}</a></p>`,/<ul class="guide-tags">/);
   return patchPlaceInsightsPage(withSchema(html, profile, place), place, { asOf: snapshotAsOf });
 }
 
