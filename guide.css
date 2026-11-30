@@ -268,3 +268,24 @@
 .nearby-copy p { font-size:.85rem; color:var(--muted); }
 .nearby-copy .nearby-meta { font-weight:700; color:var(--green); }
 @media(max-width:520px){.nearby-grid{grid-template-columns:1fr}}
+
+/* Locality mini-guides */
+.city-overview { margin:24px 0; padding:clamp(16px,3vw,28px); background:var(--section-bg); border:1px solid var(--border); border-radius:12px; }
+.city-overview h2 { font-size:clamp(1.5rem,3vw,2.1rem); margin-bottom:8px; }
+.city-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:18px 0; }
+.city-stats div { border:1px solid var(--border); background:#fff; border-radius:8px; padding:12px; color:var(--muted); font-size:.82rem; }
+.city-stats strong { display:block; font-size:1.6rem; color:var(--green); }
+.city-category-nav { display:flex; flex-wrap:wrap; gap:8px; }
+.city-category-nav a { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; min-height:44px; border:1px solid var(--border); background:#fff; color:var(--green); border-radius:8px; text-decoration:none; font-weight:700; font-size:.9rem; }
+.city-category-nav a:hover { border-color:var(--green); }
+.city-category-nav span,.city-section-count { font-size:.8rem; color:var(--muted); font-family:var(--sans); }
+.city-note { color:var(--muted); font-size:.85rem; margin-top:12px; }
+.city-place-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; list-style:none; padding:0!important; margin:12px 0!important; }
+.city-place-list .city-place { background:#fff; border:1px solid var(--border); border-radius:10px; padding:0; margin:0; overflow:hidden; box-shadow:var(--shadow); }
+.city-place-copy { padding:14px; }
+.city-place-copy h3 { font-family:var(--sans); font-size:1.1rem; font-weight:700; line-height:1.35; letter-spacing:0; }
+.city-place-copy p { font-size:.9rem; margin-top:7px; }
+.city-meta { color:var(--muted); font-size:.8rem!important; }
+.city-thumb img { width:100%; aspect-ratio:16/8; object-fit:cover; display:block; }
+.city-thumb small { padding:6px 12px; display:block; font-size:.72rem; overflow-wrap:anywhere; }
+@media(max-width:620px){.city-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.city-place-list{grid-template-columns:1fr}}

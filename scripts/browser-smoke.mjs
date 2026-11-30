@@ -206,6 +206,10 @@ try {
   await visible(staticPage,'#nearby-h');
   await visible(staticPage,'[data-nearby-id]');
   await visible(staticPage,'#plans-h');
+  await go(staticPage,'/goroda/borisoglebsk/');
+  await visible(staticPage,'#city-overview-h');
+  assert.equal(await staticPage.locator('[data-city-place]').count(),60);
+  await visible(staticPage,'#locality-routes-h');
   await go(staticPage,'/marshruty/');
   assert.equal(await staticPage.locator('.route-card a').count(),13);
   await nojs.close();

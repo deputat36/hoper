@@ -1,0 +1,47 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import localityPages from '../data/locality-pages.js';
+import {canNavigate} from '../trip.js';
+import {guideText as esc} from '../collection-content.js';
+const labels={history:'История',museums:'Музеи',nature:'Природа',culture:'Культура',leisure:'Досуг',stay:'Ночлег'};
+const access={booking:'По записи',schedule:'По расписанию',outdoor:'На открытом воздухе',restricted:'Особые правила доступа',verify:'Условия уточняются'};
+export const localPlaces=(catalog,scope)=>catalog.places.filter(p=>p.locality===scope.locality&&p.area===scope.area&&p.region===scope.region);
+export const localityRoutes=(catalog,places)=>{const ids=new Set(places.map(p=>p.id));return catalog.routes.filter(r=>r.stops.some(id=>ids.has(id)));};
+function listing(p){
+ const c=p.cover;
+ const thumb=c?'<div class="city-thumb"><img src="'+esc(c.thumb)+'" width="'+c.thumbWidth+'" alt="'+esc(c.alt)+'" loading="lazy" decoding="async"><small>Фото '+esc(c.author)+' · '+esc(c.year)+' · <a href="'+esc(c.source)+'" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="'+esc(c.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(c.license)+'</a></small></div>':'';
+ return '<li class="city-place" data-city-place="'+esc(p.id)+'">'+thumb+'<div class="city-place-copy"><h3><a href="'+esc(p.path)+'">'+esc(p.name)+'</a></h3><p class="city-meta">'+esc(access[p.access]??'Условия уточняются')+(p.address?' · '+esc(p.address):'')+'</p><p>'+esc(p.lead||p.intro)+'</p></div></li>';
+}
+export async function buildLocalityPages(catalog){
+ for(const [slug,scope] of Object.entries(localityPages)){
+  const path=new URL('../goroda/'+slug+'/index.html',import.meta.url);
+  let page=await readFile(path,'utf8');
+  const places=localPlaces(catalog,scope),ids=new Set(places.map(p=>p.id));
+  if(!places.length)throw Error('Empty locality '+slug);
+  // Preserve originally curated places outside the exact territory as separate nearby options.
+  const marker=/<!-- locality-directory:start -->[\s\S]*?<!-- locality-directory:end -->/;
+  const additions=page.match(/<!-- release-places:start -->[\s\S]*?<!-- release-places:end -->/);
+  const addedIds=additions?[...additions[0].matchAll(/href="\/mesta\/([^/"]+)\/"/g)].map(m=>m[1]):[];
+  if(additions)page=page.replace(additions[0],'');
+  let extraIds;
+  if(marker.test(page)){
+    extraIds=[...page.matchAll(/data-locality-extra="([^"]+)"/g)].map(m=>m[1]);
+  }else{
+    const sections=[...page.matchAll(/<section class="guide-section" aria-labelledby="(?:list-[^"]+|[^"]+-places)">[\s\S]*?<\/section>/g)];
+    if(!sections.length)throw Error('Missing old locality lists '+slug);
+    extraIds=sections.flatMap(m=>[...m[0].matchAll(/href="\/mesta\/([^/"]+)\/"/g)].map(x=>x[1])).filter(id=>!ids.has(id));
+    page=page.replace(sections[0][0],'<!-- locality-directory:start --><!-- locality-directory:end -->');
+    for(const s of sections.slice(1))page=page.replace(s[0],'');
+  }
+  const extra=[...new Set([...extraIds,...addedIds])].map(id=>catalog.places.find(p=>p.id===id)).filter(p=>p&&!ids.has(p.id));
+  const counts=Object.entries(labels).map(([key,label])=>({key,label,places:places.filter(p=>p.category===key)})).filter(g=>g.places.length);
+  const routes=localityRoutes(catalog,places);
+  const nav=places.filter(canNavigate).length,photos=places.filter(p=>p.cover).length;
+  const overview='<section class="city-overview" aria-labelledby="city-overview-h"><h2 id="city-overview-h">Планируйте поездку</h2><p>'+esc(scope.area)+' · '+esc(scope.region)+'</p><div class="city-stats"><div><strong>'+places.length+'</strong>мест в каталоге</div><div><strong>'+nav+'</strong>точек для навигатора</div><div><strong>'+photos+'</strong>мест с фото</div><div><strong>'+routes.length+'</strong>готовых маршрутов с остановками здесь</div></div><nav class="city-category-nav" aria-label="Разделы путеводителя">'+counts.map(g=>'<a href="#list-'+g.key+'">'+g.label+' <span>'+g.places.length+'</span></a>').join('')+(routes.length?'<a href="#locality-routes-h">Маршруты</a>':'')+'</nav><p class="city-note">Количество мест отражает текущий каталог, а не полный перечень объектов населённого пункта.</p></section>';
+  const routesBlock=routes.length?'<section class="guide-section" aria-labelledby="locality-routes-h"><h2 id="locality-routes-h">Готовые маршруты</h2><ul class="city-place-list">'+routes.map(r=>'<li class="city-place"><div class="city-place-copy"><h3><a href="'+esc(r.path)+'">'+esc(r.name)+'</a></h3><p>'+esc(r.summary)+'</p></div></li>').join('')+'</ul></section>':'';
+  const categories=counts.map(g=>'<section class="guide-section city-category" aria-labelledby="list-'+g.key+'"><h2 id="list-'+g.key+'">'+g.label+' <span class="city-section-count">'+g.places.length+'</span></h2>'+(g.key==='stay'?'<p class="city-note">Перед бронированием уточните условия. <a href="/sravnenie/">Сравнить варианты проживания</a></p>':'')+'<ul class="city-place-list">'+g.places.map(listing).join('\n')+'</ul></section>').join('\n');
+  const additional=extra.length?'<section class="guide-section" aria-labelledby="city-extra-h"><h2 id="city-extra-h">Другие места в прежней подборке</h2><p>Эти объекты относятся к другим территориям. Проверьте расположение перед поездкой.</p><ul class="city-place-list">'+extra.map(p=>'<li class="city-place" data-locality-extra="'+esc(p.id)+'"><div class="city-place-copy"><h3><a href="'+esc(p.path)+'">'+esc(p.name)+'</a></h3><p>'+esc(p.locality)+' · '+esc(p.area)+' · '+esc(p.region)+'</p></div></li>').join('')+'</ul></section>':'';
+  const help='<section class="city-overview city-help" aria-labelledby="city-help-h"><h2 id="city-help-h">Знаете это место?</h2><p>Поделитесь фотографиями и уточнениями. Помогите собрать живой путеводитель по вашему краю.</p><div class="guide-actions"><a class="button primary" href="/pomoch/">Предложить дополнение</a><a class="button outline" href="/pomoch/#photo-requests">Какие фото нужны</a></div></section>';
+  page=page.replace(marker,()=> '<!-- locality-directory:start -->\n'+overview+routesBlock+categories+additional+help+'\n<!-- locality-directory:end -->');
+  await writeFile(path,page);
+ }
+}

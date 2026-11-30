@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import features from '../data/place-features.js';
 import { guideDate, guideText, publicCollection } from '../collection-content.js';
 import { snapshotDate } from './place-insights-page.mjs';
+import {buildLocalityPages} from './locality-guides.mjs';
 
 const root = new URL('../', import.meta.url);
 const fileUrl = path => new URL(path, root);
@@ -104,4 +105,5 @@ export async function buildPublicGuides(catalog, sources) {
 
   await updateCollections(places, snapshotDate(sources));
   await updateRoutes(catalog);
+  await buildLocalityPages(catalog);
 }
