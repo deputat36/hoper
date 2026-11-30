@@ -1,13 +1,13 @@
 const videoHosts=new Set(['vk.com','www.vk.com','m.vk.com','vkvideo.ru','www.vkvideo.ru','vk.ru','www.vk.ru']);
 const idPattern=/^[a-z0-9][a-z0-9-]{1,63}$/;
-const numericOwner=/^-?\\d+$/;
-const numericVideo=/^\\d+$/;
+const numericOwner=/^-?\d+$/;
+const numericVideo=/^\d+$/;
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
 export function parseVkVideoSource(input){
   if(typeof input!=='string'||!input.trim())throw new Error('Укажите ссылку или код встраивания видео ВКонтакте.');
   const rawInput=input.trim();
-  const iframe=rawInput.match(/<iframe\\b[^>]*?\\bsrc\\s*=\\s*(["'])(.*?)\\1/i);
+  const iframe=rawInput.match(/<iframe\b[^>]*?\bsrc\s*=\s*(["'])(.*?)\1/i);
   let raw=(iframe?iframe[2]:rawInput).replaceAll('&amp;','&').replaceAll('&#38;','&').trim();
   if(raw.startsWith('//'))raw='https:'+raw;
   let url;
@@ -18,8 +18,8 @@ export function parseVkVideoSource(input){
   if(url.pathname==='/video_ext.php'){
     // The official export code contains oid/id and usually a per-video hash.
   }else{
-    const direct=url.pathname.match(/^\\/video(-?\\d+)_(\\d+)\\/?$/);
-    const shared=(url.searchParams.get('z')||'').match(/(?:^|\\/)video(-?\\d+)_(\\d+)/);
+    const direct=url.pathname.match(/^\/video(-?\d+)_(\d+)\/?$/);
+    const shared=(url.searchParams.get('z')||'').match(/(?:^|\/)video(-?\d+)_(\d+)/);
     const match=direct||shared;
     if(!match)throw new Error('Нужна ссылка на обычное видео VK или код «Экспортировать». Ссылки на клипы пока не поддерживаются.');
     oid=match[1];id=match[2];
@@ -29,7 +29,7 @@ export function parseVkVideoSource(input){
   const hash=url.searchParams.get('hash')||'';
   if(hash&&!/^[a-zA-Z0-9_-]{1,128}$/.test(hash))throw new Error('В ссылке обнаружен некорректный ключ видео.');
   const rawHd=url.searchParams.get('hd')||'2',hd=/^[1-4]$/.test(rawHd)?rawHd:'2';
-  const host=url.hostname.toLowerCase().replace(/^www\\./,'');
+  const host=url.hostname.toLowerCase().replace(/^www\./,'');
   const embed=new URL('/video_ext.php','https://'+host);
   embed.searchParams.set('oid',oid);embed.searchParams.set('id',id);
   if(hash)embed.searchParams.set('hash',hash);
