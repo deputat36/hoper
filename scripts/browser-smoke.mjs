@@ -26,6 +26,21 @@ try {
   const page = await desktop.newPage();watch(page);
   // A fixed editorial date makes tests independent of later evidence expiry.
   await page.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
+  await go(page,'/');
+  await visible(page,'#hero-search');
+  assert.equal(await page.locator('details.home-disclosure[open]').count(),0);
+  assert(await page.locator('#catalog').evaluate(el=>Boolean(el.compareDocumentPosition(document.getElementById('more-ideas'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+  await page.locator('#hero-search').fill('Хопёрский заповедник');
+  await page.locator('#hero-form button[type="submit"]').click();
+  await visible(page,'#card-grid h3 a[href="/mesta/hoper-reserve/"]');
+  assert.equal(new URL(page.url()).searchParams.get('q'),'Хопёрский заповедник');
+  await page.locator('#more-ideas summary').click();
+  await visible(page,'#guide-directory-h');
+  await go(page,'/#planner');
+  await visible(page,'#planner-title');
+  assert(await page.locator('#planner-disclosure').evaluate(el=>el.open));
+  await go(page,'/#about');
+  await visible(page,'#about-title');
   await go(page,'/?cat=stay&feature=pool%2Cheated_pool#catalog');
   await visible(page,'#card-grid a[href="/mesta/kalinino-solnechny/"]');
   assert.equal(await page.locator('.hero-figure img').getAttribute('src'),'/media/photos/vorona-khoper-2024.webp');
@@ -227,6 +242,9 @@ try {
   await phone.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
   await go(phone,'/');
   await visible(phone,'#card-grid .place-card');
+  await visible(phone,'#hero-search');
+  assert(await phone.locator('#hero-search').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight));
+  assert.equal(await phone.locator('details.home-disclosure[open]').count(),0);
   await overflow(phone);
   await phone.locator('#open-filters').click();
   await visible(phone,'#filter-dialog');
