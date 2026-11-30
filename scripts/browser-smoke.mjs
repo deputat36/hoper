@@ -91,7 +91,32 @@ try {
   assert.equal(await page.evaluate(()=>history.state.prikhoperyeMap.snapshot.selected),null);
   await page.locator('#zoom-reset').click();
   assert.equal(await page.evaluate(()=>history.state.prikhoperyeMap.snapshot.zoom),1);
+  await page.locator('#map-area-toggle').click();
+  await visible(page,'#map-area-results [data-area-place="kalinino-solnechny"]');
+  assert.equal(await page.locator('#map-area-results li').count(),1);
+  assert((await page.locator('#map-area-status').innerText()).includes('ориентировочных меток: 1'));
+  const areaBefore=await page.evaluate(()=>history.state.prikhoperyeMap.snapshot);
+  const areaUrl=page.url();
+  await page.locator('#map-area-results [data-area-place="kalinino-solnechny"]').click();
+  await visible(page,'#map-preview h3 a[href="/mesta/kalinino-solnechny/"]');
+  assert(await page.locator('#map-area-list').isHidden());
+  const areaAfter=await page.evaluate(()=>history.state.prikhoperyeMap.snapshot);
+  assert.deepEqual([areaAfter.x,areaAfter.y,areaAfter.zoom],[areaBefore.x,areaBefore.y,areaBefore.zoom]);
+  assert.equal(page.url(),areaUrl);
+  await page.locator('#map-preview [data-preview-close]').click();
   await go(page,'/?view=map#catalog');
+  await visible(page,'#map-pins .cluster');
+  await page.locator('#map-area-toggle').click();
+  await visible(page,'#map-area-results li');
+  const areaCount=await page.locator('#map-area-results li').count();
+  assert(areaCount>20);
+  assert.equal(new Set(await page.locator('#map-area-results button').evaluateAll(els=>els.map(el=>el.dataset.areaPlace))).size,areaCount);
+  for(let i=0;i<5;i++) await page.locator('#zoom-in').click();
+  await page.waitForFunction(count=>document.querySelectorAll('#map-area-results li').length<count,areaCount);
+  assert.equal(await page.locator('#map-area-toggle span').innerText(),'Места в этой области · '+await page.locator('#map-area-results li').count());
+  await page.locator('#map-area-close').click();
+  assert(await page.locator('#map-area-list').isHidden());
+  await page.locator('#zoom-reset').click();
   await visible(page,'#map-pins .cluster');
   await page.locator('#map-pins .cluster').first().click();
   await visible(page,'#map-preview [data-preview-place]');
@@ -360,6 +385,14 @@ try {
   await visible(phone,'#map-preview h3 a');
   await phone.locator('#map-fullscreen-toggle').click();
   await visible(phone,'#map-fullscreen[open] .map-stage');
+  await phone.locator('#map-area-toggle').click();
+  await visible(phone,'#map-area-results [data-area-place="kalinino-solnechny"]');
+  assert(await phone.locator('#map-area-list').evaluate(el=>{
+    const a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();
+    return a.left>=b.left&&a.right<=b.right&&a.bottom<=b.bottom&&a.top>=b.top;
+  }));
+  await phone.locator('#map-area-results [data-area-place="kalinino-solnechny"]').click();
+  await visible(phone,'#map-preview h3 a');
   assert.equal(await phone.locator('#map-pins').evaluate(el=>getComputedStyle(el).touchAction),'none');
   const initialPinch=await phone.locator('#map-pins').evaluate(el=>{
     const r=el.getBoundingClientRect();

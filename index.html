@@ -11,10 +11,10 @@
   <!-- guide-origin-start --><link rel="canonical" href="https://prikhoperye.tosborisoglebsk.ru/"><meta property="og:url" content="https://prikhoperye.tosborisoglebsk.ru/"><meta property="og:image" content="https://prikhoperye.tosborisoglebsk.ru/media/photos/vorona-khoper-2024.webp"><meta property="og:site_name" content="Прихопёрье — народный путеводитель"><!-- guide-origin-end -->
   <title>Куда сходить в Борисоглебске и куда поехать до 100 км | Прихопёрье</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./media/mark.png?v=3">
-  <link rel="stylesheet" href="./style.css?v=guide-48">
+  <link rel="stylesheet" href="./style.css?v=guide-49">
   <link rel="stylesheet" href="./guide.css">
   <link rel="modulepreload" href="./data/catalog.js?v=places-18">
-  <script type="module" src="./app.js?v=guide-48"></script>
+  <script type="module" src="./app.js?v=guide-49"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -139,6 +139,7 @@
             <button id="layer-scheme" type="button" aria-pressed="false">Схема 100 км</button>
           </div>
           <div class="map-toolbar-actions"><button id="map-fullscreen-toggle" class="button outline" type="button" aria-controls="map-fullscreen" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span>На весь экран</span></button><button id="map-back-list" class="button outline" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> К списку</button></div>
+          <button id="map-area-toggle" class="button outline map-area-toggle" type="button" aria-controls="map-area-list" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>Места в этой области</span></button>
           <p id="map-layer-status" role="status" hidden></p>
         </div>
         <p id="map-gesture-hint" class="map-gesture-hint">Для свободного перемещения и масштабирования откройте карту на весь экран.</p>
@@ -154,6 +155,10 @@
           <div id="map-tiles" class="map-tiles" aria-hidden="true" hidden></div>
           <canvas id="map-canvas" role="img" aria-label="Расстояния по прямой от Борисоглебска"></canvas>
           <div id="map-pins" class="map-pins" tabindex="0" aria-describedby="map-gesture-hint" aria-label="Метки на карте"></div>
+          <aside id="map-area-list" class="map-area-list" aria-labelledby="map-area-title" hidden>
+            <div class="map-area-header"><h3 id="map-area-title" tabindex="-1">Места в этой области</h3><button id="map-area-close" type="button" class="icon-button" aria-label="Закрыть список мест"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+            <p id="map-area-status" class="map-area-status"></p><ul id="map-area-results"></ul>
+          </aside>
           <aside id="map-preview" class="map-preview" aria-label="Выбранное место на карте" hidden></aside>
           <a id="map-attribution" class="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>&copy; OpenStreetMap</a>
           <div class="map-tools" aria-label="Масштаб карты">

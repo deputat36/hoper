@@ -2,7 +2,7 @@ import { createTileLayer, earthRadiusKm, rangeRing, worldPosition } from './base
 
 import { hasMapPoint } from './trip.js?v=geo-2';
 
-export function createMap({ canvas, tiles, pins, out, preview, renderPreview, attribution, status, center, placeLink, escape, icon, onViewChange = () => {} }) {
+export function createMap({ canvas, tiles, pins, out, preview, renderPreview, areaToggle, areaList, areaStatus, areaResults, areaClose, attribution, status, center, placeLink, escape, icon, onViewChange = () => {} }) {
   const ctx = canvas.getContext('2d');
   const centerWorld = worldPosition(center);
   const worldKm = 2 * Math.PI * earthRadiusKm * Math.cos(center.lat * Math.PI / 180);
@@ -24,6 +24,8 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
   let gestureStart = null;
   let pendingFrame;
   let showBasemap = true;
+  let visiblePlaces = [];
+  let visibleKey = null;
 
   function project(place) {
     const world = worldPosition(place);
@@ -192,12 +194,65 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
     drawPins(f);
     drawCanvas(f);
     positionPreview(f);
+    updateVisiblePlaces(f);
   }
 
   function schedule() {
     if (pendingFrame) return;
     pendingFrame = requestAnimationFrame(() => { pendingFrame = null; refresh(); });
   }
+
+  function closeAreaList(restoreFocus=false) {
+    areaList.hidden=true;
+    areaToggle.setAttribute('aria-expanded','false');
+    if(restoreFocus) areaToggle.focus({preventScroll:true});
+  }
+  function updateVisiblePlaces(f) {
+    visiblePlaces=places.filter(place=>{
+      const p=coords(project(place),f);
+      return p.x>=0&&p.x<=f.width&&p.y>=0&&p.y<=f.height;
+    });
+    const count=visiblePlaces.length;
+    const label='Места в этой области · '+count;
+    if(areaToggle.querySelector('span').textContent!==label) areaToggle.querySelector('span').textContent=label;
+    if(areaList.hidden) return;
+    const key=visiblePlaces.map(p=>p.id).join('|');
+    if(key===visibleKey) return;
+    visibleKey=key;
+    const approximate=visiblePlaces.filter(p=>p.precision==='locality').length;
+    areaStatus.textContent=count ? 'По текущим фильтрам: '+count+(approximate?' · ориентировочных меток: '+approximate:'') :
+      'В видимой области нет мест по текущим фильтрам. Отдалите или переместите карту.';
+    const focused=areaResults.contains(document.activeElement)?document.activeElement.dataset.areaPlace:null;
+    areaResults.innerHTML=visiblePlaces.map(place=>'<li><button type="button" data-area-place="'+escape(place.id)+'">'+
+      icon(place.category)+'<span>'+escape(place.name)+'<small>'+escape(place.locality)+
+      (place.precision==='locality'?' · ориентир':'')+'</small></span>'+icon('arrow')+'</button></li>').join('');
+    if(focused) (areaResults.querySelector('[data-area-place="'+CSS.escape(focused)+'"]')||areaClose).focus({preventScroll:true});
+  }
+  areaToggle.addEventListener('click',()=>{
+    if(!areaList.hidden){closeAreaList(true);return;}
+    closePreview();
+    changedView();
+    areaList.hidden=false;
+    areaToggle.setAttribute('aria-expanded','true');
+    visibleKey=null;
+    updateVisiblePlaces(frame());
+    areaList.querySelector('h3').focus({preventScroll:true});
+  });
+  areaClose.addEventListener('click',()=>closeAreaList(true));
+  areaResults.addEventListener('click',event=>{
+    const button=event.target.closest('[data-area-place]');
+    if(!button) return;
+    const place=visiblePlaces.find(p=>p.id===button.dataset.areaPlace);
+    if(!place) return;
+    closeAreaList();
+    selected=place.id;
+    activePlace=place.id;
+    const group=groups.find(g=>g.items.some(p=>p.id===place.id));
+    selectionIds=group?group.items.map(p=>p.id):[place.id];
+    pins.querySelectorAll('[data-pin]').forEach((pin,index)=>pin.setAttribute('aria-expanded',String(groups[index]?.items.some(p=>p.id===selected))));
+    showPreview(true);
+    changedView();
+  });
 
   function selection(items = null) {
     const chosen = items || (order.size ? places : []);
@@ -215,6 +270,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
   function reset(redraw = true) {
     Object.assign(view,{x:0,y:0,zoom:1});
     closePreview();
+    closeAreaList();
     needsFit = true;
     selection();
     if (redraw) refresh();
@@ -327,6 +383,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
     }
     const group = groups[Number(button.dataset.pin)];
     if (!group) return;
+    closeAreaList();
     selected = group.items[0].id;
     selectionIds = group.items.map(p=>p.id);
     activePlace = group.items.length===1 ? selected : null;
@@ -341,6 +398,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
     if(button) { activePlace=button.dataset.previewPlace; selected=activePlace; showPreview(true); changedView(); }
   });
   canvas.parentElement.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && !areaList.hidden){event.preventDefault();closeAreaList(true);return;}
     if(event.key==='Escape' && selected) {
       event.preventDefault();
       closePreview(true);
@@ -449,6 +507,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
   return {
     snapshot, restore,
     focusPlace(id) {
+      closeAreaList();
       const place=places.find(p=>p.id===id);
       if(!place) return false;
       const point=project(place);
