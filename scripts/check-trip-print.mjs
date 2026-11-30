@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {buildPrintPlan} from '../trip-print.js';
+const places=[{id:'a',name:'A',region:'Область',locality:'Село',address:'ул. Лесная',precision:'place',access:'outdoor',lat:51,lon:42,path:'/mesta/a/',visit:'Уточните доступ.'},{id:'b',name:'B',locality:'Город',precision:'locality',access:'booking',lat:51.1,lon:42.1,path:'/mesta/b/',official:'javascript:alert(1)'}];
+const visit=id=>id==='a'?{kind:'custom',minutes:0}:{kind:'unknown',minutes:null};
+const budget={road:null,breaks:15,knownMinutes:15,complete:false,unknown:1};
+const base={places,visit,budget,round:true,mode:'pd',origin:'https://example.com'};
+let plan=buildPrintPlan(base);
+assert.equal(plan.count,2);assert.equal(plan.mode,'Пешком');assert.equal(plan.complete,false);assert.equal(plan.known,'15 мин');
+assert.equal(plan.returnTo,'A');assert.equal(plan.groups[0].stops[0].minutes,'0 мин');assert.equal(plan.groups[0].stops[1].minutes,'Не определено');
+assert.equal(plan.groups[0].stops[0].coordinates,'51, 42');assert.equal(plan.groups[0].stops[1].coordinates,null);
+assert.equal(plan.groups[0].stops[1].official,'');assert.equal(plan.groups[0].stops[0].card,'https://example.com/mesta/a/');
+const days=[{stops:[places[0]],start:'09:00',end:'11:00',road:30,breaks:20,known:50,complete:true,unknown:0},{stops:[places[1]],start:'',end:'',road:null,breaks:0,known:0,complete:false,unknown:1,previous:'a',returns:'a'}];
+plan=buildPrintPlan({...base,days});
+assert.equal(plan.known,'50 мин');assert.equal(plan.groups.length,2);assert.equal(plan.groups[1].stops[0].number,2);
+assert(plan.groups[1].warnings.includes('Учтите возврат к начальной остановке'));
+assert(!plan.complete);
+console.log('Print plan: day grouping, known versus unknown, no duplicate totals, safe links and navigation coordinates passed.');
