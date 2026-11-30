@@ -6,8 +6,14 @@ const browser = await chromium.launch({headless:true});
 const problems = [];
 const visible = async (page, selector) => page.locator(selector).first().waitFor({state:'visible'});
 const go = async (page, path) => {
-  const response = await page.goto(base+path, {waitUntil:'domcontentloaded'});
-  assert.equal(response.status(),200,path);
+  const before = new URL(page.url()), target = new URL(base+path);
+  const response = await page.goto(target.href, {waitUntil:'domcontentloaded'});
+  if (response) assert.equal(response.status(),200,path);
+  else {
+    // Playwright returns null for same-document fragment navigation.
+    assert.equal(before.origin+before.pathname+before.search,target.origin+target.pathname+target.search,path);
+    assert.equal(page.url(),target.href,path);
+  }
 };
 const localOnly = async context => {
   await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
