@@ -443,7 +443,10 @@ try {
   await unknown.fill('0');await unknown.press('Tab');
   await timing.locator('#trip-time-close').click();
   await dayField('bsk-museum','road').fill('0');await dayField('bsk-museum','road').press('Tab');
-  assert(!(await timing.locator('#trip-days-total').innerText()).includes('итог неполный'));
+  await timing.waitForFunction(()=>!document.getElementById('trip-days-total').textContent.includes('итог неполный'),null,{timeout:5000}).catch(async error=>{
+    const diagnostic=await timing.evaluate(()=>({total:document.getElementById('trip-days-total').textContent,daySettings:localStorage.getItem('prikhoperye100.trip.days.v1'),timeSettings:localStorage.getItem('prikhoperye100.trip.time.v1')}));
+    throw new Error('Daily budget did not become complete: '+JSON.stringify(diagnostic),{cause:error});
+  });
   await overflow(timing);
   await timing.locator('#trip-days-close').click();
   await timing.locator('#map-fullscreen-toggle').click();
