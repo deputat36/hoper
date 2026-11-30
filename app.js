@@ -7,7 +7,8 @@ import { proposeTripOrder } from './trip-optimize.js?v=2';
 import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=2';
 import { createExpenses, expenseKey, expenseCategories, parseExpense, formatExpense } from './trip-expenses.js?v=1';
 import { buildPrintPlan } from './trip-print.js?v=1';
-import { createDayPlan, dayPlanKey } from './trip-days.js?v=1';
+import { assessVisit } from './trip-schedule.js?v=1';
+import { createDayPlan, dayPlanKey } from './trip-days.js?v=2';
 import { createTimeBudget, recommendations, durationSource, parseMinutes, formatMinutes, timeKey } from './trip-time.js?v=1';
 import { createTripView } from './trip-view.js?v=endpoints-1';
 import { requestRoadPath, routeRequest } from './routing.js?v=endpoints-1';
@@ -690,6 +691,14 @@ const daysDialog=$('trip-days-dialog');
 function currentDays(){
   return dayPlan.days(trip.places(),id=>timeBudget.visit(id),{mode:$('trip-mode').value,round:trip.isRoundTrip()});
 }
+function scheduleFor(p,d){
+  return assessVisit(p,{date:d?.date||'',arrival:d?.arrivals?.[p.id]||'',minutes:timeBudget.visit(p.id).minutes});
+}
+function scheduleMarkup(p,d){
+  const result=scheduleFor(p,d),e=result.evidence;
+  return (e?'<small>'+html(e.text)+' · <a href="'+html(e.url)+'" target="_blank" rel="noopener noreferrer">Источник ('+html(e.checked)+')</a></small>':'')+
+    (result.warnings.length?'<small class="trip-day-warning">'+html(result.warnings.join(' · '))+'</small>':'');
+}
 function daySummary(d){
   const issues=[d.unknown?'Не задано время посещения: '+d.unknown:null,d.road===null?'Не задано время дороги':null,d.invalidWindow?'Конец дня должен быть позже начала':null,d.over?'Учтённое время превышает доступное на '+formatMinutes(d.known-d.window):null].filter(Boolean);
   const remainder=d.complete&&d.window!==null&&!d.invalidWindow&&!d.over?' · свободно '+formatMinutes(d.window-d.known):'';
@@ -701,6 +710,7 @@ function updateDaySummaries(days=currentDays()){
     if(!card)continue;
     const summary=daySummary(d);
     card.querySelector('.trip-day-budget').textContent=summary.budget;
+    for(const p of d.stops){const field=card.querySelector('[data-schedule-for="'+CSS.escape(p.id)+'"]');if(field)field.innerHTML=scheduleMarkup(p,d);}
     const warning=card.querySelector('.trip-day-warning');
     warning.textContent=summary.warning;warning.hidden=!summary.warning;
   }
@@ -715,8 +725,8 @@ function renderDays(){
     '<section class="trip-day-card" data-day-card="'+html(d.id)+'"><h3>День '+(i+1)+'</h3><ol>'+d.stops.map((p,j)=>{
       const v=timeBudget.visit(p.id);
       return '<li><strong>'+html(p.name)+'</strong><small>'+html(v.minutes===null?'Время неизвестно':formatMinutes(v.minutes)+(v.kind==='recommended'?' · рекомендация':' · ваше время'))+'</small>'+
-      ((i===0&&j===0)?'':'<label class="trip-round-label"><input type="checkbox" data-day-split="'+html(p.id)+'"'+(j===0?' checked':'')+'> Начать новый день с этой остановки</label>')+'</li>';
-    }).join('')+'</ol><div class="trip-day-fields">'+field(d,'start','Начало дня','time',d.start)+field(d,'end','Конец дня','time',d.end)+field(d,'road','Время дороги (мин)','number',d.road,'min="0" max="10080" step="1" placeholder="Не определено"')+field(d,'breaks','Отдых и резерв (мин)','number',d.breaks,'min="0" max="10080" step="1"')+'</div>'+
+      '<label class="trip-arrival-label">Прибытие (необязательно)<input type="time" data-day-arrival="'+html(p.id)+'" data-day-id="'+html(d.id)+'" aria-label="'+html('Время прибытия: '+p.name)+'" value="'+html(d.arrivals[p.id]||'')+'"></label><div data-schedule-for="'+html(p.id)+'"></div>'+((i===0&&j===0)?'':'<label class="trip-round-label"><input type="checkbox" data-day-split="'+html(p.id)+'"'+(j===0?' checked':'')+'> Начать новый день с этой остановки</label>')+'</li>';
+    }).join('')+'</ol><div class="trip-day-fields">'+field(d,'date','Дата поездки','date',d.date)+field(d,'start','Начало дня','time',d.start)+field(d,'end','Конец дня','time',d.end)+field(d,'road','Время дороги (мин)','number',d.road,'min="0" max="10080" step="1" placeholder="Не определено"')+field(d,'breaks','Отдых и резерв (мин)','number',d.breaks,'min="0" max="10080" step="1"')+'</div>'+
     (d.previous?'<p class="trip-note">Включите переезд от предыдущего дня.</p>':'')+(d.returns?'<p class="trip-note">Включите возвращение к первой остановке маршрута.</p>':'')+
     '<p class="trip-day-budget"></p><p class="trip-day-warning" hidden></p></section>'
   ).join('');
@@ -732,12 +742,13 @@ $('trip-days-list').addEventListener('change',event=>{
   const split=field.dataset.daySplit;
   if(split){dayPlan.split(split,field.checked);renderDays();$('trip-days-list').querySelector('[data-day-split="'+CSS.escape(split)+'"]')?.focus({preventScroll:true});return;}
   const id=field.dataset.dayId,key=field.dataset.dayField;
+  if(field.dataset.dayArrival){if(dayPlan.setArrival(id,field.dataset.dayArrival,field.value)){updateDaySummaries();renderPrintPlan();}return;}
   if(!id||!key)return;
   const d=currentDays().find(day=>day.id===id);if(!d)return;
-  const v=key==='start'||key==='end'?field.value:parseMinutes(field.value);
+  const v=['start','end','date'].includes(key)?field.value:parseMinutes(field.value);
   const valid=!field.validity.badInput&&(key==='road'&&field.value===''||v!==null);
   if(!valid||!dayPlan.set(id,key,v,d.signature)){field.value=d[key]??'';return;}
-  updateDaySummaries();
+  updateDaySummaries();renderPrintPlan();
 });
 // Visit-time changes already refresh the day plan synchronously. Do not rebuild its inputs on the asynchronous dialog close event.
 // Create a local, readable print preview from the same route and time model.
@@ -746,6 +757,7 @@ function renderPrintPlan(){
   if(!printDialog.open)return;
   const detailed=$('trip-print-detail').checked;
   const cost=expenses.summary(trip.places());
+  const scheduleDays=new Map(currentDays().flatMap(d=>d.stops.map(p=>[p.id,d])));
   const costById=new Map(cost.rows.map(row=>[row.id,row]));
   const plan=buildPrintPlan({places:trip.places(),visit:id=>timeBudget.visit(id),budget:currentTimeBudget(),days:$('trip-print-days').checked?currentDays():null,round:trip.isRoundTrip(),mode:$('trip-mode').value,origin:location.origin});
   const link=(href,label)=>href?'<a href="'+html(href)+'" target="_blank" rel="noopener noreferrer">'+html(label)+'</a>':'';
@@ -756,7 +768,7 @@ function renderPrintPlan(){
       '<p>Дорога: '+html(g.road)+' · отдых и резерв: '+html(g.breaks)+' · '+(g.complete?'ориентировочно ':'учтено ')+html(g.known)+'</p>'+
       (g.warnings.length?'<p class="trip-print-warning">'+html(g.warnings.join(' · '))+'</p>':'')+
       g.stops.map(p=>'<section class="trip-print-stop" data-print-stop="'+html(p.id)+'"><h3>'+p.number+'. '+html(p.name)+'</h3>'+
-        para('Адрес / ориентир',p.address||'Не указан')+para('Посещение',p.minutes+(p.timeKind==='Не определено'?'':' · '+p.timeKind))+para('Доступ',p.access)+(costById.has(p.id)?para('Учтённые расходы',expenseLabel(costById.get(p.id))):'')+
+        para('Адрес / ориентир',p.address||'Не указан')+para('Посещение',p.minutes+(p.timeKind==='Не определено'?'':' · '+p.timeKind))+para('Доступ',p.access)+(()=>{const d=scheduleDays.get(p.id),place=placeById.get(p.id),result=scheduleFor(place,d);return para('Дата',d?.date)+para('Прибытие',d?.arrivals?.[p.id])+ (result.evidence?para('Опубликованный режим',result.evidence.text)+ '<p>'+link(result.evidence.url,'Источник ('+result.evidence.checked+')')+'</p>':'')+(result.warnings.length?para('Проверить',result.warnings.join(' · ')):'');})()+(costById.has(p.id)?para('Учтённые расходы',expenseLabel(costById.get(p.id))):'')+
         para('Навигация',p.navigation)+(p.coordinates?para('Координаты',p.coordinates):'')+
         (detailed?para('О месте',p.description)+para('Что посмотреть',p.see):'')+para('Перед поездкой',p.visit)+
         '<p class="trip-print-links">'+link(p.card,p.card)+(p.official?' · '+link(p.official,p.official):'')+'</p></section>').join('')+'</section>').join('')+
