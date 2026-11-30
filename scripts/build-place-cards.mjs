@@ -258,7 +258,7 @@ function renderCard(source, place, edit, profile) {
     if(!html.includes('<!-- place-videos:start -->')){
       const navEnd='<!-- place-sections:end -->';
       if(!html.includes(navEnd))throw new Error(place.id+': missing place section navigation marker');
-      html=html.replace(navEnd,navEnd+'\\n<!-- place-videos:start --><!-- place-videos:end -->');
+      html=html.replace(navEnd,navEnd+'\n<!-- place-videos:start --><!-- place-videos:end -->');
     }
     html=marked(html,'place-videos',videoSection);
     html=html.replace('href="/guide.css?v=places-1"','href="/guide.css?v=videos-1"')
