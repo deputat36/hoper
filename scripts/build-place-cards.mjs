@@ -349,3 +349,6 @@ const updatedForm = marked(withCount,'photo-groups',groupedRequests);
 if (updatedForm !== formHtml) await writeFile(formPath, updatedForm);
 
 await buildPublicGuides(catalog, sourceIndex);
+
+// Regenerate the planner's evidence index along with public place cards.
+await import('./build-visit-readiness.mjs');
