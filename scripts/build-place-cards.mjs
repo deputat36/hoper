@@ -5,22 +5,14 @@ import { fields, placeType } from './place-types.mjs';
 import { buildPublicGuides } from './public-guides.mjs';
 import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
 import featureData from '../data/place-features.js';
+import {buildPhotoQueue,photoCategoryLabels} from './photo-queue.mjs';
 
 const { sources: sourceIndex, places: editorial, relations = [] } = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
 const snapshotAsOf = snapshotDate(sourceIndex);
 const formatDistance = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const formatDate = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeZone: 'UTC' });
-const photoRequests = {
-  'bsk-crafts': 'Ищем фото входа и вывески Дома ремёсел со стороны Народной улицы.',
-  'bsk-wooden-architecture-museum': 'Ищем общий вид стены с резными наличниками и входа в Дом ремёсел.',
-  'bsk-museum': 'Ищем фото фасада и входа в музей на Советской, 5.',
-  'bsk-city-park': 'Ищем фото входа или узнаваемой аллеи городского парка у Вороны.',
-  'bsk-ferris-wheel': 'Ищем общий вид нового колеса обозрения с дорожки Городского парка.',
-  'bsk-prokhorovsky-square': 'Ищем общий план сквера на Советской с бюстом Алексея Прохорова и подходом к нему.',
-  'bsk-gorodskaya-uprava': 'Ищем угловой фасад городской управы на пересечении Свободы и Народной, чтобы был виден балкон.',
-  'bsk-modern-cinema': 'Ищем фасад бывшего электротеатра «Модерн» на Свободы, 193, со стороны площади перед драмтеатром.',
-  'bsk-chkalovtsy': 'Ищем общий вид мемориала со стороны улицы Чкалова. На снимке должен быть виден самолёт на постаменте.',
-};
+const photoQueue = buildPhotoQueue(catalog);
+const photoRequests = Object.fromEntries(photoQueue.missing.map(p=>[p.id,p.hint]));
 const accessLabels = {
   booking: 'По предварительной записи', schedule: 'По расписанию', outdoor: 'На открытом воздухе',
   restricted: 'Особые правила доступа', verify: 'Условия посещения уточняются',
@@ -193,18 +185,27 @@ function withSchema(html, profile, place) {
     });
 }
 
-function withCover(html, cover) {
-  if (!cover || html.includes('id="place-photo"')) return html;
+function withCover(html, cover, place) {
   const original = /<figure class="guide-figure">[\s\S]*?<\/figure>/;
+  const request = /<div class="place-photo-request">[\s\S]*?<\/div>/;
+  if (!cover) {
+    const prompt = `<div class="place-photo-request"><span>Фото места пока нет.</span><a href="/pomoch/?place=${escape(place.id)}&amp;topic=photo#contribution-form">Поделиться фотографией</a></div>`;
+    const content = '<div class="guide-main place-content">';
+    if (original.test(html)) html = html.replace(original, () => prompt);
+    else if (!request.test(html)) html = html.replace(content, () => content + '\n' + prompt);
+    return html.replace(/(<meta property="og:image" content=")[^"]+("[^>]*>)/, (_, a, b) => a + escape(new URL('/media/brand-mark.png', html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]).href) + b)
+      .replace(/(<meta property="og:image:alt" content=")[^"]*("[^>]*>)/, '$1Логотип путеводителя «Прихопёрье»$2');
+  }
+  if (html.includes('id="place-photo"')) return html;
   const content = '<div class="guide-main place-content">';
-  if (!original.test(html) && !html.includes(content)) throw new Error(`No place for cover: ${cover.asset}`);
+  if (!original.test(html) && !request.test(html) && !html.includes(content)) throw new Error(`No place for cover: ${cover.asset}`);
   const figure = `<figure class="guide-figure guide-photo" id="place-photo">
 <a href="${escape(cover.src)}" aria-label="Открыть снимок «${escape(cover.caption)}»">
 <img src="${escape(cover.src)}" srcset="${escape(cover.thumb)} ${cover.thumbWidth}w, ${escape(cover.src)} ${cover.width}w" sizes="(max-width: 860px) calc(100vw - 32px), 60vw" width="${cover.width}" height="${cover.height}" fetchpriority="high" decoding="async" alt="${escape(cover.alt)}"></a>
 <figcaption><span class="photo-title">${escape(cover.caption)} · ${cover.year}</span>
 <span>Фото ${escape(cover.author)} · ${external(cover.source, 'Оригинал')} · ${external(cover.licenseUrl, cover.license)} · Размер изменён</span></figcaption>
 </figure>`;
-  const withFigure = original.test(html) ? html.replace(original, () => figure) :
+  const withFigure = request.test(html) ? html.replace(request, () => figure) : original.test(html) ? html.replace(original, () => figure) :
     html.replace(content, () => content + '\n' + figure);
   return withFigure
     .replace(/(<meta property="og:image" content=")[^"]+(">)/, (_, start, end) => {
@@ -220,7 +221,7 @@ function renderCard(source, place, edit, profile) {
   const quickFacts = factOrder.filter(id => facts.includes(id) && edit.facts[id].text.length <= 145).slice(0, 2);
   const remainingFacts = factOrder.filter(id => facts.includes(id) && !quickFacts.includes(id));
   const { factsHtml, faq, checksHtml, links } = editorialDetails(profile, edit, remainingFacts);
-  let html = withCover(migrateLayout(source, place.id), place.cover);
+  let html = withCover(migrateLayout(source, place.id), place.cover, place);
   html = html.replace(/<p class="guide-kicker">[\s\S]*?<\/p>/,
     () => `<p class="guide-kicker">${icon(place.category)}<span>${escape(profile.label)} · ${escape(place.locality)}</span></p>`);
   html = html.replace(/(<h2 id="story-h">).*?(<\/h2>)/, `$1${escape(profile.story)}$2`);
@@ -248,7 +249,7 @@ function renderCard(source, place, edit, profile) {
     html = html.replace(sourceMarker, `${sourceMarker}\n<!-- place-citations:start --><!-- place-citations:end -->`);
   }
   html = marked(html, 'place-citations', links);
-  const photoLink = Object.hasOwn(photoRequests, place.id)
+  const photoLink = !place.cover || Object.hasOwn(photoRequests, place.id)
     ? ` <a href="/pomoch/?place=${place.id}&amp;topic=photo">Предложить фото</a>` : '';
   const editLink = `<p class="place-editor-link"><a href="/pomoch/?place=${place.id}">Предложить уточнение</a>${photoLink}</p>`;
   html = marked(html, 'place-editor-link', editLink, /<ul class="guide-tags">/);
@@ -310,13 +311,18 @@ const placeOptions = [...catalog.places]
     const hint = Object.hasOwn(photoRequests, place.id) ? ` data-photo-hint="${escape(photoRequests[place.id])}"` : '';
     return `<option value="${escape(place.id)}"${hint}>${escape(place.name)} · ${escape(place.locality)}</option>`;
   });
-const requestCards = Object.entries(photoRequests).map(([id, hint]) => {
+const requestCards = photoQueue.priority.filter(p=>p.priority==='specific').map(({id,hint}) => {
   const place = catalog.places.find(item => item.id === id);
   if (!place) throw new Error(`Неизвестное место в списке для съёмки: ${id}`);
   const name = escape(place.name);
   return `<li class="guide-list-item" style="--tone:var(--${place.category})"><span class="guide-list-icon">${icon('pin')}</span><div><h3><a href="${escape(place.path)}">${name}</a></h3><p>${escape(hint)}</p><a href="/pomoch/?place=${id}&amp;topic=photo#contribution-form">Предложить снимок<span class="sr-only"> — ${name}</span></a></div></li>`;
 });
 const withPlaces = marked(formHtml, 'contribution-places', ['<option value="">Выберите место</option>', ...placeOptions].join('\n'));
-const updatedForm = marked(withPlaces, 'photo-requests', requestCards.join('\n'));
+const withPriority = marked(withPlaces, 'photo-requests', requestCards.join('\n'));
+const groupedRequests = photoQueue.groups.map(group=>`<details class="photo-area" data-region="${escape(group.region)}"><summary><strong>${escape(group.locality)}</strong><span>${escape(group.area)} · ${escape(group.region)} · ${group.items.length} мест</span></summary><ul class="photo-area-list">${group.items.map(p=>`<li data-photo-id="${escape(p.id)}" data-category="${escape(p.category)}"><div><h3><a href="${escape(p.path)}">${escape(p.name)}</a></h3><p>${escape(p.hint)}</p><small>${escape(photoCategoryLabels[p.category]??p.category)}${p.priority==='standard'?'':' · Приоритетная съёмка'}</small></div><a class="button outline" href="/pomoch/?place=${escape(p.id)}&amp;topic=photo#contribution-form">Предложить фото<span class="sr-only"> — ${escape(p.name)}</span></a></li>`).join('')}</ul></details>`).join('\n');
+const count = `<p><strong>${photoQueue.missing.length} из ${photoQueue.total}</strong> мест пока без документальной обложки. У ${photoQueue.covered} мест уже есть снимок. Список формируется из каталога.</p>`;
+const withCount = marked(withPriority,'photo-coverage',count);
+const updatedForm = marked(withCount,'photo-groups',groupedRequests);
 if (updatedForm !== formHtml) await writeFile(formPath, updatedForm);
+
 await buildPublicGuides(catalog, sourceIndex);

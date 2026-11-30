@@ -38,6 +38,8 @@ export function prepareSearch(place, categoryLabel) {
   const spelling = [...new Set([...namesWithLatin, ...locations, ...locations.map(transliterate)])];
   const placeWords = words([place.area, place.region, place.address, place.visual, categoryLabel,
     place.lead, place.intro, place.see, ...(place.intents || [])].join(' '));
+  const visitText = normalize([place.lead, place.intro, place.see, place.visit, ...(place.intents || [])].join(' '));
+  if (/(?:^| )семейн\p{L}* (?:поездк|прогулк|отдых|посещ|маршрут|досуг)/u.test(visitText)) placeWords.push('дет');
   return {
     place,
     names: namesWithLatin,

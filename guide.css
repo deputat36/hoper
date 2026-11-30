@@ -224,4 +224,37 @@
   .place-verified-facts { grid-template-columns: 1fr; }
 }
 
+/* Clear editorial hierarchy; real photographs retain their credit and proportions. */
+.guide { background:#fff; }
+.guide > .guide-section, .guide-home-directory { border-top:1px solid var(--border); padding-top:clamp(20px,3vw,32px); }
+.place-content > .guide-section { border:1px solid var(--border); border-radius:var(--radius); padding:clamp(16px,2.5vw,26px); margin-top:22px; background:#fff; }
+.place-content > .guide-section:first-child { margin-top:0; }
+.place-content > .place-plan { background:var(--section-bg); }
+.place-sections { background:var(--section-bg); border:1px solid var(--border); border-radius:10px; padding:6px 12px; gap:2px 14px; }
+.guide-aside,.place-visit { background:#fff; border-color:var(--border); box-shadow:var(--shadow); }
+.guide-list > .guide-list-item { box-shadow:var(--shadow); }
+.guide-photo img { background:var(--section-bg); }
+.place-photo-request { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; padding:14px 16px; background:var(--section-bg); border:1px solid var(--border); border-radius:10px; color:var(--muted); font-size:.88rem; }
+.place-photo-request a { color:var(--green); font-weight:700; text-underline-offset:3px; }
+@media(max-width:470px){.place-content > .guide-section{padding:14px;margin-top:16px}.place-sections{padding:4px 10px}}
+
+/* Community documentary photography queue */
+.photo-queue-title { margin-top:28px; }
+.photo-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:16px; margin:16px 0; background:var(--section-bg); border:1px solid var(--border); border-radius:12px; }
+.photo-filters label { min-width:0; display:grid; gap:5px; font-size:.87rem; font-weight:700; }
+.photo-filters label:last-of-type { grid-column:1/-1; }
+.photo-filters input,.photo-filters select { width:100%; min-width:0; min-height:44px; padding:8px; border:1px solid var(--border); border-radius:8px; background:#fff; color:var(--ink); }
+.photo-filters .button { justify-content:center; white-space:normal; text-align:center; }
+#photo-count { align-self:center; }
+.photo-area { margin:10px 0; border:1px solid var(--border); border-radius:10px; background:#fff; overflow-wrap:anywhere; }
+.photo-area summary { cursor:pointer; padding:14px; min-height:44px; color:var(--green); }
+.photo-area summary span { display:block; margin-top:3px; font-size:.8rem; color:var(--muted); }
+.photo-area-list { padding:0 14px 10px!important; list-style:none; margin:0!important; }
+.photo-area-list li { display:flex; gap:12px; align-items:center; justify-content:space-between; border-top:1px solid var(--border); padding:12px 0!important; }
+.photo-area-list li > div { min-width:0; }
+.photo-area-list h3 { font-size:1.05rem; font-family:var(--sans); font-weight:700; letter-spacing:0; }
+.photo-area-list p { font-size:.88rem; color:var(--muted); margin-top:4px; }
+.photo-area-list .button { flex:none; font-size:.8rem; }
+@media(max-width:470px){.photo-filters{grid-template-columns:1fr;padding:12px}.photo-area-list li{align-items:flex-start;flex-direction:column}.photo-area-list .button{min-height:44px}}
+
 .routes-grid .route-card h3 a { text-decoration-color: #9eaf9e; text-underline-offset: .17em; }

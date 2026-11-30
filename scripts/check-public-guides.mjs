@@ -48,5 +48,9 @@ assert.deepEqual(queryTerms('Куда пойти с детьми в Борисо
 assert.deepEqual(queryTerms('Что посмотреть в Борисоглебске за один день'), ['борисоглебск']);
 assert.deepEqual(queryTerms('Где погулять в Борисоглебске'), ['прогул', 'борисоглебск']);
 const prepared = catalog.places.map(place => prepareSearch(place, ''));
-assert(searchPlaces(prepared, queryTerms('Куда пойти с детьми в Борисоглебске')).matches.length > 1);
+const family = searchPlaces(prepared, queryTerms('Куда пойти с детьми в Борисоглебске')).matches;
+assert(family.length > 1);
+assert(family.some(entry=>entry.place.id==='bsk-crafts'),'Family visit intent should find House of Crafts');
+const unrelated = prepareSearch({name:'Дом',locality:'Борисоглебск',intro:'Семейная коллекция предметов'},'История');
+assert.equal(searchPlaces([unrelated],queryTerms('с детьми')).matches.length,0);
 console.log('Public guides: compact data parity, dated snapshots, route links, comparison states and natural-language queries.');

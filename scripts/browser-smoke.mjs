@@ -28,6 +28,10 @@ try {
   await page.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
   await go(page,'/?cat=stay&feature=pool%2Cheated_pool#catalog');
   await visible(page,'#card-grid a[href="/mesta/kalinino-solnechny/"]');
+  assert.equal(await page.locator('.hero-figure img').getAttribute('src'),'/media/photos/vorona-khoper-2024.webp');
+  assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
+  assert.equal(await page.locator('#card-grid img[src^="/media/places/"]').count(),0);
+  await visible(page,'#card-grid .place-image-placeholder');
   await visible(page,'[data-remove-filter="feature:pool"]');
   await visible(page,'[data-remove-filter="feature:heated_pool"]');
   await page.locator('#open-filters').click();
@@ -46,6 +50,8 @@ try {
   await visible(page,'#card-grid .place-card');
   await go(page,'/mesta/kalinino-solnechny/');
   await visible(page,'#insights-h');
+  await visible(page,'.place-photo-request a');
+  assert.equal(await page.locator('img[src^="/media/places/"]').count(),0);
   assert.equal(await page.locator('#insights-h').count(),1);
   await page.locator('[data-guide-trip]').click();
   assert.equal(await page.locator('[data-guide-trip]').getAttribute('aria-pressed'),'true');
@@ -61,6 +67,20 @@ try {
   await page.locator('#contribution-form button[type=submit]').click();
   await visible(page,'#contribution-result');
   assert((await page.locator('#contribution-text').inputValue()).includes('Тестовый черновик'));
+  await go(page,'/pomoch/#photo-requests');
+  await visible(page,'#photo-filters');
+  await page.locator('#photo-category').selectOption('stay');
+  assert.equal(await page.locator('#photo-groups [data-photo-id]:visible').count(),16);
+  await page.locator('#photo-query').fill('Макашевка');
+  assert.equal(await page.locator('#photo-groups [data-photo-id]:visible').count(),1);
+  await visible(page,'#photo-groups [data-photo-id="makashevka-dvoriki"]');
+  const photoDownload=page.waitForEvent('download');
+  await page.locator('#photo-download').click();
+  assert.equal((await photoDownload).suggestedFilename(),'prikhoperye-photo-assignments.txt');
+  await page.locator('#photo-groups [data-photo-id="makashevka-dvoriki"] a.button').click();
+  assert.equal(await page.locator('#contribution-topic').inputValue(),'photo');
+  assert.equal(await page.locator('#contribution-place').inputValue(),'makashevka-dvoriki');
+  await visible(page,'#contribution-photo-hint');
   // Never submit a real proposal to the external service.
   for(const [path,selector] of [
     ['/tools/editor/','#editor'],
@@ -146,6 +166,9 @@ try {
   await phone.locator('#close-filters').click();
   await go(phone,'/mesta/kalinino-solnechny/');
   await visible(phone,'#insights-h');
+  await overflow(phone);
+  await go(phone,'/pomoch/#photo-requests');
+  await phone.locator('#photo-category').selectOption('stay');
   await overflow(phone);
   await go(phone,'/sravnenie/?add=hoper-reserve-camping');
   await visible(phone,'#comparison-conditions .comparison-metric');
