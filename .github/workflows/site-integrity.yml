@@ -8,8 +8,6 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    env:
-      PYTHONPYCACHEPREFIX: ${{ runner.temp }}/hoper-pycache
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -26,7 +24,7 @@ jobs:
       - name: Static pages and links
         run: python scripts/check-site.py
       - name: Live monitor syntax
-        run: python -m py_compile scripts/check-live-site.py
+        run: PYTHONPYCACHEPREFIX="$RUNNER_TEMP/hoper-pycache" python -m py_compile scripts/check-live-site.py
       - name: Catalog and all available regression suites
         run: |
           set -e
