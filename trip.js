@@ -45,6 +45,14 @@ export function createTrip(places, getStorage) {
       ids = ids.filter(value => value !== id);
       save();
     },
+    reorder(next, expected) {
+      // Reject stale previews and any change to the set of stops.
+      if(!Array.isArray(next)||!Array.isArray(expected)||
+        expected.length!==ids.length||expected.some((id,i)=>id!==ids[i])||
+        next.length!==ids.length||new Set(next).size!==ids.length||
+        next.some(id=>!ids.includes(id))) return false;
+      ids=[...next];save();return true;
+    },
     move(id, offset) {
       const index = ids.indexOf(id);
       const target = index + offset;

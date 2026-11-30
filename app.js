@@ -2,7 +2,8 @@ import catalog from './data/catalog.js?v=places-18';
 import { validLocation, distanceBetween } from './map-location.js?v=1';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
 import { createMap } from './map.js?v=trip-editor-1';
-import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-2';
+import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=order-1';
+import { proposeTripOrder } from './trip-optimize.js?v=1';
 import { createTripView } from './trip-view.js';
 import { requestRoadPath, routeRequest } from './routing.js';
 import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js?v=guide-31';
@@ -610,6 +611,47 @@ function roadCaption() {
 }
 
 // Edit the existing trip, not a second map-specific list.
+// Keep proposals separate from the trip until the visitor confirms.
+const optimizeDialog=$('trip-optimize-dialog');
+let pendingOptimization=null;
+function openOptimization(){
+  const ordered=trip.places();
+  const result=proposeTripOrder(ordered);
+  pendingOptimization=null;
+  $('trip-optimize-order').replaceChildren();
+  $('trip-optimize-apply').hidden=true;
+  $('trip-optimize-comparison').hidden=Boolean(result.issue);
+  const messages={few:'Нужно не менее четырёх остановок: первая и последняя фиксированы.',many:'Для этой версии оптимизации выберите до 40 остановок.',uncertain:'Для сравнения нужны подтверждённые точки для навигации у всех остановок. Уточните координаты или измените состав маршрута.',duplicate:'В маршруте обнаружены повторяющиеся остановки.'};
+  if(result.issue) $('trip-optimize-status').textContent=messages[result.issue];
+  else {
+    $('trip-optimize-before').textContent=kmFormat.format(result.before)+' км';
+    $('trip-optimize-after').textContent=kmFormat.format(result.after)+' км';
+    $('trip-optimize-status').textContent=result.changed?'Предлагаем сократить расстояние между остановками по прямой на '+kmFormat.format(result.before-result.after)+' км.':'Более короткий порядок этим методом не найден.';
+    $('trip-optimize-order').innerHTML=result.ids.map(id=>'<li>'+html(placeById.get(id).name)+'</li>').join('');
+    if(result.changed){
+      pendingOptimization={expected:ordered.map(p=>p.id),next:result.ids};
+      $('trip-optimize-apply').hidden=false;
+    }
+  }
+  if(!optimizeDialog.open) optimizeDialog.showModal();
+}
+$('trip-optimize').addEventListener('click',openOptimization);
+$('map-trip-optimize').addEventListener('click',openOptimization);
+$('trip-optimize-close').addEventListener('click',()=>optimizeDialog.close());
+optimizeDialog.addEventListener('close',()=>{pendingOptimization=null;});
+$('trip-optimize-apply').addEventListener('click',()=>{
+  const proposal=pendingOptimization;
+  if(!proposal) return;
+  if(!trip.reorder(proposal.next,proposal.expected)){
+    openOptimization();
+    $('trip-optimize-status').textContent='Маршрут изменился. Проверьте обновлённое предложение.';
+    return;
+  }
+  optimizeDialog.close();
+  updateTrip();
+  notify('Порядок остановок обновлён. При необходимости пересчитайте дорогу.');
+});
+
 function closeMapTripEditor(restoreFocus=false){
   $('map-trip-editor').hidden=true;
   $('map-trip-edit').setAttribute('aria-expanded','false');
