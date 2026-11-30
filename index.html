@@ -11,10 +11,10 @@
   <!-- guide-origin-start --><link rel="canonical" href="https://prikhoperye.tosborisoglebsk.ru/"><meta property="og:url" content="https://prikhoperye.tosborisoglebsk.ru/"><meta property="og:image" content="https://prikhoperye.tosborisoglebsk.ru/media/photos/vorona-khoper-2024.webp"><meta property="og:site_name" content="Прихопёрье — народный путеводитель"><!-- guide-origin-end -->
   <title>Куда сходить в Борисоглебске и куда поехать до 100 км | Прихопёрье</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./media/mark.png?v=3">
-  <link rel="stylesheet" href="./style.css?v=guide-47">
+  <link rel="stylesheet" href="./style.css?v=guide-48">
   <link rel="stylesheet" href="./guide.css">
   <link rel="modulepreload" href="./data/catalog.js?v=places-18">
-  <script type="module" src="./app.js?v=guide-47"></script>
+  <script type="module" src="./app.js?v=guide-48"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -141,6 +141,7 @@
           <div class="map-toolbar-actions"><button id="map-fullscreen-toggle" class="button outline" type="button" aria-controls="map-fullscreen" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span>На весь экран</span></button><button id="map-back-list" class="button outline" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> К списку</button></div>
           <p id="map-layer-status" role="status" hidden></p>
         </div>
+        <p id="map-gesture-hint" class="map-gesture-hint">Для свободного перемещения и масштабирования откройте карту на весь экран.</p>
         <div id="road-result" class="road-result" hidden>
           <p id="road-status" role="status"></p>
           <div class="road-links">
@@ -152,7 +153,7 @@
         <div class="map-stage">
           <div id="map-tiles" class="map-tiles" aria-hidden="true" hidden></div>
           <canvas id="map-canvas" role="img" aria-label="Расстояния по прямой от Борисоглебска"></canvas>
-          <div id="map-pins" class="map-pins" tabindex="0" aria-label="Метки на карте"></div>
+          <div id="map-pins" class="map-pins" tabindex="0" aria-describedby="map-gesture-hint" aria-label="Метки на карте"></div>
           <aside id="map-preview" class="map-preview" aria-label="Выбранное место на карте" hidden></aside>
           <a id="map-attribution" class="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>&copy; OpenStreetMap</a>
           <div class="map-tools" aria-label="Масштаб карты">
