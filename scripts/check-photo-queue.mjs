@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import catalog from '../data/catalog.js';
+import {buildPhotoQueue} from './photo-queue.mjs';
+const q=buildPhotoQueue(catalog);
+assert.equal(q.covered+q.missing.length,q.total);
+assert.equal(q.missing.length,catalog.places.filter(p=>!p.cover).length);
+assert.equal(new Set(q.missing.map(p=>p.id)).size,q.missing.length);
+assert.equal(q.groups.flatMap(g=>g.items).length,q.missing.length);
+assert(q.missing.every(p=>p.hint&&p.path&&p.region&&p.area&&p.locality));
+assert(q.groups.every(g=>g.items.every(p=>p.region===g.region&&p.area===g.area&&p.locality===g.locality)));
+assert(q.priority.every(p=>p.priority!=='standard'));
+const html=await readFile(new URL('../pomoch/index.html',import.meta.url),'utf8');
+for(const p of q.missing)assert(html.includes('data-photo-id="'+p.id+'"'),p.id);
+for(const p of catalog.places.filter(p=>p.cover))assert(!html.includes('data-photo-id="'+p.id+'"'),p.id);
+assert.equal((html.match(/data-photo-id="/g)??[]).length,q.missing.length);
+console.log('Photo queue: '+q.covered+'/'+q.total+' covers, '+q.missing.length+' requests, '+q.groups.length+' territories, '+q.priority.length+' priority places.');

@@ -4,22 +4,14 @@ import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
 import { fields, placeType } from './place-types.mjs';
 import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
 import featureData from '../data/place-features.js';
+import {buildPhotoQueue,photoCategoryLabels} from './photo-queue.mjs';
 
 const { sources: sourceIndex, places: editorial, relations = [] } = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
 const snapshotAsOf = snapshotDate(sourceIndex);
 const formatDistance = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const formatDate = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeZone: 'UTC' });
-const photoRequests = {
-  'bsk-crafts': 'Ищем фото входа и вывески Дома ремёсел со стороны Народной улицы.',
-  'bsk-wooden-architecture-museum': 'Ищем общий вид стены с резными наличниками и входа в Дом ремёсел.',
-  'bsk-museum': 'Ищем фото фасада и входа в музей на Советской, 5.',
-  'bsk-city-park': 'Ищем фото входа или узнаваемой аллеи городского парка у Вороны.',
-  'bsk-ferris-wheel': 'Ищем общий вид нового колеса обозрения с дорожки Городского парка.',
-  'bsk-prokhorovsky-square': 'Ищем общий план сквера на Советской с бюстом Алексея Прохорова и подходом к нему.',
-  'bsk-gorodskaya-uprava': 'Ищем угловой фасад городской управы на пересечении Свободы и Народной, чтобы был виден балкон.',
-  'bsk-modern-cinema': 'Ищем фасад бывшего электротеатра «Модерн» на Свободы, 193, со стороны площади перед драмтеатром.',
-  'bsk-chkalovtsy': 'Ищем общий вид мемориала со стороны улицы Чкалова. На снимке должен быть виден самолёт на постаменте.',
-};
+const photoQueue = buildPhotoQueue(catalog);
+const photoRequests = Object.fromEntries(photoQueue.missing.map(p=>[p.id,p.hint]));
 const accessLabels = {
   booking: 'По предварительной записи', schedule: 'По расписанию', outdoor: 'На открытом воздухе',
   restricted: 'Особые правила доступа', verify: 'Условия посещения уточняются',
@@ -318,12 +310,16 @@ const placeOptions = [...catalog.places]
     const hint = Object.hasOwn(photoRequests, place.id) ? ` data-photo-hint="${escape(photoRequests[place.id])}"` : '';
     return `<option value="${escape(place.id)}"${hint}>${escape(place.name)} · ${escape(place.locality)}</option>`;
   });
-const requestCards = Object.entries(photoRequests).map(([id, hint]) => {
+const requestCards = photoQueue.priority.filter(p=>p.priority==='specific').map(({id,hint}) => {
   const place = catalog.places.find(item => item.id === id);
   if (!place) throw new Error(`Неизвестное место в списке для съёмки: ${id}`);
   const name = escape(place.name);
   return `<li class="guide-list-item" style="--tone:var(--${place.category})"><span class="guide-list-icon">${icon('pin')}</span><div><h3><a href="${escape(place.path)}">${name}</a></h3><p>${escape(hint)}</p><a href="/pomoch/?place=${id}&amp;topic=photo#contribution-form">Предложить снимок<span class="sr-only"> — ${name}</span></a></div></li>`;
 });
 const withPlaces = marked(formHtml, 'contribution-places', ['<option value="">Выберите место</option>', ...placeOptions].join('\n'));
-const updatedForm = marked(withPlaces, 'photo-requests', requestCards.join('\n'));
+const withPriority = marked(withPlaces, 'photo-requests', requestCards.join('\n'));
+const groupedRequests = photoQueue.groups.map(group=>`<details class="photo-area" data-region="${escape(group.region)}"><summary><strong>${escape(group.locality)}</strong><span>${escape(group.area)} · ${escape(group.region)} · ${group.items.length} мест</span></summary><ul class="photo-area-list">${group.items.map(p=>`<li data-photo-id="${escape(p.id)}" data-category="${escape(p.category)}"><div><h3><a href="${escape(p.path)}">${escape(p.name)}</a></h3><p>${escape(p.hint)}</p><small>${escape(photoCategoryLabels[p.category]??p.category)}${p.priority==='standard'?'':' · Приоритетная съёмка'}</small></div><a class="button outline" href="/pomoch/?place=${escape(p.id)}&amp;topic=photo#contribution-form">Предложить фото<span class="sr-only"> — ${escape(p.name)}</span></a></li>`).join('')}</ul></details>`).join('\n');
+const count = `<p><strong>${photoQueue.missing.length} из ${photoQueue.total}</strong> мест пока без документальной обложки. У ${photoQueue.covered} мест уже есть снимок. Список формируется из каталога.</p>`;
+const withCount = marked(withPriority,'photo-coverage',count);
+const updatedForm = marked(withCount,'photo-groups',groupedRequests);
 if (updatedForm !== formHtml) await writeFile(formPath, updatedForm);
