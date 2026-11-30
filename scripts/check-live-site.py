@@ -106,7 +106,7 @@ def main():
         "/mesta/kalinino-solnechny/",
         "/mesta/hoper-reserve/",
         "/mesta/hoper-kayak-route/",
-        "/mesta/hoper-tour-de-khoper-bike/",
+        "/mesta/tour-de-hoper/",
         "/mesta/povorino-ilmen-lake/",
         "/mesta/povorino-peskovsky-reserve/",
         "/mesta/bsk-istoki-museum/",
