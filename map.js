@@ -20,7 +20,8 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
   let activePlace = null;
   let dragMoved = false;
   let needsFit = true;
-  let drag = null;
+  const pointers = new Map();
+  let gestureStart = null;
   let pendingFrame;
   let showBasemap = true;
 
@@ -237,13 +238,38 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
     )/f.overview));
   }
 
+  const clamp = (value,min,max)=>Math.max(min,Math.min(max,value));
   function pan(dx,dy) {
     const { scale } = frame();
     if (!scale) return;
-    view.x = Math.min(170, Math.max(-170, view.x + dx / scale));
-    view.y = Math.min(170, Math.max(-170, view.y + dy / scale));
+    view.x = clamp(view.x + dx / scale,-170,170);
+    view.y = clamp(view.y + dy / scale,-170,170);
     schedule();
   }
+
+  // Keep the geographic point beneath the previous gesture midpoint beneath
+  // the new midpoint, including when the zoom hits its allowed bounds.
+  function zoomAt(multiplier, from, to=from) {
+    const f=frame();
+    if(!f.scale || !Number.isFinite(multiplier) || multiplier<=0) return;
+    const next=clamp(view.zoom*multiplier,0.65,48);
+    const nextScale=f.overview*next;
+    view.x=clamp(view.x+(to.x-f.width/2)/nextScale-(from.x-f.width/2)/f.scale,-170,170);
+    view.y=clamp(view.y+(to.y-f.height/2)/nextScale-(from.y-f.height/2)/f.scale,-170,170);
+    view.zoom=next;
+    schedule();
+  }
+  function localPoint(event) {
+    const rect=pins.getBoundingClientRect();
+    return {x:event.clientX-rect.left,y:event.clientY-rect.top};
+  }
+  function gesture() {
+    const [a,b]=pointers.values();
+    if(!a) return null;
+    if(!b) return {center:a,span:0};
+    return {center:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},span:Math.hypot(a.x-b.x,a.y-b.y)};
+  }
+  function fullscreen() {return Boolean(pins.closest('dialog[open]'));}
 
   function positionPreview(f = frame()) {
     if (!selected) return;
@@ -323,28 +349,68 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
   pins.addEventListener('keydown', event => {
     if (event.target !== pins) return;
     const deltas = {ArrowUp:[0,38],ArrowDown:[0,-38],ArrowLeft:[38,0],ArrowRight:[-38,0]};
+    if (['+','=','-'].includes(event.key)) {
+      event.preventDefault();
+      const f=frame();zoomAt(event.key==='-'?1/1.4:1.4,{x:f.width/2,y:f.height/2});changedView();return;
+    }
     if (!(event.key in deltas)) return;
     event.preventDefault();
     pan(...deltas[event.key]);
     changedView();
   });
   pins.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || event.target.closest('button')) return;
-    dragMoved = false;
-    drag = { x:event.clientX, y:event.clientY, id:event.pointerId };
-    pins.setPointerCapture(event.pointerId);
+    if (event.button !== 0 || event.target.closest('button') || pointers.size>=2) return;
+    if(!pointers.size) dragMoved=false;
+    pointers.set(event.pointerId,localPoint(event));
+    gestureStart=gesture();
+    try {pins.setPointerCapture(event.pointerId);} catch {}
+    if(pointers.size===2) dragMoved=true;
     pins.classList.add('dragging');
   });
   pins.addEventListener('pointermove', event => {
-    if (!drag || drag.id !== event.pointerId) return;
-    if (event.clientX!==drag.x || event.clientY!==drag.y) dragMoved = true;
-    pan(event.clientX-drag.x, event.clientY-drag.y);
-    drag.x = event.clientX;
-    drag.y = event.clientY;
+    if(!pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId,localPoint(event));
+    const next=gesture();
+    if(!next||!gestureStart) {gestureStart=next;return;}
+    const dx=next.center.x-gestureStart.center.x,dy=next.center.y-gestureStart.center.y;
+    if(next.span>0&&gestureStart.span>0) {
+      dragMoved=true;
+      zoomAt(next.span/gestureStart.span,gestureStart.center,next.center);
+    } else if(dx||dy) {
+      // Small touch jitter must not turn an ordinary tap into a drag.
+      if(!dragMoved&&Math.hypot(dx,dy)<4) return;
+      dragMoved=true;
+      pan(dx,dy);
+    }
+    gestureStart=next;
   });
   for (const event of ['pointerup','pointercancel','lostpointercapture']) {
-    pins.addEventListener(event, () => { if (drag && dragMoved) changedView(); drag = null; pins.classList.remove('dragging'); });
+    pins.addEventListener(event, e => {
+      if(!pointers.delete(e.pointerId)) return;
+      gestureStart=gesture();
+      if(!pointers.size) {
+        if(dragMoved) changedView();
+        pins.classList.remove('dragging');
+      }
+    });
   }
+  // Embedded maps never consume wheel scrolling. In the explicitly expanded
+  // map there is no page scroll, so ordinary wheel zoom is expected.
+  let wheelTimer;
+  pins.addEventListener('wheel',event=>{
+    if(!fullscreen() || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    const delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?frame().height:1);
+    zoomAt(Math.exp(-clamp(delta,-240,240)*0.0025),localPoint(event));
+    clearTimeout(wheelTimer);
+    wheelTimer=setTimeout(changedView,140);
+  },{passive:false});
+  pins.addEventListener('dblclick',event=>{
+    if(event.target.closest('button')) return;
+    event.preventDefault();
+    zoomAt(1.6,localPoint(event));
+    changedView();
+  });
   new ResizeObserver(() => { if (places.length) schedule(); }).observe(canvas);
 
   // A snapshot belongs to this browser history entry, not to the shared URL.
