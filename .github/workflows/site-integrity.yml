@@ -31,3 +31,31 @@ jobs:
           for script in scripts/check-*.mjs; do
             node "$script"
           done
+
+      - name: Validate accumulated editorial releases 78–82
+        if: github.event_name == 'pull_request' && github.head_ref == 'content/bgo-architecture-82'
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          patch = json.loads(Path('docs/release-78-82-combined.json').read_text())
+          patch['base'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          Path('/tmp/release-78-82-check.json').write_text(json.dumps(patch, ensure_ascii=False))
+          PY
+          python scripts/apply-release.py /tmp/release-78-82-check.json --write
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          file = Path('data/entity-registry.js')
+          prefix, body = file.read_text().split('export default ', 1)
+          registry = json.loads(body.strip().removesuffix(';'))
+          additions = json.loads(Path('docs/release-78-82-profiles.json').read_text())
+          for key, profile in additions.items():
+              assert key not in registry['placeProfiles']
+              registry['placeProfiles'][key] = profile
+          registry['placeProfiles'] = dict(sorted(registry['placeProfiles'].items()))
+          file.write_text(prefix + 'export default ' + json.dumps(registry, ensure_ascii=False, indent=2) + ';\n')
+          PY
+          node scripts/build-place-cards.mjs
+          python scripts/check-site.py
+          for script in scripts/check-*.mjs; do node "$script"; done
