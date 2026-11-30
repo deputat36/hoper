@@ -1,7 +1,7 @@
 import catalog from './data/catalog.js?v=places-18';
 import { validLocation, distanceBetween } from './map-location.js?v=1';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
-import { createMap } from './map.js?v=location-1';
+import { createMap } from './map.js?v=location-2';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-2';
 import { createTripView } from './trip-view.js';
 import { requestRoadPath, routeRequest } from './routing.js';
@@ -358,6 +358,7 @@ const map = createMap({
   legendClose: $('map-legend-close'), categories,
   nearbyToggle: $('map-nearby-toggle'), nearbyList: $('map-nearby-list'), nearbyResults: $('map-nearby-results'),
   nearbyStatus: $('map-nearby-status'), nearbyClose: $('map-nearby-close'),
+  nearbyRadius: $('map-nearby-radius'), nearbyMore: $('map-nearby-more'),
   attribution: $('map-attribution'), status: $('map-layer-status'), center: catalog.center,
   placeLink: place => linkPlace(place, html(place.name)), escape: html, icon, onViewChange: rememberMap
 });

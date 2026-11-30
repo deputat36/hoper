@@ -193,6 +193,21 @@ try {
   await visible(local,'#map-nearby-results [data-nearby-place]');
   const near=local.locator('#map-nearby-results [data-nearby-place]');
   assert(await near.count()<=12);
+  const expected=await local.evaluate(async()=>{
+    const {default:data}=await import('/data/catalog.js');
+    const {nearbyPlaces}=await import('/map-location.js');
+    return [1,100].map(radius=>nearbyPlaces({lat:51.36,lon:42.08,accuracy:25},data.places,{radius,limit:data.places.length}).map(row=>row.place.id));
+  });
+  await local.locator('#map-nearby-radius').selectOption('1');
+  assert.deepEqual(await near.evaluateAll(els=>els.map(el=>el.dataset.nearbyPlace)),expected[0].slice(0,12));
+  await local.locator('#map-nearby-radius').selectOption('100');
+  assert.deepEqual(await near.evaluateAll(els=>els.map(el=>el.dataset.nearbyPlace)),expected[1].slice(0,12));
+  assert((await local.locator('#map-nearby-status').innerText()).includes('Найдено: '+expected[1].length));
+  await visible(local,'#map-nearby-more');
+  await local.locator('#map-nearby-more').click();
+  assert.deepEqual(await near.evaluateAll(els=>els.map(el=>el.dataset.nearbyPlace)),expected[1].slice(0,24));
+  await local.locator('#map-nearby-radius').selectOption('30');
+  assert(await near.count()<=12);
   await near.first().click();
   await visible(local,'#map-preview h3 a');
   assert.equal(local.url(),preUrl);

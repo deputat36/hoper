@@ -660,3 +660,8 @@ dialog.map-fullscreen-dialog { position:fixed; inset:0; width:100%; height:100%;
 #map-nearby-results small { display:block; font-size:.75rem; color:var(--muted); }
 #map-nearby-results button>small { flex:none; font-variant-numeric:tabular-nums; }
 #map-nearby-results .icon { width:18px; height:18px; color:var(--green); flex:none; }
+
+/* Nearby results: selectable radius and progressive loading. */
+.map-nearby-controls { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; border-bottom:1px solid var(--border); background:#fff; font-size:.82rem; }
+.map-nearby-controls select { min-height:44px; padding:6px 10px; border:1px solid var(--border); border-radius:8px; color:var(--ink); background:var(--surface); }
+.map-nearby-more { display:flex; margin:10px auto; min-height:44px; justify-content:center; font-size:.82rem; }
