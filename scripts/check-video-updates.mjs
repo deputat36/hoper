@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {videoChange,planVideoUpdates} from '../video-updates.js';
+const catalog={places:[{id:'p1'}],routes:[{id:'r1'}]};
+const v={id:'video-one',title:'Старое название',description:'',source:'https://vkvideo.ru/video-1_2',contributorId:'author-one',placeIds:[],routeIds:[],order:1,published:false};
+const data={contributors:{'author-one':{name:'Автор'}},playlists:[],videos:[v]};
+const patch=(input,reviewed=false)=>({format:'prikhoperye-video-updates-v1',changes:[videoChange(v,{...v,...input},reviewed)]});
+const result=planVideoUpdates(patch({title:'Новое'}),data,catalog);
+assert.equal(result.next.videos[0].title,'Новое');assert.equal(data.videos[0].title,'Старое название');assert.deepEqual(result.next.playlists,data.playlists);
+assert.throws(()=>planVideoUpdates(patch({title:'Другое'}),result.next,catalog),/уже изменилась/);
+assert.throws(()=>planVideoUpdates(patch({source:'https://vkvideo.ru/video-1_3'}),data,catalog),/нельзя заменять/);
+assert.throws(()=>planVideoUpdates(patch({published:true,placeIds:['p1']},true),data,catalog),/allow-publish/);
+assert.throws(()=>planVideoUpdates(patch({published:true,placeIds:['p1']}),data,catalog,{allowPublish:true}),/требуют проверки/);
+assert.throws(()=>planVideoUpdates(patch({published:true},true),data,catalog,{allowPublish:true}),/привяжите/);
+assert.equal(planVideoUpdates(patch({published:true,placeIds:['p1']},true),data,catalog,{allowPublish:true}).next.videos[0].published,true);
+assert.equal(planVideoUpdates(patch({}),data,catalog).changes.length,0);
+const p=patch({title:'Новое'});p.changes[0].after.extra='x';assert.throws(()=>planVideoUpdates(p,data,catalog),/недопустимые/);
+console.log('Video updates: before-state conflict, immutable source identity, review and publication gate, preservation and validation passed.');
