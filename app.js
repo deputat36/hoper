@@ -18,7 +18,7 @@ import { availableFeatures, featureDefinitions, featureKeys, featureRequirements
 import { buildCollections } from './collections.js?v=insights-v1';
 import { renderPlaceInsights } from './place-insights.js?v=insights-v1';
 import videoCatalog from './data/videos.js?v=videos-1';
-import { renderVideoSection, installVkVideoPlayers } from './vk-videos.js?v=videos-1';
+import { renderVideoSection, installVkVideoPlayers } from './vk-videos.js?v=authors-1';
 
 const $ = id => document.getElementById(id);
 const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';

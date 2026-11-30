@@ -4,6 +4,7 @@ export default {
   contributors: {
     "alisher-sharipov": {
       name: "Алишер Шарипов",
+      publicProfile: true,
       projectName: "36 РЕГИОН",
       projectDescription: "Видеоблог о путешествиях, красивых местах и жизни в Воронежской области.",
       profileUrl: null

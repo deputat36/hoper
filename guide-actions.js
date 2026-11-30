@@ -1,4 +1,4 @@
-import { installVkVideoPlayers } from './vk-videos.js?v=videos-1';
+import { installVkVideoPlayers } from './vk-videos.js?v=authors-1';
 installVkVideoPlayers(document);
 import { bookmarkKey, stopKey, readIds, writeIds } from './trip.js';
 
