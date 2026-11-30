@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { encodeMapView,decodeMapView } from '../map-share.js';
+const snapshot={x:12.345678,y:-45.678912,zoom:7.123456,showBasemap:false,mapCategory:'stay',activePlace:'kalinino-solnechny',selectionIds:['private-list'],privateField:'not exported'};
+const token=encodeMapView(snapshot);
+assert.equal(token,'1,12.34568,-45.67891,7.12346,scheme,stay,kalinino-solnechny');
+assert.deepEqual(decodeMapView(token),{version:1,x:12.34568,y:-45.67891,zoom:7.12346,showBasemap:false,mapCategory:'stay',selected:'kalinino-solnechny',activePlace:'kalinino-solnechny',selectionIds:['kalinino-solnechny']});
+for(const invalid of [null,'','2,0,0,1,roads,all,','1,171,0,1,roads,all,','1,0,0,49,roads,all,','1,0,0,0.64,roads,all,','1,NaN,0,1,roads,all,','1,,0,1,roads,all,','1,0,0,1,other,all,','1,0,0,1,roads,unknown,','1,0,0,1,roads,all,<script>','x'.repeat(201)]) assert.equal(decodeMapView(invalid),null);
+assert.equal(encodeMapView({...snapshot,x:Infinity}),'');
+assert.equal(decodeMapView(encodeMapView({x:0,y:0,zoom:.65,showBasemap:true})).activePlace,null);
+console.log('Public map view codec: round trip, bounds, malformed input, privacy passed.');
