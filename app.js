@@ -4,6 +4,7 @@ import { encodeMapView, decodeMapView } from './map-share.js?v=1';
 import { createMap } from './map.js?v=trip-editor-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=endpoints-1';
 import { proposeTripOrder } from './trip-optimize.js?v=2';
+import { buildPrintPlan } from './trip-print.js?v=1';
 import { createDayPlan, dayPlanKey } from './trip-days.js?v=1';
 import { createTimeBudget, recommendations, durationSource, parseMinutes, formatMinutes, timeKey } from './trip-time.js?v=1';
 import { createTripView } from './trip-view.js?v=endpoints-1';
@@ -676,7 +677,48 @@ $('trip-days-list').addEventListener('change',event=>{
   if(!valid||!dayPlan.set(id,key,v,d.signature)){field.value=d[key]??'';return;}
   updateDaySummaries();
 });
-timeDialog.addEventListener('close',renderDays);
+// Visit-time changes already refresh the day plan synchronously. Do not rebuild its inputs on the asynchronous dialog close event.
+// Create a local, readable print preview from the same route and time model.
+const printDialog=$('trip-print-dialog');
+function renderPrintPlan(){
+  if(!printDialog.open)return;
+  const detailed=$('trip-print-detail').checked;
+  const plan=buildPrintPlan({places:trip.places(),visit:id=>timeBudget.visit(id),budget:currentTimeBudget(),days:$('trip-print-days').checked?currentDays():null,round:trip.isRoundTrip(),mode:$('trip-mode').value,origin:location.origin});
+  const link=(href,label)=>href?'<a href="'+html(href)+'" target="_blank" rel="noopener noreferrer">'+html(label)+'</a>':'';
+  const para=(label,value)=>value?'<p><strong>'+html(label)+':</strong> '+html(value)+'</p>':'';
+  $('trip-print-content').innerHTML='<header class="trip-print-heading"><p>Прихопёрье · персональный путеводитель</p><h1>Моё путешествие</h1><p>'+html(plan.mode)+' · '+plan.count+' остановок · '+(plan.round?'круговой маршрут':'линейный маршрут')+'</p><p><strong>'+(plan.complete?'Ориентировочная продолжительность: ':'Учтено (итог неполный): ')+html(plan.known)+'</strong></p><p>План составлен посетителем. Уточните режим работы, доступ, запись и стоимость перед выездом.</p></header>'+
+    plan.groups.map(g=>'<section class="trip-print-group"><h2>'+html(g.title)+'</h2>'+
+      ((g.start||g.end)?para('Дневное окно',(g.start||'не задано')+' — '+(g.end||'не задано')):'')+
+      '<p>Дорога: '+html(g.road)+' · отдых и резерв: '+html(g.breaks)+' · '+(g.complete?'ориентировочно ':'учтено ')+html(g.known)+'</p>'+
+      (g.warnings.length?'<p class="trip-print-warning">'+html(g.warnings.join(' · '))+'</p>':'')+
+      g.stops.map(p=>'<section class="trip-print-stop" data-print-stop="'+html(p.id)+'"><h3>'+p.number+'. '+html(p.name)+'</h3>'+
+        para('Адрес / ориентир',p.address||'Не указан')+para('Посещение',p.minutes+(p.timeKind==='Не определено'?'':' · '+p.timeKind))+para('Доступ',p.access)+
+        para('Навигация',p.navigation)+(p.coordinates?para('Координаты',p.coordinates):'')+
+        (detailed?para('О месте',p.description)+para('Что посмотреть',p.see):'')+para('Перед поездкой',p.visit)+
+        '<p class="trip-print-links">'+link(p.card,p.card)+(p.official?' · '+link(p.official,p.official):'')+'</p></section>').join('')+'</section>').join('')+
+    (plan.returnTo?para('Возвращение к старту',plan.returnTo):'')+'<footer class="trip-print-footer">Путеводитель «Прихопёрье» · '+link(plan.origin,plan.origin)+'<p>Время приблизительное. Расписание посещения, проживание и стоимость не подтверждаются этим планом.</p></footer>';
+  $('trip-print-now').disabled=!plan.count;
+}
+function openPrintPlan(){
+  if(!trip.places().length)return;
+  $('trip-print-days').checked=currentDays().length>1;
+  if(!printDialog.open)printDialog.showModal();
+  renderPrintPlan();
+}
+$('trip-print-open').addEventListener('click',openPrintPlan);
+$('map-trip-print-open').addEventListener('click',openPrintPlan);
+$('trip-print-close').addEventListener('click',()=>printDialog.close());
+$('trip-print-days').addEventListener('change',renderPrintPlan);
+$('trip-print-detail').addEventListener('change',renderPrintPlan);
+$('trip-print-now').addEventListener('click',()=>{
+  if(!trip.places().length)return;
+  renderPrintPlan();
+  document.body.classList.add('trip-print-active');
+  try{window.print();}finally{document.body.classList.remove('trip-print-active');}
+});
+window.addEventListener('beforeprint',()=>{if(printDialog.open){renderPrintPlan();document.body.classList.add('trip-print-active');}});
+window.addEventListener('afterprint',()=>document.body.classList.remove('trip-print-active'));
+printDialog.addEventListener('close',()=>document.body.classList.remove('trip-print-active'));
 function timeSignature(){
   return JSON.stringify([trip.places().map(p=>p.id),$('trip-mode').value,trip.isRoundTrip()]);
 }
@@ -685,6 +727,7 @@ function currentTimeBudget(){
 }
 function renderTimeSummary(){
   renderDays();
+  renderPrintPlan();
   const t=currentTimeBudget();
   const status=t.complete?'Ориентировочно '+formatMinutes(t.knownMinutes):'Учтено '+formatMinutes(t.knownMinutes)+' · итог неполный';
   const details=[t.unknown?'Не задано время: '+t.unknown:null,t.road===null?'Время дороги неизвестно':null].filter(Boolean).join(' · ');
@@ -1385,7 +1428,7 @@ function syncPageLists() {
   if(timeDialog.open)renderTimeStops();
 }
 window.addEventListener('storage', event => {
-  if(event.key===dayPlanKey){dayPlan.reload();renderDays();return;}
+  if(event.key===dayPlanKey){dayPlan.reload();renderDays();renderPrintPlan();return;}
   if(event.key===timeKey){timeBudget.reload();renderTimeSummary();if(timeDialog.open)renderTimeStops();return;}
   if ([bookmarkKey, stopKey, roundTripKey].includes(event.key)) syncPageLists();
 });
