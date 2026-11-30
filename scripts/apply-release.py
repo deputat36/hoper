@@ -306,11 +306,11 @@ def main():
     base = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     with tempfile.TemporaryDirectory(prefix='hoper-release-') as tmp:
         files = Path(tmp)
-        for directory in ['data', 'scripts', 'mesta', 'pomoch', 'podborki', 'marshruty', 'goroda', 'territorii', 'avtory']:
+        for directory in ['data', 'scripts', 'mesta', 'pomoch', 'podborki', 'marshruty', 'goroda', 'territorii', 'avtory', 'video']:
             shutil.copytree(ROOT / directory, files / directory)
         for file in ['index.html', 'sitemap.xml', 'trip.js', 'features.js', 'collections.js',
                      'collection-content.js', 'place-insights.js', 'relation-core.js', 'nearby.js',
-                     'app.js', 'style.css', 'guide.css', 'guide-actions.js', 'vk-videos.js', 'author-pages.js']:
+                     'app.js', 'style.css', 'guide.css', 'guide-actions.js', 'vk-videos.js', 'author-pages.js', 'video-library.js']:
             shutil.copyfile(ROOT / file, files / file)
         directories = apply_patch(files, patch)
         subprocess.run(['node', '--input-type=module', '-e', "import catalog from './data/catalog.js'; import {validateFeatures} from './features.js'; import {validateRelations} from './relation-core.js'; import {readFile} from 'node:fs/promises'; const visits=JSON.parse(await readFile('./data/place-visits.json','utf8')); validateFeatures(catalog, visits); validateRelations(catalog, visits);"], cwd=files, check=True)
@@ -319,7 +319,7 @@ def main():
                    files / 'app.js', files / 'style.css', files / 'guide.css', files / 'guide-actions.js', files / 'vk-videos.js',
                    files / 'marshruty/index.html', *(files / 'marshruty').glob('*/index.html'),
                    *(files / 'podborki').glob('*/index.html'),
-                   files / 'avtory/index.html', *(files / 'avtory').glob('*/index.html'),
+                   files / 'avtory/index.html', *(files / 'avtory').glob('*/index.html'), files / 'video/index.html',
                    *(files / 'goroda').glob('*/index.html'),
                    files / 'territorii/index.html', *(files / 'territorii').glob('*/index.html'),
                    *list((files / 'data').iterdir()),
