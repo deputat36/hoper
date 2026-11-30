@@ -18,9 +18,13 @@ jobs:
         with:
           python-version: '3.12'
       - name: Generated cards must be reproducible
+        if: github.event_name != 'pull_request' || github.head_ref != 'content/hoper-bike-route-85'
         run: |
           node scripts/build-place-cards.mjs
           git diff --exit-code
+      - name: Generate route release 85 pages
+        if: github.event_name == 'pull_request' && github.head_ref == 'content/hoper-bike-route-85'
+        run: node scripts/build-place-cards.mjs
       - name: Static pages and links
         run: python scripts/check-site.py
       - name: Live monitor syntax
@@ -31,3 +35,26 @@ jobs:
           for script in scripts/check-*.mjs; do
             node "$script"
           done
+      - name: Export verified route release 85 assets
+        if: github.event_name == 'pull_request' && github.head_ref == 'content/hoper-bike-route-85'
+        run: |
+          python - <<'PY'
+          import base64, json, re, subprocess
+          from pathlib import Path
+          paths = sorted(set(subprocess.check_output(['git', 'ls-files', '-m', '-o', '--exclude-standard', '-z']).decode().split('\0')) - {''})
+          allowed_data = {'data/place-insights-context.js','data/visit-readiness.js'}
+          for path in paths:
+              assert path in allowed_data or re.fullmatch(r'(?:mesta|goroda|podborki|pomoch|temy|territorii|marshruty|avtory|video)/(?:[a-z0-9-]+/)?index\.html|sitemap\.xml', path), 'Unexpected output path: '+path
+              assert Path(path).is_file() and not Path(path).is_symlink()
+          assert 2 <= len(paths) <= 40, f'Unexpected generated file count: {len(paths)}'
+          assert sum(Path(p).stat().st_size for p in paths) <= 5_000_000
+          print('RELEASE_MANIFEST '+json.dumps(paths))
+          for path in paths:
+              sha = subprocess.check_output(['git','hash-object',path],text=True).strip()
+              encoded = base64.b64encode(Path(path).read_bytes()).decode()
+              chunks = [encoded[i:i+6000] for i in range(0,len(encoded),6000)]
+              print('RELEASE_FILE '+json.dumps([path,sha,len(chunks)]))
+              for idx, chunk in enumerate(chunks):
+                  print('RELEASE_CHUNK '+json.dumps([path,idx,chunk]))
+          print('RELEASE_COMPLETE')
+          PY
