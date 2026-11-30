@@ -1,0 +1,596 @@
+{
+  "asOf": "2026-11-30",
+  "base": "f59812e35c7f65f065f15270b17c7fac9e563aba",
+  "catalogTotal": 273,
+  "area": "Борисоглебский городской округ",
+  "places": 95,
+  "photoCount": 12,
+  "factCoverage": 77,
+  "localities": [
+    {
+      "locality": "Богана",
+      "places": 2,
+      "photos": 0,
+      "editorialFacts": 2,
+      "missingPhotos": [
+        {
+          "id": "bogana-pokrov-church",
+          "name": "Храм Покрова Пресвятой Богородицы в Богане"
+        },
+        {
+          "id": "bogana-war-memorial",
+          "name": "Мемориал землякам-фронтовикам в Богане"
+        }
+      ],
+      "missingFacts": []
+    },
+    {
+      "locality": "Борисоглебск",
+      "places": 60,
+      "photos": 10,
+      "editorialFacts": 47,
+      "missingPhotos": [
+        {
+          "id": "bsk-museum",
+          "name": "Борисоглебский историко-художественный музей"
+        },
+        {
+          "id": "bsk-library",
+          "name": "Центральная городская библиотека имени Виктора Кина"
+        },
+        {
+          "id": "bsk-zvezdny",
+          "name": "Центральный дворец культуры «Звёздный»"
+        },
+        {
+          "id": "bsk-crafts",
+          "name": "Борисоглебский Дом ремёсел"
+        },
+        {
+          "id": "bsk-memorial-glory",
+          "name": "Мемориал Памяти и Славы"
+        },
+        {
+          "id": "bsk-chkalovtsy",
+          "name": "Мемориал «Чкаловцы — Герои Отечества»"
+        },
+        {
+          "id": "bsk-afghan-star",
+          "name": "Мемориал «Афганская звезда»"
+        },
+        {
+          "id": "bsk-school-museum",
+          "name": "Школьный музей «Время и судьбы»"
+        },
+        {
+          "id": "bsk-city-park",
+          "name": "Городской парк культуры и отдыха"
+        },
+        {
+          "id": "bsk-tellerman-forest",
+          "name": "Теллермановский лес"
+        },
+        {
+          "id": "bsk-kin-house",
+          "name": "Дом, в котором жил Виктор Кин"
+        },
+        {
+          "id": "bsk-gorky-house",
+          "name": "Дом Максима Горького"
+        },
+        {
+          "id": "bsk-nedelin",
+          "name": "Памятник маршалу Митрофану Неделину"
+        },
+        {
+          "id": "bsk-sign-cathedral",
+          "name": "Знаменский кафедральный собор"
+        },
+        {
+          "id": "bsk-boris-gleb",
+          "name": "Храм благоверных князей Бориса и Глеба"
+        },
+        {
+          "id": "bsk-nikolai",
+          "name": "Церковь Николая Чудотворца"
+        },
+        {
+          "id": "bsk-pobeda",
+          "name": "Кинотеатр «Победа»"
+        },
+        {
+          "id": "bsk-k2",
+          "name": "Кинотеатр «К2»"
+        },
+        {
+          "id": "bsk-krutopark",
+          "name": "Семейная площадка «Крутопарк»"
+        },
+        {
+          "id": "bsk-equestrian",
+          "name": "Конноспортивная школа Борисоглебска"
+        },
+        {
+          "id": "bsk-hoper-base",
+          "name": "База отдыха «Черкасский затон»"
+        },
+        {
+          "id": "bsk-art-school",
+          "name": "Детская школа искусств № 1 имени В. П. Вишневецкого"
+        },
+        {
+          "id": "bsk-stay-borisoglebsk",
+          "name": "Гостиница «Борисоглебск»"
+        },
+        {
+          "id": "bsk-stay-russia",
+          "name": "Гостиница «Россия»"
+        },
+        {
+          "id": "bsk-kleymenov-estate",
+          "name": "Усадьба Клейменова"
+        },
+        {
+          "id": "bsk-stay-luch",
+          "name": "Мотель «Луч»"
+        },
+        {
+          "id": "bsk-belaya-vorona",
+          "name": "Гостевой дом «Белая Ворона»"
+        },
+        {
+          "id": "bsk-vorona-embankment",
+          "name": "Набережная реки Вороны"
+        },
+        {
+          "id": "bsk-berezki",
+          "name": "Сквер «Берёзки»"
+        },
+        {
+          "id": "bsk-family-art",
+          "name": "Детский центр «Семейная арт-поляна»"
+        },
+        {
+          "id": "bsk-nasledie",
+          "name": "Историко-краеведческий музей «Наследие»"
+        },
+        {
+          "id": "bsk-pesochki",
+          "name": "Пляж «Песочки»"
+        },
+        {
+          "id": "bsk-railway-beach",
+          "name": "Пляж у железнодорожного моста"
+        },
+        {
+          "id": "bsk-airport-square",
+          "name": "Сквер-аэропорт"
+        },
+        {
+          "id": "bsk-central-square",
+          "name": "Центральный сквер"
+        },
+        {
+          "id": "bsk-feniks-square",
+          "name": "Сквер «Феникс»"
+        },
+        {
+          "id": "bsk-iceberg",
+          "name": "Ледовая арена «Айсберг»"
+        },
+        {
+          "id": "bsk-kornakovsky-square",
+          "name": "Сквер Корнаковского («Городской сад»)"
+        },
+        {
+          "id": "bsk-parkovaya-square",
+          "name": "Сквер «На Парковой»"
+        },
+        {
+          "id": "bsk-patriots-park",
+          "name": "Парк Патриотов"
+        },
+        {
+          "id": "bsk-south-park",
+          "name": "Парк «Южный»"
+        },
+        {
+          "id": "bsk-soyuz-tma20m",
+          "name": "Спускаемый аппарат «Союз ТМА-20М»"
+        },
+        {
+          "id": "bsk-theatre-park",
+          "name": "Театральный парк"
+        },
+        {
+          "id": "bsk-theatre-square",
+          "name": "Театральный сквер"
+        },
+        {
+          "id": "bsk-wooden-architecture-museum",
+          "name": "Музей «Русское деревянное зодчество»"
+        },
+        {
+          "id": "bsk-clay-toy-zamanka",
+          "name": "Музей глиняной игрушки «Воронежская заманка»"
+        },
+        {
+          "id": "bsk-ferris-wheel",
+          "name": "Колесо обозрения в Городском парке"
+        },
+        {
+          "id": "bsk-gorodskaya-uprava",
+          "name": "Бывшая городская управа"
+        },
+        {
+          "id": "bsk-modern-cinema",
+          "name": "Бывший электротеатр «Модерн»"
+        },
+        {
+          "id": "bsk-vorona-suspension-bridge",
+          "name": "Подвесной мост через Ворону"
+        }
+      ],
+      "missingFacts": [
+        {
+          "id": "bsk-memorial-glory",
+          "name": "Мемориал Памяти и Славы"
+        },
+        {
+          "id": "bsk-afghan-star",
+          "name": "Мемориал «Афганская звезда»"
+        },
+        {
+          "id": "bsk-station",
+          "name": "Привокзальная площадь и памятник Максиму Горькому"
+        },
+        {
+          "id": "bsk-school-museum",
+          "name": "Школьный музей «Время и судьбы»"
+        },
+        {
+          "id": "bsk-tellerman-forest",
+          "name": "Теллермановский лес"
+        },
+        {
+          "id": "bsk-kin-house",
+          "name": "Дом, в котором жил Виктор Кин"
+        },
+        {
+          "id": "bsk-gorky-house",
+          "name": "Дом Максима Горького"
+        },
+        {
+          "id": "bsk-nedelin",
+          "name": "Памятник маршалу Митрофану Неделину"
+        },
+        {
+          "id": "bsk-sign-cathedral",
+          "name": "Знаменский кафедральный собор"
+        },
+        {
+          "id": "bsk-nikolai",
+          "name": "Церковь Николая Чудотворца"
+        },
+        {
+          "id": "bsk-art-school",
+          "name": "Детская школа искусств № 1 имени В. П. Вишневецкого"
+        },
+        {
+          "id": "bsk-kleymenov-estate",
+          "name": "Усадьба Клейменова"
+        },
+        {
+          "id": "bsk-family-art",
+          "name": "Детский центр «Семейная арт-поляна»"
+        }
+      ]
+    },
+    {
+      "locality": "Горелка",
+      "places": 1,
+      "photos": 0,
+      "editorialFacts": 1,
+      "missingPhotos": [
+        {
+          "id": "gorelka-volcanic-ash",
+          "name": "Памятник природы «Вулканический пепел у Горелки»"
+        }
+      ],
+      "missingFacts": []
+    },
+    {
+      "locality": "Губари",
+      "places": 3,
+      "photos": 1,
+      "editorialFacts": 2,
+      "missingPhotos": [
+        {
+          "id": "gubari-library",
+          "name": "Губарёвская сельская библиотека"
+        },
+        {
+          "id": "gubari-step-health",
+          "name": "Спортплощадка «Шаг к здоровью»"
+        }
+      ],
+      "missingFacts": [
+        {
+          "id": "gubari-library",
+          "name": "Губарёвская сельская библиотека"
+        }
+      ]
+    },
+    {
+      "locality": "Макашевка",
+      "places": 2,
+      "photos": 0,
+      "editorialFacts": 2,
+      "missingPhotos": [
+        {
+          "id": "makashevka-reconciliation-square",
+          "name": "Сквер «Любви и согласия»"
+        },
+        {
+          "id": "makashevka-dvoriki",
+          "name": "База отдыха «Макашевские дворики»"
+        }
+      ],
+      "missingFacts": []
+    },
+    {
+      "locality": "Махровка",
+      "places": 3,
+      "photos": 0,
+      "editorialFacts": 2,
+      "missingPhotos": [
+        {
+          "id": "makhrovka-dk",
+          "name": "Махровский сельский дом культуры"
+        },
+        {
+          "id": "makhrovka-kazan-church",
+          "name": "Казанский храм в Махровке"
+        },
+        {
+          "id": "makhrovka-health-park",
+          "name": "Уголок здоровья в Махровке"
+        }
+      ],
+      "missingFacts": [
+        {
+          "id": "makhrovka-dk",
+          "name": "Махровский сельский дом культуры"
+        }
+      ]
+    },
+    {
+      "locality": "Миролюбие",
+      "places": 1,
+      "photos": 0,
+      "editorialFacts": 1,
+      "missingPhotos": [
+        {
+          "id": "mirolyubie-roller-park",
+          "name": "Площадка для роликов и самокатов в Миролюбии"
+        }
+      ],
+      "missingFacts": []
+    },
+    {
+      "locality": "Петровское",
+      "places": 4,
+      "photos": 0,
+      "editorialFacts": 4,
+      "missingPhotos": [
+        {
+          "id": "petrovskoe-pavel",
+          "name": "Храм святых апостолов Петра и Павла в Петровском"
+        },
+        {
+          "id": "petrovskoe-central-square",
+          "name": "Сельский сквер Петровского"
+        },
+        {
+          "id": "petrovskoe-history-museum",
+          "name": "Школьный музей истории села Петровское"
+        },
+        {
+          "id": "petrovskoe-zvegintsov-estate",
+          "name": "Историческая усадьба Звегинцовых в Петровском"
+        }
+      ],
+      "missingFacts": []
+    },
+    {
+      "locality": "село Калинино",
+      "places": 1,
+      "photos": 0,
+      "editorialFacts": 1,
+      "missingPhotos": [
+        {
+          "id": "kalinino-solnechny",
+          "name": "Загородный комплекс «Солнечный»"
+        }
+      ],
+      "missingFacts": []
+    },
+    {
+      "locality": "Танцырей",
+      "places": 3,
+      "photos": 0,
+      "editorialFacts": 3,
+      "missingPhotos": [
+        {
+          "id": "tantsyrey-dimitri",
+          "name": "Церковь Димитрия Солунского в Танцырее"
+        },
+        {
+          "id": "tantsyrey-uyutny-dvorik",
+          "name": "Сквер «Уютный дворик»"
+        },
+        {
+          "id": "tantsyrey-memory",
+          "name": "Школьный музей «Память» в Танцырее"
+        }
+      ],
+      "missingFacts": []
+    },
+    {
+      "locality": "Третьяки",
+      "places": 5,
+      "photos": 0,
+      "editorialFacts": 5,
+      "missingPhotos": [
+        {
+          "id": "tretyaki-dk",
+          "name": "Третьяковский культурно-досуговый центр"
+        },
+        {
+          "id": "tretyaki-church",
+          "name": "Храм Космы и Дамиана в Третьяках"
+        },
+        {
+          "id": "tretyaki-culture-square",
+          "name": "Зона отдыха у Дома культуры в Третьяках"
+        },
+        {
+          "id": "tretyaki-art-gallery",
+          "name": "Картинная галерея культурно-досугового центра в Третьяках"
+        },
+        {
+          "id": "tretyaki-native-land",
+          "name": "Школьный музей «Край родной» в Третьяках"
+        }
+      ],
+      "missingFacts": []
+    },
+    {
+      "locality": "Тюковка",
+      "places": 3,
+      "photos": 1,
+      "editorialFacts": 2,
+      "missingPhotos": [
+        {
+          "id": "tyukovka-memorial",
+          "name": "Братская могила № 361 в Тюковке"
+        },
+        {
+          "id": "tyukovka-olenya-balka",
+          "name": "Природный парковый комплекс «Оленья балка»"
+        }
+      ],
+      "missingFacts": [
+        {
+          "id": "tyukovka-memorial",
+          "name": "Братская могила № 361 в Тюковке"
+        }
+      ]
+    },
+    {
+      "locality": "Ульяновка",
+      "places": 1,
+      "photos": 0,
+      "editorialFacts": 1,
+      "missingPhotos": [
+        {
+          "id": "ulyanovka-ulyana-square",
+          "name": "Сквер «Ульяна»"
+        }
+      ],
+      "missingFacts": []
+    },
+    {
+      "locality": "Чигорак",
+      "places": 6,
+      "photos": 0,
+      "editorialFacts": 4,
+      "missingPhotos": [
+        {
+          "id": "chigorak-dk",
+          "name": "Чигоракский сельский дом культуры"
+        },
+        {
+          "id": "chigorak-mikhail",
+          "name": "Храм Архангела Михаила в Чигораке"
+        },
+        {
+          "id": "chigorak-memory",
+          "name": "Место памяти жертв репрессий у Чигорака"
+        },
+        {
+          "id": "chigorak-village-park",
+          "name": "Сельский парк Чигорака"
+        },
+        {
+          "id": "chigorak-lepota",
+          "name": "СПА-банный комплекс «Лепота»"
+        },
+        {
+          "id": "chigorak-russian-hut",
+          "name": "Школьный музей «Русская изба» в Чигораке"
+        }
+      ],
+      "missingFacts": [
+        {
+          "id": "chigorak-dk",
+          "name": "Чигоракский сельский дом культуры"
+        },
+        {
+          "id": "chigorak-memory",
+          "name": "Место памяти жертв репрессий у Чигорака"
+        }
+      ]
+    }
+  ],
+  "readyCandidates": [
+    {
+      "id": "bogana-olekh",
+      "name": "Озеро Олёх"
+    },
+    {
+      "id": "tantsyrey-prorva",
+      "name": "Озеро Прорва у Танцырея"
+    },
+    {
+      "id": "bsk-merchant-club",
+      "name": "Бывший купеческий клуб"
+    },
+    {
+      "id": "bsk-bednov-house",
+      "name": "Дом купца А. В. Беднова"
+    },
+    {
+      "id": "bsk-zabnina-gymnasium",
+      "name": "Бывшая женская гимназия Е. В. Забниной"
+    }
+  ],
+  "researchQueue": [
+    {
+      "name": "Усадьба Забниной",
+      "note": "Угол Юбилейной и Третьяковской; уточнить состав ансамбля и доступ, не смешивать с гимназией.",
+      "url": "https://bloknotborisoglebsk.ru/news/a-kogda-to-eto-byla-usadba-zabninykh-istoriya-star-1554394"
+    },
+    {
+      "name": "Никитинские пески",
+      "note": "Указаны как перспективная ООПТ. Проверить современный статус и доступ, не публиковать как действующий природный парк.",
+      "url": "https://ru.wikivoyage.org/wiki/Природные_памятники_России/Воронежская_область/Борисоглебский_городской_округ"
+    },
+    {
+      "name": "Обнажение у Танцырея",
+      "note": "Перспективная ООПТ; уточнить геологию, расположение и безопасный подход."
+    },
+    {
+      "name": "Парк усадьбы Звегинцовых",
+      "note": "Проверить отдельность от существующей карточки усадьбы и условия осмотра."
+    },
+    {
+      "name": "Пойма Хопра у озера Ильмень",
+      "note": "Уточнить границы, административную принадлежность и современный статус."
+    }
+  ],
+  "notes": [
+    "Список охраняемых зданий требует сверки с текущим ЕГРОКН. Не считать все памятники пригодными для посещения.",
+    "Сведения СМИ о лебедях и поездках исторические; не заявлять текущие условия. Координаты всех пяти новых мест пока неизвестны."
+  ]
+}
