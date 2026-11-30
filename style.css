@@ -757,3 +757,7 @@ dialog.trip-print-dialog { width:min(760px,calc(100% - 24px)); }
   body.trip-print-active .trip-print-content a { color:#111!important; text-decoration:underline; }
   body.trip-print-active .trip-print-warning { color:#111!important; }
 }
+
+/* Provider-specific corrections are distinct from catalogue corrections. */
+.map-correction-link { font-size:.75rem; color:var(--muted); text-decoration:underline; text-underline-offset:2px; }
+.map-correction-link:hover { color:var(--green); }
