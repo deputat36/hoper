@@ -19,7 +19,7 @@ assert.throws(()=>parseVkVideoSource('https://vk.com/video_ext.php?oid=0&id=2'))
 assert.throws(()=>parseVkVideoSource('https://vk.com/video_ext.php?oid=-1&id=0'));
 
 const report=validateVideoCatalog(videoCatalog,catalog.places,catalog.routes);
-assert.equal(report.published,0);
+assert.equal(report.published,videoCatalog.videos.filter(v=>v.published===true).length);
 const place=catalog.places.find(p=>p.id==='bsk-museum');
 const route=catalog.routes.find(r=>r.id==='borisoglebsk-center');
 const fixture={contributors:{author:{name:'Алишер Шарипов'}},videos:[{
@@ -39,4 +39,13 @@ assert(!renderVideoSection('place',place.id,escaped).includes('<img src=x'));
 assert.throws(()=>validateVideoCatalog({...fixture,videos:[...fixture.videos,{...fixture.videos[0]}]},catalog.places,catalog.routes),/ID видео/);
 assert.throws(()=>validateVideoCatalog({...fixture,videos:[{...fixture.videos[0],placeIds:['not-a-place']}]},catalog.places,catalog.routes),/неизвестный ID место/);
 assert.throws(()=>validateVideoCatalog({...fixture,videos:[{...fixture.videos[0],source:'https://evil.example/video_ext.php?oid=-1&id=2'}]},catalog.places,catalog.routes));
+const draft={...fixture,videos:[{...fixture.videos[0],published:false,placeIds:[],routeIds:[]}]};
+assert.equal(validateVideoCatalog(draft,catalog.places,catalog.routes).published,0);
+assert.equal(renderVideoSection('place',place.id,draft),'');
+assert.throws(()=>validateVideoCatalog({...draft,videos:[{...draft.videos[0],published:true}]},catalog.places,catalog.routes),/привяжите видео/);
+const playlist={id:'test-playlist',contributorId:'author',url:'https://vkvideo.ru/video/playlist/-201963958_12',receivedAt:'2026-11-30',accessStatus:'pending-review'};
+assert.equal(validateVideoCatalog({...draft,playlists:[playlist]},catalog.places,catalog.routes).videos,1);
+assert.throws(()=>validateVideoCatalog({...draft,playlists:[{...playlist,url:'https://evil.example/video/playlist/-201963958_12'}]},catalog.places,catalog.routes),/официальная ссылка|официальную ссылку/);
+assert.throws(()=>validateVideoCatalog({...draft,playlists:[playlist,{...playlist,id:'another-playlist'}]},catalog.places,catalog.routes),/уже существует/);
+assert.throws(()=>parseVkVideoSource(playlist.url));
 console.log('VK video tests: export iframe parsing, direct links, domain allowlist, IDs, attribution, multi-place/route links, draft visibility and HTML escaping passed.');

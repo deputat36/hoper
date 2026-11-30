@@ -7,5 +7,13 @@ export default {
       profileUrl: null
     }
   },
+  // Editorial intake only: a playlist is not an individual embeddable video.
+  playlists: [{
+    id: "alisher-travel-playlist-12",
+    contributorId: "alisher-sharipov",
+    url: "https://vkvideo.ru/video/playlist/-201963958_12",
+    receivedAt: "2026-11-30",
+    accessStatus: "pending-review"
+  }],
   videos: []
 };

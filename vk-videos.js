@@ -43,6 +43,21 @@ export function validateVideoCatalog(data,places,routes){
   if(!data||typeof data!=='object'||!data.contributors||typeof data.contributors!=='object'||!Array.isArray(data.videos))
     throw new Error('Каталог видео должен содержать contributors и videos.');
   const placeIds=new Set(places.map(p=>p.id)),routeIds=new Set(routes.map(r=>r.id)),videoIds=new Set(),embedIds=new Set();
+  const playlistIds=new Set(),playlistKeys=new Set();
+  if(data.playlists!==undefined&&!Array.isArray(data.playlists))throw new Error('playlists должен быть массивом.');
+  for(const playlist of data.playlists||[]){
+    if(!playlist||!idPattern.test(playlist.id||'')||playlistIds.has(playlist.id))throw new Error('Пустой или повторяющийся ID плейлиста.');
+    playlistIds.add(playlist.id);
+    if(!Object.hasOwn(data.contributors,playlist.contributorId))throw new Error(playlist.id+': неизвестный автор плейлиста.');
+    const safeUrl=safeContributorUrl(playlist.url);
+    const match=safeUrl&&new URL(safeUrl).pathname.match(/^\/video\/playlist\/(-?[1-9]\d*)_([1-9]\d*)\/?$/);
+    if(!match)throw new Error(playlist.id+': нужна официальная ссылка на плейлист VK.');
+    const key=match[1]+'_'+match[2];
+    if(playlistKeys.has(key))throw new Error(playlist.id+': плейлист уже существует.');
+    playlistKeys.add(key);
+    if(!['pending-review','reviewed','unavailable'].includes(playlist.accessStatus))throw new Error(playlist.id+': неверный статус проверки плейлиста.');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(playlist.receivedAt||'')||!Number.isFinite(Date.parse(playlist.receivedAt))||new Date(playlist.receivedAt).toISOString().slice(0,10)!==playlist.receivedAt)throw new Error(playlist.id+': неверная дата получения.');
+  }
   for(const video of data.videos){
     if(!video||!idPattern.test(video.id||'')||videoIds.has(video.id))throw new Error('Пустой или повторяющийся ID видео.');
     videoIds.add(video.id);
@@ -53,7 +68,9 @@ export function validateVideoCatalog(data,places,routes){
     if(!Object.hasOwn(data.contributors,video.contributorId)||!data.contributors[video.contributorId]?.name)throw new Error(video.id+': не найден автор видео.');
     const profileUrl=data.contributors[video.contributorId].profileUrl;
     if(profileUrl!==undefined&&profileUrl!==null&&!safeContributorUrl(profileUrl))throw new Error(video.id+': ссылка на профиль автора должна вести на официальный домен VK.');
-    if(!Array.isArray(video.placeIds)||!Array.isArray(video.routeIds)||(!video.placeIds.length&&!video.routeIds.length))
+    if(!Array.isArray(video.placeIds)||!Array.isArray(video.routeIds))
+      throw new Error(video.id+': placeIds и routeIds должны быть массивами.');
+    if(video.published&&!video.placeIds.length&&!video.routeIds.length)
       throw new Error(video.id+': привяжите видео хотя бы к одному месту или маршруту.');
     for(const [kind,ids,valid] of [['место',video.placeIds,placeIds],['маршрут',video.routeIds,routeIds]]){
       if(new Set(ids).size!==ids.length)throw new Error(video.id+': повторяется привязка к '+kind+'.');
