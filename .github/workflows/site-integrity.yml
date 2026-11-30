@@ -31,3 +31,20 @@ jobs:
           for script in scripts/check-*.mjs; do
             node "$script"
           done
+
+      - name: Preview and validate release 77 (isolated checkout)
+        if: github.event_name == 'pull_request' && github.head_ref == 'content/bgo-audit-77'
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          patch = json.loads(Path('docs/release-77-proposal.json').read_text())
+          patch['base'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          Path('/tmp/release-77-check.json').write_text(json.dumps(patch, ensure_ascii=False))
+          PY
+          python scripts/apply-release.py /tmp/release-77-check.json
+          python scripts/apply-release.py /tmp/release-77-check.json --write
+          python scripts/check-site.py
+          node scripts/build-place-cards.mjs
+          python scripts/check-site.py
+          git status --short
