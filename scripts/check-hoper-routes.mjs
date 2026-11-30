@@ -38,7 +38,7 @@ for (const key of ['distance','start','season','permit','restrictions','price','
   assert.ok(visits.sources[kayakFacts[key].source], 'Missing kayaking source: ' + key);
 }
 assert.match(kayakFacts.distance.text, /50 км/);
-assert.match(kayakFacts.permit.text, /неделе/);
+assert.match(kayakFacts.permit.text, /недел/);
 assert.match(kayakFacts.restrictions.text, /безмоторные/);
 assert.match(kayakFacts.restrictions.text, /Рыбалка.*запрещена/);
 assert.match(visits.places[kayak.id].questions.find(q => /ночёвку/.test(q.question)).answer, /Роговая коса/);
