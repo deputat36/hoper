@@ -1,5 +1,5 @@
 import catalog from './data/catalog.js?v=places-18';
-import { createMap } from './map.js?v=preview-3';
+import { createMap } from './map.js?v=preview-4';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-2';
 import { createTripView } from './trip-view.js';
 import { requestRoadPath, routeRequest } from './routing.js';
@@ -668,6 +668,7 @@ function setMapFullscreen(open, restoreFocus=true) {
     $('map-fullscreen-toggle').setAttribute('aria-expanded','true');
     $('map-fullscreen-toggle').querySelector('span').textContent='Свернуть карту';
     $('map-back-list').hidden=false;
+    $('map-gesture-hint').textContent='Перемещайте карту одним пальцем или мышью; масштаб — двумя пальцами, колёсиком или кнопками.';
     fullscreenMap.showModal();
     $('map-fullscreen-toggle').focus({preventScroll:true});
   } else if (!open && fullscreenMap.open) {
@@ -676,6 +677,7 @@ function setMapFullscreen(open, restoreFocus=true) {
     $('map-fullscreen-toggle').setAttribute('aria-expanded','false');
     $('map-fullscreen-toggle').querySelector('span').textContent='На весь экран';
     $('map-back-list').hidden=true;
+    $('map-gesture-hint').textContent='Для свободного перемещения и масштабирования откройте карту на весь экран.';
     if(restoreFocus && !mapPanel.hidden) $('map-fullscreen-toggle').focus({preventScroll:true});
   }
 }
