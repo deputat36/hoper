@@ -38,8 +38,8 @@ for(const [index,row] of rows.entries()){
   const id=row.id||generatedId;
   const placeIds=(row.place_ids||'').split(';').map(value=>value.trim()).filter(Boolean);
   const routeIds=(row.route_ids||'').split(';').map(value=>value.trim()).filter(Boolean);
-  const order=row.order===''?(index+1)*10:Number(row.order);
-  const published=row.published.toLowerCase()==='true';
+  const order=row.order?(Number(row.order)):(index+1)*10;
+  const published=(row.published||'').toLowerCase()==='true';
   merged.set(id,{id,title:row.title,description:row.description||'',source:row.source,
     contributorId:row.contributor_id||'alisher-sharipov',placeIds,routeIds,order,published});
   imported++;
