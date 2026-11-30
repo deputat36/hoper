@@ -2,7 +2,7 @@ import { createTileLayer, earthRadiusKm, rangeRing, worldPosition } from './base
 
 import { hasMapPoint } from './trip.js?v=geo-2';
 
-export function createMap({ canvas, tiles, pins, out, preview, renderPreview, attribution, status, center, placeLink, escape, icon }) {
+export function createMap({ canvas, tiles, pins, out, preview, renderPreview, attribution, status, center, placeLink, escape, icon, onViewChange = () => {} }) {
   const ctx = canvas.getContext('2d');
   const centerWorld = worldPosition(center);
   const worldKm = 2 * Math.PI * earthRadiusKm * Math.cos(center.lat * Math.PI / 180);
@@ -294,7 +294,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
   pins.addEventListener('click', event => {
     const button = event.target.closest('[data-pin]');
     if (!button) {
-      if (!dragMoved) closePreview();
+      if (!dragMoved) { closePreview(); changedView(); }
       dragMoved = false;
       return;
     }
@@ -305,17 +305,19 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
     activePlace = group.items.length===1 ? selected : null;
     pins.querySelectorAll('[data-pin]').forEach(item => item.setAttribute('aria-expanded', String(item === button)));
     showPreview(event.detail===0);
+    changedView();
   });
   preview.addEventListener('click',event=>{
-    if(event.target.closest('[data-preview-close]')) { closePreview(true); return; }
-    if(event.target.closest('[data-preview-back]')) { activePlace=null; showPreview(true); return; }
+    if(event.target.closest('[data-preview-close]')) { closePreview(true); changedView(); return; }
+    if(event.target.closest('[data-preview-back]')) { activePlace=null; showPreview(true); changedView(); return; }
     const button=event.target.closest('[data-preview-place]');
-    if(button) { activePlace=button.dataset.previewPlace; selected=activePlace; showPreview(true); }
+    if(button) { activePlace=button.dataset.previewPlace; selected=activePlace; showPreview(true); changedView(); }
   });
   canvas.parentElement.addEventListener('keydown',event=>{
     if(event.key==='Escape' && selected) {
       event.preventDefault();
       closePreview(true);
+      changedView();
     }
   });
   pins.addEventListener('keydown', event => {
@@ -324,6 +326,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
     if (!(event.key in deltas)) return;
     event.preventDefault();
     pan(...deltas[event.key]);
+    changedView();
   });
   pins.addEventListener('pointerdown', event => {
     if (event.button !== 0 || event.target.closest('button')) return;
@@ -340,11 +343,41 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
     drag.y = event.clientY;
   });
   for (const event of ['pointerup','pointercancel','lostpointercapture']) {
-    pins.addEventListener(event, () => { drag = null; pins.classList.remove('dragging'); });
+    pins.addEventListener(event, () => { if (drag && dragMoved) changedView(); drag = null; pins.classList.remove('dragging'); });
   }
   new ResizeObserver(() => { if (places.length) schedule(); }).observe(canvas);
 
+  // A snapshot belongs to this browser history entry, not to the shared URL.
+  function snapshot() {
+    return {version:1,x:view.x,y:view.y,zoom:view.zoom,showBasemap,selected,selectionIds:[...selectionIds],activePlace};
+  }
+
+  function restore(value) {
+    if (!value || value.version!==1 ||
+        ![value.x,value.y,value.zoom].every(Number.isFinite) ||
+        Math.abs(value.x)>170 || Math.abs(value.y)>170 ||
+        value.zoom<0.65 || value.zoom>48 || typeof value.showBasemap!=='boolean') return false;
+    Object.assign(view,{x:value.x,y:value.y,zoom:value.zoom});
+    showBasemap=value.showBasemap;
+    needsFit=false;
+    closePreview();
+    const ids=new Set(places.map(p=>p.id));
+    if (ids.has(value.selected)) {
+      selected=value.selected;
+      selectionIds=Array.isArray(value.selectionIds) ?
+        [...new Set(value.selectionIds.filter(id=>ids.has(id)))].slice(0,places.length) : [];
+      if (!selectionIds.includes(selected)) selectionIds.unshift(selected);
+      activePlace=selectionIds.includes(value.activePlace)?value.activePlace:selectionIds.length===1?selected:null;
+    }
+    refresh();
+    if (selected) showPreview();
+    return true;
+  }
+
+  function changedView() { onViewChange(snapshot()); }
+
   return {
+    snapshot, restore,
     draw(rows,{itinerary=false,focus=false,roadPoints=[]}={}) {
       const next = rows.filter(hasMapPoint);
       const changed = next.length !== places.length || next.some((p,i)=>p.id!==places[i]?.id);
@@ -358,8 +391,8 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, at
       refresh();
       if (selected && changed) showPreview();
     },
-    reset,
-    zoom(multiplier) { view.zoom = Math.min(48,Math.max(0.65,view.zoom*multiplier)); refresh(); },
-    layer(active) { showBasemap = active; refresh(); }
+    reset(redraw=true) { reset(redraw); if(redraw) changedView(); },
+    zoom(multiplier) { view.zoom = Math.min(48,Math.max(0.65,view.zoom*multiplier)); refresh(); changedView(); },
+    layer(active) { showBasemap = active; refresh(); changedView(); }
   };
 }
