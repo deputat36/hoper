@@ -709,3 +709,20 @@ dialog.trip-optimize-dialog { width:min(520px,calc(100% - 24px)); max-height:cal
 .trip-time-input-row button { min-height:44px; font-size:.78rem; padding:6px 9px; }
 #trip-time-total { padding:12px; background:var(--leaf); border-radius:8px; font-weight:650; line-height:1.5; }
 #map-trip-time-open { margin:0 12px 10px; min-height:44px; font-size:.82rem; }
+
+/* Day budgets are optional, editable and separate from the single-trip estimate. */
+#map-trip-days-open { margin:0 12px 10px; min-height:44px; font-size:.82rem; }
+dialog.trip-days-dialog { width:min(660px,calc(100% - 24px)); }
+#trip-days-list { display:grid; gap:12px; }
+.trip-day-card { border:1px solid var(--border); border-radius:10px; padding:12px; display:grid; gap:10px; min-width:0; }
+.trip-day-card h3 { font-size:1.05rem; margin:0; }
+.trip-day-card ol { margin:0; padding-left:22px; display:grid; gap:9px; }
+.trip-day-card li { overflow-wrap:anywhere; }
+.trip-day-card li small { display:block; font-size:.78rem; color:var(--muted); }
+.trip-day-card .trip-round-label { font-size:.78rem; }
+.trip-day-fields { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:8px; }
+.trip-day-fields label { font-size:.82rem; }
+.trip-day-fields input { min-width:0; width:100%; min-height:44px; padding:6px; border:1px solid var(--border); border-radius:6px; color:var(--ink); background:#fff; font:inherit; }
+.trip-day-budget { font-weight:650; }
+.trip-day-warning { color:#745128; font-size:.8rem; }
+#trip-days-total { padding:12px; border-radius:8px; background:var(--leaf); font-weight:650; }
