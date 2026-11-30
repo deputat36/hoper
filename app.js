@@ -1,7 +1,7 @@
 import catalog from './data/catalog.js?v=places-18';
 import { validLocation, distanceBetween } from './map-location.js?v=1';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
-import { createMap } from './map.js?v=location-2';
+import { createMap } from './map.js?v=trip-editor-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-2';
 import { createTripView } from './trip-view.js';
 import { requestRoadPath, routeRequest } from './routing.js';
@@ -609,10 +609,78 @@ function roadCaption() {
   }
 }
 
+// Edit the existing trip, not a second map-specific list.
+function closeMapTripEditor(restoreFocus=false){
+  $('map-trip-editor').hidden=true;
+  $('map-trip-edit').setAttribute('aria-expanded','false');
+  if(restoreFocus&&!$('road-result').hidden) $('map-trip-edit').focus({preventScroll:true});
+}
+function renderMapTripEditor(){
+  const ordered=trip.places();
+  $('map-trip-edit').querySelector('span').textContent='Остановки · '+ordered.length;
+  if($('map-trip-editor').hidden) return;
+  const stops=$('map-trip-editor-stops');
+  const previous=stops.scrollTop;
+  const key=ordered.map(p=>p.id).join('|');
+  if(stops.dataset.order===key) return;
+  stops.dataset.order=key;
+  const navigable=ordered.filter(canNavigate).length;
+  $('map-trip-editor-status').textContent='Остановок: '+ordered.length+' · доступно для навигации: '+navigable+'. Изменение порядка отменяет прежний расчёт дороги.';
+  stops.innerHTML=ordered.map((p,i)=>{
+    const controls=[['up','Выше',i===0],['down','Ниже',i===ordered.length-1],['close','Удалить',false]].map(([action,label,disabled])=>
+      '<button class="trip-step-button" type="button" data-map-trip-action="'+action+'" data-map-stop="'+html(p.id)+'" aria-label="'+html(label+' — '+p.name)+'" title="'+label+'"'+(disabled?' disabled':'')+'>'+icon(action)+'</button>').join('');
+    return '<li><span class="stop-number">'+(i+1)+'</span><div class="map-trip-stop-name">'+linkPlace(p,html(p.name))+
+      '<small>'+html(navigationLabel(p))+'</small></div><div class="map-trip-stop-controls">'+
+      (hasMapPoint(p)?'<button class="trip-step-button" type="button" data-map-trip-action="focus" data-map-stop="'+html(p.id)+'" aria-label="'+html('Показать на карте — '+p.name)+'" title="Показать на карте">'+icon('pin')+'</button>':'')+controls+'</div></li>';
+  }).join('');
+  stops.scrollTop=previous;
+}
+$('map-trip-edit').addEventListener('click',()=>{
+  if(!$('map-trip-editor').hidden){closeMapTripEditor(true);return;}
+  if(!state.tripOnly||!trip.places().length) return;
+  map.closePanels();
+  $('map-trip-editor').hidden=false;
+  $('map-trip-edit').setAttribute('aria-expanded','true');
+  renderMapTripEditor();
+  $('map-trip-editor-title').focus({preventScroll:true});
+});
+$('map-trip-editor-close').addEventListener('click',()=>closeMapTripEditor(true));
+$('map-trip-editor-stops').addEventListener('click',event=>{
+  const button=event.target.closest('[data-map-trip-action]');
+  if(!button||button.disabled||!state.tripOnly) return;
+  const {mapTripAction:action,mapStop:id}=button.dataset;
+  const index=trip.places().findIndex(p=>p.id===id);
+  if(index<0) return;
+  if(action==='focus'){
+    closeMapTripEditor();
+    map.focusPlace(id);
+    $('map-preview').querySelector('h3 a')?.focus({preventScroll:true});
+    return;
+  }
+  if(action==='close') trip.remove(id);
+  else if(action==='up'||action==='down') trip.move(id,action==='up'?-1:1);
+  else return;
+  updateTrip();
+  if(!trip.places().length){
+    $('catalog-title').focus({preventScroll:true});
+    return;
+  }
+  const stops=$('map-trip-editor-stops');
+  const same=stops.querySelector('[data-map-stop="'+CSS.escape(id)+'"][data-map-trip-action="'+action+'"]:not(:disabled)');
+  const next=stops.children[Math.min(index,stops.children.length-1)]?.querySelector('a');
+  (same||next||$('map-trip-editor-close')).focus({preventScroll:true});
+});
+$('map-area-toggle').addEventListener('click',()=>closeMapTripEditor());
+$('map-pins').addEventListener('click',event=>{if(event.target.closest('[data-pin]')) closeMapTripEditor();});
+$('map-trip-editor').addEventListener('keydown',event=>{
+  if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeMapTripEditor(true);}
+});
+
 function renderRoadStatus() {
   const onMap = state.tripOnly && state.view === 'map' && trip.places().length > 0;
   $('road-result').hidden = !onMap;
-  if (!onMap) return;
+  if (!onMap) {closeMapTripEditor();return;}
+  renderMapTripEditor();
   const status = roadCaption();
   if ($('road-status').textContent !== status) $('road-status').textContent = status;
   const result = routeInYandex(trip.places(), $('trip-mode').value);
