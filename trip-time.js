@@ -4,7 +4,7 @@ export const timeKey='prikhoperye100.trip.time.v1';
 // A recommendation remains separate from the visitor's own estimate.
 export const recommendations=Object.freeze({
   'hoper-legends-trail':{min:180,max:180,text:'Около 3 часов по оценке заповедника.',source:'hoper-routes'},
-  'tour-de-hoper':{min:240,max:240,text:'Около 4 часов.',source:'hoper-routes'},
+  'tour-de-hoper':{min:240,max:240,text:'Около 4 часов по официальному описанию маршрута.',source:'hoper-routes'},
   'hoper-ecosystems-tour':{min:300,max:360,text:'Около 5–6 часов.',source:'hoper-routes'},
   'hoper-russian-desman-trail':{min:120,max:120,text:'Около 2 часов.',source:'hoper-routes'}
 });
