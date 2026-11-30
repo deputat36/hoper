@@ -1,0 +1,29 @@
+name: Generate geographic directory (one-time)
+on:
+  push:
+    branches: [guide/geographic-directory]
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: guide/geographic-directory
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: |
+          set -e
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node scripts/build-place-cards.mjs
+          python scripts/check-site.py
+          for script in scripts/check-*.mjs; do node "$script"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mesta territorii
+          git rm .github/workflows/prepare-geography.yml
+          git commit -m "Пересобрать географические ссылки и справочник"
+          git push origin HEAD:refs/heads/guide/geographic-directory

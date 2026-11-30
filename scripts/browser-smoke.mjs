@@ -152,6 +152,12 @@ try {
   await go(page,'/?cat=stay&feature=pool#catalog');
   await visible(page,'#empty-state');
   assert.equal(await page.locator('#card-grid .place-card').count(),0);
+  await go(page,'/territorii/');
+  await visible(page,'#geo-query');
+  await page.locator('#geo-query').fill('Макашевка');
+  await visible(page,'.geo-locality[data-locality="Макашевка"]');
+  assert.equal(await page.locator('.geo-locality:visible').count(),1);
+  await overflow(page);
   await desktop.close();
   const mobile = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,locale:'ru-RU'});
   await localOnly(mobile);
@@ -206,6 +212,9 @@ try {
   await visible(staticPage,'#nearby-h');
   await visible(staticPage,'[data-nearby-id]');
   await visible(staticPage,'#plans-h');
+  await go(staticPage,'/territorii/');
+  assert.equal(await staticPage.locator('[data-geo-place]').count(),273);
+  await visible(staticPage,'.geo-locality summary');
   await go(staticPage,'/goroda/borisoglebsk/');
   await visible(staticPage,'#city-overview-h');
   assert.equal(await staticPage.locator('[data-city-place]').count(),60);
