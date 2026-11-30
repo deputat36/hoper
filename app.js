@@ -17,6 +17,8 @@ import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } fro
 import { availableFeatures, featureDefinitions, featureKeys, featureRequirements, matchesFeatures } from './features.js?v=insights-v1';
 import { buildCollections } from './collections.js?v=insights-v1';
 import { renderPlaceInsights } from './place-insights.js?v=insights-v1';
+import videoCatalog from './data/videos.js?v=videos-1';
+import { renderVideoSection, installVkVideoPlayers } from './vk-videos.js?v=videos-1';
 
 const $ = id => document.getElementById(id);
 const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
@@ -310,6 +312,7 @@ function placeDetail(place) {
     '<h3>Как посетить</h3><p><span class="access-label" data-kind="' + place.access + '">' + html(accessLabels[place.access]) + '</span> ' + positionTag(place) + '</p>' +
     '<p style="margin-top:7px">' + html([place.address, place.visit].filter(Boolean).join('. ')) + '</p>' +
     renderPlaceInsights(place, { mode: 'detail' }) +
+    renderVideoSection('place',place.id,videoCatalog) +
     '<h3>Источники</h3><div id="legacy-place-sources"><a href="' + html(place.path + '#sources-h') + '">Источники на странице места</a></div>' +
     nearby + relatedRoutes +
     '<p class="detail-footnote">' + html([place.locationNote, positionNote].filter(Boolean).join(' ')) + ' Расстояние по прямой от Борисоглебска.</p></article>';
@@ -320,6 +323,7 @@ function routeDetail(route) {
     linkPlace(placeById.get(id), html(placeById.get(id).name)) + '</li>').join('');
   return '<article class="detail-main"><div class="route-label">' + icon('route') + html(route.area) + '</div>' +
     '<h2 id="detail-title">' + html(route.name) + '</h2><p class="detail-intro">' + html(route.summary) + '</p>' +
+    renderVideoSection('route',route.id,videoCatalog) +
     '<h3>' + (route.published ? 'Точки ориентирования' : 'Остановки') + '</h3><ol class="route-stops">' + links + '</ol>' +
     '<h3>Перед поездкой</h3><p>' + html(route.visit) + '</p>' +
     (route.sources.length ? '<h3>Источники</h3>' + sourcesList(route.sources) : '') +
@@ -1212,6 +1216,7 @@ function notify(message) {
 }
 
 const detail = $('detail');
+installVkVideoPlayers(detail);
 let placeSources;
 function renderDetailFromUrl() {
   const active = new URL(location.href);
