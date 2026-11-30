@@ -115,14 +115,22 @@ try {
   await page.locator('#map-fullscreen-toggle').click();
   await visible(page,'#map-fullscreen[open] #map-stage, #map-fullscreen[open] .map-stage');
   const oldView=await page.evaluate(()=>history.state.prikhoperyeMap.snapshot);
-  const cursor=await page.locator('#map-pins').evaluate(el=>{const r=el.getBoundingClientRect();return {x:r.width*.35,y:r.height*.3,cx:r.left+r.width*.35,cy:r.top+r.height*.3,w:r.width,h:r.height};});
-  await page.locator('#map-pins').dispatchEvent('wheel',{deltaY:-120,clientX:cursor.cx,clientY:cursor.cy,cancelable:true});
+  const cursor=await page.locator('#map-pins').evaluate(el=>{
+    const rect=el.getBoundingClientRect(),canvas=document.getElementById('map-canvas');
+    // MouseEvent.clientX/Y are integer CSS pixels in Chromium. Use the actual
+    // event coordinates and the same client dimensions used by map.frame().
+    const event=new WheelEvent('wheel',{deltaY:-120,clientX:Math.round(rect.left+rect.width*.35),
+      clientY:Math.round(rect.top+rect.height*.3),bubbles:true,cancelable:true});
+    const point={x:event.clientX-rect.left,y:event.clientY-rect.top,w:canvas.clientWidth,h:canvas.clientHeight};
+    el.dispatchEvent(event);
+    return point;
+  });
   await page.waitForFunction(z=>history.state.prikhoperyeMap.snapshot.zoom>z,oldView.zoom);
   const newView=await page.evaluate(()=>history.state.prikhoperyeMap.snapshot);
   const overview=Math.min(cursor.w,cursor.h)/232;
   const position=v=>({x:(cursor.x-cursor.w/2)/(overview*v.zoom)-v.x,y:(cursor.y-cursor.h/2)/(overview*v.zoom)-v.y});
-  assert(Math.abs(position(oldView).x-position(newView).x)<0.001);
-  assert(Math.abs(position(oldView).y-position(newView).y)<0.001);
+  assert(Math.abs(position(oldView).x-position(newView).x)<0.001,JSON.stringify({axis:'x',cursor,oldView,newView,before:position(oldView),after:position(newView)}));
+  assert(Math.abs(position(oldView).y-position(newView).y)<0.001,JSON.stringify({axis:'y',cursor,oldView,newView,before:position(oldView),after:position(newView)}));
   await page.locator('#map-pins').focus();
   await page.keyboard.press('-');
   assert(await page.evaluate(()=>history.state.prikhoperyeMap.snapshot.zoom)<newView.zoom);
