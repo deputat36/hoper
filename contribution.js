@@ -169,3 +169,46 @@ $('contribution-download').addEventListener('click', () => {
 showFields();
 form.hidden = false;
 if (location.hash === '#contribution-form') form.scrollIntoView();
+
+
+// Public photo assignments: filter existing static groups; no private data collected.
+const photoGroups=[...document.querySelectorAll('#photo-groups .photo-area')];
+if(photoGroups.length){
+ const region=$('photo-region'),category=$('photo-category'),query=$('photo-query'),download=$('photo-download'),count=$('photo-count');
+ const normalize=value=>String(value??'').toLocaleLowerCase('ru').replaceAll('ё','е').trim();
+ for(const name of new Set(photoGroups.map(g=>g.dataset.region)))region.add(new Option(name,name));
+ let selected=[];
+ function filter(){
+  const tokens=normalize(query.value).split(/\s+/).filter(Boolean);
+  const active=Boolean(region.value||category.value||tokens.length);
+  selected=[];
+  for(const g of photoGroups){
+   const territory=g.querySelector('summary').textContent;
+   let n=0;
+   for(const item of g.querySelectorAll('[data-photo-id]')){
+    const searchable=normalize(territory+' '+item.textContent);
+    const match=(!region.value||g.dataset.region===region.value)&&(!category.value||item.dataset.category===category.value)&&tokens.every(t=>searchable.includes(t));
+    item.hidden=!match;
+    if(match){n++;selected.push({item,territory});}
+   }
+   g.hidden=n===0;
+   if(active&&n)g.open=true;
+   else if(!active)g.open=false;
+  }
+  count.textContent='Найдено мест: '+selected.length;
+  download.disabled=selected.length===0;
+ }
+ for(const control of [region,category])control.addEventListener('change',filter);
+ query.addEventListener('input',filter);
+ download.addEventListener('click',()=>{
+  if(!selected.length)return;
+  const lines=['Прихопёрье — задания для фотосъёмки','Список мест без документальной обложки. Снимайте только с разрешения, соблюдайте правила посещения.','При передаче снимка укажите автора, дату и разрешение на публикацию.',''];
+  for(const {item,territory} of selected){
+   const link=item.querySelector('h3 a');
+   lines.push(link.textContent,territory,item.querySelector('p').textContent,new URL(link.getAttribute('href'),location.origin).href,'');
+  }
+  const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='prikhoperye-photo-assignments.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+ filter();$('photo-filters').hidden=false;
+}

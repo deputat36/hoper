@@ -67,6 +67,20 @@ try {
   await page.locator('#contribution-form button[type=submit]').click();
   await visible(page,'#contribution-result');
   assert((await page.locator('#contribution-text').inputValue()).includes('Тестовый черновик'));
+  await go(page,'/pomoch/#photo-requests');
+  await visible(page,'#photo-filters');
+  await page.locator('#photo-category').selectOption('stay');
+  assert.equal(await page.locator('#photo-groups [data-photo-id]:visible').count(),16);
+  await page.locator('#photo-query').fill('Макашевка');
+  assert.equal(await page.locator('#photo-groups [data-photo-id]:visible').count(),1);
+  await visible(page,'#photo-groups [data-photo-id="makashevka-dvoriki"]');
+  const photoDownload=page.waitForEvent('download');
+  await page.locator('#photo-download').click();
+  assert.equal((await photoDownload).suggestedFilename(),'prikhoperye-photo-assignments.txt');
+  await page.locator('#photo-groups [data-photo-id="makashevka-dvoriki"] a.button').click();
+  assert.equal(await page.locator('#contribution-topic').inputValue(),'photo');
+  assert.equal(await page.locator('#contribution-place').inputValue(),'makashevka-dvoriki');
+  await visible(page,'#contribution-photo-hint');
   // Never submit a real proposal to the external service.
   for(const [path,selector] of [
     ['/tools/editor/','#editor'],
@@ -130,6 +144,9 @@ try {
   await phone.locator('#close-filters').click();
   await go(phone,'/mesta/kalinino-solnechny/');
   await visible(phone,'#insights-h');
+  await overflow(phone);
+  await go(phone,'/pomoch/#photo-requests');
+  await phone.locator('#photo-category').selectOption('stay');
   await overflow(phone);
   await mobile.close();
   const nojs = await browser.newContext({javaScriptEnabled:false});

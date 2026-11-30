@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/guide.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Прихопёрье", "item": "https://prikhoperye.tosborisoglebsk.ru/"}, {"@type": "ListItem", "position": 2, "name": "Как помочь путеводителю", "item": "https://prikhoperye.tosborisoglebsk.ru/pomoch/"}]}]}</script>
 
-<script type="module" src="/contribution.js?v=intake-19"></script>
+<script type="module" src="/contribution.js?v=photo-queue-1"></script>
 </head>
 <body>
 <a class="skip-link" href="#guide-content">К содержанию</a>
@@ -378,7 +378,9 @@
 <p id="contribution-status" role="status"></p></section>
 <section class="guide-section" id="photo-requests" aria-labelledby="photo-requests-title">
 <h2 id="photo-requests-title">Какие фото нужны</h2>
-<p>Ищем снимки, которые помогут найти вход или узнать место по дороге. Выберите место, чтобы открыть форму с подсказкой.</p>
+<p>Ищем настоящие фотографии, которые помогут узнать место, спланировать поездку и увидеть его особенности. Снимайте только там, где это разрешено. Не рискуйте ради кадра.</p>
+<!-- photo-coverage:start --><!-- photo-coverage:end -->
+<h3>Первые задания по Борисоглебску</h3>
 <ul class="guide-list">
 <!-- photo-requests:start -->
 <li class="guide-list-item" style="--tone:var(--culture)"><span class="guide-list-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><h3><a href="/mesta/bsk-crafts/">Борисоглебский Дом ремёсел</a></h3><p>Ищем фото входа и вывески Дома ремёсел со стороны Народной улицы.</p><a href="/pomoch/?place=bsk-crafts&amp;topic=photo#contribution-form">Предложить снимок<span class="sr-only"> — Борисоглебский Дом ремёсел</span></a></div></li>
@@ -392,6 +394,14 @@
 <li class="guide-list-item" style="--tone:var(--history)"><span class="guide-list-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><h3><a href="/mesta/bsk-chkalovtsy/">Мемориал «Чкаловцы — Герои Отечества»</a></h3><p>Ищем общий вид мемориала со стороны улицы Чкалова. На снимке должен быть виден самолёт на постаменте.</p><a href="/pomoch/?place=bsk-chkalovtsy&amp;topic=photo#contribution-form">Предложить снимок<span class="sr-only"> — Мемориал «Чкаловцы — Герои Отечества»</span></a></div></li>
 <!-- photo-requests:end -->
 </ul>
+<h3 class="photo-queue-title">Все места, которым нужны фотографии</h3><p>Найдите свой населённый пункт или выберите категорию. Можно скачать выбранный список для прогулки или передать его знакомым фотографам. Никаких обещаний доступа к закрытым объектам.</p>
+<div id="photo-filters" class="photo-filters" hidden>
+<label>Область<select id="photo-region"><option value="">Все области</option></select></label>
+<label>Категория<select id="photo-category"><option value="">Все категории</option><option value="nature">Природа</option><option value="history">История</option><option value="museums">Музеи</option><option value="culture">Культура</option><option value="leisure">Досуг</option><option value="stay">Ночлег</option></select></label>
+<label>Место или населённый пункт<input id="photo-query" type="search" placeholder="Например, Макашевка"></label>
+<p id="photo-count" role="status"></p><button id="photo-download" type="button" class="button outline">Скачать список для съёмки (TXT)</button>
+</div>
+<div id="photo-groups"><!-- photo-groups:start --><!-- photo-groups:end --></div>
 </section></div></main>
 <footer class="site-foot"><div class="wrap footer-row"><a class="wordmark" href="/" aria-label="Прихопёрье, главная"><img class="brand-icon" src="/media/brand-mark.png?v=3" width="96" height="96" alt=""><span>Прихопёрье<small>Народный путеводитель</small></span></a><nav aria-label="Навигация внизу страницы"><a href="/mesta/">Каталог мест</a><a href="/#about">О путеводителе</a><a href="/pomoch/">Как помочь</a><a href="/partneram/">Партнёрам</a></nav></div></footer>
 <div id="guide-toast" class="toast" role="status" hidden></div>
