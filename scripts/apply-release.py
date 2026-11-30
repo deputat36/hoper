@@ -309,7 +309,7 @@ def main():
         for directory in ['data', 'scripts', 'mesta', 'pomoch', 'podborki', 'marshruty']:
             shutil.copytree(ROOT / directory, files / directory)
         for file in ['index.html', 'sitemap.xml', 'trip.js', 'features.js', 'collections.js',
-                     'collection-content.js', 'place-insights.js', 'relation-core.js']:
+                     'collection-content.js', 'place-insights.js', 'relation-core.js', 'nearby.js']:
             shutil.copyfile(ROOT / file, files / file)
         directories = apply_patch(files, patch)
         subprocess.run(['node', '--input-type=module', '-e', "import catalog from './data/catalog.js'; import {validateFeatures} from './features.js'; import {validateRelations} from './relation-core.js'; import {readFile} from 'node:fs/promises'; const visits=JSON.parse(await readFile('./data/place-visits.json','utf8')); validateFeatures(catalog, visits); validateRelations(catalog, visits);"], cwd=files, check=True)
