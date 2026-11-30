@@ -604,6 +604,7 @@ function jumpToPlanner() {
   url.hash = 'planner';
   history.replaceState(null, '', url);
   renderDetailFromUrl();
+  $('planner-disclosure').open = true;
   $('planner').scrollIntoView({ block: 'start' });
   $('planner-title').focus({ preventScroll: true });
 }
@@ -845,6 +846,7 @@ $('catalog-share').addEventListener('click', async () => {
 
 const incoming = readSharedTrip(new URLSearchParams(location.search), placeById);
 if (incoming.places.length) {
+  $('planner-disclosure').open = true;
   $('incoming-trip-stops').innerHTML = incoming.places.map(place => '<li>' +
     linkPlace(place, html(place.name)) + '</li>').join('');
   $('incoming-trip').hidden = false;
@@ -917,7 +919,16 @@ detail.addEventListener('click', event => {
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeDetail();
   }
 });
-window.addEventListener('popstate', renderDetailFromUrl);
+function revealHomeSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  const disclosure = target?.closest('details.home-disclosure');
+  if (disclosure && !disclosure.open) {
+    disclosure.open = true;
+    target.scrollIntoView({block:'start'});
+  }
+}
+window.addEventListener('hashchange', revealHomeSection);
+window.addEventListener('popstate', () => { revealHomeSection(); renderDetailFromUrl(); });
 function syncPageLists() {
   saved = new Set(readIds(() => localStorage, bookmarkKey).filter(id => placeById.has(id)));
   trip.reload();
@@ -934,4 +945,5 @@ window.addEventListener('pageshow', event => {
 });
 tripView.render();
 render();
+revealHomeSection();
 renderDetailFromUrl();

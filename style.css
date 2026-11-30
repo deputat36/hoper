@@ -511,3 +511,33 @@ main > .route-section { background:var(--section-bg); border-block:1px solid var
 .card-body > p { color:var(--muted); }
 .empty,.trip-stops li,.trip-actions,.map-toolbar,.map-note { background:var(--section-bg); }
 @media(max-width:470px) { main > .catalog { padding-inline:10px; margin-block:8px 26px; } main > .trip-starts { padding-block:12px; } .card-media.no-photo > a { min-height:78px; } }
+
+/* Search-first home: one primary action, optional details below results. */
+.hero { background:#f2f6f2; }
+.hero-inner { grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr); padding-block:clamp(40px,6vw,80px); }
+.hero h1 { max-width:13ch; font-size:clamp(2.8rem,5.2vw,4.65rem); line-height:1.06; letter-spacing:-.055em; }
+.hero-lead { max-width:46ch; margin-top:14px; }
+.hero-search { width:min(100%,650px); min-height:64px; margin-top:22px; }
+.hero-search button { min-height:50px; padding-inline:24px; }
+.hero-actions { margin-top:4px; }
+.hero-figure img { aspect-ratio:4/3; object-fit:cover; }
+.hero-figure figcaption { font-size:.72rem; padding:8px 11px; }
+.home-explore { margin-block:22px 16px; }
+.home-explore h2 { font-size:1.4rem; }
+.home-explore-links { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:8px; }
+.home-explore-links a { display:inline-flex; align-items:center; min-height:44px; color:var(--green); text-underline-offset:3px; }
+.home-disclosure { margin-block:12px; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+.home-disclosure > summary { cursor:pointer; padding:16px; min-height:52px; font-weight:700; color:var(--green); }
+.home-disclosure[open] > summary { border-bottom:1px solid var(--border); }
+.home-disclosure > section, .home-disclosure > .wrap { width:100%; max-width:none; padding:20px clamp(12px,2.5vw,28px); margin:0; }
+.home-disclosure .route-section > .wrap { width:100%; }
+.home-disclosure:last-child { margin-bottom:28px; }
+@media(max-width:725px) {
+  .hero-inner { grid-template-columns:minmax(0,1fr); padding-block:32px; }
+  .hero h1 { max-width:15ch; font-size:clamp(2.3rem,8vw,3.5rem); }
+  .hero-figure { display:none; }
+  .hero-search { min-height:58px; }
+  .hero-search button { min-height:46px; padding-inline:14px; }
+  .hero-actions { margin-top:4px; }
+  .home-disclosure > summary { padding:13px; }
+}
