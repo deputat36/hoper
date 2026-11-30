@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {draftVideoCsv,searchVideoTargets,stageVideoCsv,stageOneVideo} from '../video-editor.js';
+const catalog={places:[{id:'p1',name:'Озеро Олёх',locality:'Танцырей'},{id:'p2',name:'Музей',locality:'Борисоглебск'}],routes:[{id:'r1',name:'Маршрут по Танцырею',area:'Борисоглебск'}]};
+const current={contributors:{'alisher-sharipov':{name:'Автор'}},videos:[]};
+assert.deepEqual(searchVideoTargets(catalog,'олех танцырей').map(p=>p.id),['p1']);
+assert.deepEqual(searchVideoTargets(catalog,'Танцырею','route').map(p=>p.id),['r1']);
+const input={title:'Ролик "1"',source:'https://vkvideo.ru/video-1_2',description:'строка\nдва',contributorId:'alisher-sharipov',placeIds:['p1'],routeIds:['r1']};
+const result=stageOneVideo(input,current,catalog);
+assert.equal(result.queue[0].published,false);
+assert.equal(result.queue[0].description,input.description);
+assert.deepEqual(result.queue[0].placeIds,['p1']);
+assert.deepEqual(stageVideoCsv(draftVideoCsv(result.queue),current,catalog).queue,result.queue);
+assert.equal(stageOneVideo(input,current,catalog,result.queue).skipped.length,1);
+assert.equal(current.videos.length,0);
+assert.throws(()=>stageVideoCsv('title,source,published,place_ids\nX,https://vkvideo.ru/video-1_3,true,p1',current,catalog),/allow-publish/);
+assert.throws(()=>stageOneVideo({...input,placeIds:['missing']},current,catalog),/неизвестный ID/);
+console.log('Video editor: normalized target search, manual queue, CSV roundtrip, deduplication and draft-only policy passed.');
