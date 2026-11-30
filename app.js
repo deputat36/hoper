@@ -4,6 +4,7 @@ import { encodeMapView, decodeMapView } from './map-share.js?v=1';
 import { createMap } from './map.js?v=trip-editor-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=endpoints-1';
 import { proposeTripOrder } from './trip-optimize.js?v=2';
+import { createTimeBudget, recommendations, durationSource, parseMinutes, formatMinutes, timeKey } from './trip-time.js?v=1';
 import { createTripView } from './trip-view.js?v=endpoints-1';
 import { requestRoadPath, routeRequest } from './routing.js?v=endpoints-1';
 import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js?v=guide-31';
@@ -579,6 +580,8 @@ function updateIdeaButton() {
 function refreshItinerary() {
   renderEndpointControls();
   resetRoad();
+  renderTimeSummary();
+  if(timeDialog.open)renderTimeStops();
   if (!state.tripOnly) return;
   if (!trip.places().length) clearFilters();
   render();
@@ -615,6 +618,70 @@ function roadCaption() {
 // Keep proposals separate from the trip until the visitor confirms.
 const optimizeDialog=$('trip-optimize-dialog');
 let pendingOptimization=null;
+// Personal estimates are stored independently from public editorial facts.
+const timeBudget=createTimeBudget(()=>localStorage);
+const timeDialog=$('trip-time-dialog');
+function timeSignature(){
+  return JSON.stringify([trip.places().map(p=>p.id),$('trip-mode').value,trip.isRoundTrip()]);
+}
+function currentTimeBudget(){
+  return timeBudget.summary(trip.places(),{roadMinutes:road?.points?road.minutes:null,round:trip.isRoundTrip(),signature:timeSignature()});
+}
+function renderTimeSummary(){
+  const t=currentTimeBudget();
+  const status=t.complete?'Ориентировочно '+formatMinutes(t.knownMinutes):'Учтено '+formatMinutes(t.knownMinutes)+' · итог неполный';
+  const details=[t.unknown?'Не задано время: '+t.unknown:null,t.road===null?'Время дороги неизвестно':null].filter(Boolean).join(' · ');
+  const caption=status+(details?' · '+details:'');
+  $('trip-time-summary').textContent=caption;
+  $('map-trip-time-summary').textContent=caption;
+  if(!timeDialog.open) return;
+  $('trip-time-total').textContent='Посещение: '+formatMinutes(t.visitMinutes)+' · отдых и резерв: '+formatMinutes(t.breaks)+' · дорога: '+(t.road===null?'не определена':formatMinutes(t.road))+' · '+caption;
+  $('trip-time-road-note').textContent=t.roadKind==='custom'?'Используется ваша оценка всей дороги.':t.roadKind==='calculated'?'Используется расчёт дорожного сервиса.':t.roadKind==='none'?'В маршруте одна остановка; переезд между остановками не требуется.':'Полное время дороги не рассчитано. Можно указать свою оценку.';
+}
+function renderTimeStops(){
+  const ordered=trip.places();
+  $('trip-time-stops').innerHTML=ordered.map(p=>{
+    const v=timeBudget.visit(p.id),r=recommendations[p.id];
+    const hint=r?'Рекомендация: '+formatMinutes(r.min)+(r.max!==r.min?' – '+formatMinutes(r.max):'')+' (план: '+formatMinutes(r.max)+').':'Рекомендации пока нет.';
+    return '<li><label for="visit-time-'+html(p.id)+'">'+html(p.name)+'</label><small>'+html(hint)+(r?' <a href="'+html(durationSource)+'" target="_blank" rel="noopener noreferrer">Источник</a>':'')+'</small><div class="trip-time-input-row"><input id="visit-time-'+html(p.id)+'" type="number" min="0" max="10080" step="1" placeholder="Не определено" data-visit-time="'+html(p.id)+'" value="'+(v.minutes??'')+'"><span data-time-kind="'+html(p.id)+'">'+(v.kind==='recommended'?'Рекомендованное':v.kind==='custom'?'Ваше время':'Не определено')+'</span><button type="button" class="button outline" data-time-reset="'+html(p.id)+'">'+(r?'Сбросить к рекомендации':'Сбросить')+'</button></div></li>';
+  }).join('');
+  $('trip-time-breaks').value=timeBudget.getBreaks();
+  $('trip-time-road').value=timeBudget.getRoad(timeSignature())??'';
+  $('trip-time-road').disabled=ordered.length<2;
+  renderTimeSummary();
+}
+function openTimeBudget(){
+  if(!trip.places().length)return;
+  if(!timeDialog.open)timeDialog.showModal();
+  renderTimeStops();
+}
+$('trip-time-open').addEventListener('click',openTimeBudget);
+$('map-trip-time-open').addEventListener('click',openTimeBudget);
+$('trip-time-close').addEventListener('click',()=>timeDialog.close());
+$('trip-time-stops').addEventListener('change',event=>{
+  const field=event.target.closest('[data-visit-time]');if(!field)return;
+  const id=field.dataset.visitTime;
+  const value=parseMinutes(field.value);
+  if(field.validity.badInput||(field.value!==''&&value===null)){field.value=timeBudget.visit(id).minutes??'';notify('Укажите целое число минут от 0 до 10080.');return;}
+  timeBudget.setVisit(id,value);
+  $('trip-time-stops').querySelector('[data-time-kind="'+CSS.escape(id)+'"]').textContent=value===null?'Не определено':'Ваше время';
+  renderTimeSummary();
+});
+$('trip-time-stops').addEventListener('click',event=>{
+  const button=event.target.closest('[data-time-reset]');if(!button)return;
+  const id=button.dataset.timeReset;timeBudget.resetVisit(id);renderTimeStops();
+  $('trip-time-stops').querySelector('[data-time-reset="'+CSS.escape(id)+'"]')?.focus({preventScroll:true});
+});
+$('trip-time-breaks').addEventListener('change',event=>{
+  const v=parseMinutes(event.target.value);
+  if(v===null){event.target.value=timeBudget.getBreaks();return;}
+  timeBudget.setBreaks(v);renderTimeSummary();
+});
+$('trip-time-road').addEventListener('change',event=>{
+  const v=parseMinutes(event.target.value);
+  if(event.target.validity.badInput||(event.target.value!==''&&v===null)){event.target.value=timeBudget.getRoad(timeSignature())??'';return;}
+  timeBudget.setRoad(v,timeSignature());renderTimeSummary();
+});
 function renderEndpointControls(){
   const ordered=trip.places(), round=trip.isRoundTrip();
   for(const prefix of ['trip-endpoint','map-endpoint']){
@@ -740,6 +807,7 @@ $('map-trip-editor').addEventListener('keydown',event=>{
 });
 
 function renderRoadStatus() {
+  renderTimeSummary();
   const onMap = state.tripOnly && state.view === 'map' && trip.places().length > 0;
   $('road-result').hidden = !onMap;
   if (!onMap) {closeMapTripEditor();return;}
@@ -1248,6 +1316,7 @@ function revealHomeSection() {
 window.addEventListener('hashchange', revealHomeSection);
 window.addEventListener('popstate', () => { revealHomeSection(); renderDetailFromUrl(); });
 function syncPageLists() {
+  timeBudget.reload();
   saved = new Set(readIds(() => localStorage, bookmarkKey).filter(id => placeById.has(id)));
   trip.reload();
   renderEndpointControls();
@@ -1255,8 +1324,10 @@ function syncPageLists() {
   resetRoad();
   if (state.tripOnly && !trip.places().length) clearFilters();
   render();
+  if(timeDialog.open)renderTimeStops();
 }
 window.addEventListener('storage', event => {
+  if(event.key===timeKey){timeBudget.reload();renderTimeSummary();if(timeDialog.open)renderTimeStops();return;}
   if ([bookmarkKey, stopKey, roundTripKey].includes(event.key)) syncPageLists();
 });
 window.addEventListener('pageshow', event => {
