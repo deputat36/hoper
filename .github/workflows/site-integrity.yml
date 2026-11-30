@@ -24,7 +24,7 @@ jobs:
       - name: Static pages and links
         run: python scripts/check-site.py
       - name: Live monitor syntax
-        run: python -m py_compile scripts/check-live-site.py
+        run: PYTHONPYCACHEPREFIX="$RUNNER_TEMP/hoper-pycache" python -m py_compile scripts/check-live-site.py
       - name: Catalog and all available regression suites
         run: |
           set -e

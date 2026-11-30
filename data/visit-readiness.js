@@ -985,5 +985,251 @@ export default {
       "url": "https://borisoglebsk.blagochin.ru/xramy/",
       "checked": "2026-11-30"
     }
+  ],
+  "makashevka-library": [
+    {
+      "key": "hours",
+      "text": "На странице библиотеки указан режим 12:00–16:00; понедельник и вторник — выходные. Перед поездкой уточните изменения.",
+      "source": "release80-library",
+      "label": "Борисоглебская ЦБС · библиотека №10",
+      "url": "https://bgocbs.ru/biblioteki-sistemy/makashevskaya-selskaya-biblioteka",
+      "checked": "2026-11-30"
+    },
+    {
+      "key": "contacts",
+      "text": "Опубликованный телефон подразделения: +7 (47354) 7-26-27.",
+      "source": "release80-library-address",
+      "label": "Борисоглебская ЦБС · справочник подразделений, периодика 2026",
+      "url": "https://www.bgocbs.ru/resursy/periodika",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bogana-heritage-museum": [
+    {
+      "key": "contacts",
+      "text": "В карточке проекта Музея Победы указан телефон школы +7 (47354) 7-33-43; адрес — улица Революционная.",
+      "source": "release80-bogana-museum",
+      "label": "Школьный Музей Победы · Наше наследие",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-boganskaya-sosh/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "gubari-memory-museum": [
+    {
+      "key": "contacts",
+      "text": "Опубликованный телефон учреждения: +7 (47354) 7-65-29.",
+      "source": "release80-gubari-museum",
+      "label": "Школьный Музей Победы · На волнах памяти",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-gubarevskaya-sosh/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bsk-nature-privoronye-museum": [
+    {
+      "key": "contacts",
+      "text": "Опубликованный телефон экологического центра: +7 (47354) 6-16-38.",
+      "source": "release80-nature-museum",
+      "label": "Школьный Музей Победы · Природа Приворонья",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbudo-borisoglebskiy-tsentr-vneshkolnoy-raboty-bgo-uchebno-issledovatelskiy-ekologicheskiy-tsentr-im/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bsk-istoki-museum": [
+    {
+      "key": "contacts",
+      "text": "Опубликованный телефон учреждения: +7 (47354) 6-16-40.",
+      "source": "release80-istoki",
+      "label": "Школьный Музей Победы · Истоки",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbudo-borisoglebskiy-tsentr-vneshkolnoy-raboty-borisoglebskogo-gorodskogo-okruga/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bsk-youth-history-museum": [
+    {
+      "key": "contacts",
+      "text": "Опубликованный телефон учреждения: +7 (47354) 3-03-40.",
+      "source": "release80-sam",
+      "label": "Школьный Музей Победы · Это наша с тобой история",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbudo-bgo-ts-sam/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bsk-patriot-school-museum": [
+    {
+      "key": "contacts",
+      "text": "Опубликованный телефон гимназии: +7 (47354) 6-27-11.",
+      "source": "release81-patriot",
+      "label": "Школьный Музей Победы · Патриот",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-bgo-borisoglebskaya-gimnaziya-1/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bsk-vehi-school-museum": [
+    {
+      "key": "contacts",
+      "text": "Телефон образовательного учреждения: +7 (47354) 4-25-65.",
+      "source": "release81-vehi",
+      "label": "Школьный Музей Победы · Вехи",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-bgo-sosh-13/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bsk-obereg-school-museum": [
+    {
+      "key": "contacts",
+      "text": "Телефон школы: +7 (47354) 6-70-39.",
+      "source": "release81-obereg",
+      "label": "Школьный Музей Победы · Оберег",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-bgo-sosh-10-g-borisoglebsk/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bsk-rodnoi-dom-school-museum": [
+    {
+      "key": "contacts",
+      "text": "Опубликованный телефон корпуса: +7 (47354) 4-22-73.",
+      "source": "release81-rodnoi-dom",
+      "label": "Школьный Музей Победы · Родной дом",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/kou-vo-borisoglebskiy-kadetskiy-korpus/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bsk-pavlovsky-school-museum": [
+    {
+      "key": "contacts",
+      "text": "Телефон школы, опубликованный в федеральном каталоге: +7 (47354) 6-22-78.",
+      "source": "release81-pavlovsky",
+      "label": "Школьный Музей Победы · музей Е. Н. Павловского",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-borisoglebskogo-gorodskogo-okruga-borisoglebskaya-srednyaya-obshcheobrazovatelnaya-shkola-5/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bsk-childrens-library-tretyakov": [
+    {
+      "key": "hours",
+      "text": "На 30.11.2026 опубликован режим 09:00–18:00, по пятницам до 17:00, суббота — выходной. С июня по август выходные — суббота и воскресенье. Уточняйте график перед поездкой.",
+      "source": "release82-childrens-library",
+      "label": "Борисоглебская ЦБС · детская городская библиотека имени Ю. Ф. Третьякова",
+      "url": "https://bgocbs.ru/biblioteki-sistemy/detskaya-gorodskaya-biblioteka-im-yu-f-tretyakova",
+      "checked": "2026-11-30"
+    },
+    {
+      "key": "contacts",
+      "text": "Телефон библиотеки: +7 (47354) 6-12-19, электронная почта dgbborisoglebsk@mail.ru.",
+      "source": "release82-childrens-library",
+      "label": "Борисоглебская ЦБС · детская городская библиотека имени Ю. Ф. Третьякова",
+      "url": "https://bgocbs.ru/biblioteki-sistemy/detskaya-gorodskaya-biblioteka-im-yu-f-tretyakova",
+      "checked": "2026-11-30"
+    }
+  ],
+  "povorino-ilmen-lake": [
+    {
+      "key": "restrictions",
+      "text": "Озеро включено в перечень объектов указа от 03.06.2026 №176-у об охранных зонах. Полный текст ограничений требуется сверить по официальной документации.",
+      "source": "release83-protection-2026",
+      "label": "Указ губернатора Воронежской области от 03.06.2026 №176-у, поисковая выдержка",
+      "url": "https://base.garant.ru/414335197/",
+      "checked": "2026-11-30"
+    },
+    {
+      "key": "contacts",
+      "text": "Дирекция ООПТ Воронежской области: +7 (473) 212-53-75, doopt@govvrn.ru. Уточняйте режим доступа и допустимые виды отдыха.",
+      "source": "release83-directorate-contacts",
+      "label": "Дирекция ООПТ Воронежской области · официальные контакты",
+      "url": "https://ooptvrn.ru/direkcziya/kontakty/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "povorino-deryuzhkino-bog": [
+    {
+      "key": "restrictions",
+      "text": "Памятник включён в указ от 03.06.2026 №176-у об охранных зонах; разрешённые виды посещения требуют проверки.",
+      "source": "release83-protection-2026",
+      "label": "Указ губернатора Воронежской области от 03.06.2026 №176-у, поисковая выдержка",
+      "url": "https://base.garant.ru/414335197/",
+      "checked": "2026-11-30"
+    },
+    {
+      "key": "contacts",
+      "text": "Дирекция ООПТ Воронежской области: +7 (473) 212-53-75, doopt@govvrn.ru. Уточняйте режим доступа и допустимые виды отдыха.",
+      "source": "release83-directorate-contacts",
+      "label": "Дирекция ООПТ Воронежской области · официальные контакты",
+      "url": "https://ooptvrn.ru/direkcziya/kontakty/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "povorino-mokroe-bog": [
+    {
+      "key": "restrictions",
+      "text": "Объект включён в указ от 03.06.2026 №176-у; актуальные границы охранной зоны и правила посещения нужно сверить.",
+      "source": "release83-protection-2026",
+      "label": "Указ губернатора Воронежской области от 03.06.2026 №176-у, поисковая выдержка",
+      "url": "https://base.garant.ru/414335197/",
+      "checked": "2026-11-30"
+    },
+    {
+      "key": "contacts",
+      "text": "Дирекция ООПТ Воронежской области: +7 (473) 212-53-75, doopt@govvrn.ru. Уточняйте режим доступа и допустимые виды отдыха.",
+      "source": "release83-directorate-contacts",
+      "label": "Дирекция ООПТ Воронежской области · официальные контакты",
+      "url": "https://ooptvrn.ru/direkcziya/kontakty/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "povorino-peskovsky-reserve": [
+    {
+      "key": "permit",
+      "text": "Действующие положения и границы заказника опубликованы в разделе нормативных документов дирекции. Туристический вход и маршруты необходимо уточнить.",
+      "source": "release83-oopt-legislation",
+      "label": "Дирекция ООПТ · Нормативно-правовая документация",
+      "url": "https://ooptvrn.ru/normativno-pravovaya-dokumentacziya/zakonodatelstvo/",
+      "checked": "2026-11-30"
+    },
+    {
+      "key": "contacts",
+      "text": "Дирекция ООПТ Воронежской области: +7 (473) 212-53-75, doopt@govvrn.ru. Уточняйте режим доступа и допустимые виды отдыха.",
+      "source": "release83-directorate-contacts",
+      "label": "Дирекция ООПТ Воронежской области · официальные контакты",
+      "url": "https://ooptvrn.ru/direkcziya/kontakty/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bsk-tellerman-forest": [
+    {
+      "key": "restrictions",
+      "text": "В сообщении от 19 ноября 2026 года туристам рекомендовали временно обходить аварийный мостик на тропе Корнаковского. Перед прогулкой проверьте, завершены ли работы; не используйте повреждённый переход.",
+      "source": "release78-forest-bridge",
+      "label": "Мой Борисоглебск · предупреждение о мостике, 19.11.2026",
+      "url": "https://mybsk.ru/na-trope-kornakovskogo-zamenyat-avarijnyj-mostik-borisoglebtsev-prosyat-vybirat-drugoj-marshrut/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "gubari-library": [
+    {
+      "key": "contacts",
+      "text": "В справочном разделе ЦБС опубликован местный телефон библиотеки 7-67-65. Расписание и возможность участия в мероприятии уточните заранее.",
+      "source": "release78-library-contacts",
+      "label": "Борисоглебская ЦБС · адреса библиотек в разделе периодики",
+      "url": "https://www.bgocbs.ru/resursy/periodika",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bsk-family-art": [
+    {
+      "key": "age",
+      "text": "По сообщению РИА Воронеж от 29 июня 2026 года проект ориентирован на детей от рождения до 14 лет, а также родителей и педагогов. Возрастные условия отдельных занятий уточняются.",
+      "source": "release79-family-art-ria",
+      "label": "РИА Воронеж · оснащение семейного центра, 29.06.2026",
+      "url": "https://borisoglebsk.riavrn.ru/news/v-borisoglebskoj-biblioteke-1-oborudovali-detskij-kulturno-prosvetitelskij-centr/",
+      "checked": "2026-11-30"
+    },
+    {
+      "key": "contacts",
+      "text": "Телефон библиотеки по официальному справочнику: +7 (47354) 2-52-38. Уточните время занятия, предварительную запись и стоимость, если она предусмотрена.",
+      "source": "release79-library-one",
+      "label": "Борисоглебская ЦБС · городская библиотека №1",
+      "url": "https://bgocbs.ru/biblioteki-sistemy/gorodskaya-biblioteka-1",
+      "checked": "2026-11-30"
+    }
   ]
 };
