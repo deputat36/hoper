@@ -3,6 +3,7 @@ import catalog from '../data/catalog.js';
 import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
 import { fields, placeType } from './place-types.mjs';
 import { buildPublicGuides } from './public-guides.mjs';
+import {nearbyRecommendations,nearbyLabel} from '../nearby.js';
 import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
 import featureData from '../data/place-features.js';
 import {buildPhotoQueue,photoCategoryLabels} from './photo-queue.mjs';
@@ -215,6 +216,18 @@ function withCover(html, cover, place) {
     .replace(/(<meta property="og:image:alt" content=")[^"]*(">)/, (_, start, end) => start + escape(cover.alt) + end);
 }
 
+function journeySuggestions(place,edit){
+  const suggestions=nearbyRecommendations(place,catalog.places,{exclude:edit.relations.map(r=>r.place.id)});
+  const routes=catalog.routes.filter(r=>r.stops.includes(place.id));
+  const nearby=suggestions.length?'<section class="guide-section guide-nearby" aria-labelledby="nearby-h"><div class="section-heading"><div><h2 id="nearby-h">Что посмотреть рядом</h2><p>Расстояния по прямой, не по дороге. Для неточных меток показана только общая территория.</p></div><a class="button outline" href="/?view=map&amp;near='+escape(place.id)+'#catalog">Места на карте</a></div><ul class="nearby-grid">'+suggestions.map(entry=>{
+    const p=entry.place,c=p.cover;
+    const photo=c?'<div class="nearby-photo"><img src="'+escape(c.thumb)+'" alt="'+escape(c.alt)+'" loading="lazy" decoding="async"><small>Фото '+escape(c.author)+' · '+escape(c.year)+' · <a href="'+escape(c.source)+'" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="'+escape(c.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+escape(c.license)+'</a></small></div>':'';
+    return '<li class="nearby-card" data-nearby-id="'+escape(p.id)+'">'+photo+'<div class="nearby-copy"><p class="nearby-meta">'+escape(nearbyLabel(entry))+'</p><h3><a href="'+escape(p.path)+'">'+escape(p.name)+'</a></h3><p>'+escape(p.locality)+' · '+escape(accessLabels[p.access]??'Условия уточняются')+'</p></div></li>';
+  }).join('')+'</ul></section>':'';
+  const plans=routes.length?'<section class="guide-section" aria-labelledby="plans-h"><h2 id="plans-h">Входит в готовые маршруты</h2><ul>'+routes.map(r=>'<li><a href="'+escape(r.path)+'">'+escape(r.name)+'</a></li>').join('')+'</ul></section>':'';
+  return nearby+plans;
+}
+
 function renderCard(source, place, edit, profile) {
   const facts = Object.keys(edit.facts ?? {});
   const factOrder = [...new Set([...profile.priorities, 'format', 'location', 'contacts'])];
@@ -230,7 +243,10 @@ function renderCard(source, place, edit, profile) {
   html = marked(html, 'place-visit', visitCard(place, profile, edit, quickFacts));
   const photo = html.includes('id="place-photo"') ? '<a href="#place-photo">Фото</a>' : '';
   const related = edit.relations.length ? '<a href="#relations-h">Связанные места</a>' : '';
-  const navigation = `<nav class="place-sections" aria-label="Разделы карточки"><a href="#highlights-h">${escape(profile.highlights)}</a><a href="#planning-h">Перед поездкой</a>${photo}${related}<a href="#sources-h">Источники</a></nav>`;
+  const suggestions = journeySuggestions(place,edit);
+  const nearbyNav = suggestions.includes('id="nearby-h"') ? '<a href="#nearby-h">Рядом</a>' : '';
+  const routeNav = suggestions.includes('id="plans-h"') ? '<a href="#plans-h">Маршруты</a>' : '';
+  const navigation = `<nav class="place-sections" aria-label="Разделы карточки"><a href="#highlights-h">${escape(profile.highlights)}</a><a href="#planning-h">Перед поездкой</a>${photo}${related}${nearbyNav}${routeNav}<a href="#sources-h">Источники</a></nav>`;
   html = marked(html, 'place-sections', navigation, /<section class="guide-section" aria-labelledby="story-h">/);
 
   const factMarker = '<h2 id="planning-h">Перед поездкой</h2>';
@@ -249,6 +265,11 @@ function renderCard(source, place, edit, profile) {
     html = html.replace(sourceMarker, `${sourceMarker}\n<!-- place-citations:start --><!-- place-citations:end -->`);
   }
   html = marked(html, 'place-citations', links);
+  // Replace legacy generated suggestions; preserve separately sourced relations.
+  if (!html.includes('<!-- journey-suggestions:start -->')) {
+    html = html.replace(/<section class="guide-section guide-nearby" aria-labelledby="nearby-h">[\s\S]*?<\/section>/,'').replace(/<section class="guide-section" aria-labelledby="plans-h">[\s\S]*?<\/section>/,'');
+  }
+  html = marked(html,'journey-suggestions',suggestions,/<!-- place-editor-link:start -->|<ul class="guide-tags">/);
   const photoLink = !place.cover || Object.hasOwn(photoRequests, place.id)
     ? ` <a href="/pomoch/?place=${place.id}&amp;topic=photo">Предложить фото</a>` : '';
   const editLink = `<p class="place-editor-link"><a href="/pomoch/?place=${place.id}">Предложить уточнение</a>${photoLink}</p>`;

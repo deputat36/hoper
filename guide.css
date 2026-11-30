@@ -258,3 +258,13 @@
 @media(max-width:470px){.photo-filters{grid-template-columns:1fr;padding:12px}.photo-area-list li{align-items:flex-start;flex-direction:column}.photo-area-list .button{min-height:44px}}
 
 .routes-grid .route-card h3 a { text-decoration-color: #9eaf9e; text-underline-offset: .17em; }
+
+.nearby-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; list-style:none; padding:0!important; margin:0!important; }
+.nearby-grid .nearby-card { border:1px solid var(--border); border-radius:12px; overflow:hidden; padding:0; margin:0; background:#fff; box-shadow:var(--shadow); }
+.nearby-photo img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
+.nearby-photo small { display:block; padding:6px 10px; font-size:.72rem; overflow-wrap:anywhere; }
+.nearby-copy { padding:14px; }
+.nearby-copy h3 { font-family:var(--sans); font-size:1.1rem; line-height:1.35; margin:5px 0; }
+.nearby-copy p { font-size:.85rem; color:var(--muted); }
+.nearby-copy .nearby-meta { font-weight:700; color:var(--green); }
+@media(max-width:520px){.nearby-grid{grid-template-columns:1fr}}

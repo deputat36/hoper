@@ -202,6 +202,10 @@ try {
   await go(staticPage,'/podborki/pool/');
   await visible(staticPage,'#collection-results [data-place-id="kalinino-solnechny"]');
   assert((await staticPage.locator('#collection-status').innerText()).includes('Редакционный снимок'));
+  await go(staticPage,'/mesta/bsk-museum/');
+  await visible(staticPage,'#nearby-h');
+  await visible(staticPage,'[data-nearby-id]');
+  await visible(staticPage,'#plans-h');
   await go(staticPage,'/marshruty/');
   assert.equal(await staticPage.locator('.route-card a').count(),13);
   await nojs.close();
