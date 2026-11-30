@@ -3,6 +3,7 @@ const idPattern=/^[a-z0-9][a-z0-9-]{1,63}$/;
 const numericOwner=/^-?\d+$/;
 const numericVideo=/^\d+$/;
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const safeContributorUrl=value=>{try{const url=new URL(value);return url.protocol==='https:'&&videoHosts.has(url.hostname.toLowerCase())&&!url.username&&!url.password?url.href:'';}catch{return '';}};
 
 export function parseVkVideoSource(input){
   if(typeof input!=='string'||!input.trim())throw new Error('Укажите ссылку или код встраивания видео ВКонтакте.');
@@ -46,10 +47,12 @@ export function validateVideoCatalog(data,places,routes){
     if(!video||!idPattern.test(video.id||'')||videoIds.has(video.id))throw new Error('Пустой или повторяющийся ID видео.');
     videoIds.add(video.id);
     if(typeof video.title!=='string'||!video.title.trim()||video.title.length>160)throw new Error(video.id+': укажите название до 160 символов.');
-    if(typeof video.description!=='string'||video.description.length>800)throw new Error(video.id+': описание должно быть строкой до 800 символов.');
+    if(video.description!==undefined&&(typeof video.description!=='string'||video.description.length>800))throw new Error(video.id+': описание должно быть строкой до 800 символов.');
     if(typeof video.published!=='boolean')throw new Error(video.id+': published должен быть true или false.');
     if(!Number.isInteger(video.order)||video.order<0)throw new Error(video.id+': order должен быть целым неотрицательным числом.');
     if(!Object.hasOwn(data.contributors,video.contributorId)||!data.contributors[video.contributorId]?.name)throw new Error(video.id+': не найден автор видео.');
+    const profileUrl=data.contributors[video.contributorId].profileUrl;
+    if(profileUrl!==undefined&&profileUrl!==null&&!safeContributorUrl(profileUrl))throw new Error(video.id+': ссылка на профиль автора должна вести на официальный домен VK.');
     if(!Array.isArray(video.placeIds)||!Array.isArray(video.routeIds)||(!video.placeIds.length&&!video.routeIds.length))
       throw new Error(video.id+': привяжите видео хотя бы к одному месту или маршруту.');
     for(const [kind,ids,valid] of [['место',video.placeIds,placeIds],['маршрут',video.routeIds,routeIds]]){
@@ -79,11 +82,13 @@ export function renderVideoSection(kind,id,data){
     const parsed=parseVkVideoSource(video.source);
     const contributor=data.contributors[video.contributorId];
     const description=video.description?'<p class="vk-video-description">'+escapeHtml(video.description)+'</p>':'';
+    const profileUrl=safeContributorUrl(contributor.profileUrl);
+    const credit=profileUrl?'<a href="'+escapeHtml(profileUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(contributor.name)+'</a>':escapeHtml(contributor.name);
     return '<article class="vk-video-card" data-vk-video-card="'+escapeHtml(video.id)+'">'+
       '<div class="vk-video-stage"><button class="vk-video-load" type="button" data-vk-video-play data-vk-embed="'+escapeHtml(parsed.embedUrl)+'" data-vk-title="'+escapeHtml(video.title)+'" aria-label="Загрузить видео: '+escapeHtml(video.title)+'">'+
       '<span class="vk-video-play-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg></span><span>Загрузить видеоплеер</span><small>Видео откроется после нажатия</small></button></div>'+
       '<div class="vk-video-copy"><h3>'+escapeHtml(video.title)+'</h3>'+description+
-      '<p class="vk-video-credit">Видео: '+escapeHtml(contributor.name)+'</p>'+
+      '<p class="vk-video-credit">Видео: '+credit+'</p>'+
       '<a class="vk-video-external" href="'+escapeHtml(parsed.watchUrl)+'" target="_blank" rel="noopener noreferrer">Открыть во ВКонтакте ↗</a></div></article>';
   }).join('');
   return '<section class="guide-section vk-video-section" id="videos-h" aria-labelledby="vk-videos-title">'+
