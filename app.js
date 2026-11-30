@@ -2,10 +2,10 @@ import catalog from './data/catalog.js?v=places-18';
 import { validLocation, distanceBetween } from './map-location.js?v=1';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
 import { createMap } from './map.js?v=trip-editor-1';
-import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=order-1';
-import { proposeTripOrder } from './trip-optimize.js?v=1';
-import { createTripView } from './trip-view.js';
-import { requestRoadPath, routeRequest } from './routing.js';
+import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=endpoints-1';
+import { proposeTripOrder } from './trip-optimize.js?v=2';
+import { createTripView } from './trip-view.js?v=endpoints-1';
+import { requestRoadPath, routeRequest } from './routing.js?v=endpoints-1';
 import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js?v=guide-31';
 import { availableFeatures, featureDefinitions, featureKeys, featureRequirements, matchesFeatures } from './features.js?v=insights-v1';
 import { buildCollections } from './collections.js?v=insights-v1';
@@ -577,6 +577,7 @@ function updateIdeaButton() {
 }
 
 function refreshItinerary() {
+  renderEndpointControls();
   resetRoad();
   if (!state.tripOnly) return;
   if (!trip.places().length) clearFilters();
@@ -601,12 +602,12 @@ function roadCaption() {
   }
   switch (road?.issue) {
     case 'loading': return 'Строим маршрут по дорогам…';
-    case 'few': return 'Для расчёта нужны две разные точки, доступные для навигации.';
+    case 'few': return trip.isRoundTrip()&&!canNavigate(trip.places()[0])?'Для возвращения нужна точная навигационная точка старта.':'Для расчёта нужны две разные точки, доступные для навигации.';
     case 'many': return 'Разбейте план на части до ' + road.maxStops + ' точек или откройте остановки в Яндекс Картах.';
     case 'missing': return 'В дорожной сети не найден путь через все точки. Проверьте подходы к остановкам в Яндекс Картах.';
     case 'busy': return 'Расчёт уже запущен. Попробуйте ещё раз через несколько секунд.';
     case 'unavailable': return 'Сервис расчёта временно недоступен. Остановки можно открыть в Яндекс Картах.';
-    default: return 'На карте показаны остановки в порядке поездки.';
+    default: return trip.isRoundTrip()?'Круговой маршрут: возвращение к первой остановке.':'На карте показаны остановки в порядке поездки.';
   }
 }
 
@@ -614,14 +615,34 @@ function roadCaption() {
 // Keep proposals separate from the trip until the visitor confirms.
 const optimizeDialog=$('trip-optimize-dialog');
 let pendingOptimization=null;
+function renderEndpointControls(){
+  const ordered=trip.places(), round=trip.isRoundTrip();
+  for(const prefix of ['trip-endpoint','map-endpoint']){
+    const start=$(prefix+'-start'),end=$(prefix+'-end'),check=$(prefix+'-round');
+    const options=ordered.map(p=>'<option value="'+html(p.id)+'">'+html(p.name)+'</option>').join('');
+    for(const field of [start,end]) if(field.dataset.options!==options){field.innerHTML=options;field.dataset.options=options;}
+    start.value=ordered[0]?.id||'';
+    end.value=(round?ordered[0]:ordered.at(-1))?.id||'';
+    start.disabled=ordered.length<2;end.disabled=round||ordered.length<2;
+    check.checked=round;check.disabled=ordered.length<2;
+  }
+}
+for(const prefix of ['trip-endpoint','map-endpoint']){
+  for(const endpoint of ['start','end']) $(prefix+'-'+endpoint).addEventListener('change',event=>{
+    if(trip.setEndpoint(event.target.value,endpoint==='end')) updateTrip();
+  });
+  $(prefix+'-round').addEventListener('change',event=>{trip.setRoundTrip(event.target.checked);updateTrip();});
+}
 function openOptimization(){
   const ordered=trip.places();
-  const result=proposeTripOrder(ordered);
+  const round=trip.isRoundTrip();
+  const result=proposeTripOrder(ordered,round);
+  $('trip-optimize-constraint').textContent=round?'Начальная остановка сохраняется, возвращение включено в расчёт.':'Первая и последняя остановки сохраняются.';
   pendingOptimization=null;
   $('trip-optimize-order').replaceChildren();
   $('trip-optimize-apply').hidden=true;
   $('trip-optimize-comparison').hidden=Boolean(result.issue);
-  const messages={few:'Нужно не менее четырёх остановок: первая и последняя фиксированы.',many:'Для этой версии оптимизации выберите до 40 остановок.',uncertain:'Для сравнения нужны подтверждённые точки для навигации у всех остановок. Уточните координаты или измените состав маршрута.',duplicate:'В маршруте обнаружены повторяющиеся остановки.'};
+  const messages={few:round?'Для кругового маршрута нужны не менее трёх остановок.':'Нужно не менее четырёх остановок: первая и последняя фиксированы.',many:'Для этой версии оптимизации выберите до 40 остановок.',uncertain:'Для сравнения нужны подтверждённые точки для навигации у всех остановок. Уточните координаты или измените состав маршрута.',duplicate:'В маршруте обнаружены повторяющиеся остановки.'};
   if(result.issue) $('trip-optimize-status').textContent=messages[result.issue];
   else {
     $('trip-optimize-before').textContent=kmFormat.format(result.before)+' км';
@@ -629,7 +650,7 @@ function openOptimization(){
     $('trip-optimize-status').textContent=result.changed?'Предлагаем сократить расстояние между остановками по прямой на '+kmFormat.format(result.before-result.after)+' км.':'Более короткий порядок этим методом не найден.';
     $('trip-optimize-order').innerHTML=result.ids.map(id=>'<li>'+html(placeById.get(id).name)+'</li>').join('');
     if(result.changed){
-      pendingOptimization={expected:ordered.map(p=>p.id),next:result.ids};
+      pendingOptimization={expected:ordered.map(p=>p.id),next:result.ids,round};
       $('trip-optimize-apply').hidden=false;
     }
   }
@@ -642,7 +663,7 @@ optimizeDialog.addEventListener('close',()=>{pendingOptimization=null;});
 $('trip-optimize-apply').addEventListener('click',()=>{
   const proposal=pendingOptimization;
   if(!proposal) return;
-  if(!trip.reorder(proposal.next,proposal.expected)){
+  if(proposal.round!==trip.isRoundTrip()||!trip.reorder(proposal.next,proposal.expected)){
     openOptimization();
     $('trip-optimize-status').textContent='Маршрут изменился. Проверьте обновлённое предложение.';
     return;
@@ -725,7 +746,7 @@ function renderRoadStatus() {
   renderMapTripEditor();
   const status = roadCaption();
   if ($('road-status').textContent !== status) $('road-status').textContent = status;
-  const result = routeInYandex(trip.places(), $('trip-mode').value);
+  const result = routeInYandex(trip.places(), $('trip-mode').value,trip.isRoundTrip());
   const external = $('road-yandex');
   external.hidden = !result.url;
   if (result.url) external.href = result.url;
@@ -738,7 +759,7 @@ function renderRoadStatus() {
 }
 
 async function buildRoad(mode) {
-  const request = routeRequest(trip.places(), mode);
+  const request = routeRequest(trip.places(), mode,trip.isRoundTrip());
   openItinerary();
   const run = ++roadRun;
   road = request.issue ? request : {issue: 'loading'};
@@ -1034,7 +1055,7 @@ $('applied-filters').addEventListener('click', event => {
 
 $('catalog-share').addEventListener('click', async () => {
   const url = filterUrl();
-  for (const name of ['place', 'route', 'trip', 'move']) url.searchParams.delete(name);
+  for (const name of ['place', 'route', 'trip', 'move', 'round']) url.searchParams.delete(name);
   url.hash = 'catalog';
   try {
     await navigator.clipboard.writeText(url.href);
@@ -1103,7 +1124,7 @@ function mapShareUrl() {
   const encoded=encodeMapView(snapshot);
   if(!encoded) return '';
   const url=filterUrl();
-  for(const name of ['place','route','trip','move']) url.searchParams.delete(name);
+  for(const name of ['place','route','trip','move','round']) url.searchParams.delete(name);
   url.searchParams.set('view','map');
   url.searchParams.set('mapview',encoded);
   url.hash='catalog';
@@ -1142,6 +1163,7 @@ if (incoming.places.length) {
   $('planner-disclosure').open = true;
   $('incoming-trip-stops').innerHTML = incoming.places.map(place => '<li>' +
     linkPlace(place, html(place.name)) + '</li>').join('');
+  $('incoming-trip-round').hidden=!incoming.roundTrip;
   $('incoming-trip').hidden = false;
 }
 
@@ -1149,13 +1171,16 @@ function closeIncoming() {
   const url = new URL(location.href);
   url.searchParams.delete('trip');
   url.searchParams.delete('move');
+  url.searchParams.delete('round');
   history.replaceState(history.state, '', url);
   $('incoming-trip').hidden = true;
   $('planner-title').focus({ preventScroll: true });
 }
 
 $('incoming-trip-add').addEventListener('click', () => {
+  const wasEmpty=!trip.places().length;
   trip.add(incoming.places.map(place => place.id));
+  if(wasEmpty) trip.setRoundTrip(incoming.roundTrip);
   $('trip-mode').value = incoming.mode;
   closeIncoming();
   updateTrip();
@@ -1225,13 +1250,14 @@ window.addEventListener('popstate', () => { revealHomeSection(); renderDetailFro
 function syncPageLists() {
   saved = new Set(readIds(() => localStorage, bookmarkKey).filter(id => placeById.has(id)));
   trip.reload();
+  renderEndpointControls();
   tripView.render();
   resetRoad();
   if (state.tripOnly && !trip.places().length) clearFilters();
   render();
 }
 window.addEventListener('storage', event => {
-  if ([bookmarkKey, stopKey].includes(event.key)) syncPageLists();
+  if ([bookmarkKey, stopKey, roundTripKey].includes(event.key)) syncPageLists();
 });
 window.addEventListener('pageshow', event => {
   if (event.persisted) { syncPageLists(); restoreMapHistory(); }
@@ -1240,6 +1266,7 @@ $('map-preview').addEventListener('click',event=>{
   if(event.target.closest('a[href^="/mesta/"]')) rememberMap(map.snapshot());
 });
 tripView.render();
+renderEndpointControls();
 render();
 if(incomingMapView && state.view==='map' && !state.tripOnly && !state.savedOnly && map.restore(incomingMapView)){
   syncMapLayerButtons(incomingMapView);
