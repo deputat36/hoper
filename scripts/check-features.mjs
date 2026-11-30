@@ -6,7 +6,7 @@ import { featureState, matchesFeatures, availableFeatures, validateFeatures } fr
 
 const visits = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
 const get = id => catalog.places.find(p => p.id === id);
-const options = { asOf: '2026-11-29' };
+const options = { asOf: '2026-11-30' };
 const count = validateFeatures(catalog, visits);
 assert(count >= 40);
 assert(matchesFeatures(get('kalinino-solnechny'), {pool:true, heated_pool:true}, options));
