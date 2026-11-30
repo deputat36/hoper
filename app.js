@@ -1,7 +1,7 @@
 import catalog from './data/catalog.js?v=places-18';
 import { validLocation, distanceBetween } from './map-location.js?v=1';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
-import { createMap } from './map.js?v=trip-editor-1';
+import { createMap } from './map.js?v=performance-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=endpoints-1';
 import { proposeTripOrder } from './trip-optimize.js?v=2';
 import { buildPrintPlan } from './trip-print.js?v=1';

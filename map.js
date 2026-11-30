@@ -1,4 +1,4 @@
-import { createTileLayer, earthRadiusKm, rangeRing, worldPosition } from './basemap.js';
+import { createTileLayer, earthRadiusKm, rangeRing, worldPosition } from './basemap.js?v=performance-1';
 
 import { nearbyPlaces, validLocation, distanceBetween } from './map-location.js?v=1';
 import { hasMapPoint } from './trip.js?v=geo-2';
@@ -10,13 +10,16 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
   const zero = { x: 0, y: 0 };
   const view = { x: 0, y: 0, zoom: 1 };
   const rings = [25, 50, 75, 100].map(km => ({ km, points: rangeRing(center, km).map(project) }));
-  const messages = { loading:'Загружаем карту дорог', unavailable:'Карта дорог недоступна. Показана схема', scheme:'Схема по координатам' };
-  const basemap = createTileLayer(tiles, () => requestAnimationFrame(() => drawCanvas(frame())));
+  const messages = { partial:'Карта дорог загружена не полностью. Метки доступны', loading:'Загружаем карту дорог', unavailable:'Карта дорог недоступна. Показана схема', scheme:'Схема по координатам' };
+  const basemap = createTileLayer(tiles, () => {if(!pendingFrame) drawCanvas(frame());});
   let places = [];
   let sourcePlaces = [];
   let mapCategory = 'all';
   let legendKey = null;
   let groups = [];
+  let pinNodes=new Map();
+  const projectedPlaces=new WeakMap();
+  function projected(place){let p=projectedPlaces.get(place);if(!p){p=project(place);projectedPlaces.set(place,p);}return p;}
   let order = new Map();
   let road = [];
   let selected = null;
@@ -82,11 +85,13 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     if (status.textContent !== message) status.textContent = message;
 
     const ratio = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(f.width * ratio);
-    canvas.height = Math.round(f.height * ratio);
+    const pixelWidth=Math.round(f.width*ratio),pixelHeight=Math.round(f.height*ratio);
+    if(canvas.width!==pixelWidth)canvas.width=pixelWidth;
+    if(canvas.height!==pixelHeight)canvas.height=pixelHeight;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0,0,f.width,f.height);
     const middle = coords(zero, f);
-    if (mode !== 'online') {
+    if (mode !== 'online' && mode !== 'partial') {
       ctx.fillStyle = '#ebeee2';
       ctx.fillRect(0, 0, f.width, f.height);
       ctx.save();
@@ -138,7 +143,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     ctx.beginPath();
     ctx.arc(middle.x, middle.y, 4, 0, 2 * Math.PI);
     ctx.fill();
-    if (mode !== 'online') {
+    if (mode !== 'online' && mode !== 'partial') {
       if (!order.size) label('Борисоглебск', middle.x, middle.y + 29);
       const taken = [];
       for (const group of [...groups].sort((a,b) => b.items.length - a.items.length)) {
@@ -184,28 +189,55 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
 
   function drawPins(f) {
     groups = [];
+    const cells=new Map();
+    // Search only adjacent cells, while retaining the original first-group
+    // clustering rule. This keeps existing cluster semantics deterministic.
     for (const place of places) {
-      const p = coords(project(place), f);
+      const p = coords(projected(place), f);
       if (p.x < -15 || p.y < -15 || p.x > f.width+15 || p.y > f.height+15) continue;
-      const group = groups.find(g => Math.hypot(p.x-g.x, p.y-g.y) < 31);
-      if (group) group.items.push(place);
-      else groups.push({x:p.x,y:p.y,items:[place]});
+      const cx=Math.floor(p.x/31),cy=Math.floor(p.y/31);
+      let match=null;
+      for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
+        for(const g of cells.get((cx+dx)+':'+(cy+dy))||[]){
+          if((!match||g.index<match.index)&&Math.hypot(p.x-g.x,p.y-g.y)<31)match=g;
+        }
+      }
+      if(match)match.items.push(place);
+      else{
+        const g={x:p.x,y:p.y,items:[place],index:groups.length};
+        groups.push(g);
+        const key=cx+':'+cy;
+        if(!cells.has(key))cells.set(key,[]);
+        cells.get(key).push(g);
+      }
     }
-    pins.innerHTML = groups.map(({ x, y, items }, index) => {
-      const first = items[0];
-      const cluster = items.length > 1;
-      const approximate = items.every(place => place.precision === 'locality');
-      const localities = new Set(items.map(place => [place.region, place.area, place.locality].join('|')));
-      const count = items.length;
-      const noun = count % 100 >= 11 && count % 100 <= 14 ? 'мест' : count % 10 === 1 ? 'место' : count % 10 >= 2 && count % 10 <= 4 ? 'места' : 'мест';
-      const groupLabel = count + ' ' + noun;
-      const caption = (cluster ? (localities.size === 1 ? first.locality + ' · ' : '') + groupLabel : first.name) + (approximate ? ' · ориентир' : '');
-      const css = ['map-pin',cluster?'cluster':'',approximate?'approximate':'',order.size?'itinerary':''].filter(Boolean).join(' ');
-      return '<button type="button" class="' + css + '" style="left:' + Math.round(x) + 'px;top:' + Math.round(y) +
-        'px;--tone:var(--' + first.category + ')" data-pin="' + index + '" aria-label="' + escape(caption) +
-        '" title="' + escape(caption) + '" aria-controls="map-preview" aria-expanded="' + items.some(place => place.id === selected) + '">' +
-        (cluster ? items.length : order.get(first.id) || icon(first.category)) + '</button>';
-    }).join('');
+    const next=new Map();
+    for(const {x,y,items,index} of groups){
+      const first=items[0],cluster=items.length>1;
+      const approximate=items.every(place=>place.precision==='locality');
+      const localities=new Set(items.map(place=>[place.region,place.area,place.locality].join('|')));
+      const count=items.length;
+      const noun=count%100>=11&&count%100<=14?'мест':count%10===1?'место':count%10>=2&&count%10<=4?'места':'мест';
+      const caption=(cluster?(localities.size===1?first.locality+' · ':'')+count+' '+noun:first.name)+(approximate?' · ориентир':'');
+      const css=['map-pin',cluster?'cluster':'',approximate?'approximate':'',order.size?'itinerary':''].filter(Boolean).join(' ');
+      const key=items.map(p=>p.id).join('|');
+      let node=pinNodes.get(key);
+      if(!node){
+        node=document.createElement('button');node.type='button';
+        node.setAttribute('aria-controls','map-preview');
+      }
+      const set=(name,value)=>{if(node.getAttribute(name)!==value)node.setAttribute(name,value);};
+      set('class',css);set('data-pin',String(index));set('aria-label',caption);set('title',caption);
+      set('aria-expanded',String(items.some(p=>p.id===selected)));
+      set('style','left:'+Math.round(x)+'px;top:'+Math.round(y)+'px;--tone:var(--'+first.category+')');
+      const content=String(cluster?items.length:order.get(first.id)||icon(first.category));
+      if(node.dataset.pinContent!==content){node.innerHTML=content;node.dataset.pinContent=content;}
+      next.set(key,node);
+      const at=pins.children[index];
+      if(at!==node)pins.insertBefore(node,at||null);
+    }
+    for(const [key,node] of pinNodes)if(!next.has(key))node.remove();
+    pinNodes=next;
   }
 
   function refresh() {
@@ -344,7 +376,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
   }
   function updateVisiblePlaces(f) {
     visiblePlaces=places.filter(place=>{
-      const p=coords(project(place),f);
+      const p=coords(projected(place),f);
       return p.x>=0&&p.x<=f.width&&p.y>=0&&p.y<=f.height;
     });
     const count=visiblePlaces.length;
