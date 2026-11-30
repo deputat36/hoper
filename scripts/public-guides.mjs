@@ -97,14 +97,16 @@ async function updateRoutes(catalog) {
     const videoSection = renderVideoSection('route',route.id,videoCatalog);
     const marker = /<!-- route-videos:start -->[\s\S]*?<!-- route-videos:end -->/;
     const replacement = '<!-- route-videos:start -->\n' + videoSection + '\n<!-- route-videos:end -->';
-    if(marker.test(updated)) updated=updated.replace(marker,()=>replacement);
-    else {
-      const insertion = '<section class="guide-section" aria-labelledby="stops-h">';
-      if(!updated.includes(insertion)) throw new Error(route.id+': missing route stops section for video insertion');
-      updated=updated.replace(insertion,replacement+'\n'+insertion);
+    const hasVideoMarker=marker.test(updated);
+    if(videoSection||hasVideoMarker){
+      if(!hasVideoMarker){
+        const insertion = '<section class="guide-section" aria-labelledby="stops-h">';
+        if(!updated.includes(insertion)) throw new Error(route.id+': missing route stops section for video insertion');
+        updated=updated.replace(insertion,replacement+'\n'+insertion);
+      }else updated=updated.replace(marker,()=>replacement);
+      updated=updated.replace('src="/guide-actions.js"', 'src="/guide-actions.js?v=videos-1"')
+        .replace('href="/guide.css"', 'href="/guide.css?v=videos-1"');
     }
-    updated=updated.replace('src="/guide-actions.js"', 'src="/guide-actions.js?v=videos-1"')
-      .replace('href="/guide.css"', 'href="/guide.css?v=videos-1"');
     if (updated !== current) await writeFile(detail, updated);
   }
 }
