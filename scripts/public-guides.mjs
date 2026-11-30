@@ -4,6 +4,8 @@ import { guideDate, guideText, publicCollection } from '../collection-content.js
 import { snapshotDate } from './place-insights-page.mjs';
 import {buildLocalityPages} from './locality-guides.mjs';
 import {buildGeographicDirectory} from './geographic-guides.mjs';
+import videoCatalog from '../data/videos.js';
+import { renderVideoSection, validateVideoCatalog } from '../vk-videos.js';
 
 const root = new URL('../', import.meta.url);
 const fileUrl = path => new URL(path, root);
@@ -91,12 +93,23 @@ async function updateRoutes(catalog) {
   for (const route of catalog.routes) {
     const detail = fileUrl(route.path.slice(1) + 'index.html');
     const current = await readFile(detail, 'utf8');
-    const updated = current.replaceAll('/#routes"', '/marshruty/"');
+    let updated = current.replaceAll('/#routes"', '/marshruty/"');
+    const videoSection = renderVideoSection('route',route.id,videoCatalog);
+    const marker = /<!-- route-videos:start -->[\\s\\S]*?<!-- route-videos:end -->/;
+    const replacement = '<!-- route-videos:start -->\\n' + videoSection + '\\n<!-- route-videos:end -->';
+    if(marker.test(updated)) updated=updated.replace(marker,()=>replacement);
+    else {
+      const insertion = '<section class="guide-section" aria-labelledby="stops-h">';
+      if(!updated.includes(insertion)) throw new Error(route.id+': missing route stops section for video insertion');
+      updated=updated.replace(insertion,replacement+'\\n'+insertion);
+    }
+    updated=updated.replace('src="/guide-actions.js"', 'src="/guide-actions.js?v=videos-1"');
     if (updated !== current) await writeFile(detail, updated);
   }
 }
 
 export async function buildPublicGuides(catalog, sources) {
+  validateVideoCatalog(videoCatalog,catalog.places,catalog.routes);
   const places = catalog.places
     .filter(place => place.category === 'stay' || Object.hasOwn(features.records, place.id))
     .map(({ id, name, path, category, region, locality, distanceKm, precision, lodgingType }) =>
