@@ -392,6 +392,12 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
   });
 
   function selection(items = null) {
+    if(order.size){
+      const missing=order.size-places.length;
+      out.innerHTML='<h3>Остановки маршрута</h3><p>На карте: '+places.length+' из '+order.size+
+        (missing?'. Без координат: '+missing+'. Все остановки доступны в редакторе.':'. Откройте редактор, чтобы изменить порядок.')+'</p>';
+      return;
+    }
     const chosen = items || (order.size ? places : []);
     if (!chosen.length) {
       out.innerHTML = '<h3>Места на карте</h3><p>Выберите метку, чтобы посмотреть краткую информацию о месте.</p>';
@@ -670,9 +676,12 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
 
   return {
     snapshot, restore,
+    closePanels(){closePreview();closeAreaList();closeLegend();closeNearby();changedView();},
     focusPlace, setLocation, clearLocation,
     draw(rows,{itinerary=false,focus=false,roadPoints=[]}={}) {
       const previous = places;
+      const wasItinerary=order.size>0;
+      const previousRoad=road;
       sourcePlaces=rows.filter(hasMapPoint);
       if(itinerary){mapCategory='all';closeLegend();}
       legendToggle.hidden=itinerary;
@@ -683,7 +692,8 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
       road = roadPoints.map(project);
       if (selected && !places.some(p=>p.id===selected)) closePreview();
       selection();
-      if (focus && (changed || needsFit || road.length)) fit();
+      const newRoad=road.length>0&&(previousRoad.length!==road.length||road.some((p,i)=>p.x!==previousRoad[i]?.x||p.y!==previousRoad[i]?.y));
+      if (focus && (needsFit || newRoad || (itinerary?!wasItinerary:changed))) fit();
       needsFit = false;
       refresh();
       if (selected && changed) showPreview();
