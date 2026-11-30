@@ -31,11 +31,14 @@ if(!file){console.error('Использование: node scripts/import-vk-vide
 const rows=parseCsv(await readFile(file,'utf8'));
 const merged=new Map(current.videos.map(video=>[video.id,video]));
 let imported=0;
+const batchIds=new Set();
 for(const [index,row] of rows.entries()){
   if(!row.title||!row.source)throw new Error('Строка '+(index+2)+': обязательны title и source.');
   const parsed=parseVkVideoSource(row.source);
   const generatedId='vk-'+(parsed.oid.startsWith('-')?'group-'+parsed.oid.slice(1):'user-'+parsed.oid)+'-'+parsed.id;
   const id=row.id||generatedId;
+  if(batchIds.has(id))throw new Error('Строка '+(index+2)+': повторяется ID видео в пакете.');
+  batchIds.add(id);
   const placeIds=(row.place_ids||'').split(';').map(value=>value.trim()).filter(Boolean);
   const routeIds=(row.route_ids||'').split(';').map(value=>value.trim()).filter(Boolean);
   const order=row.order?(Number(row.order)):(index+1)*10;
