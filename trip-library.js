@@ -1,26 +1,28 @@
 import {stopKey,roundTripKey} from './trip.js';
 import {timeKey} from './trip-time.js';
 import {dayPlanKey} from './trip-days.js';
+import {expenseKey} from './trip-expenses.js';
 
 export const libraryKey='prikhoperye100.trip.library.v1';
 export const tripModeKey='prikhoperye100.trip.mode.v1';
 export const libraryLimit=40;
-const keys=[stopKey,roundTripKey,timeKey,dayPlanKey,tripModeKey];
-const empty=['[]','0',null,null,'auto'];
+const keys=[stopKey,roundTripKey,timeKey,dayPlanKey,tripModeKey,expenseKey];
+const empty=['[]','0',null,null,'auto',null];
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const cleanName=value=>typeof value==='string'?value.trim().slice(0,100):'';
-const validSnapshot=value=>Array.isArray(value)&&value.length===keys.length&&value.every(v=>v===null||typeof v==='string');
+const validSnapshot=value=>Array.isArray(value)&&(value.length===5||value.length===keys.length)&&value.every(v=>v===null||typeof v==='string');
 
 function normalize(raw){
   if(!validSnapshot(raw))throw Error('invalid snapshot');
+  if(raw.length===5)raw=[...raw,null];
   const stops=JSON.parse(raw[0]??'[]');
   if(!Array.isArray(stops)||stops.some(id=>typeof id!=='string'))throw Error('invalid stops');
-  for(const field of [2,3]){
+  for(const field of [2,3,5]){
     if(raw[field]===null)continue;
     const parsed=JSON.parse(raw[field]);
     if(!parsed||Array.isArray(parsed)||typeof parsed!=='object')throw Error('invalid settings');
   }
-  return [JSON.stringify(stops),raw[1]==='1'?'1':'0',raw[2],raw[3],raw[4]==='pd'?'pd':'auto'];
+  return [JSON.stringify(stops),raw[1]==='1'?'1':'0',raw[2],raw[3],raw[4]==='pd'?'pd':'auto',raw[5]];
 }
 export function createTripLibrary(getStorage){
   function read(){
