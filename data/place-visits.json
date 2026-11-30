@@ -1029,6 +1029,316 @@
       "label": "РИА Воронеж · проект сохранения усадьбы Клейменова, 29.11.2024",
       "url": "https://borisoglebsk.riavrn.ru/news/v-voronezhskoj-oblasti-otrestavriruyut-starinnuyu-usadbu/",
       "checked": "2026-11-30"
+    },
+    "release80-tyukovka": {
+      "label": "Карта памяти · материалы школы Тюковки, 02.05.2015",
+      "url": "https://pomnim.1sept.ru/8808",
+      "checked": "2026-11-30"
+    },
+    "release80-chigorak": {
+      "label": "Старт в науке · Памятные места села Чигорак, 2019",
+      "url": "https://science-start.ru/article/view?id=1745",
+      "checked": "2026-11-30"
+    },
+    "release80-spring": {
+      "label": "Святыни России · источник Серафима Саровского у Чигорака",
+      "url": "https://ruist.ru/index.php/regiony/91-istochniki/3294-svyatoj-istochnik-serafima-sarovskogo-selo-chigorak",
+      "checked": "2026-11-30"
+    },
+    "release80-makashevka-history": {
+      "label": "Краеведческие материалы учителя Макашевской школы, 2017, опубликованы 2020",
+      "url": "https://nsportal.ru/shkola/kraevedenie/library/2020/09/26/informatsiya-o-voinskih-zahoroneniyah-memorialah-muzeyah-sela",
+      "checked": "2026-11-30"
+    },
+    "release80-orion": {
+      "label": "Орион · каталог школьных музеев Борисоглебского района",
+      "url": "https://orioncentr.ru/documents/school-museum/katalog-shkolnyh-muzeev/borisoglebskij-rajon/",
+      "checked": "2026-11-30"
+    },
+    "release80-library-address": {
+      "label": "Борисоглебская ЦБС · справочник подразделений, периодика 2026",
+      "url": "https://www.bgocbs.ru/resursy/periodika",
+      "checked": "2026-11-30"
+    },
+    "release80-library": {
+      "label": "Борисоглебская ЦБС · библиотека №10",
+      "url": "https://bgocbs.ru/biblioteki-sistemy/makashevskaya-selskaya-biblioteka",
+      "checked": "2026-11-30"
+    },
+    "release80-bogana-museum": {
+      "label": "Школьный Музей Победы · Наше наследие",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-boganskaya-sosh/",
+      "checked": "2026-11-30"
+    },
+    "release80-gubari-museum": {
+      "label": "Школьный Музей Победы · На волнах памяти",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-gubarevskaya-sosh/",
+      "checked": "2026-11-30"
+    },
+    "release82-pavlovsky-house-order": {
+      "label": "Приказ управления по охране ОКН от 06.04.2023 № 71-01-07/194 (поисковая выдержка; полный текст недоступен)",
+      "url": "https://base.garant.ru/406754331/",
+      "checked": "2026-11-30"
+    },
+    "release80-nature-museum": {
+      "label": "Школьный Музей Победы · Природа Приворонья",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbudo-borisoglebskiy-tsentr-vneshkolnoy-raboty-bgo-uchebno-issledovatelskiy-ekologicheskiy-tsentr-im/",
+      "checked": "2026-11-30"
+    },
+    "release82-istoki-report": {
+      "label": "Мой Борисоглебск · репортаж о музее «Истоки», 25.11.2022",
+      "url": "https://mybsk.ru/lapot-gobelen-i-pioneriya-borisoglebska/",
+      "checked": "2026-11-30"
+    },
+    "release80-istoki": {
+      "label": "Школьный Музей Победы · Истоки",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbudo-borisoglebskiy-tsentr-vneshkolnoy-raboty-borisoglebskogo-gorodskogo-okruga/",
+      "checked": "2026-11-30"
+    },
+    "release80-sam": {
+      "label": "Школьный Музей Победы · Это наша с тобой история",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbudo-bgo-ts-sam/",
+      "checked": "2026-11-30"
+    },
+    "release81-orion": {
+      "label": "Региональный центр Орион · каталог школьных музеев Борисоглебского района",
+      "url": "https://orioncentr.ru/documents/school-museum/katalog-shkolnyh-muzeev/borisoglebskij-rajon/",
+      "checked": "2026-11-30"
+    },
+    "release81-patriot": {
+      "label": "Школьный Музей Победы · Патриот",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-bgo-borisoglebskaya-gimnaziya-1/",
+      "checked": "2026-11-30"
+    },
+    "release81-school9-reorg": {
+      "label": "B2B.House · данные ЕГРЮЛ о правопреемстве школы №9",
+      "url": "https://b2b.house/company/MBOU-BGO-OOSHN9_2a24c28a-477c-4eff-94d0-610f5b4f34e1/",
+      "checked": "2026-11-30"
+    },
+    "release81-vehi": {
+      "label": "Школьный Музей Победы · Вехи",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-bgo-sosh-13/",
+      "checked": "2026-11-30"
+    },
+    "release81-obereg": {
+      "label": "Школьный Музей Победы · Оберег",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-bgo-sosh-10-g-borisoglebsk/",
+      "checked": "2026-11-30"
+    },
+    "release81-rodnoi-dom-school": {
+      "label": "Борисоглебский кадетский корпус · музей школы",
+      "url": "https://bor-kadet.ucoz.ru/index/muzej_shkoly/0-2",
+      "checked": "2026-11-30"
+    },
+    "release81-rodnoi-dom": {
+      "label": "Школьный Музей Победы · Родной дом",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/kou-vo-borisoglebskiy-kadetskiy-korpus/",
+      "checked": "2026-11-30"
+    },
+    "release81-pavlovsky": {
+      "label": "Школьный Музей Победы · музей Е. Н. Павловского",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-borisoglebskogo-gorodskogo-okruga-borisoglebskaya-srednyaya-obshcheobrazovatelnaya-shkola-5/",
+      "checked": "2026-11-30"
+    },
+    "release82-nezh-local": {
+      "label": "Мой Борисоглебск · исторический маршрут по улице Карла Маркса, 23.05.2024",
+      "url": "https://mybsk.ru/puteshestvie-po-interaktivnoj-karte-b-4/",
+      "checked": "2026-11-30"
+    },
+    "release82-nezh-street": {
+      "label": "Мой Борисоглебск · история улицы Карла Маркса",
+      "url": "https://mybsk.ru/istoriya-ulits-borisoglebska-ulitsa-karla-marksa/",
+      "checked": "2026-11-30"
+    },
+    "release82-nezh-register": {
+      "label": "Приказ управления по охране ОКН от 09.08.2024 № 71-01-07/394 (поисковая выдержка)",
+      "url": "https://base.garant.ru/409595869/",
+      "checked": "2026-11-30"
+    },
+    "release82-commercial-bank": {
+      "label": "Исторический багаж · отделение Воронежского коммерческого банка",
+      "url": "https://xn--80aabjhkiabkj9b0amel2g.xn--p1ai/post/otdelenie-voronejskogo-kommercheskogo-banka-3839",
+      "checked": "2026-11-30"
+    },
+    "release82-mutual-credit": {
+      "label": "Исторический багаж · дом Общества взаимного кредита",
+      "url": "https://xn--80aabjhkiabkj9b0amel2g.xn--p1ai/post/dom-obshchestva-vzaimnogo-kredita-3840",
+      "checked": "2026-11-30"
+    },
+    "release82-northern-bank": {
+      "label": "Исторический багаж · здание банка на Советской, 18",
+      "url": "https://xn--80aabjhkiabkj9b0amel2g.xn--p1ai/post/bank-3843",
+      "checked": "2026-11-30"
+    },
+    "release82-smirnov16-order": {
+      "label": "Приказ управления по охране ОКН от 19.02.2025 № 71-01-05/26 (поисковая выдержка)",
+      "url": "https://base.garant.ru/411637093/",
+      "checked": "2026-11-30"
+    },
+    "release82-smirnov16-survey": {
+      "label": "Глас-Медиа · обследование исторических домов на Советской, февраль 2024",
+      "url": "https://ria-glas.ru/2024/novosti/folk-news/eshhe-dva-istoricheskih-zdaniya-v-borisoglebske-poluchili-status-vyyavlennogo-obekta-kulturnogo-naslediya/",
+      "checked": "2026-11-30"
+    },
+    "release82-smirnov23": {
+      "label": "Исторический багаж · дом Смирнова",
+      "url": "https://xn--80aabjhkiabkj9b0amel2g.xn--p1ai/post/dom-smirnova-3844",
+      "checked": "2026-11-30"
+    },
+    "release82-childrens-library": {
+      "label": "Борисоглебская ЦБС · детская городская библиотека имени Ю. Ф. Третьякова",
+      "url": "https://bgocbs.ru/biblioteki-sistemy/detskaya-gorodskaya-biblioteka-im-yu-f-tretyakova",
+      "checked": "2026-11-30"
+    },
+    "release83-ilmen": {
+      "label": "Дирекция ООПТ Воронежской области · Озеро Ильмень",
+      "url": "https://ooptvrn.ru/oopt/ozero-ilmen/",
+      "checked": "2026-11-30"
+    },
+    "release83-protection-2026": {
+      "label": "Указ губернатора Воронежской области от 03.06.2026 №176-у, поисковая выдержка",
+      "url": "https://base.garant.ru/414335197/",
+      "checked": "2026-11-30"
+    },
+    "release83-directorate-contacts": {
+      "label": "Дирекция ООПТ Воронежской области · официальные контакты",
+      "url": "https://ooptvrn.ru/direkcziya/kontakty/",
+      "checked": "2026-11-30"
+    },
+    "release83-deryuzhkino": {
+      "label": "Дирекция ООПТ Воронежской области · Болото Дерюжкино",
+      "url": "https://ooptvrn.ru/oopt/boloto-deryuzhkino/",
+      "checked": "2026-11-30"
+    },
+    "release83-mokroe": {
+      "label": "Дирекция ООПТ Воронежской области · Болото Мокрое",
+      "url": "https://ooptvrn.ru/oopt/boloto-mokroe/",
+      "checked": "2026-11-30"
+    },
+    "release83-peskovsky": {
+      "label": "Дирекция ООПТ Воронежской области · Песковский заказник",
+      "url": "https://ooptvrn.ru/oopt/peskovskij/",
+      "checked": "2026-11-30"
+    },
+    "release83-oopt-legislation": {
+      "label": "Дирекция ООПТ · Нормативно-правовая документация",
+      "url": "https://ooptvrn.ru/normativno-pravovaya-dokumentacziya/zakonodatelstvo/",
+      "checked": "2026-11-30"
+    },
+    "release78-glory": {
+      "label": "РИА Воронеж · Мемориал Памяти и Славы, 22.06.2026",
+      "url": "https://riavrn.ru/news/kollektiv-ria-voronezh-vozlozhil-cvety-k-memorialu-pamyati-i-slavy-v-borisoglebske/",
+      "checked": "2026-11-30"
+    },
+    "release78-afghan-star": {
+      "label": "Блокнот Борисоглебск · памятный митинг, 15.02.2016",
+      "url": "https://bloknotborisoglebsk.ru/news/-trinadtsat-ne-vernuvshikhsya-domoy-borisoglebtsy--707824",
+      "checked": "2026-11-30"
+    },
+    "release78-station-rzd": {
+      "label": "Дирекция железнодорожных вокзалов · Борисоглебск",
+      "url": "https://dzv.rzdsupport.ru/stations/borisoglebsk",
+      "checked": "2026-11-30"
+    },
+    "release78-school-museum": {
+      "label": "РИА Воронеж · открытие музея школы №12, 06.02.2025",
+      "url": "https://borisoglebsk.riavrn.ru/news/v-borisoglebskoj-shkole-otkryli-muzej-s-maketom-blindazha-v-zone-svo/",
+      "checked": "2026-11-30"
+    },
+    "release78-forest-research": {
+      "label": "Институт лесоведения РАН · Теллермановское опытное лесничество",
+      "url": "https://ilan.ras.ru/tellermanovskoe-opytnoe-lesnichestvo/",
+      "checked": "2026-11-30"
+    },
+    "release78-forest-journal": {
+      "label": "Сибирский лесной журнал · Теллермановское опытное лесничество, 2024, №3",
+      "url": "https://www.sibran.ru/journals/issue.php?ARTICLE_ID=188849&ID=188845",
+      "checked": "2026-11-30"
+    },
+    "release78-forest-bridge": {
+      "label": "Мой Борисоглебск · предупреждение о мостике, 19.11.2026",
+      "url": "https://mybsk.ru/na-trope-kornakovskogo-zamenyat-avarijnyj-mostik-borisoglebtsev-prosyat-vybirat-drugoj-marshrut/",
+      "checked": "2026-11-30"
+    },
+    "release78-nedelin": {
+      "label": "Глас-Медиа · история памятника М. И. Неделину, 2021",
+      "url": "https://ria-glas.ru/2021/novosti/obshhestvo/ludi/mitrofan-nedelin-i-ego-vojska/",
+      "checked": "2026-11-30"
+    },
+    "release78-library-contacts": {
+      "label": "Борисоглебская ЦБС · адреса библиотек в разделе периодики",
+      "url": "https://www.bgocbs.ru/resursy/periodika",
+      "checked": "2026-11-30"
+    },
+    "release78-gubari-library": {
+      "label": "Борисоглебская ЦБС · библиотека №8, Губари",
+      "url": "https://bgocbs.ru/biblioteki-sistemy/gubarevskaya-selskaya-biblioteka",
+      "checked": "2026-11-30"
+    },
+    "release78-makhrovka-afisha": {
+      "label": "Культура.РФ · афиша Махровского сельского дома культуры",
+      "url": "https://www.culture.ru/afisha/russia/institute-29982-makhrovskii-selskii-dom-kultury",
+      "checked": "2026-11-30"
+    },
+    "release78-chigorak-afisha": {
+      "label": "Культура.РФ · афиша Чигоракского сельского дома культуры",
+      "url": "https://www.culture.ru/afisha/russia/institute-29975-chigorakskii-selskii-dom-kultury",
+      "checked": "2026-11-30"
+    },
+    "release78-chigorak-folklore": {
+      "label": "Культура.РФ · описание фольклорного мероприятия, 2024",
+      "url": "https://www.culture.ru/events/4883683/folklornye-posidelki-puteshestvie-v-stranu-folklora?location=russia",
+      "checked": "2026-11-30"
+    },
+    "release79-art-school-history": {
+      "label": "Блокнот Борисоглебск · история школы искусств и региональный конкурс, 24.09.2021",
+      "url": "https://bloknotborisoglebsk.ru/news/borisoglebskaya-dshi-1-priznana-luchshey-detskoy-sh-1394072",
+      "checked": "2026-11-30"
+    },
+    "release79-art-school-culture": {
+      "label": "Культура.РФ · Детская школа искусств №1 Борисоглебска",
+      "url": "https://www.culture.ru/institutes/37843/detskaya-shkola-iskusstv-1-g-borisoglebska",
+      "checked": "2026-11-30"
+    },
+    "release79-art-school-directory": {
+      "label": "Мой Борисоглебск · городской справочник организаций",
+      "url": "https://mybsk.ru/category/directory/page/13/",
+      "checked": "2026-11-30"
+    },
+    "release79-family-art-open": {
+      "label": "Борисоглебская ЦБС · открытие Семейной арт-поляны, 08.07.2026",
+      "url": "https://bgocbs.ru/programmno-proektnaya-deyatelnost/meropriyatiya/2746-otkrytie-detskogo-kulturno-prosvetitelskogo-tsentra-semejnaya-art-polyana",
+      "checked": "2026-11-30"
+    },
+    "release79-family-art-ria": {
+      "label": "РИА Воронеж · оснащение семейного центра, 29.06.2026",
+      "url": "https://borisoglebsk.riavrn.ru/news/v-borisoglebskoj-biblioteke-1-oborudovali-detskij-kulturno-prosvetitelskij-centr/",
+      "checked": "2026-11-30"
+    },
+    "release79-library-one": {
+      "label": "Борисоглебская ЦБС · городская библиотека №1",
+      "url": "https://bgocbs.ru/biblioteki-sistemy/gorodskaya-biblioteka-1",
+      "checked": "2026-11-30"
+    },
+    "release79-tyukovka-research": {
+      "label": "Карта памяти · исследование учащихся и учителей Тюковки, 02.05.2015",
+      "url": "https://pomnim.1sept.ru/8810",
+      "checked": "2026-11-30"
+    },
+    "release79-tyukovka-order": {
+      "label": "ГАРАНТ · приказ управления по охране ОКН от 26.08.2024 № 71-01-07/409, приложение",
+      "url": "https://base.garant.ru/409658181/53f89421bbdaf741eb2d1ecc4ddb4c33/",
+      "checked": "2026-11-30"
+    },
+    "release79-chigorak-necropolis": {
+      "label": "Некрополь террора и Гулага · архивно-справочная карточка Чигорака",
+      "url": "https://mapofmemory.org/36-02/",
+      "checked": "2026-11-30"
+    },
+    "release79-chigorak-diocese": {
+      "label": "Воронежская епархия · памятный крестный ход, 05.02.2012",
+      "url": "https://www.vob-eparhia.ru/m/doc.php?d=1542",
+      "checked": "2026-11-30"
     }
   },
   "places": {
@@ -4053,6 +4363,10 @@
         "location": {
           "text": "Приказ от 9 августа 2024 года № 71-01-07/394 указывает уточнённый адрес: Бланская улица, здание 54.",
           "source": "release77-gym-address"
+        },
+        "format": {
+          "text": "Школа №9, ранее размещавшаяся по адресу Бланская, 54, в 2022 году присоединена к гимназии №1. Текущее использование здания и доступ уточняются; самостоятельный вход на школьную территорию не предполагается.",
+          "source": "release81-school9-reorg"
         }
       }
     },
@@ -4117,6 +4431,626 @@
         "interior": {
           "text": "По сообщению от 29 ноября 2024 года главный дом не использовался. Завершение работ и туристический доступ не подтверждены.",
           "source": "release77-kleymenov"
+        }
+      }
+    },
+    "tyukovka-immortal-feat": {
+      "facts": {
+        "viewpoint": {
+          "text": "Школьная публикация 2015 года описывает четыре именные плиты и скульптурное оформление памятника.",
+          "source": "release80-tyukovka"
+        },
+        "location": {
+          "text": "В проекте «Карта памяти» братская могила №361 указана отдельно, примерно в 100 метрах. Расстояние справочное; точный подход не проверен.",
+          "source": "release80-tyukovka"
+        }
+      }
+    },
+    "chigorak-seraphim-spring": {
+      "facts": {
+        "location": {
+          "text": "Школьный маршрут 2019 года описывает источник отдельно от Матрюшкина буерака, в сосновом бору выше урочища.",
+          "source": "release80-chigorak"
+        },
+        "format": {
+          "text": "В справочнике святынь родник связан с почитанием Серафима Саровского; описаны крест и икона. Это историческое описание, не проверка действующего благоустройства.",
+          "source": "release80-spring"
+        }
+      }
+    },
+    "makashevka-school-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "В исследовании 2017 года названы залы о военной истории, истории села и традиционной крестьянской избе.",
+          "source": "release80-makashevka-history"
+        },
+        "format": {
+          "text": "Областной каталог датирует открытие музея 8 мая 2000 года; свидетельство №8009 от 21 марта 2001 года.",
+          "source": "release80-orion"
+        },
+        "location": {
+          "text": "По школьному исследованию старое здание расположено рядом с новым зданием школы в центре села. Уточните конкретный вход.",
+          "source": "release80-makashevka-history"
+        }
+      }
+    },
+    "makashevka-war-memorial": {
+      "facts": {
+        "period": {
+          "text": "Открытие комплекса на центральной площади датировано 1970 годом в работе местного учителя 2017 года.",
+          "source": "release80-makashevka-history"
+        },
+        "viewpoint": {
+          "text": "В историческом описании указаны стела с образом матери, скульптура солдата и место для памятного огня. Современное состояние требует проверки.",
+          "source": "release80-makashevka-history"
+        }
+      }
+    },
+    "makashevka-library": {
+      "facts": {
+        "location": {
+          "text": "В справочнике ЦБС за первое полугодие 2026 года указан адрес: Коммуны, 3.",
+          "source": "release80-library-address"
+        },
+        "program": {
+          "text": "Официальная страница описывает этнографический и краеведческий уголки, выпуск местной газеты и работу с устной историей.",
+          "source": "release80-library"
+        },
+        "hours": {
+          "text": "На странице библиотеки указан режим 12:00–16:00; понедельник и вторник — выходные. Перед поездкой уточните изменения.",
+          "source": "release80-library"
+        },
+        "contacts": {
+          "text": "Опубликованный телефон подразделения: +7 (47354) 7-26-27.",
+          "source": "release80-library-address"
+        }
+      }
+    },
+    "bogana-heritage-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "В областном каталоге указаны разделы о наследии села, военной памяти и выдающихся земляках. Основание датировано 31 января 2005 года.",
+          "source": "release80-orion"
+        },
+        "contacts": {
+          "text": "В карточке проекта Музея Победы указан телефон школы +7 (47354) 7-33-43; адрес — улица Революционная.",
+          "source": "release80-bogana-museum"
+        }
+      }
+    },
+    "gubari-memory-museum": {
+      "facts": {
+        "location": {
+          "text": "Карточка проекта Музея Победы указывает школу в Губарях, Ленинская, 60.",
+          "source": "release80-gubari-museum"
+        },
+        "contacts": {
+          "text": "Опубликованный телефон учреждения: +7 (47354) 7-65-29.",
+          "source": "release80-gubari-museum"
+        }
+      }
+    },
+    "bsk-nature-privoronye-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "Областной каталог описывает пять природоведческих разделов и датирует открытие 16 октября 2006 года.",
+          "source": "release80-orion"
+        },
+        "location": {
+          "text": "Федеральная карточка музея указывает Павловского, 86. Этот же адрес упомянут в поисковой выдержке приказа 06.04.2023 об объекте «Дом, в котором жил Павловский Е.Н.». Границы объекта и полный текст приказа пока не сверены.",
+          "source": "release82-pavlovsky-house-order"
+        },
+        "contacts": {
+          "text": "Опубликованный телефон экологического центра: +7 (47354) 6-16-38.",
+          "source": "release80-nature-museum"
+        }
+      }
+    },
+    "bsk-istoki-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "По репортажу 2022 года музей открыт в 2003 году как музей-мастерская; часть обстановки изготовили учащиеся. Помимо крестьянского быта представлены советские предметы и история внешкольного образования.",
+          "source": "release82-istoki-report"
+        },
+        "location": {
+          "text": "В репортаже 25 ноября 2022 года описаны две площадки: Гагарина, 36 (традиционный и советский быт), и Свободы, 199 (история учреждения и пионерии). Федеральная карточка указывает Свободы, 199; перед поездкой уточните, где находится нужная экспозиция.",
+          "source": "release82-istoki-report"
+        },
+        "contacts": {
+          "text": "Опубликованный телефон учреждения: +7 (47354) 6-16-40.",
+          "source": "release80-istoki"
+        }
+      }
+    },
+    "bsk-youth-history-museum": {
+      "facts": {
+        "location": {
+          "text": "В карточке проекта Музея Победы указан адрес центра: Северный микрорайон, 10.",
+          "source": "release80-sam"
+        },
+        "contacts": {
+          "text": "Опубликованный телефон учреждения: +7 (47354) 3-03-40.",
+          "source": "release80-sam"
+        }
+      }
+    },
+    "bsk-patriot-school-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "Областной каталог датирует основание 8 декабря 2005 года и описывает военно-исторические разделы.",
+          "source": "release81-orion"
+        },
+        "location": {
+          "text": "Федеральная карточка указывает адрес гимназии №1: переулок Суровикина, 1. В старом каталоге — Бланская, 54. Помещение экспозиции уточняется.",
+          "source": "release81-patriot"
+        },
+        "contacts": {
+          "text": "Опубликованный телефон гимназии: +7 (47354) 6-27-11.",
+          "source": "release81-patriot"
+        },
+        "format": {
+          "text": "Согласно републикации данных ЕГРЮЛ, 23.09.2022 школа №9 прекратила деятельность в связи с присоединением к гимназии №1. Фактическое перемещение музейных фондов не подтверждено.",
+          "source": "release81-school9-reorg"
+        }
+      }
+    },
+    "bsk-vehi-school-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "Областной каталог указывает дату основания 9 апреля 2005 года; темы экспозиции включают историю школы и города военных лет.",
+          "source": "release81-orion"
+        },
+        "location": {
+          "text": "В федеральном каталоге указан адрес школы №13: переулок Куйбышева, 1.",
+          "source": "release81-vehi"
+        },
+        "contacts": {
+          "text": "Телефон образовательного учреждения: +7 (47354) 4-25-65.",
+          "source": "release81-vehi"
+        }
+      }
+    },
+    "bsk-obereg-school-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "Согласно областному каталогу, музей основан 31 августа 2004 года и посвящён народным обрядам и символике оберегов.",
+          "source": "release81-orion"
+        },
+        "location": {
+          "text": "Федеральная карточка указывает адрес школы №10: Аэродромная, 15а.",
+          "source": "release81-obereg"
+        },
+        "contacts": {
+          "text": "Телефон школы: +7 (47354) 6-70-39.",
+          "source": "release81-obereg"
+        }
+      }
+    },
+    "bsk-rodnoi-dom-school-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "На архивном официальном сайте корпуса описаны экспозиции об основании школы, её выпускниках и кадетской жизни.",
+          "source": "release81-rodnoi-dom-school"
+        },
+        "format": {
+          "text": "Школьный музей открыт в 2005 году. Исторический сайт учреждения описывает его исследовательскую и просветительскую работу.",
+          "source": "release81-rodnoi-dom-school"
+        },
+        "location": {
+          "text": "В федеральной карточке указан адрес корпуса: Рубежная, 24.",
+          "source": "release81-rodnoi-dom"
+        },
+        "contacts": {
+          "text": "Опубликованный телефон корпуса: +7 (47354) 4-22-73.",
+          "source": "release81-rodnoi-dom"
+        }
+      }
+    },
+    "bsk-pavlovsky-school-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "Областной каталог указывает открытие 27 октября 1988 года, материалы о жизни и научной деятельности Павловского и истории мужской гимназии.",
+          "source": "release81-orion"
+        },
+        "location": {
+          "text": "Федеральная карточка указывает улицу Центральную, 30; старый областной каталог — улицу Свободы, 192. Необходима сверка фактического помещения.",
+          "source": "release81-pavlovsky"
+        },
+        "contacts": {
+          "text": "Телефон школы, опубликованный в федеральном каталоге: +7 (47354) 6-22-78.",
+          "source": "release81-pavlovsky"
+        }
+      }
+    },
+    "bsk-nezh-photo-house": {
+      "facts": {
+        "period": {
+          "text": "Краеведческий маршрут от 23 мая 2024 года относит постройку к концу XIX века и открытие фотоателье к 1888 году.",
+          "source": "release82-nezh-local"
+        },
+        "viewpoint": {
+          "text": "В исследовании истории улицы приведены сведения о снимках городских видов и награде фотографа на выставке 1890 года.",
+          "source": "release82-nezh-street"
+        },
+        "heritage": {
+          "text": "Дом фотографа Нежельского назван в приказе управления по охране объектов культурного наследия от 09.08.2024 № 71-01-07/394. Для актуального юридического статуса сверить полную реестровую карточку.",
+          "source": "release82-nezh-register"
+        }
+      }
+    },
+    "bsk-voronezh-commercial-bank": {
+      "facts": {
+        "period": {
+          "text": "«Исторический багаж» датирует здание началом XX века и указывает, что отделение банка открылось в 1873 году.",
+          "source": "release82-commercial-bank"
+        },
+        "viewpoint": {
+          "text": "Согласно краеведческой карточке, в 1903–1914 годах здесь жил музыкант и дирижёр Н. П. Аносов.",
+          "source": "release82-commercial-bank"
+        }
+      }
+    },
+    "bsk-mutual-credit-house": {
+      "facts": {
+        "period": {
+          "text": "Общество основано в 1869 году; собственное здание возведено в 1914 году.",
+          "source": "release82-mutual-credit"
+        },
+        "viewpoint": {
+          "text": "В 1918 году сюда привезли библиотеку и коллекцию картин Волконского из его имения в Павловке.",
+          "source": "release82-mutual-credit"
+        },
+        "interior": {
+          "text": "По данным проекта «Исторический багаж», здесь располагается учебный корпус технолого-экономического техникума; посещение учебных помещений не подтверждено.",
+          "source": "release82-mutual-credit"
+        }
+      }
+    },
+    "bsk-northern-bank": {
+      "facts": {
+        "period": {
+          "text": "Исторический справочник относит сооружение к рубежу XIX–XX веков и связывает его с отделением Северного банка.",
+          "source": "release82-northern-bank"
+        },
+        "heritage": {
+          "text": "По тому же справочнику в 1994 году здание получило статус регионального памятника истории и архитектуры.",
+          "source": "release82-northern-bank"
+        }
+      }
+    },
+    "bsk-smirnov-house-16": {
+      "facts": {
+        "heritage": {
+          "text": "Приказ от 19.02.2025 № 71-01-05/26 включает дом по Советской, 16 в реестр объектов регионального значения.",
+          "source": "release82-smirnov16-order"
+        },
+        "viewpoint": {
+          "text": "Специалисты в 2024 году описали обшитый тёсом верхний этаж с историческим резным декором.",
+          "source": "release82-smirnov16-survey"
+        }
+      }
+    },
+    "bsk-childrens-library-tretyakov": {
+      "facts": {
+        "format": {
+          "text": "Дом построен в 1880-х; первая публичная библиотека открылась в 1897 году. Детская библиотека размещается здесь с 1990 года.",
+          "source": "release82-smirnov23"
+        },
+        "program": {
+          "text": "На официальной странице описаны литературные события, творческие занятия, комната сказок и виртуальный концертный зал, открытый 6 июня 2024 года.",
+          "source": "release82-childrens-library"
+        },
+        "hours": {
+          "text": "На 30.11.2026 опубликован режим 09:00–18:00, по пятницам до 17:00, суббота — выходной. С июня по август выходные — суббота и воскресенье. Уточняйте график перед поездкой.",
+          "source": "release82-childrens-library"
+        },
+        "contacts": {
+          "text": "Телефон библиотеки: +7 (47354) 6-12-19, электронная почта dgbborisoglebsk@mail.ru.",
+          "source": "release82-childrens-library"
+        }
+      }
+    },
+    "bsk-nedelin-birth-house": {
+      "facts": {
+        "period": {
+          "text": "В опубликованном краеведческом маршруте указано, что Неделин жил здесь с 1902 по 1916 год.",
+          "source": "release82-nezh-local"
+        },
+        "heritage": {
+          "text": "Дом, где родился маршал Неделин, указан в приказе управления по охране ОКН от 09.08.2024 № 71-01-07/394. Полную реестровую карточку необходимо сверить отдельно.",
+          "source": "release82-nezh-register"
+        }
+      }
+    },
+    "povorino-ilmen-lake": {
+      "facts": {
+        "protectedArea": {
+          "text": "Дирекция ООПТ указывает площадь памятника 433,75 га. Это площадь охраняемой территории, а не обязательно площадь водной поверхности.",
+          "source": "release83-ilmen"
+        },
+        "location": {
+          "text": "В официальной карточке указан район Мазурки; описание водоёма также упоминает окраину села Ильмень. Точный подход не установлен.",
+          "source": "release83-ilmen"
+        },
+        "format": {
+          "text": "Охранный статус установлен в 1980 году и подтверждён постановлением от 28.05.1998 №500.",
+          "source": "release83-ilmen"
+        },
+        "restrictions": {
+          "text": "Озеро включено в перечень объектов указа от 03.06.2026 №176-у об охранных зонах. Полный текст ограничений требуется сверить по официальной документации.",
+          "source": "release83-protection-2026"
+        },
+        "contacts": {
+          "text": "Дирекция ООПТ Воронежской области: +7 (473) 212-53-75, doopt@govvrn.ru. Уточняйте режим доступа и допустимые виды отдыха.",
+          "source": "release83-directorate-contacts"
+        }
+      }
+    },
+    "povorino-deryuzhkino-bog": {
+      "facts": {
+        "protectedArea": {
+          "text": "Площадь памятника по карточке дирекции — 60,99 га.",
+          "source": "release83-deryuzhkino"
+        },
+        "format": {
+          "text": "Охраняется с 1969 года; в официальном описании указано около десяти видов сфагнума.",
+          "source": "release83-deryuzhkino"
+        },
+        "restrictions": {
+          "text": "Памятник включён в указ от 03.06.2026 №176-у об охранных зонах; разрешённые виды посещения требуют проверки.",
+          "source": "release83-protection-2026"
+        },
+        "contacts": {
+          "text": "Дирекция ООПТ Воронежской области: +7 (473) 212-53-75, doopt@govvrn.ru. Уточняйте режим доступа и допустимые виды отдыха.",
+          "source": "release83-directorate-contacts"
+        }
+      }
+    },
+    "povorino-mokroe-bog": {
+      "facts": {
+        "protectedArea": {
+          "text": "Площадь памятника составляет 407,05 га по данным дирекции.",
+          "source": "release83-mokroe"
+        },
+        "format": {
+          "text": "Образован постановлением от 25.10.2000 №1001. Дирекция описывает процесс зарастания водоёма сфагновыми мхами.",
+          "source": "release83-mokroe"
+        },
+        "restrictions": {
+          "text": "Объект включён в указ от 03.06.2026 №176-у; актуальные границы охранной зоны и правила посещения нужно сверить.",
+          "source": "release83-protection-2026"
+        },
+        "contacts": {
+          "text": "Дирекция ООПТ Воронежской области: +7 (473) 212-53-75, doopt@govvrn.ru. Уточняйте режим доступа и допустимые виды отдыха.",
+          "source": "release83-directorate-contacts"
+        }
+      }
+    },
+    "povorino-peskovsky-reserve": {
+      "facts": {
+        "protectedArea": {
+          "text": "Дирекция указывает площадь 2402 га и протяжённость охраняемого участка Хопра 23,8 км.",
+          "source": "release83-peskovsky"
+        },
+        "format": {
+          "text": "Заказник образован постановлением правительства области от 19.10.2015 №816.",
+          "source": "release83-peskovsky"
+        },
+        "permit": {
+          "text": "Действующие положения и границы заказника опубликованы в разделе нормативных документов дирекции. Туристический вход и маршруты необходимо уточнить.",
+          "source": "release83-oopt-legislation"
+        },
+        "contacts": {
+          "text": "Дирекция ООПТ Воронежской области: +7 (473) 212-53-75, doopt@govvrn.ru. Уточняйте режим доступа и допустимые виды отдыха.",
+          "source": "release83-directorate-contacts"
+        }
+      }
+    },
+    "bsk-memorial-glory": {
+      "facts": {
+        "period": {
+          "text": "По сообщению РИА Воронеж, мемориальный комплекс существует с 1974 года. В 2015 году появился памятный знак труженикам тыла, в 2020 году — фотомемориал «Парад победителей».",
+          "source": "release78-glory"
+        },
+        "viewpoint": {
+          "text": "Мемориал создан на месте захоронения военнослужащих, умерших от ран в госпиталях Борисоглебска. Здесь находятся Вечный огонь, бюсты Героев Советского Союза и фотомемориал ветеранов.",
+          "source": "release78-glory"
+        }
+      }
+    },
+    "bsk-afghan-star": {
+      "facts": {
+        "location": {
+          "text": "В репортаже 2016 года памятник описан как расположенный на территории бывшего Прохоровского сквера.",
+          "source": "release78-afghan-star"
+        },
+        "viewpoint": {
+          "text": "На мемориальных плитах увековечены погибшие земляки, участвовавшие в войне в Афганистане и других военных конфликтах. К памятнику традиционно приходят на памятные мероприятия 15 февраля.",
+          "source": "release78-afghan-star"
+        }
+      }
+    },
+    "bsk-station": {
+      "facts": {
+        "period": {
+          "text": "Согласно исторической справке Дирекции железнодорожных вокзалов, проект пассажирского здания подготовлен архитектором Арсеньевым в 1869 году, а эксплуатация началась в 1871 году.",
+          "source": "release78-station-rzd"
+        },
+        "viewpoint": {
+          "text": "В здании с 1871 по 1893 год размещалось управление Грязе-Царицынской железной дороги. В фасадном декоре сочетаются мотивы русского стиля, классицизма и приёмы модерна.",
+          "source": "release78-station-rzd"
+        }
+      }
+    },
+    "bsk-school-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "Музей школы №12 открыт 5 февраля 2025 года. Экспозиции включают материалы о выпускниках, Великой Отечественной войне, локальных конфликтах и современных событиях; представлены личные вещи и документы.",
+          "source": "release78-school-museum"
+        },
+        "format": {
+          "text": "Это музей в действующем учебном заведении, а не самостоятельный общедоступный музей. Открытие состоялось с участием учащихся, родителей и приглашённых гостей; самостоятельный вход посетителей не подтверждён.",
+          "source": "release78-school-museum"
+        }
+      }
+    },
+    "bsk-tellerman-forest": {
+      "facts": {
+        "format": {
+          "text": "Теллермановское опытное лесничество вошло в сеть научных стационаров Института лесоведения в 1944 году. Научные участки не следует автоматически считать открытыми туристическими маршрутами.",
+          "source": "release78-forest-research"
+        },
+        "terrain": {
+          "text": "В лесном массиве изучают дубравы лесостепи, их развитие и способы восстановления. Научный обзор 2024 года посвящён 80-летию стационарных исследований.",
+          "source": "release78-forest-journal"
+        },
+        "restrictions": {
+          "text": "В сообщении от 19 ноября 2026 года туристам рекомендовали временно обходить аварийный мостик на тропе Корнаковского. Перед прогулкой проверьте, завершены ли работы; не используйте повреждённый переход.",
+          "source": "release78-forest-bridge"
+        }
+      }
+    },
+    "bsk-nedelin": {
+      "facts": {
+        "period": {
+          "text": "Памятник изготовили в 1962 году, торжественное открытие состоялось 5 ноября 1964 года.",
+          "source": "release78-nedelin"
+        },
+        "viewpoint": {
+          "text": "Авторы проекта — скульптор А. С. Аллахвердянц и архитектор А. А. Заварзин. Площадь на пересечении улиц Свободы и Советской, названную в честь Неделина, реконструировали в 2002 году.",
+          "source": "release78-nedelin"
+        }
+      }
+    },
+    "gubari-library": {
+      "facts": {
+        "location": {
+          "text": "Библиотека №8 работает в здании сельского дома культуры. В справочнике ЦБС указан адрес: село Губари, Ленинская, 64.",
+          "source": "release78-library-contacts"
+        },
+        "program": {
+          "text": "В исторической справке библиотеки отмечены открытие в 1950 году и создание центра экологического образования в 2008 году. Среди направлений работы — краеведение и экологическое просвещение.",
+          "source": "release78-gubari-library"
+        },
+        "contacts": {
+          "text": "В справочном разделе ЦБС опубликован местный телефон библиотеки 7-67-65. Расписание и возможность участия в мероприятии уточните заранее.",
+          "source": "release78-library-contacts"
+        }
+      }
+    },
+    "makhrovka-dk": {
+      "facts": {
+        "location": {
+          "text": "В афише учреждения на Культура.РФ указан адрес: село Махровка, улица Ленинская, здание 24.",
+          "source": "release78-makhrovka-afisha"
+        },
+        "program": {
+          "text": "В афише 2026 года публиковались творческие мероприятия, в том числе конкурс детских рисунков. Даты новых событий и правила участия уточняются в афише учреждения.",
+          "source": "release78-makhrovka-afisha"
+        }
+      },
+      "action": {
+        "label": "Афиша дома культуры",
+        "source": "release78-makhrovka-afisha"
+      }
+    },
+    "chigorak-dk": {
+      "facts": {
+        "location": {
+          "text": "В афише учреждения на Культура.РФ указан адрес: село Чигорак, улица Красная, 106.",
+          "source": "release78-chigorak-afisha"
+        },
+        "program": {
+          "text": "В описании фольклорного мероприятия 2024 года упоминаются уголок старины с предметами быта и рукоделия и выступление вокального ансамбля «Вишневый цвет». Доступ к экспозиции вне мероприятий требует уточнения.",
+          "source": "release78-chigorak-folklore"
+        }
+      },
+      "action": {
+        "label": "Афиша дома культуры",
+        "source": "release78-chigorak-afisha"
+      }
+    },
+    "bsk-art-school": {
+      "facts": {
+        "format": {
+          "text": "Школа выросла из музыкального кружка, созданного в 1918 году под руководством В. П. Вишневецкого. В 1919 году открылась музыкальная школа; обучение продолжалось и в годы Великой Отечественной войны. В 2021 году учреждение стало победителем регионального этапа конкурса детских школ искусств.",
+          "source": "release79-art-school-history"
+        },
+        "program": {
+          "text": "В каталоге Культура.РФ представлены сведения об учреждении и его образовательных направлениях, в том числе обучении игре на народных инструментах. Посещение концертов и мастер-классов планируйте по опубликованной программе, а не по общему режиму учебного заведения.",
+          "source": "release79-art-school-culture"
+        },
+        "location": {
+          "text": "В городском справочнике указан адрес школы: Советская улица, 14.",
+          "source": "release79-art-school-directory"
+        }
+      },
+      "action": {
+        "label": "Информация и события школы на Культура.РФ",
+        "source": "release79-art-school-culture"
+      }
+    },
+    "bsk-family-art": {
+      "facts": {
+        "format": {
+          "text": "Детский культурно-просветительский центр открылся 8 июля 2026 года в городской библиотеке №1. Проект создан в рамках национального проекта «Семья».",
+          "source": "release79-family-art-open"
+        },
+        "program": {
+          "text": "Помещение площадью 31 м² можно переоборудовать для чтения, игр, театральных занятий и творчества. В центре есть интерактивная панель, планшеты, настольные игры и цифровое пианино.",
+          "source": "release79-family-art-open"
+        },
+        "age": {
+          "text": "По сообщению РИА Воронеж от 29 июня 2026 года проект ориентирован на детей от рождения до 14 лет, а также родителей и педагогов. Возрастные условия отдельных занятий уточняются.",
+          "source": "release79-family-art-ria"
+        },
+        "location": {
+          "text": "Северный микрорайон, дом 2, городская библиотека №1. Библиотека расположена на первом этаже жилого здания. На странице библиотеки указан график: понедельник–пятница 09:00–18:00, суббота 09:00–17:00, воскресенье — выходной; в июле и августе также нерабочая суббота. Это часы библиотеки, а не расписание мастер-классов центра. Сверено 30.11.2026.",
+          "source": "release79-library-one"
+        },
+        "contacts": {
+          "text": "Телефон библиотеки по официальному справочнику: +7 (47354) 2-52-38. Уточните время занятия, предварительную запись и стоимость, если она предусмотрена.",
+          "source": "release79-library-one"
+        }
+      },
+      "action": {
+        "label": "Городская библиотека №1: контакты и режим работы",
+        "source": "release79-library-one"
+      }
+    },
+    "tyukovka-memorial": {
+      "facts": {
+        "location": {
+          "text": "По школьному исследованию 2015 года могила расположена в центре села, примерно в 40 метрах к югу от церкви. Точная точка входа и актуальное состояние территории не проверены.",
+          "source": "release79-tyukovka-research"
+        },
+        "period": {
+          "text": "Согласно краеведческой работе 2015 года, первое захоронение относится к 1921 году, а братская могила сформирована в 1943 году.",
+          "source": "release79-tyukovka-research"
+        },
+        "viewpoint": {
+          "text": "В 2013 году установлен мемориальный знак в память о лётчиках, похороненных здесь в 1943 году после авиационной катастрофы. В исследовании школьников 2015 года их имена оставались неустановленными; новые результаты поиска требуют проверки.",
+          "source": "release79-tyukovka-research"
+        },
+        "format": {
+          "text": "В опубликованном приложении к приказу от 26.08.2024 № 71-01-07/409 о границах территорий памятников указана братская могила №361 в Тюковке как объект культурного наследия регионального значения.",
+          "source": "release79-tyukovka-order"
+        }
+      }
+    },
+    "chigorak-memory": {
+      "facts": {
+        "period": {
+          "text": "В архивно-справочном проекте описаны репрессии первой половины XX века, установка поклонного креста в 2003 году и освящение часовни в 2011 году.",
+          "source": "release79-chigorak-necropolis"
+        },
+        "viewpoint": {
+          "text": "На месте памяти находится часовня с мемориальной плитой. В архивно-справочной карточке описана экспозиция фотографий и имён жертв репрессий; возможность осмотра внутри в обычные дни требует уточнения.",
+          "source": "release79-chigorak-necropolis"
+        },
+        "format": {
+          "text": "Епархиальная публикация от 5 февраля 2012 года датирует строительство часовни 2010 годом и рассказывает о традиционном памятном крестном ходе от храма Архангела Михаила. Даты будущих мероприятий уточняйте у благочиния.",
+          "source": "release79-chigorak-diocese"
         }
       }
     }
