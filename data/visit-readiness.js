@@ -1,0 +1,959 @@
+// Generated from data/place-visits.json by scripts/build-visit-readiness.mjs.
+export default {
+  "bsk-crafts": [
+    {
+      "key": "booking",
+      "text": "На Дне открытых дверей в 2024 году были пробные мастер-классы. Уточните запись и возраст участников на выбранное занятие.",
+      "source": "release16-crafts-open-day",
+      "label": "РИА «Глас-Медиа» — День открытых дверей Дома ремёсел",
+      "url": "https://ria-glas.ru/2024/novosti/dom-remesel-otkryl-svoi-dveri-dlya-budushhih-masterov/",
+      "checked": "2026-11-29"
+    },
+    {
+      "key": "contacts",
+      "text": "Справки о мастер-классах и посещении выставки у входа: +7 (47354) 6-20-92.",
+      "source": "bgo-release-wood24",
+      "label": "РИА Воронеж: открытие музея деревянного зодчества",
+      "url": "https://borisoglebsk.riavrn.ru/news/v-borisoglebske-otkryli-muzej-derevyannogo-zodchestva/",
+      "checked": "2026-11-29",
+      "phone": {
+        "number": "+74735462092",
+        "label": "+7 (47354) 6-20-92"
+      }
+    }
+  ],
+  "balashov-drama": [
+    {
+      "key": "tickets",
+      "text": "Билеты и условия их возврата опубликованы на сайте театра.",
+      "source": "balashov-tickets",
+      "label": "Балашовский драмтеатр · билеты и возврат",
+      "url": "https://xn--80abk1a0b.xn--p1ai/bilety",
+      "checked": "2026-11-28"
+    }
+  ],
+  "tambov-ivanovka-rachmaninov": [
+    {
+      "key": "hours",
+      "text": "Обычно с 10:00 до 18:00, понедельник выходной. С мая по август музей работает ежедневно, по субботам до 21:00.",
+      "source": "ivanovka-faq",
+      "label": "Музей-заповедник «Ивановка» · вопросы посетителей",
+      "url": "https://ivanovka-museum.ru/posetitelyam/chasto-zadavayemyye-voprosy/",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "booking",
+      "text": "Порядок записи на экскурсию и телефоны есть в справке для посетителей.",
+      "source": "ivanovka-faq",
+      "label": "Музей-заповедник «Ивановка» · вопросы посетителей",
+      "url": "https://ivanovka-museum.ru/posetitelyam/chasto-zadavayemyye-voprosy/",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "tickets",
+      "text": "У прогулки по парку, экскурсии по залам и массовых событий разные билеты.",
+      "source": "ivanovka-tickets",
+      "label": "Музей-заповедник «Ивановка» · экскурсии и билеты",
+      "url": "https://ivanovka-museum.ru/posetitelyam/posetitilym/",
+      "checked": "2026-11-28"
+    }
+  ],
+  "hoper-reserve": [
+    {
+      "key": "season",
+      "text": "С 1 июня по 30 сентября экотропы работают ежедневно с 08:00 до 16:00. У отдельных маршрутов свои сезонные условия.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "permit",
+      "text": "Для экотроп и сплава нужно разрешение. Его оформляют в визит-центре или через заявку на сайте.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28"
+    }
+  ],
+  "hoper-legends-trail": [
+    {
+      "key": "season",
+      "text": "Весной тропу закрывают на время половодья.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "permit",
+      "text": "Нужно разрешение на посещение маршрута.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28"
+    }
+  ],
+  "tour-de-hoper": [
+    {
+      "key": "season",
+      "text": "Май — сентябрь по программе заповедника.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "permit",
+      "text": "Оформите разрешение перед поездкой.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "age",
+      "text": "От 14 лет.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28"
+    }
+  ],
+  "hoper-ecosystems-tour": [
+    {
+      "key": "season",
+      "text": "Май — сентябрь по программе заповедника.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "booking",
+      "text": "По предварительной записи. В программе указана группа до 7 человек.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "age",
+      "text": "От 14 лет.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28"
+    }
+  ],
+  "hoper-kayak-route": [
+    {
+      "key": "season",
+      "text": "Проход открывают после завершения нерестового периода. Уточните дату в отделе охраны.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "permit",
+      "text": "Заявка и оплата заранее, по правилам заповедника минимум за неделю до начала сплава.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "restrictions",
+      "text": "Проход возможен на безмоторных судах с разрешением. Стоянки для участников сплава и подъезд к кемпингам проверяйте отдельно.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "contacts",
+      "text": "Даты прохода и стоянки уточняйте в отделе охраны.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+74735348119",
+        "label": "+7 (47353) 4-81-19"
+      }
+    }
+  ],
+  "hoper-russian-desman-trail": [
+    {
+      "key": "booking",
+      "text": "Экскурсию с сотрудником заказывают заранее.",
+      "source": "hoper-routes",
+      "label": "Хопёрский заповедник · маршруты, сезон и запись",
+      "url": "https://hoperzap.ru/routes",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "age",
+      "text": "Для экскурсии с понтонной переправой заповедник указывает возраст от 12 лет.",
+      "source": "release18-hoper-prices",
+      "label": "Хопёрский заповедник · тарифы и льготы",
+      "url": "https://hoperzap.ru/price",
+      "checked": "2026-11-29"
+    }
+  ],
+  "varvarino-nature-museum": [
+    {
+      "key": "hours",
+      "text": "Июнь — сентябрь ежедневно 08:00–16:00, перерыв 12:00–13:00. Октябрь — май только по будням.",
+      "source": "hoper-museum",
+      "label": "Хопёрский заповедник · режим и экспозиция Музея природы",
+      "url": "https://hoperzap.ru/museum",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "booking",
+      "text": "Экскурсию можно согласовать с отделом экологического просвещения.",
+      "source": "hoper-museum",
+      "label": "Хопёрский заповедник · режим и экспозиция Музея природы",
+      "url": "https://hoperzap.ru/museum",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+74735348150",
+        "label": "+7 (47353) 4-81-50"
+      }
+    },
+    {
+      "key": "tickets",
+      "text": "По опубликованному режиму билеты продают до 15:30. Есть оплата по QR-коду.",
+      "source": "hoper-museum",
+      "label": "Хопёрский заповедник · режим и экспозиция Музея природы",
+      "url": "https://hoperzap.ru/museum",
+      "checked": "2026-11-28"
+    }
+  ],
+  "hoper-reserve-hotel": [
+    {
+      "key": "booking",
+      "text": "Заявки на гостиницу обрабатывают по будням с 08:00 до 16:00. Проверьте, какой корпус доступен на ваши даты.",
+      "source": "hoper-stay",
+      "label": "Хопёрский заповедник · размещение и бронирование",
+      "url": "https://hoperzap.ru/stay",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "checkin",
+      "text": "Заезд 14:00–16:00, выезд до 11:00 по информации заповедника.",
+      "source": "hoper-stay",
+      "label": "Хопёрский заповедник · размещение и бронирование",
+      "url": "https://hoperzap.ru/stay",
+      "checked": "2026-11-28"
+    }
+  ],
+  "hoper-reserve-camping": [
+    {
+      "key": "permit",
+      "text": "Перед ночёвкой оформите разрешение на размещение в заповеднике.",
+      "source": "hoper-permit",
+      "label": "Хопёрский заповедник · форма заявки на разрешение",
+      "url": "https://hoperzap.ru/resolution",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "restrictions",
+      "text": "Рыбалка и размещение с животными запрещены. Открытый огонь запрещают при IV и V классе пожарной опасности.",
+      "source": "hoper-stay",
+      "label": "Хопёрский заповедник · размещение и бронирование",
+      "url": "https://hoperzap.ru/stay",
+      "checked": "2026-11-28"
+    }
+  ],
+  "hoper-serebryanka": [
+    {
+      "key": "permit",
+      "text": "Запросите разрешение на посещение заповедника вместе с бронированием.",
+      "source": "hoper-permit",
+      "label": "Хопёрский заповедник · форма заявки на разрешение",
+      "url": "https://hoperzap.ru/resolution",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "checkin",
+      "text": "Заповедник указывает заезд с 14:00 до 16:00, выезд до 11:00.",
+      "source": "hoper-stay",
+      "label": "Хопёрский заповедник · размещение и бронирование",
+      "url": "https://hoperzap.ru/stay",
+      "checked": "2026-11-28"
+    }
+  ],
+  "hoper-kutikha": [
+    {
+      "key": "permit",
+      "text": "Запросите разрешение на посещение заповедника вместе с бронированием.",
+      "source": "hoper-permit",
+      "label": "Хопёрский заповедник · форма заявки на разрешение",
+      "url": "https://hoperzap.ru/resolution",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "checkin",
+      "text": "Заповедник указывает заезд с 14:00 до 16:00, выезд до 11:00.",
+      "source": "hoper-stay",
+      "label": "Хопёрский заповедник · размещение и бронирование",
+      "url": "https://hoperzap.ru/stay",
+      "checked": "2026-11-28"
+    }
+  ],
+  "vg-goat-museum": [
+    {
+      "key": "booking",
+      "text": "Время экскурсии и вход в отдел уточняйте у краеведческого музея.",
+      "source": "uryup-city-museum",
+      "label": "Культура.РФ · основное здание, залы и телефон краеведческого музея",
+      "url": "https://www.culture.ru/institutes/5116/uryupinskii-khudozhestvenno-kraevedcheskii-muzei",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+78444243886",
+        "label": "+7 (84442) 4-38-86"
+      }
+    }
+  ],
+  "balashov-dyakov-house": [
+    {
+      "key": "booking",
+      "text": "Справки по экскурсиям в отделе музея по телефону +7 845 454-19-34.",
+      "source": "dyakov",
+      "label": "Администрация Балашова · экскурсии Дома Дьякова",
+      "url": "https://balashovadmin.ru/balashov/afisha/kraevedcheskij-muzej/636-tematicheskie-vystavki-i-peshekhodnye-ekskursii-po-istoricheskomu-tsentru-goroda/",
+      "checked": "2026-11-28"
+    }
+  ],
+  "vg-uryupinsk-local-museum": [
+    {
+      "key": "booking",
+      "text": "Время экскурсии в основном здании на площади Ленина, 1",
+      "source": "uryup-city-museum",
+      "label": "Культура.РФ · основное здание, залы и телефон краеведческого музея",
+      "url": "https://www.culture.ru/institutes/5116/uryupinskii-khudozhestvenno-kraevedcheskii-muzei",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+78444243886",
+        "label": "+7 (84442) 4-38-86"
+      }
+    }
+  ],
+  "novohopersk-museum": [
+    {
+      "key": "hours",
+      "text": "Будни 09:00–18:00, перерыв 12:00–13:00. Группы на выходных принимают по записи.",
+      "source": "novohop-hours",
+      "label": "Новохопёрский краеведческий музей · расписание",
+      "url": "https://www.novohopmuzei.ru/vremya-raboty",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "contacts",
+      "text": "Музей и заказ экскурсий",
+      "source": "novohop-contact",
+      "label": "Новохопёрский краеведческий музей · адрес и телефон",
+      "url": "https://www.novohopmuzei.ru/kontakty",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+74735331395",
+        "label": "+7 (47353) 3-13-95"
+      }
+    }
+  ],
+  "novohopersk-popov-gallery": [
+    {
+      "key": "booking",
+      "text": "Время осмотра галереи уточняйте в музее.",
+      "source": "novohop-contact",
+      "label": "Новохопёрский краеведческий музей · адрес и телефон",
+      "url": "https://www.novohopmuzei.ru/kontakty",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+74735331395",
+        "label": "+7 (47353) 3-13-95"
+      }
+    }
+  ],
+  "povorino-local-museum": [
+    {
+      "key": "tickets",
+      "text": "Даты выставок и экскурсионные билеты появляются в афише музея на ВМузей.",
+      "source": "povorino-museum",
+      "label": "ВМузей · карточка Поворинского музея и афиша",
+      "url": "https://vmuzey.com/museum/istoriko-kraevedcheskiy-muzey-povorinskogo-rayona",
+      "checked": "2026-11-28"
+    }
+  ],
+  "balashov-local-museum": [
+    {
+      "key": "hours",
+      "text": "По городской афише 09:00–16:00. Понедельник и последняя пятница месяца — выходные.",
+      "source": "balashov-museum",
+      "label": "Администрация Балашова · график и афиша краеведческого музея",
+      "url": "https://balashovadmin.ru/balashov/afisha/kraevedcheskij-muzej/",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "booking",
+      "text": "Контакт основного здания для вопросов об экскурсии",
+      "source": "balashov-museum-tours",
+      "label": "Администрация Балашова · экскурсии и контакты музея",
+      "url": "https://balashovadmin.ru/balashov/afisha/kraevedcheskij-muzej/636-tematicheskie-vystavki-i-peshekhodnye-ekskursii-po-istoricheskomu-tsentru-goroda/",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+78454541244",
+        "label": "+7 (84545) 4-12-44"
+      }
+    }
+  ],
+  "bsk-stay-borisoglebsk": [
+    {
+      "key": "booking",
+      "text": "Для бронирования сообщите даты и состав гостей.",
+      "source": "hotel-bsk-contact",
+      "label": "Гостиница «Борисоглебск» · контакты для бронирования",
+      "url": "https://hotelborisoglebsk.ru/contacts/",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+74735464314",
+        "label": "+7 (47354) 6-43-14"
+      }
+    },
+    {
+      "key": "checkin",
+      "text": "Расчётный час по правилам гостиницы — 12:00. Время раннего заезда согласуйте с администратором.",
+      "source": "hotel-bsk-rules",
+      "label": "Гостиница «Борисоглебск» · условия размещения",
+      "url": "https://www.hotelborisoglebsk.ru/services/usloviya_razmeweniya/",
+      "checked": "2026-11-28"
+    }
+  ],
+  "bsk-stay-russia": [
+    {
+      "key": "booking",
+      "text": "На сайте есть онлайн-бронь и телефон стойки размещения.",
+      "source": "hotel-russia-reservation",
+      "label": "Гостиница «Россия» · онлайн-бронирование и телефон",
+      "url": "https://russia-bg.ru/reservation/",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+74735460260",
+        "label": "+7 (47354) 6-02-60"
+      }
+    },
+    {
+      "key": "checkin",
+      "text": "На сайте указаны заезд с 14:00 и выезд до 12:00. Отклонение от времени согласуйте с администратором.",
+      "source": "hotel-russia-rules",
+      "label": "Гостиница «Россия» · правила заселения",
+      "url": "https://russia-bg.ru/about/pravila-prozhivaniya.php",
+      "checked": "2026-11-28"
+    }
+  ],
+  "povorino-stay": [
+    {
+      "key": "booking",
+      "text": "Гостиница предлагает заранее уточнить наличие номеров по телефону.",
+      "source": "hotel-povorino",
+      "label": "Гостиница «Поворино» · номера, бронь и стоянка",
+      "url": "https://vpovorino.ru/index.html",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+79521093777",
+        "label": "+7 (952) 109-37-77"
+      }
+    }
+  ],
+  "balashov-film-pobeda": [
+    {
+      "key": "contacts",
+      "text": "Справочная кинотеатра",
+      "source": "balash-cinema",
+      "label": "Яндекс Афиша · «Победа» в Балашове, сеансы и адрес",
+      "url": "https://afisha.yandex.ru/balashev/cinema/places/pobeda?place-schedule-preset=today",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+78454542443",
+        "label": "+7 (84545) 4-24-43"
+      }
+    }
+  ],
+  "balashov-archangel-cathedral": [
+    {
+      "key": "contacts",
+      "text": "Номер прихода для уточнения служб и времени посещения",
+      "source": "balash-archangel-parish",
+      "label": "Кафедральный собор Архангела Михаила · приходская справка",
+      "url": "https://sobor-balashov.cerkov.ru/main-page/",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+78454543003",
+        "label": "+7 (84545) 4-30-03"
+      }
+    }
+  ],
+  "griban-veteran-oaks": [
+    {
+      "key": "restrictions",
+      "text": "Дубравы относятся к памятнику природы. Перед выходом уточните у дирекции, где есть разрешённый подход.",
+      "source": "griban-oaks",
+      "label": "Дирекция ООПТ · памятник природы «Питомцы столетий»",
+      "url": "https://ooptvrn.ru/oopt/pitomczy-stoletij/",
+      "checked": "2026-11-28"
+    }
+  ],
+  "karachan-golden-fund": [
+    {
+      "key": "restrictions",
+      "text": "Старовозрастная дубрава имеет статус памятника природы. Общественный подход уточняйте у дирекции.",
+      "source": "karachan-oaks",
+      "label": "Дирекция ООПТ · памятник природы «Золотой фонд»",
+      "url": "https://ooptvrn.ru/oopt/zolotoj-fond/",
+      "checked": "2026-11-28"
+    }
+  ],
+  "pady-volost-museum": [
+    {
+      "key": "booking",
+      "text": "Посещение школьного музея входит в программу «Падовский первоцвет». Время визита согласуйте заранее.",
+      "source": "pady-excursion",
+      "label": "«Общественное мнение» · экскурсия «Падовский первоцвет»",
+      "url": "https://om-saratov.ru/novosti/23-april-2026-i169230-v-balashovskom-raione-poyavi",
+      "checked": "2026-11-28"
+    }
+  ],
+  "lomovskoy-nature-park": [
+    {
+      "key": "hours",
+      "text": "На сайте парка указано 09:00–19:00. Работу отдельных программ в ваш день уточняйте отдельно.",
+      "source": "lomy-park",
+      "label": "Ломовской парк · часы, контакты и условия посещения",
+      "url": "https://www.lomy-park.ru/",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "contacts",
+      "text": "Визит и дорога до парка",
+      "source": "lomy-park",
+      "label": "Ломовской парк · часы, контакты и условия посещения",
+      "url": "https://www.lomy-park.ru/",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+74735640051",
+        "label": "+7 (47356) 4-00-51"
+      }
+    }
+  ],
+  "lomovskoy-eco-trail": [
+    {
+      "key": "hours",
+      "text": "Экотропа по данным Дирекции ООПТ работает с 09:00 до 19:00.",
+      "source": "lomy-trail",
+      "label": "Дирекция ООПТ Воронежской области · описание Ломовской экотропы",
+      "url": "https://ooptvrn.ru/ekomarshruty/ekologicheskaya-tropa-lomovskogo-landshaftno-prirodnogo-parka/",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "contacts",
+      "text": "Актуальный режим и стоимость экскурсии",
+      "source": "lomy-park",
+      "label": "Ломовской парк · часы, контакты и условия посещения",
+      "url": "https://www.lomy-park.ru/",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+74735640051",
+        "label": "+7 (47356) 4-00-51"
+      }
+    }
+  ],
+  "tambov-olshanka-museum": [
+    {
+      "key": "booking",
+      "text": "Запись на экскурсию в отделе в селе Красное Знамя",
+      "source": "olshanka-groups",
+      "label": "«Уваровская жизнь» · экскурсии и запись со слов директора музея",
+      "url": "https://gazetauvarovo.ru/news/culture/2026-07-07/starinnaya-usadba-v-uvarovskom-okruge-prinimaet-gostej-iz-raznyh-regionov",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+79108510475",
+        "label": "+7 (910) 851-04-75"
+      }
+    }
+  ],
+  "tambov-uvarovo-vorona-embankment": [
+    {
+      "key": "season",
+      "text": "Набор работающих услуг уточняйте перед поездкой. На 2027 год объявлено продолжение благоустройства.",
+      "source": "uvarovo-vorona",
+      "label": "«МК Тамбов» · прибрежная зона Вороны в ноябре 2026 года",
+      "url": "https://tambov.mk.ru/social/2026/11/11/v-uvarove-blagoustroili-pribrezhnuyu-zonu-reki-vorona.html",
+      "checked": "2026-11-28"
+    }
+  ],
+  "povorino-railway-station": [
+    {
+      "key": "hours",
+      "text": "Зал ожидания и кассы дальнего следования работают круглосуточно. Время работы пригородной кассы уточняйте отдельно.",
+      "source": "povorino-station-official",
+      "label": "РЖД · вокзал Поворино",
+      "url": "https://povorino.dzvr.ru/",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "contacts",
+      "text": "Расписание на вашу дату и справки РЖД",
+      "source": "povorino-station-official",
+      "label": "РЖД · вокзал Поворино",
+      "url": "https://povorino.dzvr.ru/",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+78007750000",
+        "label": "8 (800) 775-00-00"
+      }
+    },
+    {
+      "key": "accessibility",
+      "text": "РЖД принимает заявки на помощь при посадке и высадке не менее чем за 24 часа до поездки.",
+      "source": "povorino-station-official",
+      "label": "РЖД · вокзал Поворино",
+      "url": "https://povorino.dzvr.ru/",
+      "checked": "2026-11-28"
+    }
+  ],
+  "vg-uryupinsk-gallery": [
+    {
+      "key": "booking",
+      "text": "Часы работы нужной выставки и запись на экскурсию",
+      "source": "uryup-gallery",
+      "label": "Культура.РФ · экспозиция, этаж и контакты картинной галереи",
+      "url": "https://www.culture.ru/institutes/25162/kartinnaya-galereya-g-uryupinska",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+78444243886",
+        "label": "+7 (84442) 4-38-86"
+      }
+    },
+    {
+      "key": "accessibility",
+      "text": "Галерея занимает второй этаж. Условия подъёма и помощь при посещении уточните у сотрудников.",
+      "source": "uryup-gallery",
+      "label": "Культура.РФ · экспозиция, этаж и контакты картинной галереи",
+      "url": "https://www.culture.ru/institutes/25162/kartinnaya-galereya-g-uryupinska",
+      "checked": "2026-11-28"
+    }
+  ],
+  "vg-yubileinyi-stage": [
+    {
+      "key": "booking",
+      "text": "Уточните зал и запись на выбранное событие.",
+      "source": "uryup-stage",
+      "label": "Культура.РФ · площадка «Юбилейный» и её события",
+      "url": "https://www.culture.ru/institutes/57536/teatralno-kulturnyi-centr-yubileinyi",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+78444249160",
+        "label": "+7 (84442) 4-91-60"
+      }
+    },
+    {
+      "key": "tickets",
+      "text": "Откройте страницу нужного события и проверьте условия входа и возрастные рекомендации.",
+      "source": "uryup-stage",
+      "label": "Культура.РФ · площадка «Юбилейный» и её события",
+      "url": "https://www.culture.ru/institutes/57536/teatralno-kulturnyi-centr-yubileinyi",
+      "checked": "2026-11-28"
+    }
+  ],
+  "vg-kino-mir": [
+    {
+      "key": "tickets",
+      "text": "Стоимость и наличие мест смотрите для выбранного сеанса в афише.",
+      "source": "uryup-cinema-sessions",
+      "label": "Киноафиша · сеансы и билеты кинотеатра «Мир»",
+      "url": "https://www.kinoafisha.info/russia/urupinsk/cinema/8325279/",
+      "checked": "2026-11-28"
+    }
+  ],
+  "vg-uryupinsk-park": [
+    {
+      "key": "season",
+      "text": "Дату открытия сезона и работу площадок проверяйте в афише центра культуры.",
+      "source": "uryup-park-afisha",
+      "label": "Урюпинский городской центр культуры · объявления и мероприятия",
+      "url": "https://urgck.ucoz.org/",
+      "checked": "2026-11-28"
+    }
+  ],
+  "vg-chernichkin-sad": [
+    {
+      "key": "restrictions",
+      "text": "Черничкин сад входит в перечень памятников природы. Перед прогулкой уточните открытые подходы и сезонный режим.",
+      "source": "uryup-forest-list",
+      "label": "Перечень охраняемых природных территорий · Черничкин сад",
+      "url": "https://base.garant.ru/411259099/53f89421bbdaf741eb2d1ecc4ddb4c33/",
+      "checked": "2026-11-28"
+    }
+  ],
+  "uryupinsk-stay": [
+    {
+      "key": "booking",
+      "text": "Наличие номеров и время заезда уточняйте в гостинице.",
+      "source": "uryup-hotel",
+      "label": "Администрация Урюпинска · адрес и телефон гостиницы",
+      "url": "https://urupinsk.net/pod-mupy/pod-mupy-list.php?ELEMENT_ID=23342&SECTION_ID=638&se=1",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+78444243072",
+        "label": "+7 (84442) 4-30-72"
+      }
+    }
+  ],
+  "vg-levykinsky-gorodok": [
+    {
+      "key": "booking",
+      "text": "Районный музей подскажет время экскурсии и подъезд к площадке в хуторе Петровском.",
+      "source": "levyk-museum",
+      "label": "Культура.РФ · состав музейного комплекса и контакты",
+      "url": "https://www.culture.ru/institutes/12253/muzei-levykinskii-gorodok",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+79177278770",
+        "label": "+7 (917) 727-87-70"
+      }
+    },
+    {
+      "key": "tickets",
+      "text": "Выберите дату осмотра и проверьте доступность билетов на странице программы.",
+      "source": "levyk-visit",
+      "label": "ВМузей · программа осмотра и билеты «Левыкинского городка»",
+      "url": "https://vmuzey.com/event/osmotr-ekspozicii-levykinskiy-gorodok",
+      "checked": "2026-11-28"
+    }
+  ],
+  "vg-mikhailovskaya-exhibition": [
+    {
+      "key": "hours",
+      "text": "У выставочного зала свой график. Подтвердите время осмотра по телефону перед поездкой.",
+      "source": "mikh-hall-schedule",
+      "label": "БлогоКультура · отдельная карточка выставочного зала по данным Минкультуры",
+      "url": "https://blogoculture.ru/muzei/volgogradskaya-oblast/uryupinskiy-rayon/",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "booking",
+      "text": "Дом культуры по этому адресу подскажет, как попасть в выставочный зал.",
+      "source": "mikh-exhibition",
+      "label": "Михайловский сельский Дом культуры · выставочный зал и контакты",
+      "url": "https://dk-mihaylovsky.ru/краеведение/выставочный-зал",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+78444297441",
+        "label": "+7 (84442) 9-74-41"
+      }
+    }
+  ],
+  "bsk-iceberg": [
+    {
+      "key": "hours",
+      "text": "В опубликованной афише массовые катания шли отдельными сеансами. Сверьте актуальное расписание на выбранную дату.",
+      "source": "release16-ice-sessions",
+      "label": "«Мой Борисоглебск» — пример недельного расписания массовых сеансов",
+      "url": "https://smartik.ru/borisoglebsk/post/257711130",
+      "checked": "2026-11-29"
+    }
+  ],
+  "bsk-wooden-architecture-museum": [
+    {
+      "key": "booking",
+      "text": "В афише площадки была отдельная экскурсия по экспозиции. Если хотите прийти с экскурсоводом, обратитесь в Дом ремёсел.",
+      "source": "release16-wood-tour",
+      "label": "«Культура.РФ» — экскурсия по уличной экспозиции, 2024 год",
+      "url": "https://www.culture.ru/events/4967082/ekskursiya-po-narodnomu-muzeyu-derevyannoe-zodchestvo-borisoglebska",
+      "checked": "2026-11-29"
+    },
+    {
+      "key": "tickets",
+      "text": "На открытии второй части в июне 2025 года вход обозначили как свободный. Условия посещения на нужную дату уточняйте у Дома ремёсел.",
+      "source": "visit-wood-extension",
+      "label": "«Воронеж многонациональный» · расширение экспозиции у Дома ремёсел",
+      "url": "https://xn----8sbafgkhtktgiebccdagbd4a4m4exa.xn--p1ai/news/v-borisoglebske-otkryli-vtoruyu-chast-muzeya-russkogo-derevyannogo-zodchestva/",
+      "checked": "2026-11-29"
+    }
+  ],
+  "bsk-equestrian": [
+    {
+      "key": "booking",
+      "text": "В объявлении о наборе детей на 2026/27 учебный год есть конный спорт. О свободных местах можно спросить в методическом кабинете на Объездной, 21, по телефону +7 (47354) 5-11-45. Для разового катания или экскурсии отдельно уточните, принимает ли школа гостей.",
+      "source": "bgo-2026-school-admission",
+      "label": "Мой Борисоглебск — объявление о наборе в спортшколу",
+      "url": "https://mybsk.ru/borisoglebskaya-sportivnaya-shkola-otkryvaet-nabor-na-novyj-uchebnyj-god/",
+      "checked": "2026-11-29"
+    }
+  ],
+  "bsk-hoper-base": [
+    {
+      "key": "contacts",
+      "text": "Наличие жилья и условия пользования баней уточняйте у базы.",
+      "source": "bgo-release-q-zaton",
+      "label": "Черкасский затон — сайт базы",
+      "url": "https://turbaza-hoper.ru/",
+      "checked": "2026-11-29",
+      "phone": {
+        "number": "+74951282527",
+        "label": "+7 (495) 128-25-27"
+      }
+    }
+  ],
+  "kalinino-solnechny": [
+    {
+      "key": "restrictions",
+      "text": "По опубликованным правилам комплекса гости младше 18 лет могут посещать бассейн только со взрослыми.",
+      "source": "visit-spa-rules",
+      "label": "Комплекс «Солнечный» · правила и условия посещения СПА",
+      "url": "https://xn--36-mlcqimbe0a8d2b.xn--p1ai/prozhivanie/spa/",
+      "checked": "2026-11-29"
+    },
+    {
+      "key": "contacts",
+      "text": "Отдел бронирования комплекса. Уточните тариф и доступ в СПА на дату визита.",
+      "source": "visit-spa-rules",
+      "label": "Комплекс «Солнечный» · правила и условия посещения СПА",
+      "url": "https://xn--36-mlcqimbe0a8d2b.xn--p1ai/prozhivanie/spa/",
+      "checked": "2026-11-29",
+      "phone": {
+        "number": "+79009334888",
+        "label": "+7 (900) 933-48-88"
+      }
+    }
+  ],
+  "tyukovka-olenya-balka": [
+    {
+      "key": "restrictions",
+      "text": "В ноябре 2024 года областное министерство соцзащиты сообщало об организованной экскурсии для семей. Актуальный порядок самостоятельного посещения и место сбора группы пока не подтверждены.",
+      "source": "bgo-2024-olen-group",
+      "label": "Минсоцзащиты Воронежской области — отчёт об экскурсии 2024 года",
+      "url": "https://ok.ru/group/60777950281785/topic/156910900953145",
+      "checked": "2026-11-29"
+    }
+  ],
+  "bsk-belaya-vorona": [
+    {
+      "key": "booking",
+      "text": "Проверьте наличие мест и стоимость на ваши даты. Для выбранного номера отдельно уточните, какие услуги входят в бронь.",
+      "source": "bgo-2026-vorona-booking",
+      "label": "101Hotels — карточка гостевого дома",
+      "url": "https://101hotels.com/main/cities/borisoglebsk/gostevoy_dom_belaya_vorona_1.html",
+      "checked": "2026-11-29"
+    }
+  ],
+  "bsk-krutopark": [
+    {
+      "key": "booking",
+      "text": "В ноябре 2026 года площадка предлагала аренду залов для праздников. Для обычного визита уточните, нужна ли запись.",
+      "source": "release16-kruto-activities",
+      "label": "Публикация о «Круто Парке» от 20 ноября 2026 года",
+      "url": "https://rutube.ru/video/e6df2abe9d99fcd78740900862e68794/",
+      "checked": "2026-11-29"
+    }
+  ],
+  "tellerman-kornakovsky-trail": [
+    {
+      "key": "restrictions",
+      "text": "Через овраг по старому мостику проходить опасно. Открытие нового перехода пока требует подтверждения.",
+      "source": "release18-trail-warning",
+      "label": "«Мой Борисоглебск» · состояние мостика на тропе 19 ноября 2026",
+      "url": "https://mybsk.ru/na-trope-kornakovskogo-zamenyat-avarijnyj-mostik-borisoglebtsev-prosyat-vybirat-drugoj-marshrut/",
+      "checked": "2026-11-29"
+    }
+  ],
+  "balashov-stay-kozyr": [
+    {
+      "key": "booking",
+      "text": "На сайте комплекса можно выбрать даты и найти контакты для бронирования. Стоимость и наличие номеров проверяйте на нужный период.",
+      "source": "nov29-kozyr",
+      "label": "«Козырь» · официальный сайт комплекса",
+      "url": "https://hotel-kozyr.ru/",
+      "checked": "2026-11-29",
+      "phone": {
+        "number": "+79603447006",
+        "label": "+79603447006"
+      }
+    },
+    {
+      "key": "checkin",
+      "text": "Расчётный час по информации комплекса — 12:00. Время заселения уточните при бронировании.",
+      "source": "nov29-kozyr",
+      "label": "«Козырь» · официальный сайт комплекса",
+      "url": "https://hotel-kozyr.ru/",
+      "checked": "2026-11-29"
+    }
+  ],
+  "balashov-stay-zefir": [
+    {
+      "key": "booking",
+      "text": "Телефон в карточке ZEFIR по адресу Балашов, Пролетарская улица, 24.",
+      "source": "nov29-zefir-map",
+      "label": "Яндекс Карты · ZEFIR, Балашов",
+      "url": "https://yandex.by/maps/org/zefir/87632214587/",
+      "checked": "2026-11-29",
+      "phone": {
+        "number": "+79658863188",
+        "label": "+79658863188"
+      }
+    }
+  ],
+  "makashevka-dvoriki": [
+    {
+      "key": "booking",
+      "text": "Телефон указан в каталоге турбаз. По нему можно уточнить работу площадки, наличие домиков и тариф.",
+      "source": "nov29-dvoriki-catalog",
+      "label": "Каталог турбаз · домики и инфраструктура",
+      "url": "https://katalogturbaz.ru/russia/voronezhskaja-oblast/makashevskie-dvoriki",
+      "checked": "2026-11-29",
+      "phone": {
+        "number": "+79065840240",
+        "label": "+79065840240"
+      }
+    },
+    {
+      "key": "checkin",
+      "text": "На Яндекс Путешествиях указан выезд до 12:00. Время заезда согласуйте непосредственно с базой.",
+      "source": "nov29-dvoriki-yandex",
+      "label": "Яндекс Путешествия · удобства и условия на базе",
+      "url": "https://travel.yandex.ru/hotels/voronezh-oblast/makashevskie-dvoriki/",
+      "checked": "2026-11-29"
+    }
+  ],
+  "uvarovo-stay": [
+    {
+      "key": "booking",
+      "text": "Актуальный телефон для связи смотрите в карточке гостиницы на Яндекс Картах.",
+      "source": "nov29-uvarovo-map",
+      "label": "Яндекс Карты · World Hotel, 1-й микрорайон, 24А",
+      "url": "https://yandex.com/maps/org/world_hotel/7051348207/",
+      "checked": "2026-11-29"
+    }
+  ],
+  "bsk-stay-luch": [
+    {
+      "key": "booking",
+      "text": "Условия размещения и доступные категории показываются на сервисе бронирования после выбора дат.",
+      "source": "nov29-luch-t",
+      "label": "Т-Путешествия · категории номеров и условия",
+      "url": "https://t-travel.ru/travel/hotels/new/hotels/1483171/",
+      "checked": "2026-11-29"
+    },
+    {
+      "key": "checkin",
+      "text": "Туту указывает заезд с 14:00 и выезд до 12:00. Ранний и поздний заезд согласуйте с администрацией.",
+      "source": "nov29-luch-tutu",
+      "label": "Туту · условия проживания в мотеле",
+      "url": "https://hotel.tutu.ru/h_motel_luch/",
+      "checked": "2026-11-29"
+    }
+  ]
+};
