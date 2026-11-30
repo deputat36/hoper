@@ -14,7 +14,7 @@ assert.equal(parseVkVideoSource('https://vk.com/video-139157852_456239750').watc
 assert.equal(parseVkVideoSource('https://vk.com/video?z=video-139157852_456239750%2Fabc').id,'456239750');
 assert.throws(()=>parseVkVideoSource('https://evil.example/video_ext.php?oid=-1&id=2'));
 assert.throws(()=>parseVkVideoSource('javascript:alert(1)'));
-assert.throws(()=>parseVkVideoSource('https://vk.com/clip-123_456'),/Клипы пока не поддерживаются/);
+assert.throws(()=>parseVkVideoSource('https://vk.com/clip-123_456'),/клипы пока не поддерживаются/i);
 assert.throws(()=>parseVkVideoSource('https://vk.com/video_ext.php?oid=0&id=2'));
 assert.throws(()=>parseVkVideoSource('https://vk.com/video_ext.php?oid=-1&id=0'));
 
