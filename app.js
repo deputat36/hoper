@@ -627,23 +627,37 @@ const daysDialog=$('trip-days-dialog');
 function currentDays(){
   return dayPlan.days(trip.places(),id=>timeBudget.visit(id),{mode:$('trip-mode').value,round:trip.isRoundTrip()});
 }
+function daySummary(d){
+  const issues=[d.unknown?'Не задано время посещения: '+d.unknown:null,d.road===null?'Не задано время дороги':null,d.invalidWindow?'Конец дня должен быть позже начала':null,d.over?'Учтённое время превышает доступное на '+formatMinutes(d.known-d.window):null].filter(Boolean);
+  const remainder=d.complete&&d.window!==null&&!d.invalidWindow&&!d.over?' · свободно '+formatMinutes(d.window-d.known):'';
+  return {budget:(d.complete?'Ориентировочно ':'Учтено ')+formatMinutes(d.known)+remainder,warning:issues.join(' · ')};
+}
+function updateDaySummaries(days=currentDays()){
+  for(const d of days){
+    const card=$('trip-days-list').querySelector('[data-day-card="'+CSS.escape(d.id)+'"]');
+    if(!card)continue;
+    const summary=daySummary(d);
+    card.querySelector('.trip-day-budget').textContent=summary.budget;
+    const warning=card.querySelector('.trip-day-warning');
+    warning.textContent=summary.warning;warning.hidden=!summary.warning;
+  }
+  const total=days.reduce((sum,d)=>sum+d.known,0);
+  $('trip-days-total').textContent='Дней: '+days.length+' · '+(days.every(d=>d.complete)?'Ориентировочно ':'Учтено ')+formatMinutes(total)+(days.some(d=>!d.complete)?' · итог неполный':'');
+}
 function renderDays(){
   if(!daysDialog.open)return;
   const days=currentDays();
   const field=(d,key,label,type,value,extra='')=>'<label for="day-'+key+'-'+html(d.id)+'">'+label+'</label><input id="day-'+key+'-'+html(d.id)+'" type="'+type+'" data-day-id="'+html(d.id)+'" data-day-field="'+key+'" value="'+html(String(value??''))+'" '+extra+'>';
-  $('trip-days-list').innerHTML=days.map((d,i)=>{
-    const issues=[d.unknown?'Не задано время посещения: '+d.unknown:null,d.road===null?'Не задано время дороги':null,d.invalidWindow?'Конец дня должен быть позже начала':null,d.over?'Учтённое время превышает доступное на '+formatMinutes(d.known-d.window):null].filter(Boolean);
-    const remainder=d.complete&&d.window!==null&&!d.invalidWindow&&!d.over?' · свободно '+formatMinutes(d.window-d.known):'';
-    return '<section class="trip-day-card" data-day-card="'+html(d.id)+'"><h3>День '+(i+1)+'</h3><ol>'+d.stops.map((p,j)=>{
+  $('trip-days-list').innerHTML=days.map((d,i)=>
+    '<section class="trip-day-card" data-day-card="'+html(d.id)+'"><h3>День '+(i+1)+'</h3><ol>'+d.stops.map((p,j)=>{
       const v=timeBudget.visit(p.id);
       return '<li><strong>'+html(p.name)+'</strong><small>'+html(v.minutes===null?'Время неизвестно':formatMinutes(v.minutes)+(v.kind==='recommended'?' · рекомендация':' · ваше время'))+'</small>'+
       ((i===0&&j===0)?'':'<label class="trip-round-label"><input type="checkbox" data-day-split="'+html(p.id)+'"'+(j===0?' checked':'')+'> Начать новый день с этой остановки</label>')+'</li>';
     }).join('')+'</ol><div class="trip-day-fields">'+field(d,'start','Начало дня','time',d.start)+field(d,'end','Конец дня','time',d.end)+field(d,'road','Время дороги (мин)','number',d.road,'min="0" max="10080" step="1" placeholder="Не определено"')+field(d,'breaks','Отдых и резерв (мин)','number',d.breaks,'min="0" max="10080" step="1"')+'</div>'+
     (d.previous?'<p class="trip-note">Включите переезд от предыдущего дня.</p>':'')+(d.returns?'<p class="trip-note">Включите возвращение к первой остановке маршрута.</p>':'')+
-    '<p class="trip-day-budget">'+(d.complete?'Ориентировочно ':'Учтено ')+html(formatMinutes(d.known))+html(remainder)+'</p>'+(issues.length?'<p class="trip-day-warning">'+html(issues.join(' · '))+'</p>':'')+'</section>';
-  }).join('');
-  const total=days.reduce((sum,d)=>sum+d.known,0);
-  $('trip-days-total').textContent='Дней: '+days.length+' · '+(days.every(d=>d.complete)?'Ориентировочно ':'Учтено ')+formatMinutes(total)+(days.some(d=>!d.complete)?' · итог неполный':'');
+    '<p class="trip-day-budget"></p><p class="trip-day-warning" hidden></p></section>'
+  ).join('');
+  updateDaySummaries(days);
 }
 function openDays(){if(!trip.places().length)return;if(!daysDialog.open)daysDialog.showModal();renderDays();}
 $('trip-days-open').addEventListener('click',openDays);
@@ -659,8 +673,8 @@ $('trip-days-list').addEventListener('change',event=>{
   const d=currentDays().find(day=>day.id===id);if(!d)return;
   const v=key==='start'||key==='end'?field.value:parseMinutes(field.value);
   const valid=!field.validity.badInput&&(key==='road'&&field.value===''||v!==null);
-  if(valid)dayPlan.set(id,key,v,d.signature);
-  renderDays();$(field.id)?.focus({preventScroll:true});
+  if(!valid||!dayPlan.set(id,key,v,d.signature)){field.value=d[key]??'';return;}
+  updateDaySummaries();
 });
 timeDialog.addEventListener('close',renderDays);
 function timeSignature(){
