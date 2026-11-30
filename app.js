@@ -1,4 +1,4 @@
-import catalog from './data/catalog.js?v=places-18';
+import catalog from './data/catalog.js?v=places-77';
 import { validLocation, distanceBetween } from './map-location.js?v=1';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
 import { createMap } from './map.js?v=performance-1';

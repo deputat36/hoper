@@ -955,5 +955,35 @@ export default {
       "url": "https://hotel.tutu.ru/h_motel_luch/",
       "checked": "2026-11-29"
     }
+  ],
+  "bogana-olekh": [
+    {
+      "key": "season",
+      "text": "В публикации от 22 июня 2023 года показано семейство лебедей; также приведено наблюдение 2020 года. Это исторические наблюдения, не гарантия встречи с птицами.",
+      "source": "release77-olekh",
+      "label": "Блокнот Борисоглебск · наблюдение за лебедями в Богане, 22.06.2023",
+      "url": "https://bloknotborisoglebsk.ru/news/mnogodetnuyu-semyu-lebedey-na-ozere-pod-borisogleb-1616655",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bsk-nikolai": [
+    {
+      "key": "contacts",
+      "text": "В перечне благочиния для прихода указан телефон 8 (47354) 2-60-73. Расписание посещения необходимо уточнить.",
+      "source": "release77-bgo-parishes",
+      "label": "Борисоглебское благочиние · перечень храмов",
+      "url": "https://borisoglebsk.blagochin.ru/xramy/",
+      "checked": "2026-11-30"
+    }
+  ],
+  "bsk-sign-cathedral": [
+    {
+      "key": "contacts",
+      "text": "Опубликованный в справочнике благочиния контакт: 8 (47354) 9-11-24. Актуальное расписание богослужений и возможность осмотра интерьера уточняются.",
+      "source": "release77-bgo-parishes",
+      "label": "Борисоглебское благочиние · перечень храмов",
+      "url": "https://borisoglebsk.blagochin.ru/xramy/",
+      "checked": "2026-11-30"
+    }
   ]
 };
