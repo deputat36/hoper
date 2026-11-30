@@ -139,7 +139,6 @@ export default {
     "hoper-reserve-hotel": "stay",
     "hoper-russian-desman-trail": "trail",
     "hoper-serebryanka": "stay",
-    "hoper-tour-de-khoper-bike": "trail",
     "kalinino-solnechny": "stay",
     "karachan-cosmas": "church",
     "karachan-culture": "culture",
