@@ -7,6 +7,8 @@ import {nearbyRecommendations,nearbyLabel} from '../nearby.js';
 import {localityDirectoryUrl} from './geographic-guides.mjs';
 import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
 import featureData from '../data/place-features.js';
+import videoCatalog from '../data/videos.js';
+import { renderVideoSection, validateVideoCatalog } from '../vk-videos.js';
 import {buildPhotoQueue,photoCategoryLabels} from './photo-queue.mjs';
 
 const { sources: sourceIndex, places: editorial, relations = [] } = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
@@ -14,6 +16,7 @@ const snapshotAsOf = snapshotDate(sourceIndex);
 const formatDistance = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const formatDate = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeZone: 'UTC' });
 const photoQueue = buildPhotoQueue(catalog);
+validateVideoCatalog(videoCatalog,catalog.places,catalog.routes);
 const photoRequests = Object.fromEntries(photoQueue.missing.map(p=>[p.id,p.hint]));
 const accessLabels = {
   booking: 'По предварительной записи', schedule: 'По расписанию', outdoor: 'На открытом воздухе',
@@ -247,8 +250,11 @@ function renderCard(source, place, edit, profile) {
   const suggestions = journeySuggestions(place,edit);
   const nearbyNav = suggestions.includes('id="nearby-h"') ? '<a href="#nearby-h">Рядом</a>' : '';
   const routeNav = suggestions.includes('id="plans-h"') ? '<a href="#plans-h">Маршруты</a>' : '';
-  const navigation = `<nav class="place-sections" aria-label="Разделы карточки"><a href="#highlights-h">${escape(profile.highlights)}</a><a href="#planning-h">Перед поездкой</a>${photo}${related}${nearbyNav}${routeNav}<a href="#sources-h">Источники</a></nav>`;
+  const videoSection = renderVideoSection('place',place.id,videoCatalog);
+  const videoNav = videoSection ? '<a href="#videos-h">Видео</a>' : '';
+  const navigation = `<nav class="place-sections" aria-label="Разделы карточки"><a href="#highlights-h">${escape(profile.highlights)}</a><a href="#planning-h">Перед поездкой</a>${photo}${related}${nearbyNav}${routeNav}${videoNav}<a href="#sources-h">Источники</a></nav>`;
   html = marked(html, 'place-sections', navigation, /<section class="guide-section" aria-labelledby="story-h">/);
+  html = marked(html, 'place-videos', videoSection, /<section class="guide-section" aria-labelledby="story-h">/);
 
   const factMarker = '<h2 id="planning-h">Перед поездкой</h2>';
   if (!html.includes('<!-- place-facts:start -->')) {
