@@ -306,7 +306,7 @@ def main():
     base = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     with tempfile.TemporaryDirectory(prefix='hoper-release-') as tmp:
         files = Path(tmp)
-        for directory in ['data', 'scripts', 'mesta', 'pomoch', 'podborki', 'marshruty']:
+        for directory in ['data', 'scripts', 'mesta', 'pomoch', 'podborki', 'marshruty', 'goroda']:
             shutil.copytree(ROOT / directory, files / directory)
         for file in ['index.html', 'sitemap.xml', 'trip.js', 'features.js', 'collections.js',
                      'collection-content.js', 'place-insights.js', 'relation-core.js', 'nearby.js']:
@@ -317,6 +317,7 @@ def main():
         outputs = [files / 'index.html', files / 'sitemap.xml', files / 'pomoch/index.html',
                    files / 'marshruty/index.html', *(files / 'marshruty').glob('*/index.html'),
                    *(files / 'podborki').glob('*/index.html'),
+                   *(files / 'goroda').glob('*/index.html'),
                    *list((files / 'data').iterdir()),
                    *list((files / 'mesta').glob('*/index.html')), *(files / i / 'index.html' for i in directories)]
         changes = []
