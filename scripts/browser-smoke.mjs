@@ -465,6 +465,13 @@ try {
   assert.equal(await timing.locator('[data-print-stop]').count(),2);
   assert((await timing.locator('[data-print-stop="bsk-museum"]').innerText()).includes('0 мин'));
   assert(!(await timing.locator('[data-print-stop="hoper-ecosystems-tour"]').innerText()).includes('Координаты:'));
+  // The earlier scenario saved 360 + 0 visit minutes, 30 rest, and 60 road minutes.
+  assert((await timing.locator('#trip-print-content').innerText()).includes('Ориентировочная продолжительность: 7 ч 30 мин'));
+  await timing.locator('#trip-print-close').click();
+  await timing.locator('#trip-time-open').click();
+  await timing.locator('#trip-time-road').fill('');await timing.locator('#trip-time-road').press('Tab');
+  await timing.locator('#trip-time-close').click();
+  await timing.locator('#trip-print-open').click();
   assert((await timing.locator('#trip-print-content').innerText()).includes('итог неполный'));
   await timing.locator('#trip-print-detail').uncheck();
   assert(!(await timing.locator('#trip-print-content').innerText()).includes('Что посмотреть:'));
