@@ -254,7 +254,18 @@ function renderCard(source, place, edit, profile) {
   const videoNav = videoSection ? '<a href="#videos-h">Видео</a>' : '';
   const navigation = `<nav class="place-sections" aria-label="Разделы карточки"><a href="#highlights-h">${escape(profile.highlights)}</a><a href="#planning-h">Перед поездкой</a>${photo}${related}${nearbyNav}${routeNav}${videoNav}<a href="#sources-h">Источники</a></nav>`;
   html = marked(html, 'place-sections', navigation, /<section class="guide-section" aria-labelledby="story-h">/);
-  html = marked(html, 'place-videos', videoSection, /<section class="guide-section" aria-labelledby="story-h">/);
+  if(videoSection || html.includes('<!-- place-videos:start -->')){
+    if(!html.includes('<!-- place-videos:start -->')){
+      const navEnd='<!-- place-sections:end -->';
+      if(!html.includes(navEnd))throw new Error(place.id+': missing place section navigation marker');
+      html=html.replace(navEnd,navEnd+'\\n<!-- place-videos:start --><!-- place-videos:end -->');
+    }
+    html=marked(html,'place-videos',videoSection);
+    html=html.replace('href="/guide.css?v=places-1"','href="/guide.css?v=videos-1"')
+      .replace('src="/guide-actions.js?v=places-1"','src="/guide-actions.js?v=videos-1"')
+      .replace('href="/guide.css"','href="/guide.css?v=videos-1"')
+      .replace('src="/guide-actions.js"','src="/guide-actions.js?v=videos-1"');
+  }
 
   const factMarker = '<h2 id="planning-h">Перед поездкой</h2>';
   if (!html.includes('<!-- place-facts:start -->')) {
@@ -282,8 +293,6 @@ function renderCard(source, place, edit, profile) {
   const editLink = `<p class="place-editor-link"><a href="/pomoch/?place=${place.id}">Предложить уточнение</a>${photoLink}</p>`;
   html = marked(html, 'place-editor-link', editLink, /<ul class="guide-tags">/);
   html = marked(html,'place-territory-link',`<p class="geo-region-link"><a href="${escape(localityDirectoryUrl(place))}">Все места: ${escape(place.locality)} · ${escape(place.area)}</a></p>`,/<ul class="guide-tags">/);
-  html=html.replace('href="/guide.css?v=places-1"','href="/guide.css?v=videos-1"')
-    .replace('src="/guide-actions.js?v=places-1"','src="/guide-actions.js?v=videos-1"');
   return patchPlaceInsightsPage(withSchema(html, profile, place), place, { asOf: snapshotAsOf });
 }
 
