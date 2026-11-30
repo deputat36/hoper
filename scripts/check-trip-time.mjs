@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createTimeBudget,recommendations,durationSource,timeKey,parseMinutes} from '../trip-time.js';
+const editorial=JSON.parse(fs.readFileSync(new URL('../data/place-visits.json',import.meta.url),'utf8'));
+for(const [id,r] of Object.entries(recommendations)){
+  assert.equal(editorial.places[id].facts.duration.text,r.text);
+  assert.equal(editorial.places[id].facts.duration.source,r.source);
+  assert.equal(editorial.sources[r.source].url,durationSource);
+}
+const store=new Map();
+const storage=()=>({getItem:key=>store.get(key),setItem:(key,value)=>store.set(key,value)});
+const budget=createTimeBudget(storage);
+const p=(id,lon)=>({id,lat:51,lon,precision:'place',access:'outdoor'});
+const stops=[p('hoper-ecosystems-tour',42),p('bsk-museum',42.1)];
+assert.equal(budget.visit(stops[0].id).minutes,360);
+assert.equal(budget.visit(stops[1].id).minutes,null);
+assert.equal(budget.summary(stops).complete,false);
+assert.equal(budget.summary(stops).knownMinutes,360);
+assert(budget.setVisit(stops[0].id,270));assert(budget.setVisit(stops[1].id,0));
+assert(budget.setBreaks(30));
+assert.equal(budget.summary(stops,{roadMinutes:45}).knownMinutes,345);
+assert(budget.summary(stops,{roadMinutes:45}).complete);
+assert.equal(budget.summary(stops.map((p,i)=>i?{...p,precision:'locality'}:p),{roadMinutes:45}).road,null);
+assert(budget.setRoad(60,'route-a'));
+assert.equal(budget.summary(stops,{signature:'route-a'}).knownMinutes,360);
+assert.equal(budget.summary(stops,{signature:'route-b'}).road,null);
+assert(budget.setVisit(stops[0].id,null));assert.equal(budget.visit(stops[0].id).minutes,null);
+assert.equal(createTimeBudget(storage).visit(stops[1].id).minutes,0);
+budget.resetVisit(stops[0].id);assert.equal(budget.visit(stops[0].id).minutes,360);
+for(const value of ['','-1','1.5','10081','abc','Infinity'])assert.equal(parseMinutes(value),null);
+assert.equal(parseMinutes('0'),0);
+assert(!budget.setVisit('bsk-museum',-1));
+assert(store.has(timeKey));
+console.log('Time budget: editorial provenance, overrides, unknown and zero, partial road, persistence passed.');
