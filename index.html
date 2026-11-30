@@ -11,10 +11,10 @@
   <!-- guide-origin-start --><link rel="canonical" href="https://prikhoperye.tosborisoglebsk.ru/"><meta property="og:url" content="https://prikhoperye.tosborisoglebsk.ru/"><meta property="og:image" content="https://prikhoperye.tosborisoglebsk.ru/media/photos/vorona-khoper-2024.webp"><meta property="og:site_name" content="Прихопёрье — народный путеводитель"><!-- guide-origin-end -->
   <title>Куда сходить в Борисоглебске и куда поехать до 100 км | Прихопёрье</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./media/mark.png?v=3">
-  <link rel="stylesheet" href="./style.css?v=guide-51">
+  <link rel="stylesheet" href="./style.css?v=guide-52">
   <link rel="stylesheet" href="./guide.css">
   <link rel="modulepreload" href="./data/catalog.js?v=places-18">
-  <script type="module" src="./app.js?v=guide-51"></script>
+  <script type="module" src="./app.js?v=guide-52"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -142,9 +142,11 @@
           <button id="map-area-toggle" class="button outline map-area-toggle" type="button" aria-controls="map-area-list" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>Места в этой области</span></button>
           <button id="map-legend-toggle" class="button outline map-area-toggle" type="button" aria-controls="map-legend" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><span>Категории карты</span></button>
           <button id="map-share-view" class="button outline map-area-toggle" type="button" aria-controls="map-share-box" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><span>Поделиться картой</span></button>
+          <button id="map-locate" class="button outline map-area-toggle" type="button" aria-describedby="map-location-privacy"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Где я</span></button>
           <p id="map-layer-status" role="status" hidden></p>
         </div>
         <div id="map-share-box" class="map-share-box" hidden><label for="map-share-url">Ссылка на текущую область карты</label><div class="map-share-controls"><input id="map-share-url" type="url" readonly><button id="map-share-copy" class="button primary" type="button">Копировать</button><button id="map-share-close" class="icon-button" type="button" aria-label="Закрыть ссылку"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><p id="map-share-status" role="status"></p></div>
+        <div id="map-location-box" class="map-location-box" hidden><p id="map-location-status" role="status"></p><div class="map-location-actions"><button id="map-nearby-toggle" class="button outline" type="button" aria-controls="map-nearby-list" aria-expanded="false" hidden>Места поблизости</button><button id="map-location-hide" class="button outline" type="button">Скрыть</button></div><p id="map-location-privacy">Положение используется в этой вкладке. При включённой карте дорог поставщик тайлов получает запросы отображаемой области. Ссылка на карту недоступна, пока показано ваше положение.</p></div>
         <p id="map-gesture-hint" class="map-gesture-hint">Для свободного перемещения и масштабирования откройте карту на весь экран.</p>
         <div id="road-result" class="road-result" hidden>
           <p id="road-status" role="status"></p>
@@ -167,6 +169,7 @@
             <div class="map-area-header"><h3 id="map-area-title" tabindex="-1">Места в этой области</h3><button id="map-area-close" type="button" class="icon-button" aria-label="Закрыть список мест"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
             <p id="map-area-status" class="map-area-status"></p><ul id="map-area-results"></ul>
           </aside>
+          <aside id="map-nearby-list" class="map-area-list" aria-labelledby="map-nearby-title" hidden><div class="map-area-header"><h3 id="map-nearby-title" tabindex="-1">Места поблизости</h3><button id="map-nearby-close" class="icon-button" type="button" aria-label="Закрыть ближайшие места"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><p id="map-nearby-status" class="map-area-status"></p><ul id="map-nearby-results"></ul></aside>
           <aside id="map-preview" class="map-preview" aria-label="Выбранное место на карте" hidden></aside>
           <a id="map-attribution" class="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>&copy; OpenStreetMap</a>
           <div class="map-tools" aria-label="Масштаб карты">
