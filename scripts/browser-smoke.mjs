@@ -51,6 +51,56 @@ try {
   await go(page,'/?cat=stay&feature=pool%2Cheated_pool&view=map#catalog');
   await visible(page,'#map-pins .map-pin:not(.cluster)');
   const marker=page.locator('#map-pins .map-pin:not(.cluster)').first();
+  // A pan within the same cluster must retain the actual marker DOM node,
+  // keyboard focus and backing canvas allocation.
+  await page.locator('#layer-scheme').click();
+  await page.evaluate(()=>{
+    window.__perfMarker=document.querySelector('#map-pins .map-pin:not(.cluster)');
+    window.__perfCanvas=document.querySelector('#map-canvas');
+    window.__perfCanvasWrites=0;
+    window.__perfObserver=new MutationObserver(entries=>{window.__perfCanvasWrites+=entries.length;});
+    window.__perfObserver.observe(window.__perfCanvas,{attributes:true,attributeFilter:['width','height']});
+  });
+  const markerLayout=await marker.getAttribute('style');
+  await page.locator('#map-pins').focus();
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(style=>document.querySelector('#map-pins .map-pin:not(.cluster)')?.getAttribute('style')!==style,markerLayout);
+  assert(await page.evaluate(()=>window.__perfMarker===document.querySelector('#map-pins .map-pin:not(.cluster)')));
+  assert.equal(await page.evaluate(()=>window.__perfCanvasWrites),0);
+  await page.evaluate(()=>{window.__perfObserver.disconnect();delete window.__perfObserver;delete window.__perfMarker;delete window.__perfCanvas;delete window.__perfCanvasWrites;});
+  await page.locator('#zoom-reset').click();
+  await page.locator('#layer-roads').click();
+  // Exercise visible-only tile requests and recovery with local synthetic images.
+  // This never sends a benchmark request to public OSM servers.
+  const tileContext=await browser.newContext({viewport:{width:390,height:844}});
+  await localOnly(tileContext);
+  let tileRequests=0,failTiles=true;
+  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jf1sAAAAASUVORK5CYII=','base64');
+  await tileContext.route('https://tile.openstreetmap.org/**',route=>{
+    tileRequests++;
+    const x=Number(new URL(route.request().url()).pathname.split('/')[2]);
+    return failTiles&&x%2===0?route.abort():route.fulfill({status:200,contentType:'image/png',body:png});
+  });
+  const tilePage=await tileContext.newPage();watch(tilePage);
+  await go(tilePage,'/');
+  await tilePage.evaluate(async()=>{
+    const {createTileLayer}=await import('/basemap.js?v=performance-1');
+    const pane=document.createElement('div');pane.id='test-tile-pane';pane.style.display='none';document.body.append(pane);
+    window.__tileTest=createTileLayer(pane,()=>{});
+    window.__tileFrame={size:4096,left:-128,top:-128,width:384,height:384,enabled:true};
+    window.__tileTest.sync(window.__tileFrame);
+  });
+  await tilePage.waitForFunction(()=>window.__tileTest.status()==='partial'&&document.querySelectorAll('#test-tile-pane img.loaded').length===2);
+  assert.equal(await tilePage.locator('#test-tile-pane img').count(),4);
+  const requestsBefore=tileRequests;
+  await tilePage.evaluate(()=>{for(let i=0;i<20;i++)window.__tileTest.sync(window.__tileFrame);});
+  assert.equal(tileRequests,requestsBefore);
+  failTiles=false;
+  await tilePage.evaluate(()=>{window.__tileTest.sync({...window.__tileFrame,enabled:false});window.__tileTest.sync(window.__tileFrame);});
+  await tilePage.waitForFunction(()=>window.__tileTest.status()==='online');
+  assert.equal(tileRequests,requestsBefore+2);
+  assert.equal(await tilePage.locator('#test-tile-pane img').count(),4);
+  await tileContext.close();
   const mapUrl=page.url();
   await marker.click();
   await visible(page,'#map-preview h3 a[href="/mesta/kalinino-solnechny/"]');
