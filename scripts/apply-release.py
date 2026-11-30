@@ -306,14 +306,18 @@ def main():
     base = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     with tempfile.TemporaryDirectory(prefix='hoper-release-') as tmp:
         files = Path(tmp)
-        for directory in ['data', 'scripts', 'mesta', 'pomoch']:
+        for directory in ['data', 'scripts', 'mesta', 'pomoch', 'podborki', 'marshruty']:
             shutil.copytree(ROOT / directory, files / directory)
-        for file in ['sitemap.xml', 'trip.js', 'features.js', 'collections.js', 'place-insights.js', 'relation-core.js']:
+        for file in ['index.html', 'sitemap.xml', 'trip.js', 'features.js', 'collections.js',
+                     'collection-content.js', 'place-insights.js', 'relation-core.js']:
             shutil.copyfile(ROOT / file, files / file)
         directories = apply_patch(files, patch)
         subprocess.run(['node', '--input-type=module', '-e', "import catalog from './data/catalog.js'; import {validateFeatures} from './features.js'; import {validateRelations} from './relation-core.js'; import {readFile} from 'node:fs/promises'; const visits=JSON.parse(await readFile('./data/place-visits.json','utf8')); validateFeatures(catalog, visits); validateRelations(catalog, visits);"], cwd=files, check=True)
         subprocess.run(['node', 'scripts/build-place-cards.mjs'], cwd=files, check=True)
-        outputs = [files / 'sitemap.xml', files / 'pomoch/index.html', *list((files / 'data').iterdir()),
+        outputs = [files / 'index.html', files / 'sitemap.xml', files / 'pomoch/index.html',
+                   files / 'marshruty/index.html', *(files / 'marshruty').glob('*/index.html'),
+                   *(files / 'podborki').glob('*/index.html'),
+                   *list((files / 'data').iterdir()),
                    *list((files / 'mesta').glob('*/index.html')), *(files / i / 'index.html' for i in directories)]
         changes = []
         for path in outputs:

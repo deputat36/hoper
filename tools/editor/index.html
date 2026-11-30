@@ -12,7 +12,7 @@
 <form id="fact-form" hidden><h3>Подготовить факт</h3><label>Поле<select id="field"></select></label><div class="comparison"><div><h4>Текущее значение</h4><p id="old-fact"></p></div><div><h4>Новое значение</h4><textarea id="new-fact" rows="5" maxlength="4000" required></textarea></div></div>
 <label>Источник<select id="source"><option value="">Выберите источник</option></select></label>
 <div id="new-source" hidden><label>ID нового источника<input id="source-id" placeholder="museum-visit-2026"></label><label>Название источника<input id="source-label" maxlength="300"></label><label>HTTPS-ссылка<input id="source-url" type="url"></label><label>Фактическая дата проверки<input id="source-date" type="date"></label></div>
-<p id="source-info"></p><label class="check"><input id="reviewed" type="checkbox" required>Я проверил именно этот факт по указанному источнику.</label>
+<p id="fact-dependencies" hidden></p><p id="source-info"></p><label class="check"><input id="reviewed" type="checkbox" required>Я проверил именно этот факт по указанному источнику.</label>
 <button type="submit">Добавить в очередь</button><p id="form-status" role="status"></p></form></section></div>
 <section class="panel"><h2>Очередь изменений</h2><p>Сравните изменения. Очередь хранится в памяти вкладки. Сохраните внутренний черновик перед закрытием.</p><button id="save-draft" type="button">Сохранить черновик</button><label>Восстановить черновик<input id="restore-draft" type="file" accept=".json,application/json"></label><p id="draft-status" role="status"></p><div id="queue"></div>
 <label>Полный SHA текущего Git HEAD<input id="base" maxlength="40" autocomplete="off" placeholder="git rev-parse HEAD"></label>

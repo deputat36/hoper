@@ -11,6 +11,11 @@ export function editableFields(place){
   const profile=placeType(place);
   return [...new Set([...profile.priorities,'format','location','contacts'])].map(key=>({key,label:fields[key]}));
 }
+export function factDependencies(id, field, features = featureData) {
+  return Object.entries(features.records[id] ?? {})
+    .filter(([, record]) => record.evidence.fact === field)
+    .map(([key]) => features.definitions[key].label);
+}
 export function editorRows(catalog,visits){
   return catalog.places.map(place=>{
     const facts=visits.places[place.id]?.facts??{};
@@ -42,8 +47,9 @@ export function prepareFactChange({catalog,visits,id,field,text,sourceId,source,
   if(previous?.phone)next.phone={...previous.phone};
   if(same(previous,next))fail('Факт не изменился.');
   if(previous?.phone)fail('Факт со структурированным телефоном требует отдельной редакционной проверки.');
-  if(Object.values(features.records[id]??{}).some(f=>f.evidence.fact===field))
-    fail('Этот факт связан с характеристиками. Требуется согласованное обновление их доказательств; экспорт пока заблокирован.');
+  const linked = factDependencies(id, field, features);
+  if (linked.length)
+    fail('Сначала обновите доказательства характеристик: ' + linked.join(', ') + '.');
   return {id,field,previous,next,source:metadata};
 }
 export function buildFactPatch(base,changes,visits){

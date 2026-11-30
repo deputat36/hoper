@@ -1,4 +1,4 @@
-const queryFillers = new Set('где куда когда что посмотреть посещение сходить съездить поехать недалеко рядом возле в во на из от до для с со по и как можно есть добраться находится находиться расположен расположена располагается достопримечательности поставить'.split(' '));
+const queryFillers = new Set('где куда когда что посмотреть посещение сходить съездить поехать пойти недалеко рядом возле в во на из от до для с со по и как можно есть добраться находится находиться расположен расположена располагается достопримечательности поставить'.split(' '));
 const wordPrefixes = /^(?:борисоглебск|новохоперск|урюпинск|балашов|музе(?=[йеяию])|дет(?=ьми$|ей$)|экскурси|выходн|экотроп|хоп(?=ер|р)|палат(?=к|оч)|кемпинг|лошад|бассейн|отдых|старинн|храм|прокат)/u;
 const latin = {
   а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ж: 'zh', з: 'z', и: 'i',
@@ -20,10 +20,12 @@ function transliterate(word) {
 }
 
 export function queryTerms(value) {
-  const tokens = words(value).filter(word => !queryFillers.has(word));
+  const query = normalize(value).replace(/(^| )за (?:один )?день(?= |$)/gu, '$1');
+  const tokens = query.split(' ').filter(word => word && !queryFillers.has(word));
   const horseback = tokens.some(word => word.startsWith('лошад'));
   return [...new Set(tokens.filter(word => !horseback || !['покататься', 'покатать'].includes(word)).map(word => {
     if (/^ребен(?:ок|к)/u.test(word)) return 'дет';
+    if (/^(?:гулять|погулять|прогуляться|прогулк[аиуеой]*)$/u.test(word)) return 'прогул';
     if (/^[a-z]+$/.test(word)) return word.replaceAll('kh', 'h').replaceAll('yo', 'e');
     return word.match(wordPrefixes)?.[0] || word;
   }))];
@@ -36,6 +38,8 @@ export function prepareSearch(place, categoryLabel) {
   const spelling = [...new Set([...namesWithLatin, ...locations, ...locations.map(transliterate)])];
   const placeWords = words([place.area, place.region, place.address, place.visual, categoryLabel,
     place.lead, place.intro, place.see, ...(place.intents || [])].join(' '));
+  const visitText = normalize([place.lead, place.intro, place.see, place.visit, ...(place.intents || [])].join(' '));
+  if (/(?:^| )семейн\p{L}* (?:поездк|прогулк|отдых|посещ|маршрут|досуг)/u.test(visitText)) placeWords.push('дет');
   return {
     place,
     names: namesWithLatin,

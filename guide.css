@@ -256,3 +256,5 @@
 .photo-area-list p { font-size:.88rem; color:var(--muted); margin-top:4px; }
 .photo-area-list .button { flex:none; font-size:.8rem; }
 @media(max-width:470px){.photo-filters{grid-template-columns:1fr;padding:12px}.photo-area-list li{align-items:flex-start;flex-direction:column}.photo-area-list .button{min-height:44px}}
+
+.routes-grid .route-card h3 a { text-decoration-color: #9eaf9e; text-underline-offset: .17em; }

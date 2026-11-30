@@ -1,0 +1,107 @@
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import features from '../data/place-features.js';
+import { guideDate, guideText, publicCollection } from '../collection-content.js';
+import { snapshotDate } from './place-insights-page.mjs';
+
+const root = new URL('../', import.meta.url);
+const fileUrl = path => new URL(path, root);
+const stopNouns = { one: 'остановка', few: 'остановки', many: 'остановок', other: 'остановки' };
+const plural = new Intl.PluralRules('ru-RU');
+
+function replaceRegion(page, pattern, replacement, label) {
+  if (!pattern.test(page)) throw new Error('Missing guide region: ' + label);
+  return page.replace(pattern, () => replacement);
+}
+
+function withBreadcrumbs(html, name, directory, items) {
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (!canonical) throw new Error('Missing canonical for ' + name);
+  const origin = new URL(canonical).origin;
+  const trail = [{ name: 'Прихопёрье', item: origin + '/' }];
+  if (directory) trail.push({ name: 'Подборки', item: origin + directory });
+  trail.push({ name, item: canonical });
+  const graph = [{
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((item, i) => ({ '@type': 'ListItem', position: i + 1, ...item })),
+  }];
+  if (items.length) graph.push({
+    '@type': 'ItemList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem', position: i + 1, name: item.name, url: origin + item.path,
+    })),
+  });
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
+  const block = '<!-- public-guide-schema:start -->\n<script type="application/ld+json">' + json +
+    '</script>\n<!-- public-guide-schema:end -->\n';
+  const pattern = /<!-- public-guide-schema:start -->[\s\S]*?<!-- public-guide-schema:end -->\n?/;
+  return pattern.test(html) ? html.replace(pattern, () => block) : html.replace('</head>', () => block + '</head>');
+}
+
+function routeCard(route, showIcon) {
+  const count = route.stops.length;
+  const points = route.navigationPoints;
+  const label = count + ' ' + stopNouns[plural.select(count)] + ' · ' +
+    (points ? points + ' для навигатора' : 'точки для навигатора уточняются');
+  const icon = showIcon ? '<svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>' : '';
+  return '<article class="route-card"><div class="route-label">' + icon +
+    guideText(route.area) + '</div><h3><a href="' + guideText(route.path) + '">' + guideText(route.name) +
+    '</a></h3><p>' + guideText(route.summary) + '</p><p class="route-meta' + (points < 2 ? ' caution' : '') +
+    '">' + label + '</p></article>';
+}
+
+async function updateCollections(places, asOf) {
+  const guides = await readdir(fileUrl('podborki/'), { withFileTypes: true });
+  for (const directory of guides.filter(entry => entry.isDirectory())) {
+    const path = fileUrl('podborki/' + directory.name + '/index.html');
+    let page = await readFile(path, 'utf8');
+    const id = page.match(/data-collection="([a-z-]+)"/)?.[1];
+    if (!id) continue;
+    const { entries, html } = publicCollection(places, id, { asOf });
+    const summary = 'Редакционный снимок на <time datetime="' + asOf + '">' + guideDate(asOf) +
+      '</time>. Перед визитом уточните условия.' + (entries.length ? '' : ' На эту дату нужна новая сверка.');
+    page = replaceRegion(page, /<p id="collection-status" role="status">[\s\S]*?<\/p>/,
+      '<p id="collection-status" role="status">' + summary + '</p>', id + ' date');
+    page = replaceRegion(page, /<ul id="collection-results" class="guide-list">[\s\S]*?<\/ul>/,
+      '<ul id="collection-results" class="guide-list">\n' + html + '\n</ul>', id + ' contents');
+    const current = page.match(/<li aria-current="page">([^<]+)<\/li>/)?.[1];
+    await writeFile(path, withBreadcrumbs(page, current ?? id, '/podborki/', entries));
+  }
+}
+
+async function updateRoutes(catalog) {
+  const home = fileUrl('index.html');
+  const homePage = await readFile(home, 'utf8');
+  const featured = catalog.routes.slice(0, 3).map(route => routeCard(route, true)).join('\n');
+  await writeFile(home, replaceRegion(homePage, /<!-- home-routes:start -->[\s\S]*?<!-- home-routes:end -->/,
+    '<!-- home-routes:start -->\n' + featured + '\n<!-- home-routes:end -->', 'home routes'));
+
+  const places = new Map(catalog.places.map(place => [place.id, place]));
+  const regions = Map.groupBy(catalog.routes, route => places.get(route.stops[0]).region);
+  const routeGroups = [...regions].map(([region, routes], i) => (
+    '<section class="guide-section" aria-labelledby="region-' + (i + 1) + '"><h2 id="region-' + (i + 1) +
+    '">' + guideText(region) + '</h2><div class="routes-grid">\n' +
+    routes.map(route => routeCard(route, false)).join('\n') + '\n</div></section>'
+  )).join('\n');
+  const path = fileUrl('marshruty/index.html');
+  const page = replaceRegion(await readFile(path, 'utf8'), /<!-- route-cards:start -->[\s\S]*?<!-- route-cards:end -->/,
+    '<!-- route-cards:start -->\n' + routeGroups + '\n<!-- route-cards:end -->', 'route directory');
+  await writeFile(path, withBreadcrumbs(page, 'Маршруты', null, catalog.routes));
+  for (const route of catalog.routes) {
+    const detail = fileUrl(route.path.slice(1) + 'index.html');
+    const current = await readFile(detail, 'utf8');
+    const updated = current.replaceAll('/#routes"', '/marshruty/"');
+    if (updated !== current) await writeFile(detail, updated);
+  }
+}
+
+export async function buildPublicGuides(catalog, sources) {
+  const places = catalog.places
+    .filter(place => place.category === 'stay' || Object.hasOwn(features.records, place.id))
+    .map(({ id, name, path, category, region, locality, distanceKm, precision, lodgingType }) =>
+      ({ id, name, path, category, region, locality, distanceKm, precision, lodgingType }));
+  const context = JSON.stringify({ places, lodgingTypes: catalog.lodgingTypes });
+  await writeFile(fileUrl('data/public-place-context.js'), '// Generated public catalogue context.\nexport default ' + context + ';\n');
+
+  await updateCollections(places, snapshotDate(sources));
+  await updateRoutes(catalog);
+}

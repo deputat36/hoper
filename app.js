@@ -3,7 +3,7 @@ import { createMap } from './map.js?v=geo-2';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-2';
 import { createTripView } from './trip-view.js';
 import { requestRoadPath, routeRequest } from './routing.js';
-import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js';
+import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js?v=guide-31';
 import { availableFeatures, featureDefinitions, featureKeys, featureRequirements, matchesFeatures } from './features.js?v=insights-v1';
 import { buildCollections } from './collections.js?v=insights-v1';
 import { renderPlaceInsights } from './place-insights.js?v=insights-v1';
@@ -299,15 +299,6 @@ function placeDetail(place) {
     '<p class="detail-footnote">' + html([place.locationNote, positionNote].filter(Boolean).join(' ')) + ' Расстояние по прямой от Борисоглебска.</p></article>';
 }
 
-function routeCard(route) {
-  return '<article class="route-card"><div class="route-label">' + icon('route') + html(route.area) + '</div>' +
-    '<h3>' + html(route.name) + '</h3><p>' + html(route.summary) + '</p>' +
-    '<p class="route-meta' + (route.navigationPoints < 2 ? ' caution' : '') + '">' +
-    route.stops.length + ' ' + plural(route.stops.length, ['остановка', 'остановки', 'остановок']) +
-    ' · точек для навигатора ' + route.navigationPoints + '</p><a class="card-open" href="' +
-    html(route.path || detailUrl('route', route.id)) + '">Открыть маршрут ' + icon('arrow') + '</a></article>';
-}
-
 function routeDetail(route) {
   const links = route.stops.map((id, index) => '<li><span class="stop-number">' + (index + 1) + '</span>' +
     linkPlace(placeById.get(id), html(placeById.get(id).name)) + '</li>').join('');
@@ -336,14 +327,21 @@ const tripView = createTripView({
   onMode: refreshItinerary
 });
 
-const prepared = catalog.places.map(place => prepareSearch(place, categories[place.category].label));
+const prepared = new Map();
+
+function searchEntry(place) {
+  if (!prepared.has(place.id)) {
+    prepared.set(place.id, prepareSearch(place, categories[place.category].label));
+  }
+  return prepared.get(place.id);
+}
 
 function filtered(selection = appliedFilters) {
   if (state.tripOnly) return { results: trip.places(), approximate: false };
   const { region, locality, radius, access, lodging, feature, navigable, 'has-photo': hasPhoto } = selection;
   const maxDistance = Number(radius);
   const requiredFeatures = featureRequirements(feature, state.category);
-  const eligible = prepared.filter(({ place }) =>
+  let results = catalog.places.filter(place =>
     (state.category === 'all' || place.category === state.category) &&
     (!state.savedOnly || saved.has(place.id)) &&
     (!region || region === place.region) &&
@@ -355,16 +353,23 @@ function filtered(selection = appliedFilters) {
     (!navigable || canNavigate(place)) &&
     (!hasPhoto || place.cover));
   const terms = queryTerms($('query').value);
-  const { matches, approximate } = searchPlaces(eligible, terms);
-  const results = matches.map(({ place }) => place);
+  const relevance = new Map();
+  let approximate = false;
+  if (terms.length) {
+    const search = searchPlaces(results.map(searchEntry), terms);
+    approximate = search.approximate;
+    results = search.matches.map(entry => {
+      relevance.set(entry.place.id, nameRelevance(entry, terms));
+      return entry.place;
+    });
+  }
   const byName = (a, b) => collator.compare(a.name, b.name);
   const byDistance = (a, b) => (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity) || byName(a, b);
   const sort = $('sort').value;
   if (sort === 'name') results.sort(byName);
   else if (sort === 'nearest') results.sort(byDistance);
   else {
-    const relevance = new Map(matches.map(entry => [entry.place.id, nameRelevance(entry, terms)]));
-    results.sort((a, b) => relevance.get(b.id) - relevance.get(a.id) ||
+    results.sort((a, b) => (relevance.get(b.id) ?? 0) - (relevance.get(a.id) ?? 0) ||
       (appearance.get(a.id) ?? 1000) - (appearance.get(b.id) ?? 1000) || byDistance(a, b));
   }
   return { results, approximate };
@@ -399,6 +404,7 @@ function activeFilterLabels() {
 }
 
 function renderFilters(listMode) {
+  $('compare-catalog').hidden = state.category !== 'stay' || state.tripOnly || state.savedOnly;
   const labels = activeFilterLabels();
   const query = $('query').value.trim();
   const hasChoices = Boolean(labels.length || query || state.category !== 'all' || $('sort').value !== 'featured');
@@ -720,7 +726,6 @@ $('smart-collection-links').innerHTML = smartCollections.map(item =>
   '<span><strong>' + html(item.title) + '</strong><small>' + item.count + ' ' +
   plural(item.count, ['место','места','мест']) + ' · ' + html(item.description) +
   '</small></span><svg class="icon start-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>').join('');
-$('routes-grid').innerHTML = catalog.routes.map(routeCard).join('');
 $('about-count').textContent = catalog.places.length + ' ' + plural(catalog.places.length, ['место', 'места', 'мест']);
 document.addEventListener('click', event => {
   if ((state.tripOnly || state.savedOnly) && event.target.closest('a[href="#catalog"]')) {

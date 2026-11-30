@@ -21,6 +21,7 @@ class Page(HTMLParser):
         self.h1 = 0
         self.canonical = []
         self.description = []
+        self.robots = ""
         self.ids = set()
         self._title = False
         self.feed(body.decode("utf-8", errors="replace"))
@@ -38,6 +39,8 @@ class Page(HTMLParser):
             self.canonical.append(a.get("href", ""))
         if tag == "meta" and a.get("name", "").lower() == "description":
             self.description.append(a.get("content", ""))
+        if tag == "meta" and a.get("name", "").lower() == "robots":
+            self.robots = a.get("content", "").lower()
 
     def handle_endtag(self, tag):
         if tag == "title":
@@ -102,15 +105,24 @@ def main():
         "/mesta/bsk-museum/",
         "/mesta/kalinino-solnechny/",
         "/mesta/hoper-reserve/",
+        "/marshruty/",
         "/marshruty/borisoglebsk-center/",
+        "/podborki/parking/",
     ]
     if any(BASE + path not in urls for path in sample_paths):
         raise RuntimeError("A representative page is missing from sitemap")
     pages = {path: check_html(path) for path in sample_paths}
     if "insights-h" not in pages["/mesta/kalinino-solnechny/"].ids:
         raise RuntimeError("Static place insights missing on representative accommodation page")
+    if "region-1" not in pages["/marshruty/"].ids or "collection-results" not in pages["/podborki/parking/"].ids:
+        raise RuntimeError("Static guide or collection is missing")
+    comparison = check_html("/sravnenie/")
+    if "comparison-places" not in comparison.ids or "noindex" not in comparison.robots or BASE + "/sravnenie/" in urls:
+        raise RuntimeError("Comparison utility or its crawl settings are missing")
 
-    for path in ("/style.css", "/guide.css", "/app.js", "/data/catalog.js", "/robots.txt"):
+    assets = ("/style.css", "/guide.css", "/app.js", "/data/catalog.js", "/data/public-place-context.js",
+              "/compare-lodging.js", "/media/hero-1120.webp", "/robots.txt")
+    for path in assets:
         asset, _ = fetch(path)
         if not asset:
             raise RuntimeError(f"Empty asset: {path}")
@@ -123,7 +135,7 @@ def main():
     if "Здесь пока нет тропы".encode() not in error_body:
         raise RuntimeError("Custom 404 content was not served")
 
-    print(f"Live site: homepage + {len(sample_paths)} representative pages + 5 assets; "
+    print(f"Live site: homepage + {len(sample_paths)} representative pages + comparison + {len(assets)} assets; "
           f"{len(urls)} unique sitemap URLs; custom HTTP 404; canonical/SEO metadata passed.")
 
 if __name__ == "__main__":

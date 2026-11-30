@@ -16,7 +16,8 @@ export function featureState(id, key, { asOf = new Date().toISOString().slice(0,
   if (record.status !== 'reported' || !Number.isFinite(age) || age < 0 || age > definition.maxAgeDays)
     return { state: 'stale', value: null };
   // 'reported' = documented in editorial source, not a real-time guarantee.
-  return { state: 'reported', value: record.value, evidence: record.evidence };
+  return { state: 'reported', value: record.value, evidence: record.evidence,
+    ...(record.condition ? { condition: record.condition } : {}) };
 }
 
 export function matchesFeatures(place, required, options) {
@@ -66,6 +67,9 @@ export function validateFeatures(catalog, visits, dataset = data) {
       const fact = visits.places[id]?.facts?.[e?.fact], source = visits.sources[e?.source];
       if (!fact || !source || fact.source !== e.source || fact.text !== e.text || source.checked !== e.checked || !Number.isFinite(parseDate(e.checked)))
         throw Error('Feature evidence changed or missing: ' + label);
+      if (Object.hasOwn(record, 'condition') && (value !== true || typeof record.condition !== 'string' ||
+          !record.condition.trim() || !e.text.includes(record.condition)))
+        throw Error('Feature condition requires exact source text: ' + label);
       count++;
     }
   }
