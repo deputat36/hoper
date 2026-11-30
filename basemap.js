@@ -1,5 +1,7 @@
 export const earthRadiusKm = 6371.0088;
 const rad = Math.PI / 180;
+// Trusted provider configuration. No visitor-supplied URLs or offline prefetch.
+export const osmProvider=Object.freeze({id:'osm-standard',tileBase:'https://tile.openstreetmap.org/',minZoom:4,maxZoom:16});
 
 export function worldPosition({ lat, lon }) {
   const phi = Math.max(-85.05112878, Math.min(85.05112878, lat)) * rad;
@@ -24,19 +26,30 @@ export function rangeRing(center, distanceKm) {
 export function createTileLayer(pane, onChange) {
   const tiles = new Map();
   let status = 'idle';
+  let lastFrame = null;
+  let notifyFrame = null;
 
   function updateStatus() {
     const states = [...tiles.values()].map(tile => tile.state);
-    const next = states.includes('loaded') ? 'online' : states.includes('loading') ? 'loading' : 'unavailable';
+    const loaded=states.filter(state=>state==='loaded').length;
+    const next=loaded&&loaded===states.length?'online':loaded?'partial':states.includes('loading')?'loading':'unavailable';
     if (next === status) return;
     status = next;
-    onChange();
+    if(notifyFrame===null) notifyFrame=requestAnimationFrame(()=>{notifyFrame=null;onChange();});
   }
 
   function sync({ size, left, top, width, height, enabled }) {
-    pane.hidden = !enabled;
-    if (!enabled) return;
-    const zoom = Math.max(4, Math.min(16, Math.round(Math.log2(size / 256))));
+    if(pane.hidden===enabled) pane.hidden=!enabled;
+    if (!enabled) {
+      lastFrame=null;
+      // Keep successful visible images, but allow explicit layer re-enable to retry failures.
+      for(const [key,tile] of tiles) if(tile.state==='failed'){tile.img.remove();tiles.delete(key);}
+      return;
+    }
+    const signature=[size,left,top,width,height].join('|');
+    if(signature===lastFrame)return;
+    lastFrame=signature;
+    const zoom = Math.max(osmProvider.minZoom, Math.min(osmProvider.maxZoom, Math.round(Math.log2(size / 256))));
     const n = 2 ** zoom;
     const span = size / n;
     const fromX = Math.max(0, Math.floor(-left / span));
@@ -66,14 +79,15 @@ export function createTileLayer(pane, onChange) {
           img.addEventListener('load', () => done('loaded'), { once: true });
           img.addEventListener('error', () => done('failed'), { once: true });
           tiles.set(key, tile);
-          img.src = 'https://tile.openstreetmap.org/' + key + '.png';
+          img.src = osmProvider.tileBase + key + '.png';
           pane.append(img);
         }
         const x1 = Math.round(left + x * span);
         const y1 = Math.round(top + y * span);
-        tile.img.style.cssText = 'left:' + x1 + 'px;top:' + y1 + 'px;width:' +
+        const layout = 'left:' + x1 + 'px;top:' + y1 + 'px;width:' +
           (Math.round(left + (x + 1) * span) - x1) + 'px;height:' +
           (Math.round(top + (y + 1) * span) - y1) + 'px';
+        if(tile.layout!==layout){tile.img.style.cssText=layout;tile.layout=layout;}
       }
     }
     for (const [key, tile] of tiles) {
