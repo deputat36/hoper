@@ -716,6 +716,7 @@ try {
   await page.locator('#photo-download').click();
   assert.equal((await photoDownload).suggestedFilename(),'prikhoperye-photo-assignments.txt');
   await page.locator('#photo-groups [data-photo-id="makashevka-dvoriki"] a.button').click();
+  await page.waitForFunction(()=>new URL(location.href).searchParams.get('topic')==='photo'&&document.getElementById('contribution-topic')?.value==='photo');
   assert.equal(await page.locator('#contribution-topic').inputValue(),'photo');
   assert.equal(await page.locator('#contribution-place').inputValue(),'makashevka-dvoriki');
   await visible(page,'#contribution-photo-hint');
@@ -752,6 +753,26 @@ try {
       assert.equal((await coverageDownload).suggestedFilename(),'internal-editorial-coverage.json');
     }
   }
+  await go(page,'/avtory/');
+  await visible(page,'a[href="/avtory/alisher-sharipov/"]');
+  await go(page,'/avtory/alisher-sharipov/');
+  await visible(page,'#playlists-h');
+  assert.equal(await page.locator('a[href^="https://vkvideo.ru/video/playlist/"]').count(),12);
+  await overflow(page);
+  await go(page,'/tools/editor/videos.html');
+  await visible(page,'#video-workspace');
+  await page.locator('#video-title').fill('Тестовый черновик');
+  await page.locator('#video-source').fill('https://vkvideo.ru/video-1_2');
+  await page.locator('#video-query').fill('bsk-museum');
+  await page.locator('[data-target-id="bsk-museum"]').click();
+  await page.locator('#video-form button[type=submit]').click();
+  assert.equal(await page.locator('#video-queued').innerText(),'1');
+  const videoDraftDownload=page.waitForEvent('download');
+  await page.locator('#video-export').click();
+  assert.equal((await videoDraftDownload).suggestedFilename(),'internal-video-drafts.csv');
+  await page.locator('#video-queue button').click();
+  assert.equal(await page.locator('#video-queued').innerText(),'0');
+  await overflow(page);
   await go(page,'/podborki/');
   await visible(page,'a[href="/podborki/pool/"]');
   await go(page,'/podborki/pool/');
