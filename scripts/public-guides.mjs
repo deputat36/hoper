@@ -103,7 +103,8 @@ async function updateRoutes(catalog) {
       if(!updated.includes(insertion)) throw new Error(route.id+': missing route stops section for video insertion');
       updated=updated.replace(insertion,replacement+'\n'+insertion);
     }
-    updated=updated.replace('src="/guide-actions.js"', 'src="/guide-actions.js?v=videos-1"');
+    updated=updated.replace('src="/guide-actions.js"', 'src="/guide-actions.js?v=videos-1"')
+      .replace('href="/guide.css"', 'href="/guide.css?v=videos-1"');
     if (updated !== current) await writeFile(detail, updated);
   }
 }
