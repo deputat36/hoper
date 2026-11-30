@@ -305,6 +305,11 @@
       "label": "Дирекция ООПТ · Нормативно-правовая документация",
       "url": "https://ooptvrn.ru/normativno-pravovaya-dokumentacziya/zakonodatelstvo/",
       "checked": "2026-11-30"
+    },
+    "release83-directorate-contacts": {
+      "label": "Дирекция ООПТ Воронежской области · официальные контакты",
+      "url": "https://ooptvrn.ru/direkcziya/kontakty/",
+      "checked": "2026-11-30"
     }
   },
   "create": [
@@ -1059,7 +1064,7 @@
         },
         "contacts": {
           "text": "Дирекция ООПТ Воронежской области: +7 (473) 212-53-75, doopt@govvrn.ru. Уточняйте режим доступа и допустимые виды отдыха.",
-          "source": "release83-ilmen"
+          "source": "release83-directorate-contacts"
         }
       },
       "related": [
@@ -1096,7 +1101,7 @@
         },
         "contacts": {
           "text": "Дирекция ООПТ Воронежской области: +7 (473) 212-53-75, doopt@govvrn.ru. Уточняйте режим доступа и допустимые виды отдыха.",
-          "source": "release83-deryuzhkino"
+          "source": "release83-directorate-contacts"
         }
       },
       "related": [
@@ -1134,7 +1139,7 @@
         },
         "contacts": {
           "text": "Дирекция ООПТ Воронежской области: +7 (473) 212-53-75, doopt@govvrn.ru. Уточняйте режим доступа и допустимые виды отдыха.",
-          "source": "release83-mokroe"
+          "source": "release83-directorate-contacts"
         }
       },
       "related": [
@@ -1171,7 +1176,7 @@
         },
         "contacts": {
           "text": "Дирекция ООПТ Воронежской области: +7 (473) 212-53-75, doopt@govvrn.ru. Уточняйте режим доступа и допустимые виды отдыха.",
-          "source": "release83-peskovsky"
+          "source": "release83-directorate-contacts"
         }
       },
       "related": [
