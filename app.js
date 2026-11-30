@@ -4,7 +4,8 @@ import { encodeMapView, decodeMapView } from './map-share.js?v=1';
 import { createMap } from './map.js?v=performance-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=endpoints-1';
 import { proposeTripOrder } from './trip-optimize.js?v=2';
-import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=1';
+import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=2';
+import { createExpenses, expenseKey, expenseCategories, parseExpense, formatExpense } from './trip-expenses.js?v=1';
 import { buildPrintPlan } from './trip-print.js?v=1';
 import { createDayPlan, dayPlanKey } from './trip-days.js?v=1';
 import { createTimeBudget, recommendations, durationSource, parseMinutes, formatMinutes, timeKey } from './trip-time.js?v=1';
@@ -627,6 +628,61 @@ function roadCaption() {
 const optimizeDialog=$('trip-optimize-dialog');
 let pendingOptimization=null;
 // Personal estimates are stored independently from public editorial facts.
+const expenses=createExpenses(()=>localStorage);
+const expenseDialog=$('trip-expense-dialog');
+function expenseLabel(row){
+  return row.kind==='free'?'Бесплатно по источнику':formatExpense(row.amount)+(row.kind==='custom'?' · ваша оценка':'');
+}
+function renderExpenseSummary(){
+  const result=expenses.summary(trip.places());
+  for(const id of ['trip-expense-summary','map-trip-expense-summary']){
+    $(id).hidden=!result.count;
+    $(id).textContent=result.count?'Учтённые расходы: '+formatExpense(result.total):'';
+  }
+  $('trip-expense-total').textContent=result.count?'Учтённые расходы: '+formatExpense(result.total):'Суммы не указаны.';
+}
+function renderExpenseFields(){
+  if(!expenseDialog.open)return;
+  const input=(key,kind,amount,label)=>'<input type="text" inputmode="decimal" maxlength="12" placeholder="Не указано" aria-label="'+html(label)+'" data-expense-'+kind+'="'+html(key)+'" value="'+(amount===null?'':html(String(amount/100)))+'">';
+  $('trip-expense-stops').innerHTML=trip.places().map(p=>{
+    const v=expenses.visit(p.id);
+    return '<div class="trip-expense-row"><div><strong>'+html(p.name)+'</strong><small>'+linkPlace(p,'Условия посещения')+(v.kind==='free'?' · Бесплатный вход по источнику':v.kind==='unknown'?' · Сумма не указана':' · Ваша оценка')+'</small></div>'+input(p.id,'stop',v.amount,'Расходы: '+p.name)+'<button class="button outline" type="button" data-expense-reset="'+html(p.id)+'">Сбросить</button></div>';
+  }).join('');
+  $('trip-expense-extras').innerHTML=Object.entries(expenseCategories).map(([key,label])=>'<div class="trip-expense-row"><span>'+html(label)+'</span>'+input(key,'extra',expenses.extra(key),label)+'</div>').join('');
+  renderExpenseSummary();
+}
+function openExpenses(){
+  if(!trip.places().length)return;
+  if(!expenseDialog.open)expenseDialog.showModal();
+  renderExpenseFields();
+}
+$('trip-expense-open').addEventListener('click',openExpenses);
+$('map-trip-expense-open').addEventListener('click',openExpenses);
+$('trip-expense-close').addEventListener('click',()=>expenseDialog.close());
+expenseDialog.addEventListener('change',event=>{
+  const field=event.target;
+  const stop=field.dataset.expenseStop,extra=field.dataset.expenseExtra;
+  if(!stop&&!extra)return;
+  const previous=stop?expenses.visit(stop).amount:expenses.extra(extra);
+  const raw=field.value.trim(),amount=raw===''?null:parseExpense(raw);
+  if(raw!==''&&amount===null){field.value=previous===null?'':String(previous/100);notify('Введите неотрицательную сумму в рублях, не более двух знаков после запятой.');return;}
+  if(!(stop?expenses.setVisit(stop,amount):expenses.setExtra(extra,amount))){
+    field.value=previous===null?'':String(previous/100);notify('Не удалось сохранить сумму в браузере.');return;
+  }
+  field.value=amount===null?'':String(amount/100);
+  if(stop){
+    const p=placeById.get(stop);
+    field.closest('.trip-expense-row').querySelector('small').innerHTML=linkPlace(p,'Условия посещения')+(amount===null?' · Сумма не указана':' · Ваша оценка');
+  }
+  renderExpenseSummary();renderPrintPlan();
+});
+expenseDialog.addEventListener('click',event=>{
+  const btn=event.target.closest('[data-expense-reset]');if(!btn)return;
+  const id=btn.dataset.expenseReset;
+  if(!expenses.resetVisit(id)){notify('Не удалось сохранить изменение.');return;}
+  renderExpenseFields();renderPrintPlan();
+  expenseDialog.querySelector('[data-expense-reset="'+CSS.escape(id)+'"]')?.focus({preventScroll:true});
+});
 const timeBudget=createTimeBudget(()=>localStorage);
 const timeDialog=$('trip-time-dialog');
 const dayPlan=createDayPlan(()=>localStorage);
@@ -689,6 +745,8 @@ const printDialog=$('trip-print-dialog');
 function renderPrintPlan(){
   if(!printDialog.open)return;
   const detailed=$('trip-print-detail').checked;
+  const cost=expenses.summary(trip.places());
+  const costById=new Map(cost.rows.map(row=>[row.id,row]));
   const plan=buildPrintPlan({places:trip.places(),visit:id=>timeBudget.visit(id),budget:currentTimeBudget(),days:$('trip-print-days').checked?currentDays():null,round:trip.isRoundTrip(),mode:$('trip-mode').value,origin:location.origin});
   const link=(href,label)=>href?'<a href="'+html(href)+'" target="_blank" rel="noopener noreferrer">'+html(label)+'</a>':'';
   const para=(label,value)=>value?'<p><strong>'+html(label)+':</strong> '+html(value)+'</p>':'';
@@ -698,11 +756,11 @@ function renderPrintPlan(){
       '<p>Дорога: '+html(g.road)+' · отдых и резерв: '+html(g.breaks)+' · '+(g.complete?'ориентировочно ':'учтено ')+html(g.known)+'</p>'+
       (g.warnings.length?'<p class="trip-print-warning">'+html(g.warnings.join(' · '))+'</p>':'')+
       g.stops.map(p=>'<section class="trip-print-stop" data-print-stop="'+html(p.id)+'"><h3>'+p.number+'. '+html(p.name)+'</h3>'+
-        para('Адрес / ориентир',p.address||'Не указан')+para('Посещение',p.minutes+(p.timeKind==='Не определено'?'':' · '+p.timeKind))+para('Доступ',p.access)+
+        para('Адрес / ориентир',p.address||'Не указан')+para('Посещение',p.minutes+(p.timeKind==='Не определено'?'':' · '+p.timeKind))+para('Доступ',p.access)+(costById.has(p.id)?para('Учтённые расходы',expenseLabel(costById.get(p.id))):'')+
         para('Навигация',p.navigation)+(p.coordinates?para('Координаты',p.coordinates):'')+
         (detailed?para('О месте',p.description)+para('Что посмотреть',p.see):'')+para('Перед поездкой',p.visit)+
         '<p class="trip-print-links">'+link(p.card,p.card)+(p.official?' · '+link(p.official,p.official):'')+'</p></section>').join('')+'</section>').join('')+
-    (plan.returnTo?para('Возвращение к старту',plan.returnTo):'')+'<footer class="trip-print-footer">Путеводитель «Прихопёрье» · '+link(plan.origin,plan.origin)+'<p>Время приблизительное. Расписание посещения, проживание и стоимость не подтверждаются этим планом.</p></footer>';
+    (plan.returnTo?para('Возвращение к старту',plan.returnTo):'')+(cost.count?'<section class="trip-print-group"><h2>Учтённые расходы</h2>'+cost.additional.map(row=>para(row.name,formatExpense(row.amount))).join('')+para('Итого по указанным суммам',formatExpense(cost.total))+'<p>Неуказанные суммы и топливо не включены.</p></section>':'')+'<footer class="trip-print-footer">Путеводитель «Прихопёрье» · '+link(plan.origin,plan.origin)+'<p>Время приблизительное. Расписание посещения, проживание и стоимость не подтверждаются этим планом.</p></footer>';
   $('trip-print-now').disabled=!plan.count;
 }
 function openPrintPlan(){
@@ -752,7 +810,7 @@ function loadLibraryDraft(id){
   const result=tripLibrary.open(id);
   if(!result.ok){libraryFeedback(result,'');return;}
   // Reload all independent plan stores together; never combine two trips.
-  restoreTripMode();trip.reload();timeBudget.reload();dayPlan.reload();
+  restoreTripMode();trip.reload();timeBudget.reload();dayPlan.reload();expenses.reload();
   resetRoad();renderEndpointControls();tripView.render();updateIdeaButton();
   if(state.tripOnly&&!trip.places().length)clearFilters();
   render();
@@ -787,6 +845,7 @@ function currentTimeBudget(){
 }
 function renderTimeSummary(){
   renderDays();
+  renderExpenseSummary();
   renderPrintPlan();
   const t=currentTimeBudget();
   const status=t.complete?'Ориентировочно '+formatMinutes(t.knownMinutes):'Учтено '+formatMinutes(t.knownMinutes)+' · итог неполный';
@@ -1478,6 +1537,7 @@ window.addEventListener('popstate', () => { revealHomeSection(); renderDetailFro
 function syncPageLists() {
   restoreTripMode();
   renderTripLibrary();
+  expenses.reload();
   dayPlan.reload();
   timeBudget.reload();
   saved = new Set(readIds(() => localStorage, bookmarkKey).filter(id => placeById.has(id)));
@@ -1490,6 +1550,7 @@ function syncPageLists() {
   if(timeDialog.open)renderTimeStops();
 }
 window.addEventListener('storage', event => {
+  if(event.key===expenseKey){expenses.reload();renderExpenseFields();renderExpenseSummary();renderPrintPlan();return;}
   if(event.key===libraryKey){renderTripLibrary();return;}
   if(event.key===tripModeKey){syncPageLists();return;}
   if(event.key===dayPlanKey){dayPlan.reload();renderDays();renderPrintPlan();return;}
