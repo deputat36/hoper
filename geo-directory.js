@@ -1,19 +1,29 @@
-const input=document.getElementById('geo-query'),select=document.getElementById('geo-region'),count=document.getElementById('geo-count');
+const input=document.getElementById('geo-query'),select=document.getElementById('geo-region'),area=document.getElementById('geo-area'),count=document.getElementById('geo-count');
+const reset=document.getElementById('geo-reset');
 const regions=[...document.querySelectorAll('.geo-region')];
 const details=[...document.querySelectorAll('.geo-locality')];
 const normal=s=>String(s??'').toLocaleLowerCase('ru').replaceAll('ё','е').trim();
-for(const name of new Set(details.map(d=>d.dataset.region)))select.add(new Option(name,name));
+const ordered=values=>[...new Set(values)].sort((a,b)=>a.localeCompare(b,'ru'));
+for(const name of ordered(details.map(d=>d.dataset.region)))select.add(new Option(name,name));
+
+function populateAreas(preferred=area.value){
+ area.replaceChildren(new Option('Все районы',''));
+ const available=ordered(details.filter(d=>!select.value||d.dataset.region===select.value).map(d=>d.dataset.area));
+ for(const name of available)area.add(new Option(name,name));
+ area.value=available.includes(preferred)?preferred:'';
+}
+
 function apply(){
  const words=normal(input.value).split(/\s+/).filter(Boolean);
  let n=0,p=0;
  for(const d of details){
   const geographicText=normal([d.dataset.region,d.dataset.area,d.dataset.locality].join(' '));
-  const inRegion=!select.value||d.dataset.region===select.value;
+  const inArea=(!select.value||d.dataset.region===select.value)&&(!area.value||d.dataset.area===area.value);
   const links=[...d.querySelectorAll('[data-geo-place]')];
   let matches=0;
   for(const link of links){
    const text=geographicText+' '+normal(link.textContent);
-   const match=inRegion&&words.every(w=>text.includes(w));
+   const match=inArea&&words.every(w=>text.includes(w));
    link.closest('li').hidden=!match;
    if(match)matches++;
   }
@@ -22,12 +32,45 @@ function apply(){
   if(matches){n++;p+=matches;if(words.length)d.open=true;}
  }
  for(const r of regions){for(const a of r.querySelectorAll('.geo-area'))a.hidden=!a.querySelector('.geo-locality:not([hidden])');r.hidden=!r.querySelector('.geo-area:not([hidden])');}
- count.textContent=p?'Территорий: '+n+' · мест: '+p:'Ничего не найдено. Измените запрос или выберите другую область.';
+ count.textContent=p?'Территорий: '+n+' · мест: '+p:'Ничего не найдено. Измените запрос или фильтры.';
+ reset.disabled=!input.value&&!select.value&&!area.value;
 }
-input.addEventListener('input',apply);select.addEventListener('change',apply);
+
+function updateUrl(){
+ const url=new URL(location.href);
+ for(const [key,value] of [['q',input.value.trim()],['region',select.value],['area',area.value]]){
+  if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
+ }
+ url.hash='';
+ history.replaceState(history.state,'',url);
+}
+function onChange(){apply();updateUrl();}
+function restoreUrl(){
+ const params=new URLSearchParams(location.search);
+ input.value=params.get('q')||'';
+ select.value=params.get('region')||'';
+ if(select.selectedIndex<0)select.value='';
+ populateAreas(params.get('area')||'');
+ apply();
+}
+input.addEventListener('input',onChange);
+select.addEventListener('change',()=>{populateAreas('');onChange();});
+area.addEventListener('change',onChange);
+reset.addEventListener('click',()=>{input.value='';select.value='';populateAreas('');onChange();input.focus();});
 document.getElementById('geo-filters').hidden=false;
 function revealHash(){
- const id=location.hash.slice(1);const d=document.getElementById(id);
- if(d?.classList.contains('geo-locality')){input.value='';select.value='';apply();d.open=true;d.scrollIntoView();}
+ const d=document.getElementById(location.hash.slice(1));
+ if(!d)return;
+ if(d.classList.contains('geo-locality')||d.classList.contains('geo-region')){
+  input.value='';select.value='';populateAreas('');apply();
+  // A direct geographic link takes precedence over previously selected filters.
+  const url=new URL(location.href);
+  for(const key of ['q','region','area'])url.searchParams.delete(key);
+  history.replaceState(history.state,'',url);
+  if(d.classList.contains('geo-locality'))d.open=true;
+  d.scrollIntoView();
+ }
 }
-window.addEventListener('hashchange',revealHash);apply();revealHash();
+window.addEventListener('hashchange',revealHash);
+window.addEventListener('popstate',()=>{restoreUrl();revealHash();});
+restoreUrl();revealHash();
