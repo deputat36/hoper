@@ -42,7 +42,7 @@ jobs:
           import base64, json, re, subprocess
           from pathlib import Path
           paths = sorted(set(subprocess.check_output(['git', 'ls-files', '-m', '-o', '--exclude-standard', '-z']).decode().split('\0')) - {''})
-          allowed_data = {'data/place-insights-context.js'}
+          allowed_data = {'data/place-insights-context.js','data/visit-readiness.js'}
           allowed_root = set()
           for path in paths:
               assert path in allowed_data or re.fullmatch(r'(?:mesta|goroda|podborki|pomoch|temy|territorii|marshruty|avtory|video)/(?:[a-z0-9-]+/)?index\.html|sitemap\.xml', path), 'Unexpected output path: '+path
