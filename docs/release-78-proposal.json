@@ -1,0 +1,206 @@
+{
+  "base": "3f4248e9d3bcdbcc4d3120275f20a7711daeedad",
+  "sources": {
+    "release78-glory": {
+      "label": "РИА Воронеж · Мемориал Памяти и Славы, 22.06.2026",
+      "url": "https://riavrn.ru/news/kollektiv-ria-voronezh-vozlozhil-cvety-k-memorialu-pamyati-i-slavy-v-borisoglebske/",
+      "checked": "2026-11-30"
+    },
+    "release78-afghan-star": {
+      "label": "Блокнот Борисоглебск · памятный митинг, 15.02.2016",
+      "url": "https://bloknotborisoglebsk.ru/news/-trinadtsat-ne-vernuvshikhsya-domoy-borisoglebtsy--707824",
+      "checked": "2026-11-30"
+    },
+    "release78-station-rzd": {
+      "label": "Дирекция железнодорожных вокзалов · Борисоглебск",
+      "url": "https://dzv.rzdsupport.ru/stations/borisoglebsk",
+      "checked": "2026-11-30"
+    },
+    "release78-school-museum": {
+      "label": "РИА Воронеж · открытие музея школы №12, 06.02.2025",
+      "url": "https://borisoglebsk.riavrn.ru/news/v-borisoglebskoj-shkole-otkryli-muzej-s-maketom-blindazha-v-zone-svo/",
+      "checked": "2026-11-30"
+    },
+    "release78-forest-research": {
+      "label": "Институт лесоведения РАН · Теллермановское опытное лесничество",
+      "url": "https://ilan.ras.ru/tellermanovskoe-opytnoe-lesnichestvo/",
+      "checked": "2026-11-30"
+    },
+    "release78-forest-journal": {
+      "label": "Сибирский лесной журнал · Теллермановское опытное лесничество, 2024, №3",
+      "url": "https://www.sibran.ru/journals/issue.php?ARTICLE_ID=188849&ID=188845",
+      "checked": "2026-11-30"
+    },
+    "release78-forest-bridge": {
+      "label": "Мой Борисоглебск · предупреждение о мостике, 19.11.2026",
+      "url": "https://mybsk.ru/na-trope-kornakovskogo-zamenyat-avarijnyj-mostik-borisoglebtsev-prosyat-vybirat-drugoj-marshrut/",
+      "checked": "2026-11-30"
+    },
+    "release78-nedelin": {
+      "label": "Глас-Медиа · история памятника М. И. Неделину, 2021",
+      "url": "https://ria-glas.ru/2021/novosti/obshhestvo/ludi/mitrofan-nedelin-i-ego-vojska/",
+      "checked": "2026-11-30"
+    },
+    "release78-gubari-library": {
+      "label": "Борисоглебская ЦБС · библиотека №8, Губари",
+      "url": "https://bgocbs.ru/biblioteki-sistemy/gubarevskaya-selskaya-biblioteka",
+      "checked": "2026-11-30"
+    },
+    "release78-library-contacts": {
+      "label": "Борисоглебская ЦБС · адреса библиотек в разделе периодики",
+      "url": "https://www.bgocbs.ru/resursy/periodika",
+      "checked": "2026-11-30"
+    },
+    "release78-makhrovka-afisha": {
+      "label": "Культура.РФ · афиша Махровского сельского дома культуры",
+      "url": "https://www.culture.ru/afisha/russia/institute-29982-makhrovskii-selskii-dom-kultury",
+      "checked": "2026-11-30"
+    },
+    "release78-chigorak-afisha": {
+      "label": "Культура.РФ · афиша Чигоракского сельского дома культуры",
+      "url": "https://www.culture.ru/afisha/russia/institute-29975-chigorakskii-selskii-dom-kultury",
+      "checked": "2026-11-30"
+    },
+    "release78-chigorak-folklore": {
+      "label": "Культура.РФ · описание фольклорного мероприятия, 2024",
+      "url": "https://www.culture.ru/events/4883683/folklornye-posidelki-puteshestvie-v-stranu-folklora?location=russia",
+      "checked": "2026-11-30"
+    }
+  },
+  "create": [],
+  "update": [
+    {
+      "id": "bsk-memorial-glory",
+      "facts": {
+        "period": {
+          "text": "По сообщению РИА Воронеж, мемориальный комплекс существует с 1974 года. В 2015 году появился памятный знак труженикам тыла, в 2020 году — фотомемориал «Парад победителей».",
+          "source": "release78-glory"
+        },
+        "viewpoint": {
+          "text": "Мемориал создан на месте захоронения военнослужащих, умерших от ран в госпиталях Борисоглебска. Здесь находятся Вечный огонь, бюсты Героев Советского Союза и фотомемориал ветеранов.",
+          "source": "release78-glory"
+        }
+      }
+    },
+    {
+      "id": "bsk-afghan-star",
+      "facts": {
+        "location": {
+          "text": "В репортаже 2016 года памятник описан как расположенный на территории бывшего Прохоровского сквера.",
+          "source": "release78-afghan-star"
+        },
+        "viewpoint": {
+          "text": "На мемориальных плитах увековечены погибшие земляки, участвовавшие в войне в Афганистане и других военных конфликтах. К памятнику традиционно приходят на памятные мероприятия 15 февраля.",
+          "source": "release78-afghan-star"
+        }
+      }
+    },
+    {
+      "id": "bsk-station",
+      "facts": {
+        "period": {
+          "text": "Согласно исторической справке Дирекции железнодорожных вокзалов, проект пассажирского здания подготовлен архитектором Арсеньевым в 1869 году, а эксплуатация началась в 1871 году.",
+          "source": "release78-station-rzd"
+        },
+        "viewpoint": {
+          "text": "В здании с 1871 по 1893 год размещалось управление Грязе-Царицынской железной дороги. В фасадном декоре сочетаются мотивы русского стиля, классицизма и приёмы модерна.",
+          "source": "release78-station-rzd"
+        }
+      }
+    },
+    {
+      "id": "bsk-school-museum",
+      "facts": {
+        "exhibition": {
+          "text": "Музей школы №12 открыт 5 февраля 2025 года. Экспозиции включают материалы о выпускниках, Великой Отечественной войне, локальных конфликтах и современных событиях; представлены личные вещи и документы.",
+          "source": "release78-school-museum"
+        },
+        "format": {
+          "text": "Это музей в действующем учебном заведении, а не самостоятельный общедоступный музей. Открытие состоялось с участием учащихся, родителей и приглашённых гостей; самостоятельный вход посетителей не подтверждён.",
+          "source": "release78-school-museum"
+        }
+      }
+    },
+    {
+      "id": "bsk-tellerman-forest",
+      "facts": {
+        "format": {
+          "text": "Теллермановское опытное лесничество вошло в сеть научных стационаров Института лесоведения в 1944 году. Научные участки не следует автоматически считать открытыми туристическими маршрутами.",
+          "source": "release78-forest-research"
+        },
+        "terrain": {
+          "text": "В лесном массиве изучают дубравы лесостепи, их развитие и способы восстановления. Научный обзор 2024 года посвящён 80-летию стационарных исследований.",
+          "source": "release78-forest-journal"
+        },
+        "restrictions": {
+          "text": "В сообщении от 19 ноября 2026 года туристам рекомендовали временно обходить аварийный мостик на тропе Корнаковского. Перед прогулкой проверьте, завершены ли работы; не используйте повреждённый переход.",
+          "source": "release78-forest-bridge"
+        }
+      }
+    },
+    {
+      "id": "bsk-nedelin",
+      "facts": {
+        "period": {
+          "text": "Памятник изготовили в 1962 году, торжественное открытие состоялось 5 ноября 1964 года.",
+          "source": "release78-nedelin"
+        },
+        "viewpoint": {
+          "text": "Авторы проекта — скульптор А. С. Аллахвердянц и архитектор А. А. Заварзин. Площадь на пересечении улиц Свободы и Советской, названную в честь Неделина, реконструировали в 2002 году.",
+          "source": "release78-nedelin"
+        }
+      }
+    },
+    {
+      "id": "gubari-library",
+      "facts": {
+        "location": {
+          "text": "Библиотека №8 работает в здании сельского дома культуры. В справочнике ЦБС указан адрес: село Губари, Ленинская, 64.",
+          "source": "release78-library-contacts"
+        },
+        "program": {
+          "text": "В исторической справке библиотеки отмечены открытие в 1950 году и создание центра экологического образования в 2008 году. Среди направлений работы — краеведение и экологическое просвещение.",
+          "source": "release78-gubari-library"
+        },
+        "contacts": {
+          "text": "В справочном разделе ЦБС опубликован местный телефон библиотеки 7-67-65. Расписание и возможность участия в мероприятии уточните заранее.",
+          "source": "release78-library-contacts"
+        }
+      }
+    },
+    {
+      "id": "makhrovka-dk",
+      "facts": {
+        "location": {
+          "text": "В афише учреждения на Культура.РФ указан адрес: село Махровка, улица Ленинская, здание 24.",
+          "source": "release78-makhrovka-afisha"
+        },
+        "program": {
+          "text": "В афише 2026 года публиковались творческие мероприятия, в том числе конкурс детских рисунков. Даты новых событий и правила участия уточняются в афише учреждения.",
+          "source": "release78-makhrovka-afisha"
+        }
+      },
+      "action": {
+        "label": "Афиша дома культуры",
+        "source": "release78-makhrovka-afisha"
+      }
+    },
+    {
+      "id": "chigorak-dk",
+      "facts": {
+        "location": {
+          "text": "В афише учреждения на Культура.РФ указан адрес: село Чигорак, улица Красная, 106.",
+          "source": "release78-chigorak-afisha"
+        },
+        "program": {
+          "text": "В описании фольклорного мероприятия 2024 года упоминаются уголок старины с предметами быта и рукоделия и выступление вокального ансамбля «Вишневый цвет». Доступ к экспозиции вне мероприятий требует уточнения.",
+          "source": "release78-chigorak-folklore"
+        }
+      },
+      "action": {
+        "label": "Афиша дома культуры",
+        "source": "release78-chigorak-afisha"
+      }
+    }
+  ]
+}

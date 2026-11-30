@@ -31,3 +31,35 @@ jobs:
           for script in scripts/check-*.mjs; do
             node "$script"
           done
+
+      - name: Validate release 78 in isolated checkout
+        if: github.event_name == 'pull_request' && github.head_ref == 'content/bgo-card-enrichment-78'
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          patch = json.loads(Path('docs/release-78-proposal.json').read_text())
+          patch['base'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          Path('/tmp/release-78-check.json').write_text(json.dumps(patch, ensure_ascii=False))
+          PY
+          python scripts/apply-release.py /tmp/release-78-check.json --write
+          python scripts/check-site.py
+          for script in scripts/check-*.mjs; do node "$script"; done
+          node scripts/build-place-cards.mjs
+          python scripts/check-site.py
+          python - <<'PY'
+          import base64, json, subprocess
+          from pathlib import Path
+          names = set(subprocess.check_output(['git','ls-files','-m','-o','--exclude-standard','-z']).decode().split('\0'))
+          files = sorted(n for n in names if n and n.startswith(('data/','mesta/','goroda/','podborki/','pomoch/','temy/','territorii/','marshruty/','avtory/','video/')) or n == 'sitemap.xml')
+          print('RELEASE_MANIFEST ' + json.dumps(files))
+          for path in files:
+              raw = Path(path).read_bytes()
+              sha = subprocess.check_output(['git','hash-object',path],text=True).strip()
+              encoded = base64.b64encode(raw).decode()
+              chunks = [encoded[i:i+6000] for i in range(0,len(encoded),6000)]
+              print('RELEASE_FILE ' + json.dumps([path,sha,len(chunks)]))
+              for idx, chunk in enumerate(chunks):
+                  print('RELEASE_CHUNK ' + json.dumps([path,idx,chunk]))
+          print('RELEASE_COMPLETE')
+          PY
