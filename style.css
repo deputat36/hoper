@@ -726,3 +726,34 @@ dialog.trip-days-dialog { width:min(660px,calc(100% - 24px)); }
 .trip-day-budget { font-weight:650; }
 .trip-day-warning { color:#745128; font-size:.8rem; }
 #trip-days-total { padding:12px; border-radius:8px; background:var(--leaf); font-weight:650; }
+
+/* Printable travel guide: text-first, no external map or image requests. */
+dialog.trip-print-dialog { width:min(760px,calc(100% - 24px)); }
+.trip-print-options { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--border); }
+.trip-print-options .trip-note { flex-basis:100%; margin:0; }
+.trip-print-content { padding:18px; font-size:.9rem; line-height:1.55; overflow-wrap:anywhere; }
+.trip-print-heading { border-bottom:2px solid var(--green); padding-bottom:12px; }
+.trip-print-heading h1 { font-family:var(--sans); font-size:1.65rem; letter-spacing:normal; margin:4px 0; }
+.trip-print-content p { margin:5px 0; }
+.trip-print-group { margin:18px 0; }
+.trip-print-group h2 { font-size:1.25rem; letter-spacing:normal; margin:0 0 6px; }
+.trip-print-stop { margin:12px 0; padding:12px 0; border-top:1px solid var(--border); }
+.trip-print-stop h3 { font-size:1rem; letter-spacing:normal; margin:0 0 6px; }
+.trip-print-links { font-size:.76rem; overflow-wrap:anywhere; }
+.trip-print-warning { font-weight:650; color:#745128; }
+.trip-print-footer { border-top:1px solid var(--border); padding-top:10px; font-size:.8rem; }
+#map-trip-print-open { margin:0 12px 10px; min-height:44px; font-size:.82rem; }
+@media print {
+  body.trip-print-active { display:block!important; overflow:visible!important; background:#fff!important; color:#111!important; }
+  body.trip-print-active > :not(#trip-print-dialog) { display:none!important; }
+  body.trip-print-active #trip-print-dialog { position:static!important; display:block!important; width:auto!important; height:auto!important; max-width:none!important; max-height:none!important; margin:0!important; padding:0!important; border:0!important; border-radius:0!important; overflow:visible!important; box-shadow:none!important; background:#fff!important; color:#111!important; }
+  body.trip-print-active #trip-print-dialog::backdrop { display:none!important; }
+  body.trip-print-active .trip-print-controls { display:none!important; }
+  body.trip-print-active .trip-print-content { padding:0; font-size:10pt; line-height:1.4; }
+  body.trip-print-active .trip-print-content h1 { font-size:20pt; }
+  body.trip-print-active .trip-print-content h2 { font-size:14pt; break-after:avoid; }
+  body.trip-print-active .trip-print-content h3 { font-size:12pt; break-after:avoid; }
+  body.trip-print-active .trip-print-stop { break-inside:avoid; }
+  body.trip-print-active .trip-print-content a { color:#111!important; text-decoration:underline; }
+  body.trip-print-active .trip-print-warning { color:#111!important; }
+}
