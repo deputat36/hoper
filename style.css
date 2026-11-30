@@ -665,3 +665,15 @@ dialog.map-fullscreen-dialog { position:fixed; inset:0; width:100%; height:100%;
 .map-nearby-controls { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; border-bottom:1px solid var(--border); background:#fff; font-size:.82rem; }
 .map-nearby-controls select { min-height:44px; padding:6px 10px; border:1px solid var(--border); border-radius:8px; color:var(--ink); background:var(--surface); }
 .map-nearby-more { display:flex; margin:10px auto; min-height:44px; justify-content:center; font-size:.82rem; }
+
+/* Edit the route in the existing map, with one shared trip store. */
+#map-trip-edit { min-height:44px; padding:6px 10px; font-size:.82rem; }
+.map-trip-editor { width:min(390px,calc(100% - 76px)); }
+#map-trip-editor-stops { list-style:none; margin:0; padding:0; }
+#map-trip-editor-stops li { display:grid; grid-template-columns:26px minmax(0,1fr); align-items:start; gap:7px; padding:9px 10px; border-top:1px solid var(--border); }
+.map-trip-stop-name { min-width:0; overflow-wrap:anywhere; font-size:.86rem; }
+.map-trip-stop-name a { font-weight:650; color:var(--ink); }
+.map-trip-stop-name small { display:block; font-size:.75rem; color:var(--muted); margin-top:3px; }
+.map-trip-stop-controls { grid-column:2; display:flex; flex-wrap:wrap; gap:5px; }
+.map-trip-stop-controls .trip-step-button { width:44px; height:44px; }
+@media(max-width:725px) { .map-trip-editor { width:auto; } }
