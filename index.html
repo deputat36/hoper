@@ -11,10 +11,10 @@
   <!-- guide-origin-start --><link rel="canonical" href="https://prikhoperye.tosborisoglebsk.ru/"><meta property="og:url" content="https://prikhoperye.tosborisoglebsk.ru/"><meta property="og:image" content="https://prikhoperye.tosborisoglebsk.ru/media/photos/vorona-khoper-2024.webp"><meta property="og:site_name" content="Прихопёрье — народный путеводитель"><!-- guide-origin-end -->
   <title>Куда сходить в Борисоглебске и куда поехать до 100 км | Прихопёрье</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./media/mark.png?v=3">
-  <link rel="stylesheet" href="./style.css?v=guide-54">
+  <link rel="stylesheet" href="./style.css?v=guide-55">
   <link rel="stylesheet" href="./guide.css">
   <link rel="modulepreload" href="./data/catalog.js?v=places-18">
-  <script type="module" src="./app.js?v=guide-54"></script>
+  <script type="module" src="./app.js?v=guide-55"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -173,7 +173,7 @@
           <aside id="map-nearby-list" class="map-area-list" aria-labelledby="map-nearby-title" hidden><div class="map-area-header"><h3 id="map-nearby-title" tabindex="-1">Места поблизости</h3><button id="map-nearby-close" class="icon-button" type="button" aria-label="Закрыть ближайшие места"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="map-nearby-controls"><label for="map-nearby-radius">Радиус по прямой</label><select id="map-nearby-radius"><option value="1">1 км</option><option value="3">3 км</option><option value="5">5 км</option><option value="10">10 км</option><option value="20">20 км</option><option value="30" selected>30 км</option><option value="50">50 км</option><option value="100">100 км</option></select></div><p id="map-nearby-status" class="map-area-status" role="status"></p><ul id="map-nearby-results"></ul><button id="map-nearby-more" class="button outline map-nearby-more" type="button" hidden>Показать ещё</button></aside>
           <aside id="map-trip-editor" class="map-area-list map-trip-editor" aria-labelledby="map-trip-editor-title" hidden>
             <div class="map-area-header"><h3 id="map-trip-editor-title" tabindex="-1">Остановки маршрута</h3><button id="map-trip-editor-close" class="icon-button" type="button" aria-label="Закрыть остановки"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
-            <p id="map-trip-editor-status" class="map-area-status" role="status"></p><ol id="map-trip-editor-stops" aria-label="Порядок посещения мест"></ol>
+            <p id="map-trip-editor-status" class="map-area-status" role="status"></p><button id="map-trip-optimize" class="button outline" type="button">Улучшить порядок</button><ol id="map-trip-editor-stops" aria-label="Порядок посещения мест"></ol>
           </aside>
           <aside id="map-preview" class="map-preview" aria-label="Выбранное место на карте" hidden></aside>
           <a id="map-attribution" class="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>&copy; OpenStreetMap</a>
@@ -259,6 +259,7 @@
           <p id="trip-summary" aria-live="polite"></p>
           <label class="trip-mode" for="trip-mode">Способ передвижения</label>
           <div class="filter"><select id="trip-mode"><option value="auto">На машине</option><option value="pd">Пешком</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div>
+          <button id="trip-optimize" class="button outline" type="button"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg> Улучшить порядок</button>
           <button id="trip-build" class="button primary" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg> Построить по дорогам</button>
           <div class="trip-navigation-links">
             <a id="trip-directions" class="button outline" target="_blank" rel="noopener noreferrer" hidden>Яндекс Карты <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
@@ -322,6 +323,10 @@
       <nav aria-label="Навигация внизу страницы"><a href="#catalog">Места</a><a href="#about">О путеводителе</a><a href="/pomoch/">Как помочь</a><a href="/pomoch/#photo-requests">Нужны фотографии</a><a href="/partneram/">Партнёрам</a></nav>
     </div>
   </footer>
+  <dialog id="trip-optimize-dialog" class="trip-optimize-dialog" aria-labelledby="trip-optimize-title">
+    <div class="map-area-header"><h2 id="trip-optimize-title">Улучшение порядка остановок</h2><button id="trip-optimize-close" class="icon-button" type="button" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="trip-optimize-content"><p>Первая и последняя остановки сохраняются. Оценка по прямой, без учёта дорог, времени работы и пробок.</p><p id="trip-optimize-status" role="status"></p><div id="trip-optimize-comparison" class="trip-optimize-comparison" hidden><div>Сейчас<strong id="trip-optimize-before"></strong></div><div>Предложение<strong id="trip-optimize-after"></strong></div></div><ol id="trip-optimize-order"></ol><button id="trip-optimize-apply" class="button primary" type="button" hidden>Применить порядок</button></div>
+  </dialog>
   <dialog id="map-fullscreen" class="map-fullscreen-dialog" aria-label="Карта Прихопёрья на весь экран"></dialog>
   <dialog id="filter-dialog" class="filter-dialog" aria-labelledby="filter-title">
     <form id="filter-form">
