@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {assessVisit,scheduleEvidence,parseDate} from '../trip-schedule.js';
+import {createDayPlan,validDayDate} from '../trip-days.js';
+const editorial=JSON.parse(fs.readFileSync(new URL('../data/place-visits.json',import.meta.url),'utf8'));
+for(const [id,e] of Object.entries(scheduleEvidence)){
+  const fact=editorial.places[id].facts[e.fact],source=editorial.sources[e.source];
+  assert.equal(fact.text,e.text);assert.equal(fact.source,e.source);assert.equal(source.checked,e.checked);assert.equal(source.url,e.url);
+}
+const p=id=>({id,access:'schedule'});
+const check=(id,date,arrival='',minutes=null,asOf='2026-11-30')=>assessVisit(p(id),{date,arrival,minutes,asOf}).warnings.join(' ');
+assert.equal(parseDate('2026-02-30'),null);
+assert(!validDayDate('2026-02-30'));
+assert(check('tambov-ivanovka-rachmaninov','2026-11-30').includes('понедельник'));
+assert(check('balashov-local-museum','2026-12-25').includes('выходной'));
+assert(check('novohopersk-museum','2026-12-01','11:30',90).includes('перерыв'));
+assert.equal(check('novohopersk-museum','2026-12-01','13:30',60),'');
+assert(check('novohopersk-museum','2026-12-01','13:30').includes('окончания'));
+assert(check('novohopersk-museum','2026-12-05').includes('по предварительной записи'));
+assert(check('varvarino-nature-museum','2026-12-01').includes('не указаны'));
+assert(check('varvarino-nature-museum','2026-12-05').includes('только по будням'));
+assert(check('tour-de-hoper','2026-12-01').includes('вне опубликованного сезона'));
+assert(check('novohopersk-museum','2027-06-01').includes('повторной проверки'));
+assert(check('novohopersk-museum','2026-12-01','','', '2027-06-01').includes('повторной проверки'));
+assert(check('unknown','2026-12-01').includes('не подтверждено'));
+assert(assessVisit({id:'unknown',access:'restricted'}).warnings[0].includes('Особый режим'));
+const data=new Map(),storage=()=>({getItem:key=>data.get(key),setItem:(key,value)=>data.set(key,value)});
+const plan=createDayPlan(storage),places=[p('a'),p('b')],visit=()=>({minutes:null});
+assert(plan.set('a','date','2026-12-01'));
+assert(!plan.set('a','date','2026-02-30'));
+assert(plan.setArrival('a','b','13:15'));assert(!plan.setArrival('a','b','25:00'));
+let d=createDayPlan(storage).days(places,visit)[0];assert.equal(d.date,'2026-12-01');assert.equal(d.arrivals.b,'13:15');
+plan.split('b',true);assert.equal(plan.days(places,visit)[1].arrivals.b,undefined);
+assert(plan.setArrival('a','b',''));assert.equal(plan.days(places,visit)[0].arrivals.b,undefined);
+console.log('Schedule: editorial provenance, weekdays, breaks, seasons, freshness, explicit dates/arrivals and persistence passed.');
