@@ -109,8 +109,23 @@ try {
   await visible(page,'#map-preview h3 a[href="/mesta/kalinino-solnechny/"]');
   const focusedMap=await page.evaluate(()=>history.state.prikhoperyeMap.snapshot);
   assert.equal(focusedMap.activePlace,'kalinino-solnechny');
+  const embeddedZoom=await page.evaluate(()=>history.state.prikhoperyeMap.snapshot.zoom);
+  await page.locator('#map-pins').dispatchEvent('wheel',{deltaY:-120,clientX:200,clientY:200,cancelable:true});
+  assert.equal(await page.evaluate(()=>history.state.prikhoperyeMap.snapshot.zoom),embeddedZoom);
   await page.locator('#map-fullscreen-toggle').click();
   await visible(page,'#map-fullscreen[open] #map-stage, #map-fullscreen[open] .map-stage');
+  const oldView=await page.evaluate(()=>history.state.prikhoperyeMap.snapshot);
+  const cursor=await page.locator('#map-pins').evaluate(el=>{const r=el.getBoundingClientRect();return {x:r.width*.35,y:r.height*.3,cx:r.left+r.width*.35,cy:r.top+r.height*.3,w:r.width,h:r.height};});
+  await page.locator('#map-pins').dispatchEvent('wheel',{deltaY:-120,clientX:cursor.cx,clientY:cursor.cy,cancelable:true});
+  await page.waitForFunction(z=>history.state.prikhoperyeMap.snapshot.zoom>z,oldView.zoom);
+  const newView=await page.evaluate(()=>history.state.prikhoperyeMap.snapshot);
+  const overview=Math.min(cursor.w,cursor.h)/232;
+  const position=v=>({x:(cursor.x-cursor.w/2)/(overview*v.zoom)-v.x,y:(cursor.y-cursor.h/2)/(overview*v.zoom)-v.y});
+  assert(Math.abs(position(oldView).x-position(newView).x)<0.001);
+  assert(Math.abs(position(oldView).y-position(newView).y)<0.001);
+  await page.locator('#map-pins').focus();
+  await page.keyboard.press('-');
+  assert(await page.evaluate(()=>history.state.prikhoperyeMap.snapshot.zoom)<newView.zoom);
   assert.equal(await page.locator('#map-panel').count(),1);
   assert.equal(await page.locator('#map-fullscreen-toggle').getAttribute('aria-expanded'),'true');
   await visible(page,'#map-fullscreen #map-preview h3 a');
@@ -337,10 +352,24 @@ try {
   await visible(phone,'#map-preview h3 a');
   await phone.locator('#map-fullscreen-toggle').click();
   await visible(phone,'#map-fullscreen[open] .map-stage');
+  assert.equal(await phone.locator('#map-pins').evaluate(el=>getComputedStyle(el).touchAction),'none');
+  const initialPinch=await phone.locator('#map-pins').evaluate(el=>{
+    const r=el.getBoundingClientRect();
+    const before=history.state.prikhoperyeMap.snapshot.zoom;
+    // Pointer sequence tests the application's gesture math, not browser-native touch recognition.
+    const fire=(type,id,x,y)=>el.dispatchEvent(new PointerEvent(type,{pointerId:id,pointerType:'touch',button:0,bubbles:true,clientX:r.left+x,clientY:r.top+y}));
+    const x=r.width/2,y=r.height/3;
+    fire('pointerdown',101,x-25,y);fire('pointerdown',102,x+25,y);
+    fire('pointermove',101,x-45,y);fire('pointermove',102,x+45,y);
+    fire('pointerup',101,x-45,y);fire('pointerup',102,x+45,y);
+    return before;
+  });
+  assert(await phone.evaluate(()=>history.state.prikhoperyeMap.snapshot.zoom)>initialPinch);
   assert(await phone.locator('#map-fullscreen').evaluate(el=>el.getBoundingClientRect().height>=innerHeight-2));
   await visible(phone,'#map-preview h3 a');
   await phone.locator('#map-fullscreen-toggle').click();
   await visible(phone,'#catalog #map-panel');
+  assert.equal(await phone.locator('#map-pins').evaluate(el=>getComputedStyle(el).touchAction),'pan-y');
   assert(await phone.locator('#map-preview').evaluate(el=>{
     const a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();
     return a.left>=b.left&&a.right<=b.right&&a.bottom<=b.bottom;
