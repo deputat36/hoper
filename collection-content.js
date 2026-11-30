@@ -6,6 +6,12 @@ export const guideText = value => String(value ?? '').replace(/[&<>"']/g, charac
 })[character]);
 export const guideDate = value => value.split('-').reverse().join('.');
 
+// Counts are generated from published, explicitly linked videos.
+export function guideVideoLink(place,count=place.videoCount){
+  if(!Number.isSafeInteger(count)||count<=0||typeof place.path!=='string'||!/^\/(?:mesta|marshruty)\/[a-z0-9-]+\/$/.test(place.path))return '';
+  return '<p class="guide-video-link"><a href="'+guideText(place.path+'#videos-h')+'">'+(count===1?'Смотреть видео':'Видео: '+count)+'</a></p>';
+}
+
 export function publicCollection(places, id, options = {}) {
   const definition = collectionDefinitions.find(collection => collection.id === id);
   if (!definition) throw new Error('Unknown public collection: ' + id);
@@ -24,7 +30,7 @@ export function publicCollection(places, id, options = {}) {
     }).join('');
     return '<li class="guide-list-item" data-place-id="' + guideText(place.id) + '"><div><h3><a href="' +
       guideText(place.path) + '">' + guideText(place.name) + '</a></h3><p>' + guideText(location) +
-      '</p>' + evidence + '</div></li>';
+      '</p>' + evidence + guideVideoLink(place) + '</div></li>';
   }).join('\n');
   return { entries, html, asOf };
 }

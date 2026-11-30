@@ -1,13 +1,13 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import features from '../data/place-features.js';
-import { guideDate, guideText, publicCollection } from '../collection-content.js';
+import { guideDate, guideText, guideVideoLink, publicCollection } from '../collection-content.js';
 import { snapshotDate } from './place-insights-page.mjs';
 import {buildLocalityPages} from './locality-guides.mjs';
 import {buildGeographicDirectory} from './geographic-guides.mjs';
 import videoCatalog from '../data/videos.js';
 import {buildAuthorPages} from './build-author-pages.mjs';
 import {buildVideoLibrary} from './build-video-library.mjs';
-import { renderVideoSection, validateVideoCatalog } from '../vk-videos.js';
+import { renderVideoSection, validateVideoCatalog, publishedPlaceVideoCounts, videosFor } from '../vk-videos.js';
 
 const root = new URL('../', import.meta.url);
 const fileUrl = path => new URL(path, root);
@@ -52,7 +52,7 @@ function routeCard(route, showIcon) {
   return '<article class="route-card"><div class="route-label">' + icon +
     guideText(route.area) + '</div><h3><a href="' + guideText(route.path) + '">' + guideText(route.name) +
     '</a></h3><p>' + guideText(route.summary) + '</p><p class="route-meta' + (points < 2 ? ' caution' : '') +
-    '">' + label + '</p></article>';
+    '">' + label + '</p>'+guideVideoLink(route,videosFor('route',route.id,videoCatalog).length)+'</article>';
 }
 
 async function updateCollections(places, asOf) {
@@ -115,16 +115,17 @@ async function updateRoutes(catalog) {
 
 export async function buildPublicGuides(catalog, sources) {
   validateVideoCatalog(videoCatalog,catalog.places,catalog.routes);
+  const videoCounts=publishedPlaceVideoCounts(videoCatalog);
   const places = catalog.places
     .filter(place => place.category === 'stay' || Object.hasOwn(features.records, place.id))
     .map(({ id, name, path, category, region, locality, distanceKm, precision, lodgingType }) =>
-      ({ id, name, path, category, region, locality, distanceKm, precision, lodgingType }));
+      ({ id, name, path, category, region, locality, distanceKm, precision, lodgingType, ...(videoCounts.has(id)?{videoCount:videoCounts.get(id)}:{}) }));
   const context = JSON.stringify({ places, lodgingTypes: catalog.lodgingTypes });
   await writeFile(fileUrl('data/public-place-context.js'), '// Generated public catalogue context.\nexport default ' + context + ';\n');
 
   await updateCollections(places, snapshotDate(sources));
   await updateRoutes(catalog);
-  await buildLocalityPages(catalog);
+  await buildLocalityPages(catalog,videoCatalog);
   await buildGeographicDirectory(catalog);
   await buildAuthorPages(catalog,videoCatalog);
   await buildVideoLibrary(catalog,videoCatalog);
