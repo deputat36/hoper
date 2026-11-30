@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {validLocation,distanceBetween,nearbyPlaces} from '../map-location.js';
+const origin={lat:51.36,lon:42.08,accuracy:25};
+assert(validLocation(origin));
+assert(!validLocation({...origin,accuracy:-1}));
+assert(!validLocation({...origin,lat:91}));
+assert(!validLocation({...origin,lon:Infinity}));
+assert.equal(distanceBetween(origin,origin),0);
+assert(Math.abs(distanceBetween({lat:0,lon:0},{lat:0,lon:1})-111.195)<.01);
+const places=[{id:'far',lat:52,lon:42.08,precision:'place'},{id:'a',lat:51.37,lon:42.08,precision:'place'},{id:'b',lat:51.365,lon:42.08,precision:'locality'},{id:'unknown',lat:51.36,lon:42.08,precision:'unknown'}];
+assert.deepEqual(nearbyPlaces(origin,places).map(x=>x.place.id),['b','a']);
+assert.equal(nearbyPlaces(origin,places,{limit:1}).length,1);
+assert.deepEqual(nearbyPlaces(null,places),[]);
+console.log('Local geolocation validation and distance calculation passed.');

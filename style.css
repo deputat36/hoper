@@ -644,3 +644,19 @@ dialog.map-fullscreen-dialog { position:fixed; inset:0; width:100%; height:100%;
 .map-share-controls .button { min-height:44px; padding:6px 10px; font-size:.8rem; }
 .map-share-box p { color:var(--muted); font-size:.75rem; margin-top:5px; }
 .map-fullscreen-dialog .map-share-box { flex:none; }
+
+/* Visitor location remains ephemeral; nearby panel matches other map overlays. */
+.map-location-box { padding:8px 12px; border-bottom:1px solid var(--border); background:var(--surface); }
+#map-location-status { font-size:.86rem; font-weight:600; }
+.map-location-actions { display:flex; flex-wrap:wrap; gap:6px; margin:5px 0; }
+.map-location-actions .button { min-height:44px; padding:6px 10px; font-size:.8rem; }
+#map-location-privacy { font-size:.75rem; color:var(--muted); line-height:1.4; }
+.map-fullscreen-dialog .map-location-box { flex:none; }
+#map-nearby-results { list-style:none; margin:0; padding:0; }
+#map-nearby-results li+li { border-top:1px solid var(--border); }
+#map-nearby-results button { display:flex; align-items:center; width:100%; min-height:48px; gap:9px; padding:9px 12px; color:var(--ink); background:#fff; border:0; text-align:left; cursor:pointer; }
+#map-nearby-results button:hover { background:var(--leaf); }
+#map-nearby-results button span { flex:1; min-width:0; overflow-wrap:anywhere; font-size:.88rem; }
+#map-nearby-results small { display:block; font-size:.75rem; color:var(--muted); }
+#map-nearby-results button>small { flex:none; font-variant-numeric:tabular-nums; }
+#map-nearby-results .icon { width:18px; height:18px; color:var(--green); flex:none; }

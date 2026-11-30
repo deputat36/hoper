@@ -1,6 +1,7 @@
 import catalog from './data/catalog.js?v=places-18';
+import { validLocation, distanceBetween } from './map-location.js?v=1';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
-import { createMap } from './map.js?v=legend-1';
+import { createMap } from './map.js?v=location-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey } from './trip.js?v=geo-2';
 import { createTripView } from './trip-view.js';
 import { requestRoadPath, routeRequest } from './routing.js';
@@ -331,14 +332,15 @@ function mapPlacePreview(place) {
 }
 
 // Map state is local to this navigation entry, not part of a shareable search URL.
+let locationSession=false, locationRequest=0;
 const mapHistoryKey = () => location.pathname + location.search;
 const incomingMapView = decodeMapView(new URLSearchParams(location.search).get('mapview'));
 function rememberMap(snapshot) {
-  if (state.view !== 'map' || state.tripOnly || state.savedOnly) return;
+  if (locationSession || state.view !== 'map' || state.tripOnly || state.savedOnly) return;
   try { history.replaceState({...history.state,prikhoperyeMap:{key:mapHistoryKey(),snapshot}},'',location.href); } catch {}
 }
 function restoreMapHistory() {
-  if (state.view !== 'map' || state.tripOnly || state.savedOnly) return;
+  if (locationSession || state.view !== 'map' || state.tripOnly || state.savedOnly) return;
   const savedMap=history.state?.prikhoperyeMap;
   if (savedMap?.key!==mapHistoryKey() || !map.restore(savedMap.snapshot)) return;
   syncMapLayerButtons(savedMap.snapshot);
@@ -354,6 +356,8 @@ const map = createMap({
   areaResults: $('map-area-results'), areaClose: $('map-area-close'),
   legendToggle: $('map-legend-toggle'), legend: $('map-legend'), legendOptions: $('map-legend-options'),
   legendClose: $('map-legend-close'), categories,
+  nearbyToggle: $('map-nearby-toggle'), nearbyList: $('map-nearby-list'), nearbyResults: $('map-nearby-results'),
+  nearbyStatus: $('map-nearby-status'), nearbyClose: $('map-nearby-close'),
   attribution: $('map-attribution'), status: $('map-layer-status'), center: catalog.center,
   placeLink: place => linkPlace(place, html(place.name)), escape: html, icon, onViewChange: rememberMap
 });
@@ -512,7 +516,8 @@ function render() {
   if(listMode || !count) setMapFullscreen(false,false);
   $('map-panel').hidden = listMode || !count;
   $('map-share-view').hidden = state.tripOnly || state.savedOnly;
-  if(listMode || state.tripOnly || state.savedOnly || !count) closeMapShare();
+  if(listMode || state.tripOnly || state.savedOnly || !count) {closeMapShare();clearVisitorLocation();}
+  $('map-locate').hidden=state.tripOnly||state.savedOnly;
   $('pagination').hidden = !listMode || count <= state.limit;
   if (!listMode && count) {
     $('map-note-copy').textContent = state.tripOnly
@@ -548,6 +553,7 @@ function clearFilters() {
 }
 
 function refreshCatalog() {
+  clearVisitorLocation();
   state.limit = pageSize;
   map.reset(false);
   render();
@@ -932,12 +938,56 @@ $('catalog-share').addEventListener('click', async () => {
 });
 
 // Generate links only when requested. A new search never inherits a stale shared viewport.
+// Request a single location only after a click. Keep it in memory, never
+// in the URL, history snapshot or localStorage. Restore the earlier view on hide.
+function clearVisitorLocation(restoreFocus=false) {
+  locationRequest++;
+  if(locationSession){map.clearLocation();locationSession=false;syncMapLayerButtons(map.snapshot());}
+  $('map-location-box').hidden=true;
+  $('map-nearby-toggle').hidden=true;
+  $('map-locate').disabled=false;
+  $('map-locate').querySelector('span').textContent='Где я';
+  $('map-share-view').disabled=false;
+  if(restoreFocus) $('map-locate').focus({preventScroll:true});
+}
+$('map-location-hide').addEventListener('click',()=>clearVisitorLocation(true));
+$('map-locate').addEventListener('click',()=>{
+  clearVisitorLocation();
+  const request=++locationRequest;
+  const message=$('map-location-status');
+  $('map-location-box').hidden=false;
+  if(!navigator.geolocation){message.textContent='Геолокация недоступна в этом браузере.';return;}
+  $('map-locate').disabled=true;
+  message.textContent='Определяем ваше положение…';
+  const finish=text=>{if(request!==locationRequest)return;message.textContent=text;$('map-locate').disabled=false;};
+  navigator.geolocation.getCurrentPosition(position=>{
+    if(request!==locationRequest)return;
+    const point={lat:position.coords.latitude,lon:position.coords.longitude,accuracy:position.coords.accuracy};
+    if(!validLocation(point)||point.accuracy>10000){finish('Не удалось получить достаточно точное положение. Попробуйте ещё раз.');return;}
+    if(distanceBetween(catalog.center,point)>100){finish('Вы за пределами зоны путеводителя — 100 км от Борисоглебска по прямой. Карта осталась на Прихопёрье.');return;}
+    closeMapShare();
+    $('map-share-url').value='';
+    locationSession=true;
+    if(!map.setLocation(point)){locationSession=false;finish('Не удалось показать положение.');return;}
+    $('map-share-view').disabled=true;
+    $('map-nearby-toggle').hidden=false;
+    $('map-locate').querySelector('span').textContent='Обновить положение';
+    finish('Вы на карте. Точность определения: около '+Math.ceil(point.accuracy)+' м. Расстояния до мест — по прямой.');
+  },error=>{
+    if(error.code===1)finish('Доступ к местоположению не разрешён. Можно продолжить пользоваться картой без него.');
+    else if(error.code===3)finish('Не удалось определить положение вовремя. Попробуйте ещё раз.');
+    else finish('Местоположение недоступно. Проверьте настройки устройства.');
+  },{enableHighAccuracy:false,timeout:12000,maximumAge:0});
+});
+window.addEventListener('pagehide',()=>clearVisitorLocation());
+
 function closeMapShare(restoreFocus=false) {
   $('map-share-box').hidden=true;
   $('map-share-view').setAttribute('aria-expanded','false');
   if(restoreFocus) $('map-share-view').focus({preventScroll:true});
 }
 function mapShareUrl() {
+  if(locationSession) return '';
   const snapshot=map.snapshot();
   const encoded=encodeMapView(snapshot);
   if(!encoded) return '';
@@ -949,7 +999,7 @@ function mapShareUrl() {
   return url.href;
 }
 $('map-share-view').addEventListener('click',()=>{
-  if(state.tripOnly||state.savedOnly||state.view!=='map') return;
+  if(locationSession||state.tripOnly||state.savedOnly||state.view!=='map') return;
   if(!$('map-share-box').hidden){closeMapShare(true);return;}
   const href=mapShareUrl();
   if(!href) return;
