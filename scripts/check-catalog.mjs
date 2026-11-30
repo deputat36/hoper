@@ -73,8 +73,9 @@ for (const place of catalog.places) {
   if (place.cover) {
     await access(siteFile(place.cover.src));
     await access(siteFile(place.cover.thumb));
-  } else if (place.visual) {
-    await access(siteFile('/media/places/' + place.id + '.webp'));
+  } else {
+    assert(card.includes('class="place-photo-request"'),place.id);
+    assert(!card.includes('/media/places/'),place.id);
   }
 }
 for (const route of catalog.routes) {

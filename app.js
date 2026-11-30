@@ -222,11 +222,7 @@ function linkPlace(place, label, className = '') {
 
 function placeImage(place, loading = 'lazy') {
   const cover = place.cover;
-  if (!cover && !place.visual) return '<span class="place-image-placeholder">' + icon(place.category) + '</span>';
-  if (!cover) {
-    return '<img src="/media/places/' + place.id + '.webp" loading="' + loading + '" decoding="async" width="880" height="400" alt="' +
-      html('Тематическая иллюстрация и схема расположения: ' + place.visual) + '">';
-  }
+  if (!cover) return '<span class="place-image-placeholder">' + icon(place.category) + '<span>Фото пока нет</span></span>';
   const src = loading === 'eager' ? cover.src : cover.thumb;
   return '<img src="' + html(src) + '" loading="' + loading + '" decoding="async" width="' + cover.width +
     '" height="' + cover.height + '" alt="' + html(cover.alt) + '">';
@@ -255,8 +251,8 @@ function positionTag(place) {
 
 function card(place) {
   return '<article class="place-card" style="--tone:var(--' + place.category + ')">' +
-    '<div class="card-media">' + linkPlace(place, placeImage(place)) +
-    '<span class="card-photo-caption">' + (place.cover ? 'Фото' : place.visual ? 'Иллюстрация' : 'Без фото') + '</span><div class="card-tools">' +
+    '<div class="card-media' + (place.cover ? '' : ' no-photo') + '">' + linkPlace(place, placeImage(place)) +
+    '<span class="card-photo-caption">' + (place.cover ? 'Фото' : 'Без фото') + '</span><div class="card-tools">' +
     tripButton(place, true) + bookmark(place, 'card-bookmark') + '</div></div>' + photoCredit(place.cover, 'card-photo-credit') +
     '<div class="card-body">' + tinyCategory(place) + '<h3>' + linkPlace(place, html(place.name)) + '</h3>' + addressLine(place) + positionTag(place) +
     '<p>' + html(place.lead || place.intro) + '</p><div class="card-bottom"><span class="access-label" data-kind="' + place.access + '">' +
@@ -285,8 +281,8 @@ function placeDetail(place) {
   const neighbors = nearPlaces(place);
   const nearby = neighbors.length ? '<h3>Ещё в этом населённом пункте</h3><ul class="nearby-places">' + neighbors.map(other =>
     '<li>' + icon(other.category) + linkPlace(other, html(other.name)) + '</li>').join('') + '</ul>' : '';
-  return '<div class="detail-img">' + placeImage(place, 'eager') + '<span class="card-photo-caption">' +
-    (place.cover ? 'Фото' : place.visual ? 'Авторская иллюстрация' : 'Без фото') + '</span></div>' + photoCredit(place.cover, 'detail-photo-credit') +
+  return '<div class="detail-img' + (place.cover ? '' : ' no-photo') + '">' + placeImage(place, 'eager') + '<span class="card-photo-caption">' +
+    (place.cover ? 'Фото' : 'Без фото') + '</span></div>' + photoCredit(place.cover, 'detail-photo-credit') +
     '<article class="detail-main" style="--tone:var(--' + place.category + ')">' + tinyCategory(place) +
     '<h2 id="detail-title">' + html(place.name) + '</h2><div class="card-address">' + icon('pin') +
     '<span>' + html([place.locality, place.area, place.region].filter((val, i, vals) => vals.indexOf(val) === i).join(' · ')) +

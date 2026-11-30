@@ -28,6 +28,10 @@ try {
   await page.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
   await go(page,'/?cat=stay&feature=pool%2Cheated_pool#catalog');
   await visible(page,'#card-grid a[href="/mesta/kalinino-solnechny/"]');
+  assert.equal(await page.locator('.hero-figure img').getAttribute('src'),'/media/photos/vorona-khoper-2024.webp');
+  assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
+  assert.equal(await page.locator('#card-grid img[src^="/media/places/"]').count(),0);
+  await visible(page,'#card-grid .place-image-placeholder');
   await visible(page,'[data-remove-filter="feature:pool"]');
   await visible(page,'[data-remove-filter="feature:heated_pool"]');
   await page.locator('#open-filters').click();
@@ -46,6 +50,8 @@ try {
   await visible(page,'#card-grid .place-card');
   await go(page,'/mesta/kalinino-solnechny/');
   await visible(page,'#insights-h');
+  await visible(page,'.place-photo-request a');
+  assert.equal(await page.locator('img[src^="/media/places/"]').count(),0);
   assert.equal(await page.locator('#insights-h').count(),1);
   await page.locator('[data-guide-trip]').click();
   assert.equal(await page.locator('[data-guide-trip]').getAttribute('aria-pressed'),'true');

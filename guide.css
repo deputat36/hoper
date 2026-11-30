@@ -223,3 +223,17 @@
   .place-page .guide-lead { font-size: .99rem; }
   .place-verified-facts { grid-template-columns: 1fr; }
 }
+
+/* Clear editorial hierarchy; real photographs retain their credit and proportions. */
+.guide { background:#fff; }
+.guide > .guide-section, .guide-home-directory { border-top:1px solid var(--border); padding-top:clamp(20px,3vw,32px); }
+.place-content > .guide-section { border:1px solid var(--border); border-radius:var(--radius); padding:clamp(16px,2.5vw,26px); margin-top:22px; background:#fff; }
+.place-content > .guide-section:first-child { margin-top:0; }
+.place-content > .place-plan { background:var(--section-bg); }
+.place-sections { background:var(--section-bg); border:1px solid var(--border); border-radius:10px; padding:6px 12px; gap:2px 14px; }
+.guide-aside,.place-visit { background:#fff; border-color:var(--border); box-shadow:var(--shadow); }
+.guide-list > .guide-list-item { box-shadow:var(--shadow); }
+.guide-photo img { background:var(--section-bg); }
+.place-photo-request { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; padding:14px 16px; background:var(--section-bg); border:1px solid var(--border); border-radius:10px; color:var(--muted); font-size:.88rem; }
+.place-photo-request a { color:var(--green); font-weight:700; text-underline-offset:3px; }
+@media(max-width:470px){.place-content > .guide-section{padding:14px;margin-top:16px}.place-sections{padding:4px 10px}}
