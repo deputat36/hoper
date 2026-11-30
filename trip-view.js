@@ -30,18 +30,19 @@ export function createTripView({ trip, icon, escape, linkPlace, onChange, onMap,
   }
 
   function updateDirections(ordered) {
-    const result = routeInYandex(ordered, mode.value);
+    const result = routeInYandex(ordered, mode.value,trip.isRoundTrip());
     directions.hidden = !result.url;
     if (result.url) directions.href = result.url;
     else directions.removeAttribute('href');
-    const gisUrl = routeIn2Gis(ordered, mode.value);
+    const gisUrl = routeIn2Gis(ordered, mode.value,trip.isRoundTrip());
     gis.hidden = !gisUrl;
     if (gisUrl) gis.href = gisUrl;
     else gis.removeAttribute('href');
     build.hidden = !result.url && !result.tooLong;
-    summary.textContent = 'Остановок ' + ordered.length + ' · доступно для навигации ' + result.count;
+    summary.textContent = 'Остановок ' + ordered.length + ' · доступно для навигации ' + result.count + (trip.isRoundTrip()?' · возвращение к старту':'');
     let message = '';
-    if (result.tooLong) message = 'Для этой подборки скопируйте план и открывайте остановки по очереди.';
+    if(trip.isRoundTrip()&&!canNavigate(ordered[0])) message='Для возвращения к старту нужна точная навигационная точка первой остановки.';
+    else if (result.tooLong) message = 'Для этой подборки скопируйте план и открывайте остановки по очереди.';
     else if (!result.url) message = 'Для расчёта дороги нужны две разные точки, доступные для навигации.';
     else if (result.count < ordered.length) message = 'Дорожный расчёт охватывает ' + result.count + ' из ' + ordered.length +
       ' остановок. Уточните вход и правила посещения у остальных мест в плане.';
@@ -117,8 +118,8 @@ export function createTripView({ trip, icon, escape, linkPlace, onChange, onMap,
     }
   }
   copyButton.addEventListener('click', () =>
-    copyPlan(copyButton, tripText(trip.places()), 'План скопирован', 'Скопировать план'));
+    copyPlan(copyButton, tripText(trip.places(),trip.isRoundTrip()), 'План скопирован', 'Скопировать план'));
   shareButton.addEventListener('click', () =>
-    copyPlan(shareButton, tripShareUrl(trip.places(), mode.value, location.origin), 'Ссылка скопирована', 'Поделиться ссылкой'));
+    copyPlan(shareButton, tripShareUrl(trip.places(), mode.value, location.origin,trip.isRoundTrip()), 'Ссылка скопирована', 'Поделиться ссылкой'));
   return { render, updateButtons };
 }

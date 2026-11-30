@@ -1,4 +1,5 @@
 export const stopKey = 'prikhoperye100.trip.v1';
+export const roundTripKey = 'prikhoperye100.trip.round.v1';
 export const bookmarkKey = 'prikhoperye100.saved.v1';
 export const sharedTripLimit = 40;
 
@@ -25,6 +26,9 @@ export function createTrip(places, getStorage) {
   const byId = new Map(places.map(place => [place.id, place]));
   const storedIds = () => readIds(getStorage, stopKey).filter(id => byId.has(id));
   let ids = storedIds();
+  const storedRound=()=>{try{return getStorage().getItem(roundTripKey)==='1';}catch{return false;}};
+  let roundTrip=ids.length>1&&storedRound();
+  function setRoundTrip(value){roundTrip=Boolean(value)&&ids.length>1;try{getStorage().setItem(roundTripKey,roundTrip?'1':'0');}catch{}}
 
   function save() {
     writeIds(getStorage, stopKey, ids);
@@ -32,7 +36,9 @@ export function createTrip(places, getStorage) {
 
   return {
     has(id) { return ids.includes(id); },
-    reload() { ids = storedIds(); },
+    reload() { ids = storedIds(); roundTrip=ids.length>1&&storedRound(); },
+    isRoundTrip(){return roundTrip;},
+    setRoundTrip,
     places() { return ids.map(id => byId.get(id)); },
     add(list) {
       const added = list.filter(id => byId.has(id) && !ids.includes(id));
@@ -43,7 +49,13 @@ export function createTrip(places, getStorage) {
     },
     remove(id) {
       ids = ids.filter(value => value !== id);
+      if(ids.length<2) setRoundTrip(false);
       save();
+    },
+    setEndpoint(id, end=false){
+      if(!ids.includes(id)) return false;
+      const remaining=ids.filter(value=>value!==id);
+      ids=end?[...remaining,id]:[id,...remaining];save();return true;
     },
     reorder(next, expected) {
       // Reject stale previews and any change to the set of stops.
@@ -93,9 +105,9 @@ export function placeMapUrl(place) {
   return url.href;
 }
 
-export function routeInYandex(ordered, mode = 'auto') {
+export function routeInYandex(ordered, mode = 'auto', roundTrip=false) {
   const eligible = ordered.filter(canNavigate);
-  const coordinates = uniqueConsecutivePoints(eligible).map(point => point.lat + ',' + point.lon);
+  const coordinates = routePoints(ordered,roundTrip).map(point => point.lat + ',' + point.lon);
   if (new Set(coordinates).size < 2) return { url: '', count: eligible.length, tooLong: false };
   const url = new URL('https://yandex.ru/maps/');
   url.searchParams.set('mode', 'routes');
@@ -109,31 +121,39 @@ function uniqueConsecutivePoints(places) {
   return places.filter((p, i, points) => i === 0 || p.lat !== points[i - 1].lat || p.lon !== points[i - 1].lon);
 }
 
-export function routePoints(ordered) {
-  return uniqueConsecutivePoints(ordered.filter(canNavigate));
+export function routePoints(ordered,roundTrip=false) {
+  if(roundTrip&&(!ordered.length||!canNavigate(ordered[0]))) return [];
+  const points=uniqueConsecutivePoints(ordered.filter(canNavigate));
+  if(roundTrip&&points.length>1){
+    const first=points[0],last=points.at(-1);
+    if(first.lat!==last.lat||first.lon!==last.lon) points.push(first);
+  }
+  return points;
 }
 
-export function routeIn2Gis(ordered, mode) {
+export function routeIn2Gis(ordered, mode, roundTrip=false) {
+  if(roundTrip) return '';
   const points = routePoints(ordered);
   if (points.length !== 2) return '';
   const tab = mode === 'pd' ? 'pedestrian' : 'car';
   return 'https://2gis.ru/directions/tab/' + tab + '/points/' + points.map(p => p.lon + ',' + p.lat).join('|');
 }
 
-export function tripText(places) {
+export function tripText(places,roundTrip=false) {
   const stops = places.map((place, index) => [
     (index + 1) + '. ' + place.name,
     [place.locality, place.region, place.address].filter(Boolean).join(', '),
     canNavigate(place) ? placeMapUrl(place) : place.visit
   ].join('\n'));
-  return ['Маршрут по Прихопёрью', ...stops].join('\n\n');
+  return ['Маршрут по Прихопёрью', ...stops,...(roundTrip&&places.length?['Возвращение: '+places[0].name]:[])].join('\n\n');
 }
 
-export function tripShareUrl(places, mode, origin) {
+export function tripShareUrl(places, mode, origin,roundTrip=false) {
   if (!places.length || places.length > sharedTripLimit) return '';
   const url = new URL('/#planner', origin);
   url.searchParams.set('trip', places.map(place => place.id).join(','));
   if (mode === 'pd') url.searchParams.set('move', 'pd');
+  if(roundTrip&&places.length>1) url.searchParams.set('round','1');
   return url.href;
 }
 
@@ -142,6 +162,6 @@ export function readSharedTrip(params, byId) {
   if (parts.length > sharedTripLimit) return { places: [], mode: 'auto' };
   return {
     places: [...new Set(parts)].filter(id => byId.has(id)).map(id => byId.get(id)),
-    mode: params.get('move') === 'pd' ? 'pd' : 'auto'
+    mode: params.get('move') === 'pd' ? 'pd' : 'auto', roundTrip:params.get('round')==='1'
   };
 }

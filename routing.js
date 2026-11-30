@@ -7,8 +7,8 @@ const routeCache = new Map();
 let lastRequest = 0;
 let activeRequest = null;
 
-export function routeRequest(places, mode) {
-  const points = routePoints(places);
+export function routeRequest(places, mode, roundTrip=false) {
+  const points = routePoints(places,roundTrip);
   if (new Set(points.map(({ lat, lon }) => lat + ',' + lon)).size < 2) return { issue: 'few' };
   if (points.length > maxStops) return { issue: 'many', maxStops };
   const coordinates = points.map(({ lat, lon }) => lon + ',' + lat).join(';');
