@@ -783,3 +783,19 @@ dialog.trip-library-dialog { width:min(620px,calc(100% - 24px)); }
 .trip-expense-row button { grid-column:2; min-height:44px; font-size:.75rem; }
 #trip-expense-total { padding:12px; background:var(--leaf); border-radius:8px; font-weight:650; }
 #map-trip-expense-open { margin:0 12px 10px; min-height:44px; font-size:.82rem; }
+
+/* Source-backed pre-trip conditions are loaded on demand. */
+dialog.trip-readiness-dialog { width:min(680px,calc(100% - 24px)); }
+#map-trip-readiness-open { margin:0 12px 10px; min-height:44px; font-size:.82rem; }
+.trip-readiness-group { display:grid; gap:10px; }
+.trip-readiness-group+.trip-readiness-group { margin-top:16px; }
+.trip-readiness-group>h3 { margin:0; font-size:1.05rem; }
+.trip-readiness-stop { display:grid; gap:7px; padding:12px; border:1px solid var(--border); border-radius:10px; min-width:0; overflow-wrap:anywhere; }
+.trip-readiness-stop h4 { font-size:1rem; margin:0; }
+.trip-readiness-stop p { margin:0; font-size:.85rem; }
+.trip-readiness-warnings { margin:0; padding:8px 8px 8px 25px; background:#fff6e6; border-radius:7px; color:#745128; font-size:.82rem; }
+.trip-readiness-stop dl { display:grid; gap:8px; margin:0; }
+.trip-readiness-stop dl>div { border-top:1px solid var(--border); padding-top:8px; }
+.trip-readiness-stop dt { font-weight:650; font-size:.83rem; }
+.trip-readiness-stop dd { margin:4px 0 0; font-size:.84rem; line-height:1.45; }
+.trip-readiness-stop dd small { display:block; margin-top:5px; font-size:.75rem; color:var(--muted); }
