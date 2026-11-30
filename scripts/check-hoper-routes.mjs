@@ -11,6 +11,7 @@ const kayak = byId.get('hoper-kayak-route');
 
 assert.ok(bike, 'Canonical Tour de Khoper card must exist');
 assert.equal(catalog.places.filter(place => /тур де хопёр/i.test(place.name)).length, 1, 'Cycling route must not be duplicated');
+assert.equal(bike.path, '/mesta/tour-de-hoper/');
 assert.equal(bike.category, 'nature');
 assert.equal(bike.access, 'restricted');
 assert.equal(bike.nav, false, 'Visitor-centre coordinate must not be offered as route start');
