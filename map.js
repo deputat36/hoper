@@ -1,8 +1,9 @@
 import { createTileLayer, earthRadiusKm, rangeRing, worldPosition } from './basemap.js';
 
+import { nearbyPlaces, validLocation, distanceBetween } from './map-location.js?v=1';
 import { hasMapPoint } from './trip.js?v=geo-2';
 
-export function createMap({ canvas, tiles, pins, out, preview, renderPreview, areaToggle, areaList, areaStatus, areaResults, areaClose, legendToggle, legend, legendOptions, legendClose, categories, attribution, status, center, placeLink, escape, icon, onViewChange = () => {} }) {
+export function createMap({ canvas, tiles, pins, out, preview, renderPreview, areaToggle, areaList, areaStatus, areaResults, areaClose, legendToggle, legend, legendOptions, legendClose, categories, nearbyToggle, nearbyList, nearbyResults, nearbyStatus, nearbyClose, attribution, status, center, placeLink, escape, icon, onViewChange = () => {} }) {
   const ctx = canvas.getContext('2d');
   const centerWorld = worldPosition(center);
   const worldKm = 2 * Math.PI * earthRadiusKm * Math.cos(center.lat * Math.PI / 180);
@@ -29,6 +30,9 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
   let showBasemap = true;
   let visiblePlaces = [];
   let visibleKey = null;
+  let visitorLocation = null;
+  let preLocationView = null;
+  let nearbyKey = null;
 
   function project(place) {
     const world = worldPosition(place);
@@ -144,6 +148,18 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
         taken.push({x,y,w});
       }
     }
+    if(visitorLocation){
+      const p=coords(project(visitorLocation),f);
+      const accuracyKm=visitorLocation.accuracy/1000;
+      const radius=accuracyKm*f.scale*Math.cos(center.lat*Math.PI/180)/Math.cos(visitorLocation.lat*Math.PI/180);
+      if(Number.isFinite(radius)&&radius>0){
+        ctx.beginPath();ctx.arc(p.x,p.y,Math.max(3,radius),0,2*Math.PI);
+        ctx.fillStyle='#2671cb25';ctx.fill();ctx.strokeStyle='#2671cb80';ctx.lineWidth=1;ctx.stroke();
+      }
+      ctx.beginPath();ctx.arc(p.x,p.y,8,0,2*Math.PI);ctx.fillStyle='#2472cf';ctx.fill();
+      ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+      ctx.textAlign='center';label('Вы здесь',p.x,p.y-14,'#1554a0');
+    }
     ctx.textAlign = 'left';
     label('С ↑', 15, 24);
     const latitude = Math.atan(Math.sinh(Math.PI * (1 - 2 * (centerWorld.y - view.y / worldKm))));
@@ -198,11 +214,58 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     drawCanvas(f);
     positionPreview(f);
     updateVisiblePlaces(f);
+    updateNearby();
   }
 
   function schedule() {
     if (pendingFrame) return;
     pendingFrame = requestAnimationFrame(() => { pendingFrame = null; refresh(); });
+  }
+
+  function closeNearby(restoreFocus=false){
+    nearbyList.hidden=true;nearbyToggle.setAttribute('aria-expanded','false');
+    if(restoreFocus&&!nearbyToggle.hidden) nearbyToggle.focus({preventScroll:true});
+  }
+  function updateNearby(){
+    if(!visitorLocation||nearbyList.hidden) return;
+    const rows=nearbyPlaces(visitorLocation,places);
+    const key=rows.map(({place})=>place.id).join('|');
+    if(nearbyKey===key) return;
+    nearbyKey=key;
+    nearbyStatus.textContent=rows.length?'До 30 км по прямой · до 12 ближайших мест по текущим фильтрам. Для ориентиров расстояние приблизительное.':'По текущим фильтрам нет мест в пределах 30 км по прямой.';
+    nearbyResults.innerHTML=rows.map(({place,km})=>'<li><button type="button" data-nearby-place="'+escape(place.id)+'">'+icon(place.category)+'<span>'+escape(place.name)+'<small>'+escape(place.locality)+(place.precision==='locality'?' · ориентир':'')+'</small></span><small>'+escape(new Intl.NumberFormat('ru',{maximumFractionDigits:1}).format(km))+' км</small></button></li>').join('');
+  }
+  nearbyToggle.addEventListener('click',()=>{
+    if(!visitorLocation) return;
+    if(!nearbyList.hidden){closeNearby(true);return;}
+    closeAreaList();closeLegend();closePreview();
+    nearbyKey=null;nearbyList.hidden=false;nearbyToggle.setAttribute('aria-expanded','true');
+    updateNearby();nearbyList.querySelector('h3').focus({preventScroll:true});
+  });
+  nearbyClose.addEventListener('click',()=>closeNearby(true));
+  nearbyResults.addEventListener('click',event=>{
+    const button=event.target.closest('[data-nearby-place]');
+    if(!button||!visitorLocation) return;
+    const id=button.dataset.nearbyPlace;
+    if(!nearbyPlaces(visitorLocation,places).some(row=>row.place.id===id)) return;
+    closeNearby();
+    focusPlace(id);
+    preview.querySelector('h3 a')?.focus({preventScroll:true});
+  });
+  function setLocation(point){
+    if(!validLocation(point)||point.accuracy>10000||distanceBetween(center,point)>100) return false;
+    if(!visitorLocation) preLocationView=snapshot();
+    visitorLocation={lat:point.lat,lon:point.lon,accuracy:point.accuracy};
+    const p=project(point);
+    closePreview();closeAreaList();closeLegend();closeNearby();
+    Object.assign(view,{x:clamp(-p.x,-170,170),y:clamp(-p.y,-170,170),zoom:Math.max(7,view.zoom)});
+    needsFit=false;refresh();return true;
+  }
+  function clearLocation(){
+    const saved=preLocationView;
+    visitorLocation=null;preLocationView=null;nearbyKey=null;closeNearby();
+    nearbyResults.replaceChildren();
+    if(saved) restore(saved);
   }
 
   function closeLegend(restoreFocus=false) {
@@ -232,6 +295,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
   }
   legendToggle.addEventListener('click',()=>{
     if(!legend.hidden){closeLegend(true);return;}
+    closeNearby();
     closeAreaList();
     closePreview();
     changedView();
@@ -281,6 +345,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
   }
   areaToggle.addEventListener('click',()=>{
     if(!areaList.hidden){closeAreaList(true);return;}
+    closeNearby();
     closeLegend();
     closePreview();
     changedView();
@@ -437,6 +502,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     }
     const group = groups[Number(button.dataset.pin)];
     if (!group) return;
+    closeNearby();
     closeAreaList();
     closeLegend();
     selected = group.items[0].id;
@@ -453,6 +519,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     if(button) { activePlace=button.dataset.previewPlace; selected=activePlace; showPreview(true); changedView(); }
   });
   canvas.parentElement.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && !nearbyList.hidden){event.preventDefault();closeNearby(true);return;}
     if(event.key==='Escape' && !legend.hidden){event.preventDefault();closeLegend(true);return;}
     if(event.key==='Escape' && !areaList.hidden){event.preventDefault();closeAreaList(true);return;}
     if(event.key==='Escape' && selected) {
@@ -564,9 +631,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
 
   function changedView() { onViewChange(snapshot()); }
 
-  return {
-    snapshot, restore,
-    focusPlace(id) {
+  function focusPlace(id) {
       closeAreaList();
       closeLegend();
       const place=sourcePlaces.find(p=>p.id===id);
@@ -581,7 +646,11 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
       if(group) selectionIds=group.items.map(p=>p.id);
       showPreview(); changedView();
       return true;
-    },
+    }
+
+  return {
+    snapshot, restore,
+    focusPlace, setLocation, clearLocation,
     draw(rows,{itinerary=false,focus=false,roadPoints=[]}={}) {
       const previous = places;
       sourcePlaces=rows.filter(hasMapPoint);
