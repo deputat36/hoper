@@ -96,11 +96,7 @@ export function videosFor(kind,id,data){
     .sort((a,b)=>a.order-b.order||a.title.localeCompare(b.title,'ru'));
 }
 
-export function renderVideoSection(kind,id,data){
-  const videos=videosFor(kind,id,data);
-  if(!videos.length)return '';
-  const heading=kind==='author'?'Видео автора':kind==='route'?'Видео по маршруту':'Видео о месте';
-  const cards=videos.map(video=>{
+export function renderVideoCard(video,data){
     const parsed=parseVkVideoSource(video.source);
     const contributor=data.contributors[video.contributorId];
     const description=video.description?'<p class="vk-video-description">'+escapeHtml(video.description)+'</p>':'';
@@ -113,7 +109,13 @@ export function renderVideoSection(kind,id,data){
       '<div class="vk-video-copy"><h3>'+escapeHtml(video.title)+'</h3>'+description+
       '<p class="vk-video-credit">Видео: '+credit+'</p>'+
       '<a class="vk-video-external" href="'+escapeHtml(parsed.watchUrl)+'" target="_blank" rel="noopener noreferrer">Открыть во ВКонтакте ↗</a></div></article>';
-  }).join('');
+}
+
+export function renderVideoSection(kind,id,data){
+  const videos=videosFor(kind,id,data);
+  if(!videos.length)return '';
+  const heading=kind==='author'?'Видео автора':kind==='route'?'Видео по маршруту':'Видео о месте';
+  const cards=videos.map(video=>renderVideoCard(video,data)).join('');
   return '<section class="guide-section vk-video-section" id="videos-h" aria-labelledby="vk-videos-title">'+
     '<div class="section-heading"><div><h2 id="vk-videos-title">'+heading+'</h2><p>Путешествия и впечатления глазами автора. Видеозаписи размещены на ВКонтакте.</p></div><span class="vk-video-count">'+videos.length+' '+(videos.length===1?'видео':'видео')+'</span></div>'+
     '<div class="vk-video-grid">'+cards+'</div></section>';

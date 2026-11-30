@@ -6,6 +6,7 @@ import {buildLocalityPages} from './locality-guides.mjs';
 import {buildGeographicDirectory} from './geographic-guides.mjs';
 import videoCatalog from '../data/videos.js';
 import {buildAuthorPages} from './build-author-pages.mjs';
+import {buildVideoLibrary} from './build-video-library.mjs';
 import { renderVideoSection, validateVideoCatalog } from '../vk-videos.js';
 
 const root = new URL('../', import.meta.url);
@@ -126,4 +127,5 @@ export async function buildPublicGuides(catalog, sources) {
   await buildLocalityPages(catalog);
   await buildGeographicDirectory(catalog);
   await buildAuthorPages(catalog,videoCatalog);
+  await buildVideoLibrary(catalog,videoCatalog);
 }

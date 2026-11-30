@@ -753,6 +753,11 @@ try {
       assert.equal((await coverageDownload).suggestedFilename(),'internal-editorial-coverage.json');
     }
   }
+  await go(page,'/video/');
+  await visible(page,'#library-h');
+  await visible(page,'a[href="/avtory/"]');
+  assert.equal(await page.locator('iframe').count(),0);
+  await overflow(page);
   await go(page,'/avtory/');
   await visible(page,'a[href="/avtory/alisher-sharipov/"]');
   await go(page,'/avtory/alisher-sharipov/');
