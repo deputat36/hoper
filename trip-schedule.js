@@ -7,8 +7,8 @@ export const scheduleEvidence=Object.freeze({
   'balashov-local-museum':{fact:'hours',source:'balashov-museum',checked:'2026-11-28',url:'https://balashovadmin.ru/balashov/afisha/kraevedcheskij-muzej/',text:'По городской афише 09:00–16:00. Понедельник и последняя пятница месяца — выходные.'},
   'lomovskoy-nature-park':{fact:'hours',source:'lomy-park',checked:'2026-11-28',url:'https://www.lomy-park.ru/',text:'На сайте парка указано 09:00–19:00. Работу отдельных программ в ваш день уточняйте отдельно.'},
   'lomovskoy-eco-trail':{fact:'hours',source:'lomy-trail',checked:'2026-11-28',url:'https://ooptvrn.ru/ekomarshruty/ekologicheskaya-tropa-lomovskogo-landshaftno-prirodnogo-parka/',text:'Экотропа по данным Дирекции ООПТ работает с 09:00 до 19:00.'},
-  'tour-de-hoper':{fact:'season',source:'hoper-routes',checked:'2026-11-28',url:'https://hoperzap.ru/routes',text:'Май — сентябрь по программе заповедника.'},
-  'hoper-ecosystems-tour':{fact:'season',source:'hoper-routes',checked:'2026-11-28',url:'https://hoperzap.ru/routes',text:'Май — сентябрь по программе заповедника.'}
+  'tour-de-hoper':{fact:'season',source:'hoper-routes',checked:'2026-11-30',url:'https://hoperzap.ru/routes',text:'Май–сентябрь по опубликованному расписанию. Перед выездом уточните фактическое открытие на выбранную дату.'},
+  'hoper-ecosystems-tour':{fact:'season',source:'hoper-routes',checked:'2026-11-30',url:'https://hoperzap.ru/routes',text:'Май — сентябрь по программе заповедника.'}
 });
 export function parseDate(value){
   if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
