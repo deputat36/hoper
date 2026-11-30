@@ -43,6 +43,11 @@ export function validateVideoCatalog(data,places,routes){
   if(!data||typeof data!=='object'||!data.contributors||typeof data.contributors!=='object'||!Array.isArray(data.videos))
     throw new Error('Каталог видео должен содержать contributors и videos.');
   const placeIds=new Set(places.map(p=>p.id)),routeIds=new Set(routes.map(r=>r.id)),videoIds=new Set(),embedIds=new Set();
+  for(const [id,author] of Object.entries(data.contributors)){
+    if(!idPattern.test(id)||!author||typeof author.name!=='string'||!author.name.trim())throw new Error('Некорректный автор: '+id);
+    if(author.publicProfile!==undefined&&typeof author.publicProfile!=='boolean')throw new Error(id+': publicProfile должен быть логическим.');
+    if(author.publicProfile===true&&(!author.projectName||typeof author.projectName!=='string'||!author.projectDescription||typeof author.projectDescription!=='string'))throw new Error(id+': заполните название и описание проекта.');
+  }
   const playlistIds=new Set(),playlistKeys=new Set();
   if(data.playlists!==undefined&&!Array.isArray(data.playlists))throw new Error('playlists должен быть массивом.');
   for(const playlist of data.playlists||[]){
@@ -85,22 +90,23 @@ export function validateVideoCatalog(data,places,routes){
 }
 
 export function videosFor(kind,id,data){
-  if(!['place','route'].includes(kind))return [];
+  if(!['place','route','author'].includes(kind))return [];
   const key=kind==='place'?'placeIds':'routeIds';
-  return data.videos.filter(v=>v.published===true&&v[key]?.includes(id))
+  return data.videos.filter(v=>v.published===true&&(kind==='author'?v.contributorId===id:v[key]?.includes(id)))
     .sort((a,b)=>a.order-b.order||a.title.localeCompare(b.title,'ru'));
 }
 
 export function renderVideoSection(kind,id,data){
   const videos=videosFor(kind,id,data);
   if(!videos.length)return '';
-  const heading=kind==='route'?'Видео по маршруту':'Видео о месте';
+  const heading=kind==='author'?'Видео автора':kind==='route'?'Видео по маршруту':'Видео о месте';
   const cards=videos.map(video=>{
     const parsed=parseVkVideoSource(video.source);
     const contributor=data.contributors[video.contributorId];
     const description=video.description?'<p class="vk-video-description">'+escapeHtml(video.description)+'</p>':'';
     const profileUrl=safeContributorUrl(contributor.profileUrl);
-    const credit=profileUrl?'<a href="'+escapeHtml(profileUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(contributor.name)+'</a>':escapeHtml(contributor.name);
+    const internal=contributor.publicProfile===true&&idPattern.test(video.contributorId);
+    const credit=internal?'<a href="/avtory/'+escapeHtml(video.contributorId)+'/">'+escapeHtml(contributor.name)+'</a>':profileUrl?'<a href="'+escapeHtml(profileUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(contributor.name)+'</a>':escapeHtml(contributor.name);
     return '<article class="vk-video-card" data-vk-video-card="'+escapeHtml(video.id)+'">'+
       '<div class="vk-video-stage"><button class="vk-video-load" type="button" data-vk-video-play data-vk-embed="'+escapeHtml(parsed.embedUrl)+'" data-vk-title="'+escapeHtml(video.title)+'" aria-label="Загрузить видео: '+escapeHtml(video.title)+'">'+
       '<span class="vk-video-play-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg></span><span>Загрузить видеоплеер</span><small>Видео откроется после нажатия</small></button></div>'+
