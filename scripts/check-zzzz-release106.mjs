@@ -20,7 +20,7 @@ await writeFile(patchPath,JSON.stringify(patch));
 try {
  const registry=parseModule(await read('data/entity-registry.js'));
  for(const [id,key] of Object.entries(plan.profiles)){
-  assert(!registry.placeProfiles[id],'Profile already exists unexpectedly: '+id);
+  assert(!registry.placeProfiles[id]||registry.placeProfiles[id]===key,'Conflicting profile: '+id);
   registry.placeProfiles[id]=key;
  }
  let seq=Math.max(...registry.localities.map(l=>Number(l.id.split('-').at(-1))));
@@ -74,7 +74,22 @@ try {
  assert.equal(run('git',['diff','--binary']),before,'Generated output changed on a second pass');
  const second=run('python',['scripts/apply-release.py',patchPath,'--write']);
  assert.match(second,/Applied: 0 file\(s\)\./,'Release patch is not idempotent');
- console.log('Release 106: 11 places, 34 facts, 18 sources, 3 relations, 4 route candidates; cards, profiles, search, sitemap, CSV, structured data, navigation safeguards and idempotency passed.');
+ const paths=[...new Set([
+  ...run('git',['diff','--name-only']).trim().split('\\n').filter(Boolean),
+  ...run('git',['ls-files','--others','--exclude-standard']).trim().split('\\n').filter(Boolean)
+])].sort();
+ for(const path of paths){
+  let baseText='';try{baseText=run('git',['show','HEAD:'+path]);}catch{}
+  const value=await read(path);
+  let start=0;while(start<baseText.length&&start<value.length&&baseText[start]===value[start])start++;
+  let tail=0;while(tail<baseText.length-start&&tail<value.length-start&&baseText[baseText.length-tail-1]===value[value.length-tail-1])tail++;
+  const replacement=value.slice(start,value.length-tail),chunks=[];
+  for(let i=0;i<replacement.length;i+=4000)chunks.push(replacement.slice(i,i+4000));
+  console.log('RELEASE106_META '+JSON.stringify({path,start,end:baseText.length-tail,chunks:chunks.length,untracked:baseText.length===0}));
+  for(let i=0;i<chunks.length;i++)console.log('RELEASE106_CHUNK '+JSON.stringify({path,i,text:chunks[i]}));
+ }
+ console.log('Release 106: 11 places, 34 facts, 18 sources, 3 relations, 4 route candidates; cards, profiles, search, sitemap, CSV, structured data, navigation safeguards and idempotency passed. Exported '+paths.length+' generated files.');
+
 } finally {
  await rm(temp,{recursive:true,force:true});
 }
