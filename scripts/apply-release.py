@@ -25,6 +25,7 @@ ACCESS = {'outdoor': 'На открытом воздухе', 'schedule': 'По �
           'booking': 'По записи', 'restricted': 'Особый режим', 'verify': 'Условия посещения уточняются'}
 CARD_FIELDS = {'id', 'name', 'category', 'region', 'area', 'locality', 'address',
                'intro', 'see', 'visit', 'access'}
+OPTIONAL_CARD_FIELDS = {'official', 'lodgingType', 'aliases', 'intents'}
 KEY = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 
 
@@ -151,15 +152,27 @@ def apply_patch(files, patch):
         require(set(entry) <= {'id', 'place', 'facts', 'related'}, 'Unsupported create fields')
         place = entry['place']
         key = entry['id']
-        require(set(place) == CARD_FIELDS and place['id'] == key, f'{key}: unexpected place fields')
-        require(all(isinstance(value, str) for value in place.values()), f'{key}: invalid place fields')
+        require(CARD_FIELDS <= set(place) <= CARD_FIELDS | OPTIONAL_CARD_FIELDS and place['id'] == key,
+                f'{key}: unexpected place fields')
+        require(all(isinstance(value, str) for field, value in place.items()
+                    if field not in {'aliases', 'intents'}), f'{key}: invalid place fields')
+        require(all(isinstance(place.get(field, []), list) and
+                    all(isinstance(item, str) and item.strip() for item in place.get(field, []))
+                    for field in ('aliases', 'intents')), f'{key}: invalid aliases or intents')
         require(all(place[k].strip() for k in CARD_FIELDS - {'address'}), f'{key}: missing description or identity')
         require(place['category'] in CATEGORIES and place['region'] in REGIONS and place['access'] in ACCESS,
                 f'{key}: invalid category, region or access')
+        require(not place.get('official') or url_ok(place['official']), f'{key}: invalid official URL')
+        if place['category'] == 'stay':
+            require(place.get('lodgingType') in {'hotel', 'guesthouse', 'base'},
+                    f'{key}: stay place requires a valid lodgingType')
+        else:
+            require('lodgingType' not in place, f'{key}: lodgingType is only valid for stay places')
         require(not any(p['name'].casefold() == place['name'].casefold() and p['locality'] == place['locality']
                         for p in places.values() if p['id'] != key), f'{key}: possible duplicate name')
-        record = {**place, 'path': f'/mesta/{key}/', 'lat': None, 'lon': None, 'distanceKm': None,
-                  'precision': 'unknown', 'nav': False, 'official': '', 'visual': '', 'intents': []}
+        record = {'path': f'/mesta/{key}/', 'lat': None, 'lon': None, 'distanceKm': None,
+                  'precision': 'unknown', 'nav': False, 'official': '', 'visual': '', 'intents': [],
+                  **place}
         require(key not in places or places[key] == record, f'{key}: create conflicts with existing place')
         if key not in places:
             catalog['places'].append(record)
