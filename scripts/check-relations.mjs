@@ -36,5 +36,20 @@ for(const reject of [
 {from:'bsk-museum',to:'bsk-ferris-wheel',type:'located_in',source:sourceId}
 ]})
 ])assert.throws(reject);
+// Synthetic museum relations: organizational ownership is not containment.
+const museumCatalog={places:[
+ {id:'museum-a',category:'museums'},{id:'museum-b',category:'culture'},
+ {id:'museum-c',category:'museums'},{id:'park',category:'leisure'}
+]};
+const e=(from,to,type='museum_unit_of')=>({from,to,type,source:sourceId});
+const check=relations=>validateRelations(museumCatalog,{sources:visits.sources,relations});
+assert.equal(check([e('museum-b','museum-a'),e('museum-c','museum-a')]),2);
+assert.equal(check([e('museum-b','museum-a','same_museum')]),1);
+assert.equal(relationNeighbors(museumCatalog,[e('museum-b','museum-a')],'museum-b')[0].label,'Основной музей');
+assert.equal(relationNeighbors(museumCatalog,[e('museum-b','museum-a')],'museum-a')[0].label,'Музейная площадка');
+assert.throws(()=>check([e('museum-b','museum-a'),e('museum-b','museum-c')]),/multiple main museums/);
+assert.throws(()=>check([e('museum-b','museum-a'),e('museum-a','museum-c'),e('museum-c','museum-b')]),/museum hierarchy cycle/);
+assert.throws(()=>check([e('park','museum-a')]),/cultural places/);
+assert.throws(()=>check([e('museum-b','museum-a','same_museum'),e('museum-a','museum-b','same_museum')]),/duplicate/);
 assert.equal(JSON.stringify(visits),before);
 console.log('Relations: vocabulary, inverse labels, duplicate and cycle protection, source conflicts, patch format.');

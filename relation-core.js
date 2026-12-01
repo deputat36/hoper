@@ -4,7 +4,9 @@ export const relationLabels = Object.freeze({
   located_in: ['Где находится','На территории'],
   related_activity: ['Связанная активность','Связанная активность'],
   historical_connection: ['Связано с историей места','Связано с историей места'],
-  nearby: ['Рядом','Рядом']
+  nearby: ['Рядом','Рядом'],
+  museum_unit_of: ['Основной музей','Музейная площадка'],
+  same_museum: ['Другая площадка этого музея','Другая площадка этого музея']
 });
 const symmetric = new Set(['related_activity','historical_connection','nearby']);
 const fail = message => {throw Error('Relation: '+message)};
@@ -16,7 +18,8 @@ export function relationKey(edge){
   return key(type,...[from,to].sort());
 }
 export function validateRelations(catalog,visits){
-  const ids=new Set(catalog.places.map(p=>p.id)),seen=new Set(),pairs=new Set(),children=new Map();
+  const places=new Map(catalog.places.map(p=>[p.id,p])),ids=new Set(places.keys()),seen=new Set(),pairs=new Set(),children=new Map(),museumParents=new Map();
+  const cultural=id=>['museums','culture'].includes(places.get(id)?.category);
   for(const edge of visits.relations??[]){
     if(!edge||Object.keys(edge).sort().join(',')!=='from,source,to,type')fail('invalid relation fields');
     const {from,to,type,source}=edge;
@@ -26,6 +29,14 @@ export function validateRelations(catalog,visits){
     const pair=key(type,...[from,to].sort());
     if(seen.has(k)||pairs.has(pair))fail('duplicate or inverse relation: '+k);
     seen.add(k);pairs.add(pair);
+    // Institutional membership is distinct from physical containment.
+    if(type==='museum_unit_of'||type==='same_museum'){
+      if(!cultural(from)||!cultural(to))fail('museum relation needs cultural places: '+from+' '+to);
+      if(type==='museum_unit_of'){
+        if(museumParents.has(from))fail('multiple main museums: '+from);
+        museumParents.set(from,to);
+      }
+    }
     if(type==='contains'||type==='located_in'){
       const [parent,child]=type==='contains'?[from,to]:[to,from];
       if(!children.has(parent))children.set(parent,[]);
@@ -43,6 +54,14 @@ export function validateRelations(catalog,visits){
       const child=links[frame[1]++];
       if(active.has(child))fail('containment cycle: '+child);
       if(!done.has(child)){active.add(child);stack.push([child,0]);}
+    }
+  }
+  // Check organizational hierarchy separately; do not infer physical proximity.
+  for(const id of museumParents.keys()){
+    const chain=new Set([id]);let parent=museumParents.get(id);
+    while(parent!==undefined){
+      if(chain.has(parent))fail('museum hierarchy cycle: '+parent);
+      chain.add(parent);parent=museumParents.get(parent);
     }
   }
   return seen.size;
