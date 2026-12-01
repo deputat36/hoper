@@ -48,6 +48,15 @@ try {
   await page.locator('a[href="/lyudi/gorky/"]').click();
   await visible(page,'#person-gorky');
   await overflow(page);
+  await go(page,'/poisk/?q='+encodeURIComponent('1888')+'&kind=history');
+  await visible(page,'#portal-results a[href="/istoriya/#hist-gorky-1888"]');
+  await page.locator('#portal-results a[href="/istoriya/#hist-gorky-1888"]').click();
+  await visible(page,'#hist-gorky-1888');
+  await page.locator('#hist-gorky-1888 a[href="/mesta/bsk-gorky-house/"]').click();
+  await visible(page,'#place-timeline-h');
+  await page.locator('a[href="/istoriya/#hist-gorky-1888"]').click();
+  await visible(page,'#hist-gorky-1888');
+  await overflow(page);
   await go(page,'/media-library/');
   await visible(page,'#media-photo-bsk-gallery-polyakov');
   await page.locator('#media-query').fill('Полякова');

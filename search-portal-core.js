@@ -1,6 +1,6 @@
 import {normalize,queryTerms,prepareSearch,nameRelevance,searchPlaces} from './search.js';
-export const labels={place:'Места',route:'Маршруты',territory:'Территории',event:'События',collection:'Подборки',author:'Авторы',video:'Видео',organization:'Организации',service:'Услуги и активности',photo:'Фотографии',person:'Исторические личности'};
-export const singular={place:'Место',route:'Маршрут',territory:'Территория',event:'Событие',collection:'Подборка',author:'Автор',video:'Видео',organization:'Организация',service:'Услуга / активность',photo:'Фотография',person:'Историческая личность'};
+export const labels={place:'Места',route:'Маршруты',territory:'Территории',event:'События',collection:'Подборки',author:'Авторы',video:'Видео',organization:'Организации',service:'Услуги и активности',photo:'Фотографии',person:'Исторические личности',history:'Историческая хронология'};
+export const singular={place:'Место',route:'Маршрут',territory:'Территория',event:'Событие',collection:'Подборка',author:'Автор',video:'Видео',organization:'Организация',service:'Услуга / активность',photo:'Фотография',person:'Историческое событие'};
 export function preparePortalIndex(rows){
  return rows.map(row=>({row,entry:prepareSearch({name:row.name,aliases:row.aliases,locality:row.context,intro:row.summary,intents:[row.keywords],lodgingType:row.lodgingType},singular[row.kind])}));
 }

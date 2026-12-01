@@ -11,7 +11,10 @@ const eventCatalog=JSON.parse(await readFile(new URL('../data/events.json',impor
 const providerCatalog=JSON.parse(await readFile(new URL('../data/providers.json',import.meta.url),'utf8'));
 const navigationCatalog=JSON.parse(await readFile(new URL('../data/navigation-points.json',import.meta.url),'utf8'));
 const historicalCatalog=JSON.parse(await readFile(new URL('../data/historical-people.json',import.meta.url),'utf8'));
-const graph = buildEntityGraph(catalog, visits, registry, { strict: true,eventCatalog,providerCatalog,navigationCatalog,mediaCatalog:videoCatalog,historicalCatalog });
+const timelineCatalog=JSON.parse(await readFile(new URL('../data/historical-timeline.json',import.meta.url),'utf8'));
+const graph = buildEntityGraph(catalog, visits, registry, { strict: true,eventCatalog,providerCatalog,navigationCatalog,mediaCatalog:videoCatalog,historicalCatalog,timelineCatalog });
+assert.equal(graph.nodes.filter(n=>n.kind==='historical_event').length,timelineCatalog.events.length);
+for(const e of timelineCatalog.events)assert(relatedEntities(graph,e.placeId,'history_at').some(r=>r.entity.id===e.id));
 assert.equal(graph.nodes.filter(n=>n.kind==='person').length,historicalCatalog.people.length);
 for(const p of historicalCatalog.people)for(const l of p.links)assert(relatedEntities(graph,l.placeId,l.kind).some(r=>r.entity.id===p.id));
 assert.equal(graph.nodes.filter(n=>n.kind==='media'&&n.mediaKind==='photo').length,new Set(catalog.places.filter(p=>p.cover).map(p=>p.cover.asset)).size);
