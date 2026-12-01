@@ -2,6 +2,7 @@ import {validateRelations,relationLabels} from '../relation-core.js';
 import defaultRegistry from '../data/entity-registry.js';
 import { resolvePlaceProfileKey } from './place-types.mjs';
 import {validateEvents} from '../event-core.js';
+import {providerRows} from './provider-core.mjs';
 
 const fail = message => { throw new Error('Entity core: ' + message); };
 const key = (...parts) => JSON.stringify(parts);
@@ -14,7 +15,7 @@ const symmetric = new Set(['related_activity', 'historical_connection', 'nearby'
  * The graph is not a publication manifest: preserve route publication flags.
  * Geographic nodes reproduce catalogue labels, not verified municipal registers.
  */
-export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { strict = false, eventCatalog = null } = {}) {
+export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { strict = false, eventCatalog = null, providerCatalog = null } = {}) {
   validateRelations(catalog,visits);
   if (registry.schemaVersion !== 1) fail('unsupported schema version');
   const nodes = new Map(), edges = [], edgeKeys = new Set(), issues = [];
@@ -89,6 +90,18 @@ export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { 
       addNode({id,kind:'event_occurrence',label:eventCatalog.events[session.eventId].title,path:'/afisha/#'+session.id,start:session.start,end:session.end,status:session.status});
       addEdge({from:id,to:'event-'+session.eventId,type:'occurrence_of',origin:'events'});
       addEdge({from:id,to:session.venueId,type:'takes_place_at',origin:'events'});
+    }
+  }
+  if(providerCatalog){
+    const rows=providerRows(providerCatalog,catalog,visits);
+    for(const o of rows.organizations){
+      addNode({id:o.id,kind:'organization',label:o.place.name,path:'/uslugi/#'+o.id});
+      addEdge({from:o.id,to:o.placeId,type:'associated_place',source:o.source,origin:'providers'});
+    }
+    for(const s of rows.services){
+      addNode({id:s.id,kind:'service',label:s.name,path:'/uslugi/#'+s.id,serviceKind:s.kind});
+      addEdge({from:s.providerId,to:s.id,type:s.kind==='activity'?'regulates_activity':'offers',source:s.facts[0].source,origin:'providers'});
+      addEdge({from:s.id,to:s.placeId,type:'available_at',source:s.facts[0].source,origin:'providers'});
     }
   }
   if (strict && issues.length) fail(JSON.stringify(issues));

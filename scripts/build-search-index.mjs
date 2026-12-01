@@ -4,6 +4,7 @@ import registry from '../data/entity-registry.js';
 import localityPages from '../data/locality-pages.js';
 import videoData from '../data/videos.js';
 import {patchAreaIds,buildSearchIndex,serializeSearchIndex,decode} from './search-index-model.mjs';
+import {providerRows,providerSearchRows} from './provider-core.mjs';
 const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
 const write=(p,v)=>writeFile(new URL('../'+p,import.meta.url),v);
 const eventData=JSON.parse(await read('data/events.json'));
@@ -19,6 +20,7 @@ for(const path of guidePaths){
  if(!title||!description)throw Error('Missing searchable guide metadata '+path);
  guides.push([path,decode(title),decode(description)]);
 }
-const rows=buildSearchIndex(catalog,registry,eventData,videoData,geography,guides,localityPages);
+const providers=providerRows(JSON.parse(await read('data/providers.json')),catalog,JSON.parse(await read('data/place-visits.json')));
+const rows=buildSearchIndex(catalog,registry,eventData,videoData,geography,guides,localityPages,providerSearchRows(providers));
 await write('data/search-index.js',serializeSearchIndex(rows));
 console.log('Public search index: '+rows.length+' entries.');
