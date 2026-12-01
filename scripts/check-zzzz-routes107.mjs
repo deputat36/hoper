@@ -7,8 +7,11 @@ const index=await read('marshruty/index.html');
 const sitemap=await read('sitemap.xml');
 const ids=new Set(catalog.places.map(p=>p.id));
 assert.equal(plan.routes.length,3);
+assert.equal(catalog.routes.filter(r=>plan.routes.some(p=>p.id===r.id)).length,3);
 assert.equal(plan.routes.reduce((n,r)=>n+r.stops.length,0),16);
 for(const route of plan.routes){
+ const record=catalog.routes.find(r=>r.id===route.id);assert(record);
+ assert.equal(record.path,route.path);assert.deepEqual(record.stops,route.ids);
  const path='marshruty/'+route.id+'/index.html';
  const html=await read(path);
  assert(html.includes('<title>'));
