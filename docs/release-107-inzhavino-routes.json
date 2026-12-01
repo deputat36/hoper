@@ -1,0 +1,150 @@
+{
+  "checked": "2026-12-01",
+  "source": "https://tur-inzhavinskiy.ru/chto-posmotret/ekskursionnye-marshruty-123824.html",
+  "routes": [
+    {
+      "id": "inzhavino-chicherin-places",
+      "path": "/marshruty/inzhavino-chicherin-places/",
+      "name": "По Чичеринским местам",
+      "distance": "16 км",
+      "duration": "3 ч 20 мин",
+      "stops": [
+        {
+          "id": null,
+          "title": "Центральная площадь Инжавино",
+          "status": "Ориентир; точка для навигатора не подтверждена"
+        },
+        {
+          "id": "tambov-inzhavino-museum",
+          "title": "Инжавинский краеведческий музей",
+          "status": "Условия посещения уточняются"
+        },
+        {
+          "id": "tambov-inzhavino-ternovoe-mikhailo-church",
+          "title": "Михаило-Архангельская церковь в Терновом",
+          "status": "Расписание и доступ внутрь уточняйте у прихода"
+        },
+        {
+          "id": "tambov-inzhavino-russkaya-derevnya",
+          "title": "Туристический комплекс «Русская деревня»",
+          "status": "Предварительное согласование"
+        },
+        {
+          "id": "tambov-karaul-chicherin-estate",
+          "title": "Усадьба Чичериных «Караул»",
+          "status": "Ограниченный доступ; согласуйте посещение"
+        }
+      ],
+      "ids": [
+        "tambov-inzhavino-museum",
+        "tambov-inzhavino-ternovoe-mikhailo-church",
+        "tambov-inzhavino-russkaya-derevnya",
+        "tambov-karaul-chicherin-estate"
+      ],
+      "notes": [
+        "Муниципальный маршрут объединяет пять остановок и проходит через Инжавино, Терновое, Карандеевку и Караул. В источнике не указан способ передвижения; 16 км и 3 ч 20 мин относятся ко всей экскурсии, а не к времени осмотра каждого места.",
+        "Подтверждённая точка для навигатора пока есть только у усадьбы в Карауле. Остальные остановки добавляются в план как список, а не как готовый дорожный трек. После добавления вручную проверьте порядок, время на остановках и режим доступа."
+      ]
+    },
+    {
+      "id": "inzhavino-karay-saltykovo-heritage",
+      "path": "/marshruty/inzhavino-karay-saltykovo-heritage/",
+      "name": "Культурно-историческое наследие Инжавинского округа",
+      "distance": "22 км",
+      "duration": "3 ч",
+      "stops": [
+        {
+          "id": null,
+          "title": "Центральная площадь Инжавино",
+          "status": "Ориентир; точка для навигатора не подтверждена"
+        },
+        {
+          "id": "tambov-inzhavino-museum",
+          "title": "Инжавинский краеведческий музей",
+          "status": "Условия посещения уточняются"
+        },
+        {
+          "id": "tambov-inzhavino-damir-memory",
+          "title": "Памятные места земского врача М. К. Дамира",
+          "status": "Точные подходы к больнице и кладбищу уточняются"
+        },
+        {
+          "id": "tambov-voroninsky-reserve",
+          "title": "Заповедник «Воронинский»",
+          "status": "Особый режим; зимнее закрытие маршрутов 2026–2027"
+        },
+        {
+          "id": "tambov-karay-saltykovo-estate",
+          "title": "Усадьба Петрово-Соловово",
+          "status": "Ограниченный доступ"
+        },
+        {
+          "id": "tambov-karay-saltykovo-mill",
+          "title": "Водяная мельница Петрово-Соловово",
+          "status": "Ограниченный доступ; осмотр согласовать"
+        }
+      ],
+      "ids": [
+        "tambov-inzhavino-museum",
+        "tambov-inzhavino-damir-memory",
+        "tambov-voroninsky-reserve",
+        "tambov-karay-saltykovo-estate",
+        "tambov-karay-saltykovo-mill"
+      ],
+      "notes": [
+        "Муниципальный маршрут включает шесть остановок, 22 км и три часа. Памятные места М. К. Дамира объединяют больницу, мемориальную доску и захоронение; не следует считать их одной физической точкой.",
+        "Усадьба и мельница связаны с территорией заповедника. На 1 декабря 2026 года официальные маршруты заповедника закрыты на зиму 2026–2027. Не планируйте самостоятельный вход на охраняемую территорию и не используйте неподтверждённые координаты."
+      ]
+    },
+    {
+      "id": "inzhavino-historical-places",
+      "path": "/marshruty/inzhavino-historical-places/",
+      "name": "Путешествие по историческим местам родного края",
+      "distance": "15 км",
+      "duration": "2 ч 15 мин",
+      "stops": [
+        {
+          "id": null,
+          "title": "Центральная площадь Инжавино",
+          "status": "Ориентир; точка для навигатора не подтверждена"
+        },
+        {
+          "id": "tambov-inzhavino-museum",
+          "title": "Инжавинский краеведческий музей",
+          "status": "Условия посещения уточняются"
+        },
+        {
+          "id": "tambov-inzhavino-parevka-ascension-church",
+          "title": "Вознесенская церковь в Паревке",
+          "status": "Статус и точное здание остановки требуют подтверждения"
+        },
+        {
+          "id": "tambov-inzhavino-barskaya-gora",
+          "title": "Барская гора",
+          "status": "Только в сухую погоду; точка для навигатора не подтверждена"
+        },
+        {
+          "id": "tambov-inzhavino-klyuchevsky-spring",
+          "title": "Ключевской родник — источник Серафима Саровского",
+          "status": "Точный вход и качество воды требуют проверки"
+        }
+      ],
+      "ids": [
+        "tambov-inzhavino-museum",
+        "tambov-inzhavino-parevka-ascension-church",
+        "tambov-inzhavino-barskaya-gora",
+        "tambov-inzhavino-klyuchevsky-spring"
+      ],
+      "notes": [
+        "Муниципальный источник указывает пять остановок, 15 км и 2 ч 15 мин. Время относится ко всему маршруту; длительность посещения музея, источника и смотровой точки индивидуальна.",
+        "Способ передвижения в муниципальном описании не уточнён. У Барской горы не следует ехать по размокшему чернозёму; у родника нет подтверждённых данных о качестве питьевой воды. Навигационные координаты остановок пока не активированы."
+      ]
+    }
+  ],
+  "rules": [
+    "Central square is kept as a textual starting stop, not a fabricated place pin.",
+    "Route page buttons add only catalog place IDs; central square is omitted until a verified point exists.",
+    "No route line or navigation track is published because most stop coordinates are unverified.",
+    "Official distance and duration apply to the full route, not individual places."
+  ]
+}
