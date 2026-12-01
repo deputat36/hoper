@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "holds": [
+    {
+      "placeId": "novohopersk-krymskaya-gorka",
+      "field": "facilities",
+      "source": "nav123-gorka-warning",
+      "text": "В апреле 2024 года сообщалось об опасном состоянии парка. Безопасное открытие не подтверждено; не планируйте посещение до проверки."
+    }
+  ]
+}

@@ -1141,6 +1141,12 @@ try {
   assert.equal(new Set(publicSuggestions.map(r=>r.id)).size,publicSuggestions.length);
   assert(publicSuggestions.every(r=>(catalogSnapshot.places.find(p=>p.id===r.id)?.category==='stay')===r.stay));
   await overflow(staticPage);
+  await go(staticPage,'/mesta/novohopersk-krymskaya-gorka/');
+  await visible(staticPage,'[data-visit-hold="novohopersk-krymskaya-gorka"]');
+  await overflow(staticPage);
+  await go(staticPage,'/mesta/novohopersk-hoper-embankment/');
+  assert.equal(await staticPage.locator('[data-nearby-id="novohopersk-krymskaya-gorka"],[data-conditional-id="novohopersk-krymskaya-gorka"]').count(),0);
+  await overflow(staticPage);
   await go(staticPage,'/territorii/');
   assert.equal(await staticPage.locator('[data-geo-place]').count(),catalogSnapshot.places.length);
   await visible(staticPage,'.geo-locality summary');

@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import catalog from '../data/catalog.js';
-import {journeyRecommendations,journeyDistanceLabel} from '../journey-recommendations.js';
+import {journeyRecommendations,journeyDistanceLabel,validateRecommendationHolds} from '../journey-recommendations.js';
 import {straightDistance,nearbyRecommendations} from '../nearby.js';
-const {relations}=JSON.parse(await readFile(new URL('../data/place-visits.json',import.meta.url),'utf8'));
+const visits=JSON.parse(await readFile(new URL('../data/place-visits.json',import.meta.url),'utf8'));
+const {relations}=visits;
+const holds=validateRecommendationHolds(catalog,visits,JSON.parse(await readFile(new URL('../data/recommendation-holds.json',import.meta.url),'utf8')));
+assert(holds.has('novohopersk-krymskaya-gorka'));
+assert.throws(()=>validateRecommendationHolds(catalog,visits,{schemaVersion:1,holds:[{...holds.get('novohopersk-krymskaya-gorka'),text:'changed'}]}),/invalid evidence/);
 const base={region:'Область',area:'Район',locality:'Село',lat:51,lon:42,precision:'place',access:'open',nav:true,category:'history'};
 const p=(id,extra={})=>({...base,id,name:id,...extra});
 const origin=p('origin');
@@ -16,22 +20,33 @@ assert.deepEqual(r.routes.map(e=>e.id),['route']);
 assert.match(journeyDistanceLabel(r.lodging[2]),/расстояние не уточнено/);
 assert.match(journeyDistanceLabel(r.lodging[1]),/по прямой/);
 assert.equal(journeyRecommendations(p('blank',{locality:'',precision:'locality'}),{places:[p('blank2',{locality:'',precision:'locality'})],routes:[]}).sights.length,0);
+const uncertain=p('uncertain',{access:'verify',nav:false,lon:42.001});
+const held=p('held',{access:'verify',nav:false,lon:42.002});
+const certain=p('certain',{lon:42.05});
+const fixture=journeyRecommendations(origin,{places:[origin,uncertain,held,certain],routes:[]},{holds:new Map([['held',{}]])});
+assert.deepEqual(fixture.sights.map(e=>e.place.id),['certain']);
+assert.deepEqual(fixture.conditional.map(e=>e.place.id),['uncertain']);
 const before=JSON.stringify(catalog);
-const counts={cards:catalog.places.length,oldStayInSights:0,oldFarInSights:0,sightCards:0,sightLinks:0,lodgingCards:0,lodgingLinks:0,routeCards:0,unknownDistanceLinks:0};
+const counts={cards:catalog.places.length,oldStayInSights:0,oldFarInSights:0,sightCards:0,sightLinks:0,lodgingCards:0,lodgingLinks:0,routeCards:0,unknownDistanceLinks:0,conditionalCards:0,conditionalLinks:0};
 for(const place of catalog.places){
  const exclude=relations.flatMap(r=>r.from===place.id?[r.to]:r.to===place.id?[r.from]:[]);
  const old=nearbyRecommendations(place,catalog.places,{exclude});
  counts.oldStayInSights+=old.filter(e=>e.place.category==='stay').length;
  counts.oldFarInSights+=old.filter(e=>(straightDistance(place,e.place)??0)>10).length;
- const result=journeyRecommendations(place,catalog,{relations});
- const all=[...result.sights,...result.lodging];
+ const result=journeyRecommendations(place,catalog,{relations,holds});
+ const all=[...result.sights,...result.lodging,...result.conditional];
  assert.equal(new Set(all.map(e=>e.place.id)).size,all.length,place.id);
- assert(result.sights.length<=4&&result.lodging.length<=3);
+ assert(result.sights.length+result.conditional.filter(e=>e.place.category!=='stay').length<=4&&result.lodging.length+result.conditional.filter(e=>e.place.category==='stay').length<=3);
+ assert(result.conditional.every(e=>e.place.access==='verify'));
+ assert([...result.sights,...result.lodging].every(e=>e.place.access!=='verify'));
+ assert(all.every(e=>!holds.has(e.place.id)));
+ if(result.conditional.length)counts.conditionalCards++;
+ counts.conditionalLinks+=result.conditional.length;
  if(result.sights.length)counts.sightCards++;
  if(result.lodging.length)counts.lodgingCards++;
  if(result.routes.length)counts.routeCards++;
  counts.sightLinks+=result.sights.length;counts.lodgingLinks+=result.lodging.length;
- for(const [entries,stay,radius] of [[result.sights,false,10],[result.lodging,true,20]]){
+ for(const [entries,stay,radius] of [[[...result.sights,...result.conditional.filter(e=>e.place.category!=='stay')],false,10],[[...result.lodging,...result.conditional.filter(e=>e.place.category==='stay')],true,20]]){
   for(const e of entries){
    assert(e.place.id!==place.id&&!exclude.includes(e.place.id)&&e.place.access!=='restricted');
    assert.equal(e.place.category==='stay',stay);
@@ -41,7 +56,7 @@ for(const place of catalog.places){
   }
  }
  assert.deepEqual(result.routes,catalog.routes.filter(r=>r.stops.includes(place.id)));
- assert.deepEqual(result,journeyRecommendations(place,catalog,{relations}));
+ assert.deepEqual(result,journeyRecommendations(place,catalog,{relations,holds}));
 }
 assert.equal(JSON.stringify(catalog),before);
 console.log('Journey recommendations audit: '+JSON.stringify(counts));

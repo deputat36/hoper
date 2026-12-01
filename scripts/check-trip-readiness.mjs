@@ -18,6 +18,8 @@ assert(check('varvarino-nature-museum').hasHours);
 assert(check('varvarino-nature-museum').facts.some(f=>f.key==='hours'&&f.text.includes('12:00–13:00')));
 assert(check('hoper-reserve').reasons.some(r=>r.includes('Особый режим')));
 assert(check('hoper-ecosystems-tour').reasons.some(r=>r.includes('запись')));
+assert(check('novohopersk-krymskaya-gorka').facts.some(f=>f.safetyHold===true&&f.source==='nav123-gorka-warning'));
+assert(check('novohopersk-krymskaya-gorka').reasons.some(r=>r.includes('до подтверждения безопасности')));
 assert(check('bsk-museum').reasons.some(r=>r.includes('не указан')));
 assert.equal(evidenceAge('2026-01-01','2026-11-30'),'review');
 assert.equal(evidenceAge('2026-11-29','2026-11-30'),'recorded');
