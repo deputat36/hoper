@@ -61,6 +61,191 @@
           "fact": "viewpoint"
         }
       ]
+    },
+    {
+      "id": "person-kin",
+      "name": "Виктор Кин",
+      "aliases": [
+        "Виктор Суровикин",
+        "В. Кин"
+      ],
+      "role": "Писатель и журналист",
+      "summary": "Литературную историю Борисоглебска помогают раскрыть памятная доска на доме писателя и материалы библиотеки его имени.",
+      "links": [
+        {
+          "placeId": "bsk-kin-house",
+          "kind": "commemorated_at",
+          "fact": "viewpoint"
+        },
+        {
+          "placeId": "bsk-library",
+          "kind": "documented_at",
+          "evidence": {
+            "source": "release77-kin-library",
+            "text": "Библиотека имени Виктора Кина хранит фотографии, книги и материалы о писателе."
+          }
+        }
+      ]
+    },
+    {
+      "id": "person-petr-sholokhov",
+      "name": "Пётр Шолохов",
+      "aliases": [
+        "Петр Шолохов",
+        "П. И. Шолохов",
+        "Пётр И. Шолохов"
+      ],
+      "role": "Художник",
+      "summary": "Работы художника входят в собрание Борисоглебской картинной галереи его имени.",
+      "links": [
+        {
+          "placeId": "bsk-gallery",
+          "kind": "works_held_at",
+          "fact": "exhibition"
+        }
+      ]
+    },
+    {
+      "id": "person-mikhail-sholokhov",
+      "name": "Михаил Александрович Шолохов",
+      "aliases": [
+        "Михаил Шолохов",
+        "М. А. Шолохов"
+      ],
+      "role": "Писатель",
+      "summary": "В Урюпинске литературная память о писателе представлена скульптурой героев рассказа «Судьба человека».",
+      "links": [
+        {
+          "placeId": "vg-sudba-cheloveka",
+          "kind": "commemorated_at",
+          "fact": "period"
+        }
+      ]
+    },
+    {
+      "id": "person-nikolay-tretyakov",
+      "name": "Николай Третьяков",
+      "aliases": [
+        "Н. Третьяков",
+        "Художник Третьяков"
+      ],
+      "role": "Художник",
+      "summary": "Село Третьяки связано с художественными инициативами и передачей работ Николая Третьякова культурно-досуговому центру.",
+      "links": [
+        {
+          "placeId": "tretyaki-art-gallery",
+          "kind": "works_held_at",
+          "fact": "exhibition"
+        },
+        {
+          "placeId": "tretyaki-dk",
+          "kind": "documented_at",
+          "fact": "program"
+        }
+      ]
+    },
+    {
+      "id": "person-fedor-kaverin",
+      "name": "Фёдор Каверин",
+      "aliases": [
+        "Федор Каверин",
+        "Ф. Каверин"
+      ],
+      "role": "Владелец особняка",
+      "summary": "История семьи Кавериных в Борисоглебске связана с особняком и типографским делом.",
+      "links": [
+        {
+          "placeId": "bsk-kaverin-estate",
+          "kind": "built",
+          "fact": "format"
+        }
+      ]
+    },
+    {
+      "id": "person-rachmaninov",
+      "name": "Сергей Васильевич Рахманинов",
+      "aliases": [
+        "Сергей Рахманинов",
+        "С. В. Рахманинов"
+      ],
+      "role": "Композитор, пианист и дирижёр",
+      "summary": "Музыкальное наследие композитора объединяет Ивановку Тамбовской области и памятное место в селе Красном Воронежской области.",
+      "links": [
+        {
+          "placeId": "tambov-ivanovka-rachmaninov",
+          "kind": "lived_at",
+          "evidence": {
+            "source": "history-ivanovka-museum",
+            "text": "Музей связывает с усадьбой период жизни композитора с 1890 по 1917 год."
+          }
+        },
+        {
+          "placeId": "krasnoe-rachmaninov-square",
+          "kind": "commemorated_at",
+          "evidence": {
+            "source": "history-krasnoe-riavrn",
+            "text": "В 2023 году, к 150-летию композитора, в селе Красном открыли посвящённый ему памятник."
+          }
+        }
+      ]
+    },
+    {
+      "id": "person-pasternak",
+      "name": "Борис Леонидович Пастернак",
+      "aliases": [
+        "Борис Пастернак",
+        "Б. Л. Пастернак"
+      ],
+      "role": "Поэт и писатель",
+      "summary": "Литературные места Балашова и Мучкапского напоминают о путешествии Пастернака по этим краям.",
+      "links": [
+        {
+          "placeId": "balashov-pasternak-mural",
+          "kind": "commemorated_at",
+          "evidence": {
+            "source": "history-balashov-admin",
+            "text": "8 сентября 2020 года администрация Балашова сообщила о появлении портрета поэта на подпорной стене набережной."
+          }
+        },
+        {
+          "placeId": "balashov-khoper-promenade",
+          "kind": "commemorated_at",
+          "evidence": {
+            "source": "history-balashov-admin",
+            "text": "На набережной Хопра в 2020 году создали литературный арт-объект с портретом Пастернака."
+          }
+        },
+        {
+          "placeId": "tambov-muchkap-pasternak",
+          "kind": "commemorated_at",
+          "evidence": {
+            "source": "history-muchkap-rah",
+            "text": "8 июля 2012 года открыли памятник поэту работы Зураба Церетели. Академия художеств сообщает, что в 1917 году Пастернак задержался в Мучкапе на несколько дней."
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "sources": {
+    "history-ivanovka-museum": {
+      "label": "Музей-заповедник «Ивановка» · усадьба в жизни и творчестве Рахманинова",
+      "url": "https://ivanovka-museum.ru/post/ekskursiya-lusadba-ivanovka-v-zhizni-i-tvorchestve-s-v-rakhmaninova",
+      "checked": "2026-12-01"
+    },
+    "history-krasnoe-riavrn": {
+      "label": "РИА Воронеж · открытие памятника Рахманинову в Красном, 2023",
+      "url": "https://riavrn.ru/districts/novokhopyorsk/pamyatnik-sergeyu-rahmaninovu-otkryli-v-voronezhskom-sele/",
+      "checked": "2026-12-01"
+    },
+    "history-balashov-admin": {
+      "label": "Администрация Балашова · арт-объект на набережной, 8 сентября 2020 года",
+      "url": "https://balashovadmin.ru/news/1738-nakanune-dnya-goroda-balashovtsy-poluchili-dva-svyazannykh-mezhdu-soboj-podarka/",
+      "checked": "2026-12-01"
+    },
+    "history-muchkap-rah": {
+      "label": "Российская академия художеств · открытие памятника Пастернаку, 2012",
+      "url": "https://rah.ru/news/detail.php?ID=21710",
+      "checked": "2026-12-01"
+    }
+  }
 }
