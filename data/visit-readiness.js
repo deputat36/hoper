@@ -356,6 +356,20 @@ export default {
       "checked": "2026-11-28"
     }
   ],
+  "bsk-kazan": [
+    {
+      "key": "contacts",
+      "text": "Благочиние публикует телефон Казанского прихода. Уточните по нему время посещения и порядок входа.",
+      "source": "nav121-kazan-contacts",
+      "label": "Борисоглебское благочиние · контакты храмов",
+      "url": "https://borisoglebsk.blagochin.ru/kontakty/",
+      "checked": "2026-12-01",
+      "phone": {
+        "number": "+74735465236",
+        "label": "+7 (47354) 6-52-36"
+      }
+    }
+  ],
   "vg-uryupinsk-local-museum": [
     {
       "key": "booking",
@@ -541,6 +555,16 @@ export default {
       "source": "karachan-oaks",
       "label": "Дирекция ООПТ · памятник природы «Золотой фонд»",
       "url": "https://ooptvrn.ru/oopt/zolotoj-fond/",
+      "checked": "2026-11-28"
+    }
+  ],
+  "griban-mashzavod-embankment": [
+    {
+      "key": "accessibility",
+      "text": "В публикации от 8 февраля 2023 года описаны дорожка вдоль берега, настил, ограждения и лестницы. Текущее состояние покрытий, наличие безбарьерного подхода и работа санитарной инфраструктуры не проверены.",
+      "source": "griban-pond",
+      "label": "РИА «Воронеж» · работы на набережной Машзаводского пруда",
+      "url": "https://riavrn.ru/districts/gribanovsky/komfortnoe-preobrazhenie-kak-v-gribanovskom-rajone-blagoustraivayut-ulicy-parki-skvery-i-dvory/",
       "checked": "2026-11-28"
     }
   ],
