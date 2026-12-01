@@ -1,0 +1,39 @@
+name: Apply release 123 reviewed facts
+on:
+  push:
+    branches: [feature/navigation-final-123-current]
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.ref == 'refs/heads/feature/navigation-final-123-current'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Apply reviewed editorial facts
+        run: |
+          set -e
+          python -c 'import json,pathlib,subprocess; p=json.loads(pathlib.Path("docs/release-123-navigation-facts.json").read_text()); p["base"]=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(); pathlib.Path("/tmp/patch123.json").write_text(json.dumps(p))'
+          node scripts/check-research-patch.mjs /tmp/patch123.json
+          python scripts/apply-release.py /tmp/patch123.json
+          python scripts/apply-release.py /tmp/patch123.json --write
+          python scripts/check-site.py
+          for script in scripts/check-*.mjs; do node "$script"; done
+          git diff --name-only | python -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert all(re.fullmatch(r"(?:mesta/[a-z0-9-]+/index.html|data/[a-z0-9.-]+)",p) for p in paths), paths'
+          git diff --exit-code -- data/catalog.js data/videos.js
+          test -z "$(git ls-files --others --exclude-standard)"
+          git add -- data mesta
+          if git diff --cached --quiet; then exit 0; fi
+          node scripts/build-place-cards.mjs
+          git diff --exit-code
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Apply release 123 reviewed navigation facts'
+          git push origin HEAD:refs/heads/feature/navigation-final-123-current
