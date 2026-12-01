@@ -377,3 +377,4 @@ if(calendarBefore!==calendarAfter)await writeFile(calendarPath,calendarAfter);
 
 // Regenerate the planner's evidence index along with public place cards.
 await import('./build-visit-readiness.mjs');
+await import('./build-search-index.mjs');
