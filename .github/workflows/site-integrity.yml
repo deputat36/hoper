@@ -31,3 +31,30 @@ jobs:
           for script in scripts/check-*.mjs; do
             node "$script"
           done
+
+      - name: Validate release 86 in isolated checkout
+        if: github.event_name == 'pull_request' && github.head_ref == 'content/ternovka-museums-nature-86'
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          patch = json.loads(Path('docs/release-86-proposal.json').read_text())
+          patch['base'] = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          Path('/tmp/release-86-check.json').write_text(json.dumps(patch,ensure_ascii=False))
+          file = Path('data/entity-registry.js')
+          prefix, body = file.read_text().split('export default ',1)
+          registry = json.loads(body.strip().removesuffix(';'))
+          additions = json.loads(Path('docs/release-86-registry.json').read_text())
+          for key, profile in additions['placeProfiles'].items():
+              assert key not in registry['placeProfiles']
+              registry['placeProfiles'][key] = profile
+          registry['placeProfiles'] = dict(sorted(registry['placeProfiles'].items()))
+          for locality in additions['localities']:
+              assert all(x['id'] != locality['id'] and (x['areaId'],x['name']) != (locality['areaId'],locality['name']) for x in registry['localities'])
+              registry['localities'].append(locality)
+          file.write_text(prefix+'export default '+json.dumps(registry,ensure_ascii=False,indent=2)+';\n')
+          PY
+          python scripts/apply-release.py /tmp/release-86-check.json --write
+          node scripts/build-place-cards.mjs
+          python scripts/check-site.py
+          for script in scripts/check-*.mjs; do node "$script"; done
