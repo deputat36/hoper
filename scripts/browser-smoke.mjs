@@ -890,6 +890,9 @@ try {
   await go(page,'/video/');
   await visible(page,'#library-h');
   await visible(page,'a[href="/avtory/"]');
+  await page.locator('#video-query').fill('легенды хопра');
+  await visible(page,'#video-results .library-entry:not([hidden]) a[href="/mesta/hoper-legends-trail/"]');
+  assert.equal(await page.locator('#video-results .library-entry:not([hidden])').count(),1);
   assert.equal(await page.locator('iframe').count(),0);
   await overflow(page);
   await go(page,'/avtory/');
@@ -1146,7 +1149,7 @@ try {
   assert.equal(await staticPage.locator('[data-city-place]').count(),expectedCityPlaces);
   await visible(staticPage,'#locality-routes-h');
   await go(staticPage,'/marshruty/');
-  assert.equal(await staticPage.locator('.route-card:not(.trail-card) a').count(),catalogSnapshot.routes.length);
+  assert.equal(await staticPage.locator('.route-card:not(.trail-card) h3 a').count(),catalogSnapshot.routes.length);
   assert.equal(await staticPage.locator('.trail-card a').count(),expectedTrails);
   await visible(staticPage,'.trail-card a[href="/mesta/hoper-kayak-route/"]');
   await nojs.close();

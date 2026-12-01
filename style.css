@@ -355,6 +355,10 @@ dialog::backdrop { background: #10271ec5; }
   .header-actions .header-save > span { display:none; }
   .site-nav { gap:15px; }
 }
+@media (min-width:726px) and (max-width:900px) {
+  .home-header .header-row { flex-wrap:wrap; gap:0 12px; padding-top:10px; }
+  .home-header .site-nav { order:3; width:100%; justify-content:space-between; border-top:1px solid var(--border); margin-top:9px; }
+}
 @media(max-width:725px) {
   .header-trip { padding-inline:9px; font-size:12px; }
   .header-trip .icon { width:17px; height:17px; }
