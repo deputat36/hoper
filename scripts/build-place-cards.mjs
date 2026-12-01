@@ -417,7 +417,7 @@ for(const person of historicalView){
   await writeFile(new URL('index.html',dir),renderPersonPage(historicalAfter,person));
 }
 const historySitemap=new URL('../sitemap.xml',import.meta.url);
-await writeFile(historySitemap,patchHistorySitemap(await readFile(historySitemap,'utf8'),historicalView));
+// Sitemap is finalized after article pages so generated blocks stay in canonical order.
 const timelinePath=new URL('../istoriya/index.html',import.meta.url);
 const timelineBefore=await readFile(timelinePath,'utf8');
 const timelineAfter=renderTimeline(timelineBefore,timelineView);
@@ -426,5 +426,8 @@ const articlePath=new URL('../stati/index.html',import.meta.url);
 const articleDirectory=renderArticleDirectory(await readFile(articlePath,'utf8'),articleView);
 await writeFile(articlePath,articleDirectory);
 for(const a of articleView){const dir=new URL('..'+a.path,import.meta.url);await mkdir(dir,{recursive:true});await writeFile(new URL('index.html',dir),renderArticlePage(articleDirectory,a));}
-await writeFile(historySitemap,patchArticleSitemap(await readFile(historySitemap,'utf8'),articleView));
+// Put articles at the end first, then insert people immediately before articles.
+// This also preserves ordering after an importer appends new place URLs.
+const sitemapWithArticles=patchArticleSitemap(await readFile(historySitemap,'utf8'),articleView);
+await writeFile(historySitemap,patchHistorySitemap(sitemapWithArticles,historicalView));
 await import('./build-search-index.mjs');
