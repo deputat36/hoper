@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "organizations": [
+    {
+      "id": "org-hoper-reserve",
+      "placeId": "hoper-reserve",
+      "source": "hoper-routes"
+    },
+    {
+      "id": "org-bsk-crafts",
+      "placeId": "bsk-crafts",
+      "source": "crafts"
+    },
+    {
+      "id": "org-bsk-drama",
+      "placeId": "bsk-drama",
+      "source": "drama-tickets"
+    }
+  ],
+  "services": [
+    {
+      "id": "svc-hoper-legends-guide",
+      "providerId": "org-hoper-reserve",
+      "placeId": "hoper-legends-trail",
+      "kind": "excursion",
+      "name": "Экскурсия по тропе «Легенды Хопра»",
+      "factKeys": [
+        "duration",
+        "permit"
+      ],
+      "question": "Обязательно ли брать экскурсовода?"
+    },
+    {
+      "id": "svc-hoper-bike-rental",
+      "providerId": "org-hoper-reserve",
+      "placeId": "tour-de-hoper",
+      "kind": "rental",
+      "name": "Прокат велосипеда для «Тур де Хопёр»",
+      "factKeys": [
+        "contacts",
+        "season"
+      ],
+      "question": "Можно ли приехать на собственном велосипеде?"
+    },
+    {
+      "id": "svc-hoper-auto-tour",
+      "providerId": "org-hoper-reserve",
+      "placeId": "hoper-ecosystems-tour",
+      "kind": "excursion",
+      "name": "Обзорная автоэкскурсия по заповеднику",
+      "factKeys": [
+        "duration",
+        "booking",
+        "age",
+        "season"
+      ]
+    },
+    {
+      "id": "svc-hoper-water-visit",
+      "providerId": "org-hoper-reserve",
+      "placeId": "hoper-kayak-route",
+      "kind": "activity",
+      "name": "Самостоятельный сплав по Хопру с разрешением",
+      "factKeys": [
+        "permit",
+        "season",
+        "restrictions"
+      ]
+    },
+    {
+      "id": "svc-hoper-desman-guide",
+      "providerId": "org-hoper-reserve",
+      "placeId": "hoper-russian-desman-trail",
+      "kind": "excursion",
+      "name": "Экскурсия «Самый русский зверь»",
+      "factKeys": [
+        "duration",
+        "booking",
+        "age"
+      ]
+    },
+    {
+      "id": "svc-hoper-camping",
+      "providerId": "org-hoper-reserve",
+      "placeId": "hoper-reserve-camping",
+      "kind": "lodging",
+      "name": "Размещение со своей палаткой в заповеднике",
+      "factKeys": [
+        "permit",
+        "facilities",
+        "equipment",
+        "restrictions"
+      ]
+    },
+    {
+      "id": "svc-hoper-hotel",
+      "providerId": "org-hoper-reserve",
+      "placeId": "hoper-reserve-hotel",
+      "kind": "lodging",
+      "name": "Проживание в гостинице заповедника",
+      "factKeys": [
+        "rooms",
+        "checkin",
+        "booking",
+        "pets"
+      ]
+    },
+    {
+      "id": "svc-hoper-museum-guide",
+      "providerId": "org-hoper-reserve",
+      "placeId": "varvarino-nature-museum",
+      "kind": "excursion",
+      "name": "Экскурсия в музее природы заповедника",
+      "factKeys": [
+        "booking",
+        "hours"
+      ]
+    },
+    {
+      "id": "svc-bsk-crafts-class",
+      "providerId": "org-bsk-crafts",
+      "placeId": "bsk-crafts",
+      "kind": "workshop",
+      "name": "Мастер-классы Дома ремёсел",
+      "factKeys": [
+        "program",
+        "format",
+        "booking",
+        "contacts"
+      ]
+    },
+    {
+      "id": "svc-bsk-drama-performance",
+      "providerId": "org-bsk-drama",
+      "placeId": "bsk-drama",
+      "kind": "performance",
+      "name": "Посещение спектаклей драмтеатра",
+      "factKeys": [
+        "program"
+      ]
+    }
+  ]
+}
