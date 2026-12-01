@@ -4,6 +4,8 @@ import {validateEvents,eventRows} from '../event-core.js';
 import {patchCalendar,patchVenueEvents} from './event-pages.mjs';
 import {providerRows} from './provider-core.mjs';
 import {patchPlaceServices,renderProviderDirectory} from './provider-pages.mjs';
+import {navigationRows} from './navigation-core.mjs';
+import {patchNavigationPoints,serializeNavigationIndex} from './navigation-pages.mjs';
 const eventData=JSON.parse(await readFile(new URL('../data/events.json',import.meta.url),'utf8'));
 validateEvents(eventData,catalog);
 import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
@@ -32,6 +34,8 @@ import {relationLabels,validateRelations} from '../relation-core.js';
 validateRelations(catalog,{sources:sourceIndex,relations});
 const providers=JSON.parse(await readFile(new URL('../data/providers.json',import.meta.url),'utf8'));
 const providerView=providerRows(providers,catalog,{sources:sourceIndex,places:editorial});
+const navigationData=JSON.parse(await readFile(new URL('../data/navigation-points.json',import.meta.url),'utf8'));
+const navigationView=navigationRows(navigationData,catalog,{sources:sourceIndex,places:editorial});
 
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -341,7 +345,7 @@ for (const place of catalog.places) {
   validateEditorial(place, edit, profile);
   const path = new URL(`../mesta/${place.id}/index.html`, import.meta.url);
   const before = await readFile(path, 'utf8');
-  const after = patchPlaceServices(patchVenueEvents(renderCard(before, place, edit, profile),eventRows(eventData,catalog,place.id)),place.id,providerView);
+  const after = patchNavigationPoints(patchPlaceServices(patchVenueEvents(renderCard(before, place, edit, profile),eventRows(eventData,catalog,place.id)),place.id,providerView),place.id,navigationView);
   if (before !== after) changes.push([path, after]);
 }
 for (const [path, html] of changes) await writeFile(path, html);
@@ -385,4 +389,5 @@ const providerPath=new URL('../uslugi/index.html',import.meta.url);
 const providerBefore=await readFile(providerPath,'utf8');
 const providerAfter=renderProviderDirectory(providerBefore,providerView);
 if(providerBefore!==providerAfter)await writeFile(providerPath,providerAfter);
+await writeFile(new URL('../data/navigation-index.js',import.meta.url),serializeNavigationIndex(navigationView));
 await import('./build-search-index.mjs');

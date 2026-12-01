@@ -22,7 +22,7 @@ export function navigationRows(data,catalog,visits){
    if(p.addressSearch===true&&p.access==="verify"&&place.address)addressUrl="https://yandex.ru/maps/?text="+encodeURIComponent([place.region,place.locality,place.address].join(", "));
   }else if(c?.type==="published_dms"){
    lat=dms(c.lat,90);lon=dms(c.lon,180);
-   if(p.kind!=="overnight"||p.access!=="restricted"||lat===null||lon===null||!f.text.includes(c.lat)||!f.text.includes(c.lon)||!f.text.includes(c.lat+(c.lat==="51°17′04,15″"?" с. ш.; ":"; ")+c.lon))fail("invalid source coordinates "+p.id);
+   if(p.kind!=="overnight"||p.access!=="restricted"||lat===null||lon===null||!f.text.includes(c.lat)||!f.text.includes(c.lon)||!(f.text.includes(c.lat+" с. ш.; "+c.lon)||f.text.includes(c.lat+"; "+c.lon)))fail("invalid source coordinates "+p.id);
    coordinateLabel=c.lat+" с. ш.; "+c.lon+" в. д. · по опубликованной схеме";
   }else if(c?.type!=="none")fail("invalid coordinate type "+p.id);
   if(p.addressSearch===true&&!addressUrl)fail("unsafe navigation "+p.id);

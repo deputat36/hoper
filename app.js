@@ -1,4 +1,6 @@
 import catalog from './data/catalog.js?v=places-77';
+import navigationIndex from './data/navigation-index.js?v=1';
+const navigationPlaces=new Set(navigationIndex);
 import { validLocation, distanceBetween } from './map-location.js?v=1';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
 import { createMap } from './map.js?v=performance-1';
@@ -317,7 +319,7 @@ function placeDetail(place) {
     '<span>' + html([place.locality, place.area, place.region].filter((val, i, vals) => vals.indexOf(val) === i).join(' · ')) +
     ' · ' + html(distance(place)) + '</span></div><p class="detail-intro">' + html(place.lead || place.intro) + '</p>' +
     '<div class="detail-actions">' + linkPlace(place, 'Полное описание ' + icon('arrow'), 'button primary') +
-    tripButton(place) + mapButton + official + bookmark(place, 'button outline') +
+    tripButton(place) + mapButton + official + navigationPointLink(place) + bookmark(place, 'button outline') +
     '<button class="button outline" type="button" data-share>' + icon('share') + ' <span>Ссылка</span></button></div>' +
     '<h3>На что обратить внимание</h3><p>' + html(place.see) + '</p>' +
     '<h3>Как посетить</h3><p><span class="access-label" data-kind="' + place.access + '">' + html(accessLabels[place.access]) + '</span> ' + positionTag(place) + '</p>' +
@@ -345,6 +347,9 @@ function routeDetail(route) {
     '<p class="detail-footnote">' + (route.published ? 'Описание опубликованного маршрута доступно у организатора.' : 'Редакционная идея. Время в дороге и вход на каждую площадку планируйте отдельно.') + '</p></article>';
 }
 
+function navigationPointLink(place){
+  return navigationPlaces.has(place.id)?'<a href="'+html(place.path+'#navigation-points-h')+'" class="place-navigation-link">Ориентиры и подъезд</a>':'';
+}
 function mapPlacePreview(place) {
   return '<div class="map-preview-content">'+
     (place.cover ? '<div class="map-preview-photo">'+placeImage(place)+photoCredit(place.cover,'map-preview-credit')+'</div>' : '')+
@@ -353,7 +358,7 @@ function mapPlacePreview(place) {
     '<p class="map-preview-copy">'+html(place.lead||place.intro)+'</p>'+
     '<p class="map-preview-access">'+html(accessLabels[place.access])+'</p>'+
     '<div class="map-preview-actions">'+bookmark(place,'button outline')+tripButton(place)+'</div>'+
-    '<div class="map-preview-links">'+linkPlace(place,'Подробнее '+icon('arrow'))+
+    '<div class="map-preview-links">'+linkPlace(place,'Подробнее '+icon('arrow'))+navigationPointLink(place)+
     (canNavigate(place) ? '<a href="'+html(placeMapUrl(place))+'" target="_blank" rel="noopener noreferrer">Яндекс Карты '+icon('external')+'</a>' : '')+
     '</div></div>';
 }
