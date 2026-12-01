@@ -1,0 +1,72 @@
+{
+  "base": "415492d8701ca2e9d894a8d5d7079be961afd70f",
+  "sources": {
+    "nav123-kaverin-property": {
+      "url": "https://www.mizovo.ru/register/22725884?PAGEN_1=117",
+      "label": "Министерство имущественных отношений · реестр областной собственности, Ленинская, 63",
+      "checked": "2026-12-01"
+    },
+    "nav123-novo-route": {
+      "url": "https://xn--g1abbabfhlfigudpair7fxcs.xn--p1ai/routes/detail/?ELEMENT_ID=1885",
+      "label": "Образовательный маршрут «Хопёрские просторы» · последовательность остановок",
+      "checked": "2026-12-01"
+    },
+    "nav123-novo-bank-2019": {
+      "url": "https://riavrn.ru/districts/novokhopyorsk/v-novokhoperske-na-beregu-reki-khoper-postroyat-naberezhnuyu-za-29-3-mln-rubley/",
+      "label": "РИА Воронеж · проект набережной, 25 июня 2019",
+      "checked": "2026-12-01"
+    },
+    "nav123-gorka-design": {
+      "url": "https://archi.ru/projects/russia/15383/sozdanie-parka-krymskaya-gorka-v-g-novokhopersk",
+      "label": "Архи.ру · концепция парка, 2020",
+      "checked": "2026-12-01"
+    },
+    "nav123-gorka-warning": {
+      "url": "https://vrn.aif.ru/society/details/pod-voronezhem-priznali-opasnym-park-za-54-milliona-rubley",
+      "label": "АиФ Воронеж · состояние парка на 16 апреля 2024",
+      "checked": "2026-12-01"
+    }
+  },
+  "create": [],
+  "update": [
+    {
+      "id": "bsk-kaverin-estate",
+      "facts": {
+        "restrictions": {
+          "text": "В областном реестре по адресу Ленинская, 63 числится здание школы-интерната. Осматривайте архитектуру с общественной улицы, не заходя на территорию учреждения без согласования.",
+          "source": "nav123-kaverin-property"
+        }
+      }
+    },
+    {
+      "id": "novohopersk-hoper-embankment",
+      "facts": {
+        "location": {
+          "text": "В описании образовательного маршрута «Хопёрские просторы» набережная соединяет смотровую площадку «Крымская» с городским парком. Наличие непрерывного открытого прохода сейчас требует проверки.",
+          "source": "nav123-novo-route"
+        },
+        "format": {
+          "text": "В июне 2019 года РИА Воронеж сообщало о работах по муниципальному проекту благоустройства набережной. Это исторические сведения, а не подтверждение состояния дорожек сегодня.",
+          "source": "nav123-novo-bank-2019"
+        }
+      },
+      "action": {
+        "label": "Описание и карта экскурсионного маршрута",
+        "source": "nav123-novo-route"
+      }
+    },
+    {
+      "id": "novohopersk-krymskaya-gorka",
+      "facts": {
+        "facilities": {
+          "text": "В апреле 2024 года сообщалось об опасном состоянии парка. Безопасное открытие не подтверждено; не планируйте посещение до проверки.",
+          "source": "nav123-gorka-warning"
+        },
+        "format": {
+          "text": "Концепция 2020 года предполагала прогулочную связь центра с микрорайоном Крым и зоны отдыха в овраге. Проектные решения не подтверждают работу оборудования и доступность парка.",
+          "source": "nav123-gorka-design"
+        }
+      }
+    }
+  ]
+}

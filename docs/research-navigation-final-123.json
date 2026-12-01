@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-01",
+  "base": "415492d8701ca2e9d894a8d5d7079be961afd70f",
+  "issue": 119,
+  "publicationAllowed": false,
+  "records": [
+    {
+      "id": "bsk-kaverin-estate",
+      "status": "address_confirmed_public_street_only",
+      "source": "https://www.mizovo.ru/register/22725884?PAGEN_1=117",
+      "note": "Адрес памятника 61, 63 известен. По 63 в реестре есть здание школы-интерната. Не считать координаты учреждения точкой входа туристов. Координаты не установлены."
+    },
+    {
+      "id": "novohopersk-hoper-embankment",
+      "status": "route_source_with_unresolved_waypoints",
+      "source": "https://xn--g1abbabfhlfigudpair7fxcs.xn--p1ai/routes/detail/?ELEMENT_ID=1885",
+      "routeLink": "https://yandex.ru/maps/34140/novokhopyorsk/?ll=41.625731%2C51.098041&mode=routes&rtext=51.099669%2C41.631310~51.098993%2C41.634788~51.101286%2C41.632675~51.098201%2C41.624993~51.098611%2C41.625000~51.098989%2C41.624845~51.087236%2C41.597718~51.110030%2C41.622140~51.104477%2C41.630660~51.101452%2C41.634756&rtt=pd&ruri=ymapsbm1%3A%2F%2Forg%3Foid%3D1147965436~ymapsbm1%3A%2F%2Forg%3Foid%3D126835516500~ymapsbm1%3A%2F%2Forg%3Foid%3D1275208979~ymapsbm1%3A%2F%2Forg%3Foid%3D17278102055~~ymapsbm1%3A%2F%2Forg%3Foid%3D80168454639~ymapsbm1%3A%2F%2Forg%3Foid%3D39313693121~ymapsbm1%3A%2F%2Forg%3Foid%3D154242603640~ymapsbm1%3A%2F%2Forg%3Foid%3D173421614744~ymapsbm1%3A%2F%2Forg%3Foid%3D29610678088&z=17.1",
+      "note": "Карта вернула 429; точки из URL не сопоставлены с конкретными объектами. Дата строительства в описании маршрута 2018, публикация РИА 2019 о работах, поэтому не утверждать точный год завершения."
+    },
+    {
+      "id": "novohopersk-krymskaya-gorka",
+      "status": "historical_safety_warning_opening_unconfirmed",
+      "source": "https://vrn.aif.ru/society/details/pod-voronezhem-priznali-opasnym-park-za-54-milliona-rubley",
+      "designSource": "https://archi.ru/projects/russia/15383/sozdanie-parka-krymskaya-gorka-v-g-novokhopersk",
+      "additionalLead": {
+        "url": "https://base.garant.ru/66985260/",
+        "date": "2026-08-21",
+        "status": "indexed_excerpt_only",
+        "note": "Поисковый индекс содержит сведения об апелляционном деле, связанном с контрактами парка. Полный текст вернул 403; итог дела и состояние парка не установлены."
+      },
+      "note": "Сохранить verify и nav:false. Не объявлять парк закрытым официально и не рекомендовать посещение до подтверждения безопасности. Смотровая площадка «Крымская» — другой объект."
+    }
+  ]
+}
