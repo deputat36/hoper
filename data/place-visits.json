@@ -1674,6 +1674,46 @@
       "url": "https://sobory.ru/article/?object=32388",
       "label": "Соборы.ру · Вознесенская церковь в Паревке",
       "checked": "2026-12-01"
+    },
+    "deep-povorino-alley": {
+      "url": "https://riavrn.ru/districts/povorinsky/v-povorino-otkryli-alleyu-geroev/",
+      "label": "РИА Воронеж · открытие Аллеи Героев, 2019",
+      "checked": "2026-12-01"
+    },
+    "deep-povorino-local-wars": {
+      "url": "https://riavrn.ru/districts/povorinsky/v-povorino-poyavilsya-pamyatnik-veteranam-lokalnykh-voyn-/",
+      "label": "РИА Воронеж · памятник ветеранам локальных войн, 13.07.2020",
+      "checked": "2026-12-01"
+    },
+    "deep-povorino-library": {
+      "url": "https://oubvrn.ru/kollegam/munitsipalnye-biblioteki-voronezhskoj-oblasti-rabotayushchie-s-molodezhyu",
+      "label": "Воронежская областная юношеская библиотека · муниципальные библиотеки",
+      "checked": "2026-12-01"
+    },
+    "deep-bsk-museum": {
+      "url": "https://www.culture.ru/institutes/10519/borisoglebskii-istoriko-khudozhestvennyi-muzei",
+      "label": "Культура.РФ · Борисоглебский историко-художественный музей",
+      "checked": "2026-12-01"
+    },
+    "deep-bsk-gallery": {
+      "url": "https://www.culture.ru/institutes/10984/kartinnaya-galereya-im-p-i-sholokhova",
+      "label": "Культура.РФ · картинная галерея Шолохова",
+      "checked": "2026-12-01"
+    },
+    "deep-novo-history": {
+      "url": "https://www.novohopmuzei.ru/2-uncategorised/60-istoricheskaya-spravka",
+      "label": "Новохопёрский музей · историческая справка",
+      "checked": "2026-12-01"
+    },
+    "deep-novo-cathedral": {
+      "url": "https://hopervrn.cerkov.ru/main-page/",
+      "label": "Приход Воскресенского собора · история храма",
+      "checked": "2026-12-01"
+    },
+    "deep-novo-conservation": {
+      "url": "https://www.sestroretsk.com/hopYorskiy-otdel/169283/",
+      "label": "Хопёрский отдел · начало консервации собора, 20.07.2023",
+      "checked": "2026-12-01"
     }
   },
   "places": {
@@ -1686,6 +1726,10 @@
         "location": {
           "text": "Основные исторические залы находятся в бывшей аптеке Вейса.",
           "source": "artefact"
+        },
+        "format": {
+          "text": "Музей ведёт историю с 1913 года; в дальнейшем его экспозиции разместились в бывшем особняке аптекаря Вейса.",
+          "source": "deep-bsk-museum"
         }
       },
       "action": {
@@ -1709,6 +1753,10 @@
         "location": {
           "text": "Галерея занимает купеческий дом Полякова на улице Свободы.",
           "source": "artefact"
+        },
+        "format": {
+          "text": "Картинная галерея имени П. И. Шолохова открылась в мае 2001 года.",
+          "source": "deep-bsk-gallery"
         }
       },
       "action": {
@@ -2499,6 +2547,10 @@
             "number": "+74735331395",
             "label": "+7 (47353) 3-13-95"
           }
+        },
+        "format": {
+          "text": "Экспозиция советско-чехословацкой дружбы появилась в особняке в 1973 году по инициативе краеведа Александра Соломенцева. Краеведческий музей получил официальный статус в 1985 году и начал принимать посетителей в 1986-м. Залы дружбы входят в его состав.",
+          "source": "deep-novo-history"
         }
       },
       "action": {
@@ -2638,6 +2690,10 @@
       "facts": {
         "location": {
           "text": "Музей указан по адресу Советская, 161 в посёлке Грибановском.",
+          "source": "griban-museum"
+        },
+        "exhibition": {
+          "text": "По карточке учреждения на портале «Культура.РФ», музей открыли в 1985 году к 40-летию Победы. Один из залов знакомит с крестьянской утварью и традиционными орудиями труда.",
           "source": "griban-museum"
         }
       },
@@ -3213,6 +3269,10 @@
         "period": {
           "text": "В 1857–1859 годах расширили трапезную и переработали оформление фасадов.",
           "source": "novohop-krest"
+        },
+        "interior": {
+          "text": "В июле 2023 года сообщалось о начале консервационных работ на историческом соборе. Это не подтверждает завершение работ или свободный вход сегодня; возможность осмотра внутри необходимо отдельно согласовать.",
+          "source": "deep-novo-conservation"
         }
       },
       "questions": [
@@ -6379,6 +6439,58 @@
           "source": "release106-ascension"
         }
       }
+    },
+    "povorino-heroes-alley": {
+      "facts": {
+        "period": {
+          "text": "Аллею открыли в 2019 году.",
+          "source": "deep-povorino-alley"
+        },
+        "location": {
+          "text": "Комсомольская площадь, Поворино.",
+          "source": "deep-povorino-alley"
+        }
+      }
+    },
+    "povorino-local-wars-memorial": {
+      "facts": {
+        "period": {
+          "text": "Об установке мемориала сообщила городская администрация 13 июля 2020 года.",
+          "source": "deep-povorino-local-wars"
+        },
+        "location": {
+          "text": "Комсомольская площадь, рядом с Аллеей Героев.",
+          "source": "deep-povorino-local-wars"
+        }
+      }
+    },
+    "povorino-district-library": {
+      "facts": {
+        "location": {
+          "text": "В областном справочнике библиотек указан адрес Советская, 81.",
+          "source": "deep-povorino-library"
+        },
+        "contacts": {
+          "text": "Телефон опубликован в областном библиотечном справочнике; перед поездкой проверьте актуальность.",
+          "source": "deep-povorino-library",
+          "phone": {
+            "number": "+74737642490",
+            "label": "+7 (47376) 4-24-90"
+          }
+        }
+      }
+    },
+    "novohopersk-resurrection-cathedral": {
+      "facts": {
+        "period": {
+          "text": "Освящение собора состоялось в октябре 1865 года. По приходской исторической справке, значительную часть расходов взял на себя купец Василий Степанов; отдельная колокольня построена в 1893 году.",
+          "source": "deep-novo-cathedral"
+        },
+        "interiorDetails": {
+          "text": "Приходская история отмечает список иконы Божией Матери «Скоропослушница», полученный с Афона в 1863 году, и образ Николая Чудотворца. Возможность осмотра святынь уточняйте у прихода.",
+          "source": "deep-novo-cathedral"
+        }
+      }
     }
   },
   "relations": [
@@ -6495,6 +6607,18 @@
       "to": "tambov-inzhavino-parevka-old-ascension-building",
       "type": "historical_connection",
       "source": "release106-ascension"
+    },
+    {
+      "from": "novohopersk-resurrection-cathedral",
+      "to": "novohopersk-krestovozdvizhensky",
+      "type": "historical_connection",
+      "source": "deep-novo-cathedral"
+    },
+    {
+      "from": "povorino-heroes-alley",
+      "to": "povorino-local-wars-memorial",
+      "type": "nearby",
+      "source": "deep-povorino-local-wars"
     }
   ]
 }

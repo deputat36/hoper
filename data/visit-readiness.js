@@ -1563,5 +1563,19 @@ export default {
       "url": "https://multiurok.ru/files/pokhod-vykhodnogo-dnia-po-selu-karai-saltykovo-i-e.html",
       "checked": "2026-12-01"
     }
+  ],
+  "povorino-district-library": [
+    {
+      "key": "contacts",
+      "text": "Телефон опубликован в областном библиотечном справочнике; перед поездкой проверьте актуальность.",
+      "source": "deep-povorino-library",
+      "label": "Воронежская областная юношеская библиотека · муниципальные библиотеки",
+      "url": "https://oubvrn.ru/kollegam/munitsipalnye-biblioteki-voronezhskoj-oblasti-rabotayushchie-s-molodezhyu",
+      "checked": "2026-12-01",
+      "phone": {
+        "number": "+74737642490",
+        "label": "+7 (47376) 4-24-90"
+      }
+    }
   ]
 };
