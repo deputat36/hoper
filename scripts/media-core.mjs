@@ -30,7 +30,7 @@ export function mediaRows(catalog,videoData,parseVideo){
   ids.add(id);
   const places=v.placeIds.map(id=>placeMap.get(id)),routes=v.routeIds.map(id=>routeMap.get(id));
   if([...places,...routes].some(x=>!x)||!places.length&&!routes.length)fail("missing video relation "+v.id);
-  videos.push({id,kind:"video",title:v.title,video:v,author,places,routes,rights:{mode:"external_embed",license:null,licenseUrl:null},source:parsed.watchUrl,path:"/media-library/#"+id});
+  videos.push({id,kind:"video",title:v.title,video:v,author,places,routes,rights:{mode:v.externalOnly?"external_link":"external_embed",license:null,licenseUrl:null},source:parsed.watchUrl,path:"/media-library/#"+id});
  }
  return {photos,videos:videos.sort((a,b)=>a.id.localeCompare(b.id,"en"))};
 }
