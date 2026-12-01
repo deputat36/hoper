@@ -1353,5 +1353,161 @@ export default {
       "url": "https://visit-tambov.ru/tokarevskii_mo",
       "checked": "2026-12-01"
     }
+  ],
+  "tambov-inzhavino-museum": [
+    {
+      "key": "booking",
+      "text": "Музей организует районные экскурсии; справочный телефон опубликован региональным туристическим порталом.",
+      "source": "release105-itineraries",
+      "label": "Туристический портал Тамбовской области · экскурсии Инжавинского округа",
+      "url": "https://visit-tambov.ru/injavinskii_mo",
+      "checked": "2026-12-01",
+      "phone": {
+        "number": "+74755327786",
+        "label": "+7 (47553) 2-77-86"
+      }
+    }
+  ],
+  "tambov-voroninsky-reserve": [
+    {
+      "key": "season",
+      "text": "На 1 декабря 2026 года официальный сайт сообщает о зимнем закрытии на сезон 2026–2027. Дату возобновления уточняйте у заповедника.",
+      "source": "release105-forest",
+      "label": "Заповедник · Линии леса",
+      "url": "https://voroninsky.ru/travel/liniilesa/",
+      "checked": "2026-12-01"
+    },
+    {
+      "key": "permit",
+      "text": "Посещение охраняемой территории требует разрешения администрации; уточняйте доступные маршруты.",
+      "source": "release105-turns",
+      "label": "Заповедник · Тридцать три поворота",
+      "url": "https://voroninsky.ru/33povorota/",
+      "checked": "2026-12-01"
+    }
+  ],
+  "tambov-karay-saltykovo-estate": [
+    {
+      "key": "restrictions",
+      "text": "Усадьба указана в границах заповедника. Разрешение на осмотр следует согласовать с администрацией.",
+      "source": "release105-municipal",
+      "label": "Инжавинский муниципальный округ · достопримечательности",
+      "url": "https://tur-inzhavinskiy.ru/chto-posmotret/dostoprimechatelnosti-114077.html",
+      "checked": "2026-12-01"
+    }
+  ],
+  "tambov-karay-saltykovo-mill": [
+    {
+      "key": "restrictions",
+      "text": "Пешеходная экскурсия сезонно закрыта зимой 2026–2027. Самостоятельный вход в здание не подтверждён.",
+      "source": "release105-forest",
+      "label": "Заповедник · Линии леса",
+      "url": "https://voroninsky.ru/travel/liniilesa/",
+      "checked": "2026-12-01"
+    }
+  ],
+  "tambov-voroninsky-forest-lines": [
+    {
+      "key": "season",
+      "text": "На 1 декабря 2026 года официальный сайт сообщает о зимнем закрытии на сезон 2026–2027. Дату возобновления уточняйте у заповедника.",
+      "source": "release105-forest",
+      "label": "Заповедник · Линии леса",
+      "url": "https://voroninsky.ru/travel/liniilesa/",
+      "checked": "2026-12-01"
+    },
+    {
+      "key": "booking",
+      "text": "Группы 4–10 человек; обязательна предварительная запись.",
+      "source": "release105-forest",
+      "label": "Заповедник · Линии леса",
+      "url": "https://voroninsky.ru/travel/liniilesa/",
+      "checked": "2026-12-01",
+      "phone": {
+        "number": "+79156601827",
+        "label": "+7 (915) 660-18-27"
+      }
+    }
+  ],
+  "tambov-voroninsky-graph-ples": [
+    {
+      "key": "season",
+      "text": "На 1 декабря 2026 года официальный сайт сообщает о зимнем закрытии на сезон 2026–2027. Дату возобновления уточняйте у заповедника.",
+      "source": "release105-ples",
+      "label": "Заповедник · На графских плесах",
+      "url": "https://voroninsky.ru/grafples/",
+      "checked": "2026-12-01"
+    },
+    {
+      "key": "booking",
+      "text": "Координатор водного маршрута.",
+      "source": "release105-ples",
+      "label": "Заповедник · На графских плесах",
+      "url": "https://voroninsky.ru/grafples/",
+      "checked": "2026-12-01",
+      "phone": {
+        "number": "+79156601827",
+        "label": "+7 (915) 660-18-27"
+      }
+    },
+    {
+      "key": "permit",
+      "text": "Для согласования даты и получения разрешения необходимо обратиться минимум за семь дней.",
+      "source": "release105-ples",
+      "label": "Заповедник · На графских плесах",
+      "url": "https://voroninsky.ru/grafples/",
+      "checked": "2026-12-01"
+    }
+  ],
+  "tambov-voroninsky-33-turns": [
+    {
+      "key": "season",
+      "text": "На 1 декабря 2026 года официальный сайт сообщает о зимнем закрытии на сезон 2026–2027. Дату возобновления уточняйте у заповедника.",
+      "source": "release105-turns",
+      "label": "Заповедник · Тридцать три поворота",
+      "url": "https://voroninsky.ru/33povorota/",
+      "checked": "2026-12-01"
+    },
+    {
+      "key": "booking",
+      "text": "Согласование и разрешение не менее чем за семь дней.",
+      "source": "release105-turns",
+      "label": "Заповедник · Тридцать три поворота",
+      "url": "https://voroninsky.ru/33povorota/",
+      "checked": "2026-12-01",
+      "phone": {
+        "number": "+79156601827",
+        "label": "+7 (915) 660-18-27"
+      }
+    }
+  ],
+  "tambov-voroninsky-protected-vorona": [
+    {
+      "key": "season",
+      "text": "На 1 декабря 2026 года официальный сайт сообщает о зимнем закрытии на сезон 2026–2027. Дату возобновления уточняйте у заповедника.",
+      "source": "release105-river",
+      "label": "Заповедник · Заповедная Ворона",
+      "url": "https://voroninsky.ru/splav/",
+      "checked": "2026-12-01"
+    },
+    {
+      "key": "booking",
+      "text": "Предварительное согласование дат с координатором.",
+      "source": "release105-river",
+      "label": "Заповедник · Заповедная Ворона",
+      "url": "https://voroninsky.ru/splav/",
+      "checked": "2026-12-01",
+      "phone": {
+        "number": "+79304733830",
+        "label": "+7 (930) 473-38-30"
+      }
+    },
+    {
+      "key": "restrictions",
+      "text": "Моторы и домашние животные запрещены; допуск по разрешению.",
+      "source": "release105-river",
+      "label": "Заповедник · Заповедная Ворона",
+      "url": "https://voroninsky.ru/splav/",
+      "checked": "2026-12-01"
+    }
   ]
 };

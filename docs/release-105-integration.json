@@ -1,0 +1,72 @@
+{
+  "profiles": {
+    "tambov-inzhavino-museum": "museum",
+    "tambov-voroninsky-reserve": "reserve",
+    "tambov-karay-saltykovo-estate": "architecture",
+    "tambov-karay-saltykovo-mill": "architecture",
+    "tambov-karaul-trinity-church": "church",
+    "tambov-voroninsky-forest-lines": "trail",
+    "tambov-voroninsky-graph-ples": "trail",
+    "tambov-voroninsky-33-turns": "trail",
+    "tambov-voroninsky-protected-vorona": "trail"
+  },
+  "localities": [
+    "р. п. Инжавино",
+    "с. Карай-Салтыково",
+    "с. Караул"
+  ],
+  "areaId": "geo-area-014",
+  "routes": [
+    {
+      "name": "По Чичеринским местам",
+      "minutes": 200,
+      "km": 16,
+      "stops": [
+        "Центральная площадь Инжавина",
+        "tambov-inzhavino-museum",
+        "Церковь Михаила Архангела (идентифицировать)",
+        "Русская деревня — дом Виктора Дане",
+        "tambov-karaul-chicherin-estate"
+      ],
+      "source": "release105-itineraries",
+      "status": "research_only"
+    },
+    {
+      "name": "Культурно-историческое наследие Инжавинского округа. Карай-Салтыково",
+      "minutes": 180,
+      "km": 22,
+      "stops": [
+        "Центральная площадь Инжавина",
+        "tambov-inzhavino-museum",
+        "Больница, доска и место захоронения М. К. Дамира",
+        "tambov-voroninsky-reserve",
+        "tambov-karay-saltykovo-estate",
+        "tambov-karay-saltykovo-mill"
+      ],
+      "source": "release105-itineraries",
+      "status": "research_only"
+    },
+    {
+      "name": "Путешествие по историческим местам родного края",
+      "minutes": 135,
+      "km": 15,
+      "stops": [
+        "Центральная площадь Инжавина",
+        "tambov-inzhavino-museum",
+        "Вознесенская церковь",
+        "Барская гора",
+        "Источник Серафима Саровского"
+      ],
+      "source": "release105-itineraries",
+      "status": "research_only"
+    }
+  ],
+  "notes": [
+    "Regional route page has inconsistent initial point (Znamensky museum); individual itinerary lists start in Inzhavino. Confirm with museum.",
+    "Reserve spans two districts; locality identifies administrative contact only, no coordinates or navigation assigned.",
+    "Four official reserve routes marked winter closure 2026–2027; reopening date not confirmed. Keep route types distinct from motor road planner.",
+    "Do not duplicate existing Chicherin estate.",
+    "Museum Culture.ru direct open timed out; indexed address and municipal source support identity. Confirm exact address before navigation.",
+    "Additional candidates: Dane house, churches in Ternovoe, Kurdyuki, Morshan, Barskaya mountain, Seraphim spring; verify separately."
+  ]
+}
