@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import catalog from '../data/catalog.js';
+import search from '../data/search-index.js';
+import {historicalRows,historicalSearchRows} from './history-core.mjs';
+import {renderHistoryDirectory,patchHistoricalPeople} from './history-pages.mjs';
+import {preparePortalIndex,searchPortal} from '../search-portal-core.js';
+const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
+const data=JSON.parse(await read('data/historical-people.json')),visits=JSON.parse(await read('data/place-visits.json'));
+const rows=historicalRows(data,catalog,visits),page=await read('lyudi/index.html');
+assert.equal(renderHistoryDirectory(page,rows),page);
+for(const p of rows){assert(page.includes('id="'+p.id+'"'));for(const l of p.links){const card=await read(l.place.path.slice(1)+'index.html');assert(card.includes('href="'+p.path+'"'));assert.equal(patchHistoricalPeople(card,l.placeId,rows),card);}}
+assert.deepEqual(search.filter(r=>r.kind==='person'),historicalSearchRows(rows).sort((a,b)=>a.id.localeCompare(b.id,'en')));
+assert(searchPortal(preparePortalIndex(search),{q:'Алексей Пешков',kind:'person'}).rows.some(p=>p.id==='person-gorky'));
+const bad=structuredClone(data);bad.people[0].links[0].fact='__missing__';assert.throws(()=>historicalRows(bad,catalog,visits),/Invalid historical connection/);
+console.log('Historical people: '+rows.length+' entries, '+rows.reduce((n,p)=>n+p.links.length,0)+' source-backed connections.');

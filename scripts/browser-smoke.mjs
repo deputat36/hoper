@@ -39,6 +39,15 @@ try {
   await page.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
   await go(page,'/');
   await visible(page,'#hero-search');
+  await go(page,'/poisk/?q='+encodeURIComponent('Алексей Пешков')+'&kind=person');
+  await visible(page,'#portal-results a[href="/lyudi/#person-gorky"]');
+  await page.locator('#portal-results a[href="/lyudi/#person-gorky"]').click();
+  await visible(page,'#person-gorky');
+  await page.locator('#person-gorky a[href="/mesta/bsk-gorky-house/"]').click();
+  await visible(page,'#place-people-h');
+  await page.locator('a[href="/lyudi/#person-gorky"]').click();
+  await visible(page,'#person-gorky');
+  await overflow(page);
   await go(page,'/media-library/');
   await visible(page,'#media-photo-bsk-gallery-polyakov');
   await page.locator('#media-query').fill('Полякова');

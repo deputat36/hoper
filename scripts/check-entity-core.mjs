@@ -10,7 +10,10 @@ const visits = JSON.parse(await readFile(new URL('../data/place-visits.json', im
 const eventCatalog=JSON.parse(await readFile(new URL('../data/events.json',import.meta.url),'utf8'));
 const providerCatalog=JSON.parse(await readFile(new URL('../data/providers.json',import.meta.url),'utf8'));
 const navigationCatalog=JSON.parse(await readFile(new URL('../data/navigation-points.json',import.meta.url),'utf8'));
-const graph = buildEntityGraph(catalog, visits, registry, { strict: true,eventCatalog,providerCatalog,navigationCatalog,mediaCatalog:videoCatalog });
+const historicalCatalog=JSON.parse(await readFile(new URL('../data/historical-people.json',import.meta.url),'utf8'));
+const graph = buildEntityGraph(catalog, visits, registry, { strict: true,eventCatalog,providerCatalog,navigationCatalog,mediaCatalog:videoCatalog,historicalCatalog });
+assert.equal(graph.nodes.filter(n=>n.kind==='person').length,historicalCatalog.people.length);
+for(const p of historicalCatalog.people)for(const l of p.links)assert(relatedEntities(graph,l.placeId,l.kind).some(r=>r.entity.id===p.id));
 assert.equal(graph.nodes.filter(n=>n.kind==='media'&&n.mediaKind==='photo').length,new Set(catalog.places.filter(p=>p.cover).map(p=>p.cover.asset)).size);
 for(const p of catalog.places.filter(p=>p.cover))assert(relatedEntities(graph,p.id,'depicts').some(r=>r.entity.id==='media-photo-'+p.cover.asset));
 assert.equal(graph.nodes.filter(n=>n.kind==='navigation_point').length,navigationCatalog.points.length);

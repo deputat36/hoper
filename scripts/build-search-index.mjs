@@ -6,6 +6,7 @@ import videoData from '../data/videos.js';
 import {patchAreaIds,buildSearchIndex,serializeSearchIndex,decode} from './search-index-model.mjs';
 import {providerRows,providerSearchRows} from './provider-core.mjs';
 import {mediaRows,photoSearchRows} from './media-core.mjs';
+import {historicalRows,historicalSearchRows} from './history-core.mjs';
 import {validateVideoCatalog,parseVkVideoSource} from '../vk-videos.js';
 const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
 const write=(p,v)=>writeFile(new URL('../'+p,import.meta.url),v);
@@ -25,6 +26,7 @@ for(const path of guidePaths){
 const providers=providerRows(JSON.parse(await read('data/providers.json')),catalog,JSON.parse(await read('data/place-visits.json')));
 validateVideoCatalog(videoData,catalog.places,catalog.routes);
 const media=mediaRows(catalog,videoData,parseVkVideoSource);
-const rows=buildSearchIndex(catalog,registry,eventData,videoData,geography,guides,localityPages,[...providerSearchRows(providers),...photoSearchRows(media)]);
+const historical=historicalRows(JSON.parse(await read('data/historical-people.json')),catalog,JSON.parse(await read('data/place-visits.json')));
+const rows=buildSearchIndex(catalog,registry,eventData,videoData,geography,guides,localityPages,[...providerSearchRows(providers),...photoSearchRows(media),...historicalSearchRows(historical)]);
 await write('data/search-index.js',serializeSearchIndex(rows));
 console.log('Public search index: '+rows.length+' entries.');
