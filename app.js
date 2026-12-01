@@ -4,14 +4,16 @@ import { encodeMapView, decodeMapView } from './map-share.js?v=1';
 import { createMap } from './map.js?v=performance-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=endpoints-1';
 import { proposeTripOrder } from './trip-optimize.js?v=2';
-import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=2';
+import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=3';
+import {tripEventKey} from './trip-events.js';
+import {createEventPlanner} from './trip-event-planner.js';
 import { createExpenses, expenseKey, expenseCategories, parseExpense, formatExpense } from './trip-expenses.js?v=1';
 import { buildPrintPlan } from './trip-print.js?v=1';
 import { visitReadiness } from './trip-readiness.js?v=1';
 import { assessVisit } from './trip-schedule.js?v=1';
 import { createDayPlan, dayPlanKey } from './trip-days.js?v=2';
 import { createTimeBudget, recommendations, durationSource, parseMinutes, formatMinutes, timeKey } from './trip-time.js?v=1';
-import { createTripView } from './trip-view.js?v=endpoints-1';
+import { createTripView } from './trip-view.js?v=events-1';
 import { requestRoadPath, routeRequest } from './routing.js?v=endpoints-1';
 import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js?v=guide-31';
 import { availableFeatures, featureDefinitions, featureKeys, featureRequirements, matchesFeatures } from './features.js?v=insights-v1';
@@ -392,7 +394,8 @@ const tripView = createTripView({
   onChange: refreshItinerary,
   onMap: openItinerary,
   onBuild: buildRoad,
-  onMode: refreshItinerary
+  onMode: refreshItinerary,
+  eventText:()=>eventPlanner.copyText()
 });
 
 const prepared = new Map();
@@ -705,6 +708,7 @@ expenseDialog.addEventListener('click',event=>{
 const timeBudget=createTimeBudget(()=>localStorage);
 const timeDialog=$('trip-time-dialog');
 const dayPlan=createDayPlan(()=>localStorage);
+const eventPlanner=createEventPlanner({catalog,days:currentDays,visit:id=>timeBudget.visit(id),onVenue:id=>{trip.add([id]);updateTrip();},onChange:()=>renderPrintPlan(),onLoaded:()=>renderPrintPlan()});
 const daysDialog=$('trip-days-dialog');
 function currentDays(){
   return dayPlan.days(trip.places(),id=>timeBudget.visit(id),{mode:$('trip-mode').value,round:trip.isRoundTrip()});
@@ -758,15 +762,15 @@ $('trip-days-edit-time').addEventListener('click',openTimeBudget);
 $('trip-days-list').addEventListener('change',event=>{
   const field=event.target;
   const split=field.dataset.daySplit;
-  if(split){dayPlan.split(split,field.checked);renderDays();$('trip-days-list').querySelector('[data-day-split="'+CSS.escape(split)+'"]')?.focus({preventScroll:true});return;}
+  if(split){dayPlan.split(split,field.checked);eventPlanner.refresh();renderDays();$('trip-days-list').querySelector('[data-day-split="'+CSS.escape(split)+'"]')?.focus({preventScroll:true});return;}
   const id=field.dataset.dayId,key=field.dataset.dayField;
-  if(field.dataset.dayArrival){if(dayPlan.setArrival(id,field.dataset.dayArrival,field.value)){updateDaySummaries();renderPrintPlan();}return;}
+  if(field.dataset.dayArrival){if(dayPlan.setArrival(id,field.dataset.dayArrival,field.value)){updateDaySummaries();eventPlanner.refresh();renderPrintPlan();}return;}
   if(!id||!key)return;
   const d=currentDays().find(day=>day.id===id);if(!d)return;
   const v=['start','end','date'].includes(key)?field.value:parseMinutes(field.value);
   const valid=!field.validity.badInput&&(key==='road'&&field.value===''||v!==null);
   if(!valid||!dayPlan.set(id,key,v,d.signature)){field.value=d[key]??'';return;}
-  updateDaySummaries();renderPrintPlan();
+  updateDaySummaries();eventPlanner.refresh();renderPrintPlan();
 });
 // Visit-time changes already refresh the day plan synchronously. Do not rebuild its inputs on the asynchronous dialog close event.
 // Create a local, readable print preview from the same route and time model.
@@ -790,7 +794,7 @@ function renderPrintPlan(){
         para('Навигация',p.navigation)+(p.coordinates?para('Координаты',p.coordinates):'')+
         (detailed?para('О месте',p.description)+para('Что посмотреть',p.see):'')+para('Перед поездкой',p.visit)+
         '<p class="trip-print-links">'+link(p.card,p.card)+(p.official?' · '+link(p.official,p.official):'')+'</p></section>').join('')+'</section>').join('')+
-    (plan.returnTo?para('Возвращение к старту',plan.returnTo):'')+(cost.count?'<section class="trip-print-group"><h2>Учтённые расходы</h2>'+cost.additional.map(row=>para(row.name,formatExpense(row.amount))).join('')+para('Итого по указанным суммам',formatExpense(cost.total))+'<p>Неуказанные суммы и топливо не включены.</p></section>':'')+'<footer class="trip-print-footer">Путеводитель «Прихопёрье» · '+link(plan.origin,plan.origin)+'<p>Время приблизительное. Расписание посещения, проживание и стоимость не подтверждаются этим планом.</p></footer>';
+    eventPlanner.printHtml()+(plan.returnTo?para('Возвращение к старту',plan.returnTo):'')+(cost.count?'<section class="trip-print-group"><h2>Учтённые расходы</h2>'+cost.additional.map(row=>para(row.name,formatExpense(row.amount))).join('')+para('Итого по указанным суммам',formatExpense(cost.total))+'<p>Неуказанные суммы и топливо не включены.</p></section>':'')+'<footer class="trip-print-footer">Путеводитель «Прихопёрье» · '+link(plan.origin,plan.origin)+'<p>Время приблизительное. Расписание посещения, проживание и стоимость не подтверждаются этим планом.</p></footer>';
   $('trip-print-now').disabled=!plan.count;
 }
 function openPrintPlan(){
@@ -819,7 +823,7 @@ function renderTripLibrary(){
   const result=tripLibrary.list();
   $('trip-library-count').textContent=result.ok?'('+result.trips.length+')':'';
   if(!libraryDialog.open)return;
-  $('trip-library-list').innerHTML=result.trips.map(t=>'<li><div><strong>'+html(t.name)+'</strong><small>Остановок: '+t.count+' · '+(t.mode==='pd'?'пешком':'на машине')+(t.round?' · круговой':'')+'</small></div><div class="trip-library-actions"><button class="button outline" type="button" data-library-action="open" data-library-id="'+html(t.id)+'">Открыть копию</button><button class="button outline" type="button" data-library-action="rename" data-library-id="'+html(t.id)+'">Переименовать</button><button class="button outline" type="button" data-library-action="remove" data-library-id="'+html(t.id)+'">Удалить</button></div></li>').join('');
+  $('trip-library-list').innerHTML=result.trips.map(t=>'<li><div><strong>'+html(t.name)+'</strong><small>Остановок: '+t.count+' · событий: '+t.events+' · '+(t.mode==='pd'?'пешком':'на машине')+(t.round?' · круговой':'')+'</small></div><div class="trip-library-actions"><button class="button outline" type="button" data-library-action="open" data-library-id="'+html(t.id)+'">Открыть копию</button><button class="button outline" type="button" data-library-action="rename" data-library-id="'+html(t.id)+'">Переименовать</button><button class="button outline" type="button" data-library-action="remove" data-library-id="'+html(t.id)+'">Удалить</button></div></li>').join('');
   if(!result.ok)$('trip-library-status').textContent=libraryMessages.storage;
   else if(!result.trips.length)$('trip-library-list').innerHTML='<li>Пока нет сохранённых путешествий.</li>';
 }
@@ -840,7 +844,7 @@ function loadLibraryDraft(id){
   const result=tripLibrary.open(id);
   if(!result.ok){libraryFeedback(result,'');return;}
   // Reload all independent plan stores together; never combine two trips.
-  restoreTripMode();trip.reload();timeBudget.reload();dayPlan.reload();expenses.reload();
+  restoreTripMode();trip.reload();timeBudget.reload();dayPlan.reload();expenses.reload();eventPlanner.refresh();
   resetRoad();renderEndpointControls();tripView.render();updateIdeaButton();
   if(state.tripOnly&&!trip.places().length)clearFilters();
   render();
@@ -918,6 +922,7 @@ function currentTimeBudget(){
   return timeBudget.summary(trip.places(),{roadMinutes:road?.points?road.minutes:null,round:trip.isRoundTrip(),signature:timeSignature()});
 }
 function renderTimeSummary(){
+  eventPlanner.refresh();
   renderDays();
   renderReadiness();
   renderExpenseSummary();
@@ -1618,6 +1623,7 @@ function syncPageLists() {
   timeBudget.reload();
   saved = new Set(readIds(() => localStorage, bookmarkKey).filter(id => placeById.has(id)));
   trip.reload();
+  eventPlanner.refresh();
   renderEndpointControls();
   tripView.render();
   resetRoad();
@@ -1626,10 +1632,11 @@ function syncPageLists() {
   if(timeDialog.open)renderTimeStops();
 }
 window.addEventListener('storage', event => {
+  if(event.key===tripEventKey){eventPlanner.refresh();renderPrintPlan();return;}
   if(event.key===expenseKey){expenses.reload();renderExpenseFields();renderExpenseSummary();renderPrintPlan();return;}
   if(event.key===libraryKey){renderTripLibrary();return;}
   if(event.key===tripModeKey){syncPageLists();return;}
-  if(event.key===dayPlanKey){dayPlan.reload();renderDays();renderReadiness();renderPrintPlan();return;}
+  if(event.key===dayPlanKey){dayPlan.reload();eventPlanner.refresh();renderDays();renderReadiness();renderPrintPlan();return;}
   if(event.key===timeKey){timeBudget.reload();renderTimeSummary();if(timeDialog.open)renderTimeStops();return;}
   if ([bookmarkKey, stopKey, roundTripKey].includes(event.key)) syncPageLists();
 });
@@ -1640,6 +1647,7 @@ $('map-preview').addEventListener('click',event=>{
   if(event.target.closest('a[href^="/mesta/"]')) rememberMap(map.snapshot());
 });
 tripView.render();
+eventPlanner.refresh();
 renderEndpointControls();
 renderTripLibrary();
 render();

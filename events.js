@@ -1,4 +1,5 @@
 import {isUpcoming} from './event-core.js';
+import {tripEventKey,readTripEvents,changeTripEvent} from './trip-events.js';
 const archive=document.getElementById('afisha-archive');
 const upcomingList=document.getElementById('afisha-upcoming');
 const archiveList=archive?.querySelector('ul');
@@ -50,7 +51,37 @@ function updateCalendar(){
     for(const item of items)item.hidden=!isUpcoming(fromElement(item),now);
     block.querySelector('[data-event-empty]').hidden=items.some(item=>!item.hidden);
   }
+  syncEventActions(now);
 }
+function syncEventActions(now){
+ let selected;try{selected=readTripEvents(()=>localStorage);}catch{return;}
+ for(const item of document.querySelectorAll('[data-event-start]')){
+  const id=item.id||item.querySelector('a[href^="/afisha/#"]')?.getAttribute('href')?.slice(9);
+  if(!id)continue;
+  const eligible=item.dataset.eventStatus==='scheduled'&&Date.parse(item.dataset.eventStart)>now;
+  let actions=item.querySelector('[data-event-actions]');
+  if(!eligible&&!Object.hasOwn(selected,id)){actions?.remove();continue;}
+  if(!actions){
+   actions=document.createElement('div');actions.className='guide-actions';actions.dataset.eventActions='';
+   const button=document.createElement('button');button.type='button';button.className='button outline';button.dataset.eventToggle=id;
+   const link=document.createElement('a');link.href='/#planner';link.textContent='Моё путешествие';link.className='button outline';
+   const message=document.createElement('span');message.setAttribute('role','status');
+   actions.append(button,link,message);item.lastElementChild.append(actions);
+   button.addEventListener('click',()=>{
+    let before;try{before=readTripEvents(()=>localStorage);}catch{message.textContent='Хранилище недоступно.';return;}
+    const remove=Object.hasOwn(before,id);
+    if(!remove&&!(item.dataset.eventStatus==='scheduled'&&Date.parse(item.dataset.eventStart)>Date.now())){message.textContent='Дата уже наступила или изменилась.';return;}
+    const r=changeTripEvent(()=>localStorage,id,remove?'remove':'add');
+    if(r.ok){message.textContent=remove?'Событие убрано.':'Событие добавлено.';syncEventActions(Date.now());}
+    else message.textContent=r.issue==='full'?'Лимит 40 событий.':'Не удалось сохранить событие.';
+   });
+  }
+  const button=actions.querySelector('button'),marked=Object.hasOwn(selected,id);
+  button.textContent=marked?'В путешествии — убрать':'В путешествие';
+  button.setAttribute('aria-pressed',String(marked));
+ }
+}
+window.addEventListener('storage',e=>{if(e.key===tripEventKey)syncEventActions(Date.now());});
 function openArchiveTarget(){
   if(!archiveList||!location.hash)return;
   let id;
