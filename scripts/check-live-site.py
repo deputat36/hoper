@@ -119,6 +119,11 @@ def main():
         "/istoriya/",
         "/stati/",
         "/stati/literary-borisoglebsk/",
+        "/mesta/tambov-vyazovoe-park/",
+        "/mesta/tambov-vyazovoe-predtechensky-well/",
+        "/mesta/tambov-rzhaksa-skazka/",
+        "/mesta/tambov-rzhaksa-bolshaya-nikolsky-church/",
+        "/marshruty/vyazovoe-savala/",
     ]
     if any(BASE + path not in urls for path in sample_paths):
         raise RuntimeError("A representative page is missing from sitemap")
