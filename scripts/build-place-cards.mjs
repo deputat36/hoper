@@ -19,7 +19,7 @@ validateEvents(eventData,catalog);
 import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
 import { fields, placeType, resolvePlaceProfileKey } from './place-types.mjs';
 import { buildPublicGuides } from './public-guides.mjs';
-import {nearbyRecommendations,nearbyLabel} from '../nearby.js';
+import {journeyRecommendations,journeyDistanceLabel} from '../journey-recommendations.js';
 import {localityDirectoryUrl} from './geographic-guides.mjs';
 import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
 import featureData from '../data/place-features.js';
@@ -244,16 +244,17 @@ function withCover(html, cover, place) {
     .replace(/(<meta property="og:image:alt" content=")[^"]*(">)/, (_, start, end) => start + escape(cover.alt) + end);
 }
 
-function journeySuggestions(place,edit){
-  const suggestions=nearbyRecommendations(place,catalog.places,{exclude:edit.relations.map(r=>r.place.id)});
-  const routes=catalog.routes.filter(r=>r.stops.includes(place.id));
-  const nearby=suggestions.length?'<section class="guide-section guide-nearby" aria-labelledby="nearby-h"><div class="section-heading"><div><h2 id="nearby-h">Что посмотреть рядом</h2><p>Расстояния по прямой, не по дороге. Для неточных меток показана только общая территория.</p></div><a class="button outline" href="/?view=map&amp;near='+escape(place.id)+'#catalog">Места на карте</a></div><ul class="nearby-grid">'+suggestions.map(entry=>{
+function journeySuggestions(place){
+  const {sights,lodging,routes}=journeyRecommendations(place,catalog,{relations});
+  const cards=(entries,attribute)=>entries.map(entry=>{
     const p=entry.place,c=p.cover;
     const photo=c?'<div class="nearby-photo"><img src="'+escape(c.thumb)+'" alt="'+escape(c.alt)+'" loading="lazy" decoding="async"><small>Фото '+escape(c.author)+' · '+escape(c.year)+' · <a href="'+escape(c.source)+'" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="'+escape(c.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+escape(c.license)+'</a></small></div>':'';
-    return '<li class="nearby-card" data-nearby-id="'+escape(p.id)+'">'+photo+'<div class="nearby-copy"><p class="nearby-meta">'+escape(nearbyLabel(entry))+'</p><h3><a href="'+escape(p.path)+'">'+escape(p.name)+'</a></h3><p>'+escape(p.locality)+' · '+escape(accessLabels[p.access]??'Условия уточняются')+'</p></div></li>';
-  }).join('')+'</ul></section>':'';
+    return '<li class="nearby-card" data-'+attribute+'-id="'+escape(p.id)+'">'+photo+'<div class="nearby-copy"><p class="nearby-meta">'+escape(journeyDistanceLabel(entry))+'</p><h3><a href="'+escape(p.path)+'">'+escape(p.name)+'</a></h3><p>'+escape(p.locality)+' · '+escape(accessLabels[p.access]??'Условия уточняются')+'</p></div></li>';
+  }).join('');
+  const nearby=sights.length?'<section class="guide-section guide-nearby" aria-labelledby="nearby-h"><div class="section-heading"><div><h2 id="nearby-h">Что посмотреть рядом</h2><p>До 10 км по прямой, не по дороге. Если расстояние неизвестно, показаны места в том же населённом пункте.</p></div><a class="button outline" href="/?view=map&amp;near='+escape(place.id)+'#catalog">Места на карте</a></div><ul class="nearby-grid">'+cards(sights,'nearby')+'</ul></section>':'';
+  const stay=lodging.length?'<section class="guide-section guide-nearby" aria-labelledby="lodging-h"><div class="section-heading"><div><h2 id="lodging-h">Где остановиться</h2><p>Варианты в пределах 20 км по прямой или в том же населённом пункте, если расстояние неизвестно. Наличие мест, цены и условия уточняйте у владельцев.</p></div></div><ul class="nearby-grid">'+cards(lodging,'lodging')+'</ul></section>':'';
   const plans=routes.length?'<section class="guide-section" aria-labelledby="plans-h"><h2 id="plans-h">Входит в готовые маршруты</h2><ul>'+routes.map(r=>'<li><a href="'+escape(r.path)+'">'+escape(r.name)+'</a></li>').join('')+'</ul></section>':'';
-  return nearby+plans;
+  return nearby+stay+plans;
 }
 
 function renderCard(source, place, edit, profile) {
@@ -271,12 +272,13 @@ function renderCard(source, place, edit, profile) {
   html = marked(html, 'place-visit', visitCard(place, profile, edit, quickFacts));
   const photo = html.includes('id="place-photo"') ? '<a href="#place-photo">Фото</a>' : '';
   const related = edit.relations.length ? '<a href="#relations-h">Связанные места</a>' : '';
-  const suggestions = journeySuggestions(place,edit);
+  const suggestions = journeySuggestions(place);
   const nearbyNav = suggestions.includes('id="nearby-h"') ? '<a href="#nearby-h">Рядом</a>' : '';
+  const lodgingNav = suggestions.includes('id="lodging-h"') ? '<a href="#lodging-h">Ночлег</a>' : '';
   const routeNav = suggestions.includes('id="plans-h"') ? '<a href="#plans-h">Маршруты</a>' : '';
   const videoSection = renderVideoSection('place',place.id,videoCatalog);
   const videoNav = videoSection ? '<a href="#videos-h">Видео</a>' : '';
-  const navigation = `<nav class="place-sections" aria-label="Разделы карточки"><a href="#highlights-h">${escape(profile.highlights)}</a><a href="#planning-h">Перед поездкой</a>${photo}${related}${nearbyNav}${routeNav}${videoNav}<a href="#sources-h">Источники</a></nav>`;
+  const navigation = `<nav class="place-sections" aria-label="Разделы карточки"><a href="#highlights-h">${escape(profile.highlights)}</a><a href="#planning-h">Перед поездкой</a>${photo}${related}${nearbyNav}${lodgingNav}${routeNav}${videoNav}<a href="#sources-h">Источники</a></nav>`;
   html = marked(html, 'place-sections', navigation, /<section class="guide-section" aria-labelledby="story-h">/);
   if(videoSection || html.includes('<!-- place-videos:start -->')){
     if(!html.includes('<!-- place-videos:start -->')){

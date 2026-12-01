@@ -1,0 +1,35 @@
+name: Regenerate release 118 cards
+on:
+  push:
+    branches: [feature/journey-recommendations-118]
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    if: github.ref == 'refs/heads/feature/journey-recommendations-118'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Generate and validate
+        run: |
+          set -e
+          node scripts/build-place-cards.mjs
+          python scripts/check-site.py
+          for script in scripts/check-*.mjs; do node "$script"; done
+          git diff --name-only | python -c 'import sys,re; paths=sys.stdin.read().splitlines(); assert all(re.fullmatch(r"mesta/[a-z0-9-]+/index.html",p) for p in paths), paths'
+          test -z "$(git ls-files --others --exclude-standard)"
+          git add -- mesta
+          if git diff --cached --quiet; then exit 0; fi
+          node scripts/build-place-cards.mjs
+          git diff --exit-code
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Regenerate release 118 public place cards'
+          git push origin HEAD:refs/heads/feature/journey-recommendations-118
