@@ -1577,5 +1577,73 @@ export default {
         "label": "+7 (47376) 4-24-90"
       }
     }
+  ],
+  "saratov-podgornoe-school-museum": [
+    {
+      "key": "booking",
+      "text": "В 2024 году музей пополнялся экспонатами, а в 2026 году принимал участников районного велотура. Посещение — по предварительной договорённости со школой или краеведом Андреем Викторовичем Чиченковым; публичное расписание не найдено.",
+      "source": "release108-podgornoe-museum-visit",
+      "label": "Восход · «Велотур в историю-2026», 27.07.2026",
+      "url": "https://voshodrus.ru/news/v-romanovskom-rayone-proshel-traditsionnyy-molodezhnyy-veloprobeg/",
+      "checked": "2026-12-01"
+    },
+    {
+      "key": "accessibility",
+      "text": "Школьный музей находится в образовательном учреждении. Доступ посетителей согласовывается заранее; не следует приходить во время занятий без договорённости.",
+      "source": "release108-podgornoe-museum-exhibits",
+      "label": "Восход · экспонаты школьного музея Подгорного, 11.09.2024",
+      "url": "https://voshodrus.ru/news/deputat-obldumy-sergey-gladkov-posetil-ekspozitsii-muzeev-v-romanovskom-rayone/",
+      "checked": "2026-12-01"
+    }
+  ],
+  "saratov-podgornoe-bogatyrka": [
+    {
+      "key": "restrictions",
+      "text": "В окрестностях Подгорного есть археологические объекты. Не проводите раскопки, не перемещайте камни и грунт, не собирайте находки; точные координаты чувствительных объектов не публикуются.",
+      "source": "release108-podgornoe-local",
+      "label": "Саратовская область · краеведческая страница села Подгорное",
+      "url": "https://saratovregion.ucoz.ru/region/romanovskiy/podgornoe",
+      "checked": "2026-12-01"
+    }
+  ],
+  "saratov-mordovsky-karay-school-museum": [
+    {
+      "key": "booking",
+      "text": "Музей работает на базе филиала Романовской средней школы в Мордовском Карае. Посещение нужно согласовать с администрацией филиала; телефон и расписание отдельного музейного посещения в источнике не опубликованы.",
+      "source": "release108-mordovsky-karay-museum",
+      "label": "Восход · школьный музей «Страницы памяти» в Мордовском Карае, 22.07.2024",
+      "url": "https://voshodrus.ru/news/pedagogi-dopolnitelnogo-obrazovaniya-podveli-itogi-raboty-za-uchebnyy-god/",
+      "checked": "2026-12-01"
+    }
+  ],
+  "saratov-krasnoarmeysky-volkonsky-estate": [
+    {
+      "key": "restrictions",
+      "text": "Постройки сохранились частично и находятся в руинированном состоянии. Осмотр организованной группой не означает свободный доступ внутрь всех зданий; согласуйте визит с местными краеведами.",
+      "source": "release108-romanovka-tour",
+      "label": "Восход · организованный туристический маршрут по Романовскому краю, 14.10.2026",
+      "url": "https://www.voshodrus.ru/news/turisty-otkryvayut-dlya-sebya-romanovskiy-kray/",
+      "checked": "2026-12-01"
+    }
+  ],
+  "saratov-romanovka-luke-museum": [
+    {
+      "key": "booking",
+      "text": "Адрес: Саратовская область, Романовский район, р.п. Романовка, ул. Ленина, 71А. Телефон библиотеки 8 (84544) 4-03-44; электронная почта biblioteka.romanovka@mail.ru. Перед посещением музейной экспозиции уточните доступность.",
+      "source": "release108-feshin-library",
+      "label": "МУК «РЦ Библиотечная система» · Центральная библиотека имени И.И. Фешина",
+      "url": "https://xn---64-6cdadj8dplidv5f.xn--p1ai/%D0%BE-%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B5/",
+      "checked": "2026-12-01"
+    }
+  ],
+  "saratov-bobylevka-veselovsky-grave": [
+    {
+      "key": "accessibility",
+      "text": "Для поиска могилы лучше обратиться к местным краеведам или организаторам экскурсии. Не публикуем неподтверждённые координаты отдельного захоронения.",
+      "source": "release108-romanovka-tour",
+      "label": "Восход · организованный туристический маршрут по Романовскому краю, 14.10.2026",
+      "url": "https://www.voshodrus.ru/news/turisty-otkryvayut-dlya-sebya-romanovskiy-kray/",
+      "checked": "2026-12-01"
+    }
   ]
 };
