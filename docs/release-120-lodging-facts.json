@@ -1,0 +1,64 @@
+{
+  "base": "59e6bacd56f364b5f846c9c9e44606cb2e0c1908",
+  "sources": {
+    "release120-povorino-arrival": {
+      "url": "https://vpovorino.ru/contact.html",
+      "label": "Гостиница «Поворино» · контакты и ссылка для навигатора",
+      "checked": "2026-12-01"
+    },
+    "release120-zefir-arrival": {
+      "url": "https://zefir-balashov.clients.site/",
+      "label": "ZEFIR · сайт объекта, раздел «Как доехать»",
+      "checked": "2026-12-01"
+    },
+    "release120-russia-arrival": {
+      "url": "https://russia-bg.ru/contacts/",
+      "label": "Гостиница «Россия» · адрес для навигатора",
+      "checked": "2026-12-01"
+    },
+    "release120-kozyr-arrival": {
+      "url": "https://hotel-kozyr.ru/contacts/",
+      "label": "Гостиница «Козырь» · контакты и карта парковки",
+      "checked": "2026-12-01"
+    }
+  },
+  "create": [],
+  "update": [
+    {
+      "id": "povorino-stay",
+      "facts": {
+        "arrival": {
+          "text": "На странице контактов гостиницы есть отдельная ссылка для навигатора на карте Яндекса. Адрес — переулок Володарского, 2; конкретное место въезда уточняйте у администратора.",
+          "source": "release120-povorino-arrival"
+        }
+      }
+    },
+    {
+      "id": "balashov-stay-zefir",
+      "facts": {
+        "arrival": {
+          "text": "На сайте гостевого дома есть кнопка «Как доехать» с маршрутом к объекту на Яндекс Картах. Адрес — Пролетарская улица, 24. Въезд и место стоянки уточняйте при бронировании.",
+          "source": "release120-zefir-arrival"
+        }
+      }
+    },
+    {
+      "id": "bsk-stay-russia",
+      "facts": {
+        "arrival": {
+          "text": "Для навигатора гостиница рекомендует адрес: улица Свободы, 180. Здание находится на площади Ленина напротив администрации города.",
+          "source": "release120-russia-arrival"
+        }
+      }
+    },
+    {
+      "id": "balashov-stay-kozyr",
+      "facts": {
+        "arrival": {
+          "text": "На странице контактов комплекса по адресу улица Карла Маркса, 23 опубликована карта парковки. Сверьте схему проезда перед заселением.",
+          "source": "release120-kozyr-arrival"
+        }
+      }
+    }
+  ]
+}

@@ -1784,6 +1784,26 @@
       "label": "Тамбовский областной краеведческий музей · семинар о муниципальных музеях, 9 сентября 2026 года",
       "url": "https://tmbmuseum.ru/mainmenu/news/relevant/9-sentyabrya-byl-proveden-oblastnoj-seminar-munitsipalnye-muzei-i-kulturnyj-turizm-kak-faktory-razvitiya-territorii",
       "checked": "2026-12-01"
+    },
+    "release120-povorino-arrival": {
+      "url": "https://vpovorino.ru/contact.html",
+      "label": "Гостиница «Поворино» · контакты и ссылка для навигатора",
+      "checked": "2026-12-01"
+    },
+    "release120-zefir-arrival": {
+      "url": "https://zefir-balashov.clients.site/",
+      "label": "ZEFIR · сайт объекта, раздел «Как доехать»",
+      "checked": "2026-12-01"
+    },
+    "release120-russia-arrival": {
+      "url": "https://russia-bg.ru/contacts/",
+      "label": "Гостиница «Россия» · адрес для навигатора",
+      "checked": "2026-12-01"
+    },
+    "release120-kozyr-arrival": {
+      "url": "https://hotel-kozyr.ru/contacts/",
+      "label": "Гостиница «Козырь» · контакты и карта парковки",
+      "checked": "2026-12-01"
     }
   },
   "places": {
@@ -2847,6 +2867,10 @@
             "number": "+74735460260",
             "label": "+7 (47354) 6-02-60"
           }
+        },
+        "arrival": {
+          "text": "Для навигатора гостиница рекомендует адрес: улица Свободы, 180. Здание находится на площади Ленина напротив администрации города.",
+          "source": "release120-russia-arrival"
         }
       },
       "action": {
@@ -2878,6 +2902,10 @@
             "number": "+79521093777",
             "label": "+7 (952) 109-37-77"
           }
+        },
+        "arrival": {
+          "text": "На странице контактов гостиницы есть отдельная ссылка для навигатора на карте Яндекса. Адрес — переулок Володарского, 2; конкретное место въезда уточняйте у администратора.",
+          "source": "release120-povorino-arrival"
         }
       },
       "action": {
@@ -4717,6 +4745,10 @@
             "number": "+79603447006",
             "label": "+79603447006"
           }
+        },
+        "arrival": {
+          "text": "На странице контактов комплекса по адресу улица Карла Маркса, 23 опубликована карта парковки. Сверьте схему проезда перед заселением.",
+          "source": "release120-kozyr-arrival"
         }
       }
     },
@@ -4741,6 +4773,10 @@
             "number": "+79658863188",
             "label": "+79658863188"
           }
+        },
+        "arrival": {
+          "text": "На сайте гостевого дома есть кнопка «Как доехать» с маршрутом к объекту на Яндекс Картах. Адрес — Пролетарская улица, 24. Въезд и место стоянки уточняйте при бронировании.",
+          "source": "release120-zefir-arrival"
         }
       },
       "action": {

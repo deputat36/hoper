@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "base": "59e6bacd56f364b5f846c9c9e44606cb2e0c1908",
+  "checkedAt": "2026-12-01",
+  "publicationAllowed": false,
+  "scope": "Кандидаты навигационных точек по очереди #119. Координаты не являются проверенными входами, не переносятся автоматически в каталог.",
+  "candidates": [
+    {
+      "id": "povorino-stay",
+      "lat": 51.199093,
+      "lon": 42.243368,
+      "status": "operator_route_target",
+      "source": "https://vpovorino.ru/contact.html",
+      "routeLink": "https://yandex.ru/maps/-/CDgaEEPw",
+      "note": "Координаты конечной точки rtext извлечены из переадресации ссылки для навигатора. Параметр whatshere отличается на несколько метров. Саму интерактивную карту открыть не удалось; точку въезда не подтверждаем."
+    },
+    {
+      "id": "balashov-stay-zefir",
+      "lat": 51.545233,
+      "lon": 43.140842,
+      "status": "operator_route_target",
+      "source": "https://zefir-balashov.clients.site/",
+      "routeLink": "https://yandex.ru/maps?ll=43.140842%2C51.545233&mode=routes&rtext=~51.545233%2C43.140842&ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D87632214587&z=10",
+      "note": "Цель маршрута из кнопки «Как доехать» на сайте владельца, ID организации 87632214587. Интерактивная карта не открылась; вход не подтверждён."
+    },
+    {
+      "id": "balashov-stay-kozyr",
+      "lat": 51.5553272,
+      "lon": 43.147237,
+      "status": "third_party_candidate",
+      "source": "https://broni.travel/hotel-gostinitsa-kozyr-balashov/contacts/",
+      "corroboratingAddress": "https://hotel-kozyr.ru/contacts/",
+      "note": "Координаты приведены агрегатором; официальный адрес совпадает, но координаты и точка въезда по карте парковки ещё не сверены."
+    },
+    {
+      "id": "uryupinsk-stay",
+      "lat": 50.798,
+      "lon": 42.0091,
+      "status": "multiple_directory_candidates",
+      "source": "https://www.multitour.ru/hotel/rossiya/uryupinsk/uryupinsk/map/",
+      "alternative": {
+        "lat": 50.7980003,
+        "lon": 42.0093994,
+        "source": "https://urypinsk.megotel.ru/ru/odnomestnyy_nomer_s_dushem"
+      },
+      "corroboratingAddress": "https://urupinsk.net/pod-mupy/pod-mupy-list.php?ELEMENT_ID=23342&SECTION_ID=638&se=1",
+      "note": "Справочники дают близкие точки одного адреса; независимость координат неизвестна. Не подтверждён вход."
+    },
+    {
+      "id": "bsk-stay-russia",
+      "lat": 51.3663,
+      "lon": 42.0758,
+      "status": "address_reconciliation",
+      "source": "https://www.multitour.ru/hotel/rossiya/borisoglebsk/rossiya/map/",
+      "alternative": {
+        "lat": 51.366460000000004,
+        "lon": 42.075965000000004,
+        "source": "https://www.komandirovka.ru/hotels/borisoglebsk/rossiya/"
+      },
+      "corroboratingAddress": "https://russia-bg.ru/contacts/",
+      "note": "Справочники указывают площадь Ленина, 2, а гостиница для навигатора рекомендует Свободы, 180. Требуется сверить входы здания и соответствие адресов."
+    },
+    {
+      "id": "bsk-belaya-vorona",
+      "lat": 51.38998,
+      "lon": 42.09827,
+      "status": "third_party_candidate",
+      "source": "https://www.komandirovka.ru/apartments/borisoglebsk/apart-hotel-belaya-vorona/",
+      "corroboratingAddress": "https://vorona-borisoglebsk.ru/",
+      "note": "Адрес совпадает, координаты из справочника в DMS. Официальный сайт в поисковом индексе, но прямое открытие вернуло 502. Уточнить въезд и актуальность бронирования.",
+      "freshnessAlert": {
+        "source": "https://facto.ru/glavnaya_lenta_novostej/2026/11/pod_voronezhem_prodayut_bazu_otdykha_belaya_vorona_za_48_mln_rubley/",
+        "note": "Сообщение СМИ о продаже действующей базы не означает закрытие или смену владельца. Проверить у оператора; не менять access по этому сообщению."
+      }
+    }
+  ]
+}
