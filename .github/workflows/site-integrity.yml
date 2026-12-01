@@ -17,8 +17,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Generate cards for route preview
-        run: node scripts/build-place-cards.mjs
+      - name: Generated cards must be reproducible
+        run: |
+          node scripts/build-place-cards.mjs
+          git diff --exit-code
       - name: Static pages and links
         run: python scripts/check-site.py
       - name: Live monitor syntax
