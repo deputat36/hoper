@@ -1594,6 +1594,86 @@
       "url": "https://voroninsky.ru/splav/",
       "label": "Заповедник · Заповедная Ворона",
       "checked": "2026-12-01"
+    },
+    "release106-municipal": {
+      "url": "https://tur-inzhavinskiy.ru/chto-posmotret/dostoprimechatelnosti-114077.html",
+      "label": "Инжавинский муниципальный округ · достопримечательности",
+      "checked": "2026-12-01"
+    },
+    "release106-ternovoe-church": {
+      "url": "https://sobory.ru/article/?object=21276",
+      "label": "Соборы.ру · Михаило-Архангельская церковь в Терновом",
+      "checked": "2026-12-01"
+    },
+    "release106-kurdyuki-church": {
+      "url": "https://sobory.ru/article/?object=24665",
+      "label": "Соборы.ру · Казанская церковь в Курдюках",
+      "checked": "2026-12-01"
+    },
+    "release106-morshan-church": {
+      "url": "https://sobory.ru/article/?object=40702",
+      "label": "Соборы.ру · Покровская церковь в Моршани-Лядовке",
+      "checked": "2026-12-01"
+    },
+    "release106-morshan-heritage": {
+      "url": "https://base.garant.ru/410984996/",
+      "label": "Приказ №403 от 19.11.2024 · зоны охраны Покровской церкви в Моршани",
+      "checked": "2026-12-01"
+    },
+    "release106-olkhovka-parish": {
+      "url": "https://uvar-eparhia.ru/index.php/blagochinnye-okruga/inzhavinskoe-blagochinie/pokrovskij-hram-s-olhovka-inzhavinskogo-rajona/",
+      "label": "Уваровская епархия · Покровский храм в Ольховке",
+      "checked": "2026-12-01"
+    },
+    "release106-russian-village": {
+      "url": "https://russkayaderevna.ru/",
+      "label": "Туристический комплекс «Русская деревня» · официальный сайт",
+      "checked": "2026-12-01"
+    },
+    "release106-barskaya-official": {
+      "url": "https://www.nbcrs.org/regions/tambovskaya-oblast/unikalnye-prirodnye-obekty-regiona",
+      "label": "СОТИ · уникальные природные объекты Тамбовской области",
+      "checked": "2026-12-01"
+    },
+    "release106-barskaya-field": {
+      "url": "https://travelbelka.ru/ekskursii/mesta/barskaya-gora/",
+      "label": "Барская гора · сведения о подъезде и состоянии грунтовой дороги, сентябрь 2026",
+      "checked": "2026-12-01"
+    },
+    "release106-spring-news": {
+      "url": "https://gazetainzhavino.ru/news/culture/2025-08-05/zhurnalisty-inzhavinskoy-gazety-rasskazali-o-svyatom-istochnike-v-konkurse-gordost-tambovschiny-292224",
+      "label": "Инжавинский вестник · Ключевской родник, 05.08.2025",
+      "checked": "2026-12-01"
+    },
+    "release106-school-museum": {
+      "url": "https://multiurok.ru/files/issliedovatiel-skaia-kraieviedchieskaia-rabota-eks.html",
+      "label": "Краеведческая исследовательская работа · музейная комната Карай-Салтыково",
+      "checked": "2026-12-01"
+    },
+    "release106-karay-walk": {
+      "url": "https://multiurok.ru/files/pokhod-vykhodnogo-dnia-po-selu-karai-saltykovo-i-e.html",
+      "label": "Краеведческий маршрут по Карай-Салтыкову и окрестностям",
+      "checked": "2026-12-01"
+    },
+    "release106-damir-history": {
+      "url": "https://f.almanah.su/03.pdf#page=74",
+      "label": "Образовательный альманах · исследование о земском враче М.К. Дамире",
+      "checked": "2026-12-01"
+    },
+    "release106-routes": {
+      "url": "https://tur-inzhavinskiy.ru/chto-posmotret/ekskursionnye-marshruty-123824.html",
+      "label": "Инжавинский муниципальный округ · экскурсионные маршруты",
+      "checked": "2026-12-01"
+    },
+    "release106-damir-plaque": {
+      "url": "https://infourok.ru/ustanovka-memorialnoy-doski-damiru-mk-3476228.html",
+      "label": "Материалы открытия мемориальной доски врачу М.К. Дамиру",
+      "checked": "2026-12-01"
+    },
+    "release106-ascension": {
+      "url": "https://sobory.ru/article/?object=32388",
+      "label": "Соборы.ру · Вознесенская церковь в Паревке",
+      "checked": "2026-12-01"
     }
   },
   "places": {
@@ -6115,6 +6195,190 @@
           }
         }
       }
+    },
+    "tambov-inzhavino-ternovoe-mikhailo-church": {
+      "facts": {
+        "period": {
+          "text": "Нынешняя деревянная церковь построена в 1883 году на средства прихожан вместо прежнего храма 1776 года.",
+          "source": "release106-municipal"
+        },
+        "heritage": {
+          "text": "Муниципальный перечень относит храм к объектам культурного наследия регионального значения.",
+          "source": "release106-municipal"
+        },
+        "interiorDetails": {
+          "text": "Одноглавый восьмерик на четверике, трапезная и колокольня; в муниципальном описании упомянута Карандеевская чудотворная икона Божией Матери «Всех Скорбящих Радость».",
+          "source": "release106-municipal"
+        },
+        "location": {
+          "text": "Село Терновое, примерно 3 км от рабочего посёлка Инжавино.",
+          "source": "release106-ternovoe-church"
+        }
+      }
+    },
+    "tambov-inzhavino-kurdyuki-kazan-church": {
+      "facts": {
+        "period": {
+          "text": "Приход существовал с 1793 года. Новую деревянную церковь заложили в 1897 году; муниципальный источник указывает, что приход возобновил работу в 1946 году, а освящение состоялось 9 ноября 1993 года.",
+          "source": "release106-municipal"
+        },
+        "interiorDetails": {
+          "text": "Главный престол посвящён Казанской иконе Божией Матери; боковые — святителю Николаю и апостолу Иоанну Богослову.",
+          "source": "release106-kurdyuki-church"
+        },
+        "services": {
+          "text": "В каталоге православной архитектуры храм отмечен как действующий. Актуальное расписание служб не опубликовано в проверенных источниках.",
+          "source": "release106-kurdyuki-church"
+        }
+      }
+    },
+    "tambov-inzhavino-morshan-pokrov-church": {
+      "facts": {
+        "period": {
+          "text": "Каменная церковь построена в 1901 году на средства прихожан взамен деревянного храма 1865 года. В 1930 году была закрыта и использовалась как зернохранилище; верующим возвращена в 1946 году.",
+          "source": "release106-morshan-church"
+        },
+        "heritage": {
+          "text": "Объект культурного наследия регионального значения. В 2024 году утверждены зоны его охраны и требования к градостроительным регламентам.",
+          "source": "release106-morshan-heritage"
+        },
+        "interiorDetails": {
+          "text": "Кирпичный храм с крестообразной композицией, восьмериком на четверике, апсидой, трапезной и четырёхъярусной колокольней.",
+          "source": "release106-morshan-church"
+        }
+      }
+    },
+    "tambov-inzhavino-olkhovka-pokrov-church": {
+      "facts": {
+        "period": {
+          "text": "Уваровская епархия сообщает, что храм освящён 15 февраля 1912 года. Каталог «Соборы.ру» датирует его второй половиной XIX века. Разночтение не разрешено; в карточке сохраняем обе версии.",
+          "source": "release106-olkhovka-parish"
+        },
+        "interiorDetails": {
+          "text": "Деревянная церковь с шатровым куполом и двухъярусной шатровокупольной колокольней.",
+          "source": "release106-olkhovka-parish"
+        },
+        "services": {
+          "text": "Храм действует; приход возобновил работу в 1992 году. Расписание богослужений уточняйте у настоятеля.",
+          "source": "release106-olkhovka-parish"
+        }
+      }
+    },
+    "tambov-inzhavino-russkaya-derevnya": {
+      "facts": {
+        "rooms": {
+          "text": "В бывшем барском доме и других корпусах комплекса размещают гостей; официальный сайт предлагает варианты проживания. Исторический дом Виктора Дане построен в 1905 году и реконструирован как туристический объект.",
+          "source": "release106-municipal"
+        },
+        "facilities": {
+          "text": "В описании комплекса указаны ресторан, прокат велосипедов и небольшой этнографический музей. Наличие сезонных развлечений уточняйте при бронировании.",
+          "source": "release106-russian-village"
+        },
+        "booking": {
+          "text": "Телефон для бронирования и уточнения условий размещения.",
+          "source": "release106-russian-village",
+          "phone": {
+            "number": "+79106554091",
+            "label": "+7 (910) 655-40-91"
+          }
+        },
+        "arrival": {
+          "text": "Тамбовская область, Инжавинский муниципальный округ, село Карандеевка, улица Карандеевская, 41.",
+          "source": "release106-russian-village"
+        }
+      }
+    },
+    "tambov-inzhavino-barskaya-gora": {
+      "facts": {
+        "terrain": {
+          "text": "Барская гора — смотровая возвышенность высотой около 190 м над уровнем моря и примерно 70 м над рекой Вороной. С неё видна значительная часть поймы и природных ландшафтов.",
+          "source": "release106-barskaya-official"
+        },
+        "arrival": {
+          "text": "Ориентир — северо-восточнее села Паревка. Подробное описание подъезда указывает на грунтовый участок по полю и отсутствие дорожных указателей; координаты и состояние дороги следует перепроверить перед поездкой.",
+          "source": "release106-barskaya-field"
+        },
+        "restrictions": {
+          "text": "На месте нет полноценной инфраструктуры; после дождя грунтовая дорога может стать непроходимой. Берег высокий и обрывистый: держитесь на безопасном расстоянии от кромки.",
+          "source": "release106-barskaya-field"
+        }
+      }
+    },
+    "tambov-inzhavino-klyuchevsky-spring": {
+      "facts": {
+        "facilities": {
+          "text": "В 2010 году источник освятили во имя преподобного Серафима Саровского. По публикации районной газеты, двенадцать струй сливаются в ручей; у источника оборудованы купель и зона отдыха.",
+          "source": "release106-spring-news"
+        },
+        "start": {
+          "text": "Источник расположен на Ключевке — холме над рекой Парницей в селе Паревка. Точную точку входа и подъезда следует уточнить перед визитом.",
+          "source": "release106-spring-news"
+        },
+        "restrictions": {
+          "text": "Истории о целебных свойствах относятся к местным преданиям и не являются медицинским подтверждением. Данных о текущем качестве воды в проверенных источниках нет.",
+          "source": "release106-spring-news"
+        }
+      }
+    },
+    "tambov-inzhavino-karay-saltykovo-school-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "В исследовательском описании указано 320 экспонатов, около 300 из них — подлинные. Среди тем экспозиции: история села, усадьба Петрово-Соловово, церковная жизнь, Тамбовское восстание, крестьянский быт, образование и земский врач М.К. Дамир.",
+          "source": "release106-school-museum"
+        },
+        "booking": {
+          "text": "Музейная комната была открыта и паспортизирована в 2008 году. Контакт для посещения и актуальный режим работы в источнике не указаны; требуется договорённость со школой.",
+          "source": "release106-karay-walk"
+        }
+      }
+    },
+    "tambov-inzhavino-damir-memory": {
+      "facts": {
+        "period": {
+          "text": "Матвей Константинович Дамир родился в 1862 году и умер в 1915-м. Краеведческое исследование сообщает, что он более двадцати лет работал земским врачом в Карай-Салтыкове; точная дата начала службы в источниках расходится.",
+          "source": "release106-damir-history"
+        },
+        "location": {
+          "text": "Муниципальный маршрут указывает мемориальную доску на здании Карай-Салтыковского врачебного участка и место захоронения врача на сельском кладбище. Краеведческая работа описывает могильный камень, установленный родственниками в 1973 году.",
+          "source": "release106-routes"
+        },
+        "viewpoint": {
+          "text": "Мемориальная доска была открыта в память о враче, более двадцати лет работавшем в местной больнице. Могильный камень установили родственники в 1973 году.",
+          "source": "release106-damir-plaque"
+        },
+        "accessibility": {
+          "text": "Обе точки находятся в селе, но точные общественные подходы и актуальное состояние объектов требуют проверки на месте.",
+          "source": "release106-karay-walk"
+        }
+      }
+    },
+    "tambov-inzhavino-parevka-ascension-church": {
+      "facts": {
+        "period": {
+          "text": "В Паревке существовала деревянная Вознесенская церковь 1820 года, сгоревшая в 1907 году. Каменный храм, построенный в 1909 году, в советское время был закрыт и приспособлен под сельский клуб. Новый деревянный храм начали строить в 2011 году.",
+          "source": "release106-ascension"
+        },
+        "interiorDetails": {
+          "text": "Новый деревянный храм имеет крестообразную композицию и шатровую звонницу над четвериком основного объёма.",
+          "source": "release106-ascension"
+        },
+        "services": {
+          "text": "В записи «Соборы.ру» храм указан как недействующий. При этом муниципальный туристический маршрут включает церковь в остановки. Текущий статус прихода необходимо подтвердить.",
+          "source": "release106-ascension"
+        }
+      }
+    },
+    "tambov-inzhavino-parevka-old-ascension-building": {
+      "facts": {
+        "period": {
+          "text": "После пожара деревянной церкви 1820 года проект нового каменного Вознесенского храма был утверждён в 1909 году. В советский период храм закрыли; по описанию краеведческого источника, в здании размещается сельский клуб.",
+          "source": "release106-ascension"
+        },
+        "location": {
+          "text": "Старое здание расположено в центральной части Паревки; точный адрес в проверенном описании не указан.",
+          "source": "release106-ascension"
+        }
+      }
     }
   },
   "relations": [
@@ -6213,6 +6477,24 @@
       "to": "tambov-karaul-trinity-church",
       "type": "historical_connection",
       "source": "release105-municipal"
+    },
+    {
+      "from": "tambov-inzhavino-karay-saltykovo-school-museum",
+      "to": "tambov-inzhavino-damir-memory",
+      "type": "historical_connection",
+      "source": "release106-school-museum"
+    },
+    {
+      "from": "tambov-inzhavino-damir-memory",
+      "to": "tambov-karay-saltykovo-estate",
+      "type": "historical_connection",
+      "source": "release106-karay-walk"
+    },
+    {
+      "from": "tambov-inzhavino-parevka-ascension-church",
+      "to": "tambov-inzhavino-parevka-old-ascension-building",
+      "type": "historical_connection",
+      "source": "release106-ascension"
     }
   ]
 }

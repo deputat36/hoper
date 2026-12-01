@@ -47,7 +47,7 @@ const types = {
       ['accessibility', 'Какие дорожки и здания доступны с коляской?'],
     ], 'Сайт музея-усадьбы', 'Museum'),
   nature: profile('Природное место', ['Спланировать прогулку', 'Ландшафт и история', 'На что обратить внимание'],
-    'restrictions start terrain season duration equipment arrival', [
+    'restrictions start terrain season duration equipment arrival facilities', [
       ['start', 'Откуда начинается общедоступный подход?'],
       ['terrain', 'Как меняется проходимость тропы в этот сезон?'],
     ], 'Страница природного места'),

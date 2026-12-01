@@ -1509,5 +1509,59 @@ export default {
       "url": "https://voroninsky.ru/splav/",
       "checked": "2026-12-01"
     }
+  ],
+  "tambov-inzhavino-russkaya-derevnya": [
+    {
+      "key": "booking",
+      "text": "Телефон для бронирования и уточнения условий размещения.",
+      "source": "release106-russian-village",
+      "label": "Туристический комплекс «Русская деревня» · официальный сайт",
+      "url": "https://russkayaderevna.ru/",
+      "checked": "2026-12-01",
+      "phone": {
+        "number": "+79106554091",
+        "label": "+7 (910) 655-40-91"
+      }
+    }
+  ],
+  "tambov-inzhavino-barskaya-gora": [
+    {
+      "key": "restrictions",
+      "text": "На месте нет полноценной инфраструктуры; после дождя грунтовая дорога может стать непроходимой. Берег высокий и обрывистый: держитесь на безопасном расстоянии от кромки.",
+      "source": "release106-barskaya-field",
+      "label": "Барская гора · сведения о подъезде и состоянии грунтовой дороги, сентябрь 2026",
+      "url": "https://travelbelka.ru/ekskursii/mesta/barskaya-gora/",
+      "checked": "2026-12-01"
+    }
+  ],
+  "tambov-inzhavino-klyuchevsky-spring": [
+    {
+      "key": "restrictions",
+      "text": "Истории о целебных свойствах относятся к местным преданиям и не являются медицинским подтверждением. Данных о текущем качестве воды в проверенных источниках нет.",
+      "source": "release106-spring-news",
+      "label": "Инжавинский вестник · Ключевской родник, 05.08.2025",
+      "url": "https://gazetainzhavino.ru/news/culture/2025-08-05/zhurnalisty-inzhavinskoy-gazety-rasskazali-o-svyatom-istochnike-v-konkurse-gordost-tambovschiny-292224",
+      "checked": "2026-12-01"
+    }
+  ],
+  "tambov-inzhavino-karay-saltykovo-school-museum": [
+    {
+      "key": "booking",
+      "text": "Музейная комната была открыта и паспортизирована в 2008 году. Контакт для посещения и актуальный режим работы в источнике не указаны; требуется договорённость со школой.",
+      "source": "release106-karay-walk",
+      "label": "Краеведческий маршрут по Карай-Салтыкову и окрестностям",
+      "url": "https://multiurok.ru/files/pokhod-vykhodnogo-dnia-po-selu-karai-saltykovo-i-e.html",
+      "checked": "2026-12-01"
+    }
+  ],
+  "tambov-inzhavino-damir-memory": [
+    {
+      "key": "accessibility",
+      "text": "Обе точки находятся в селе, но точные общественные подходы и актуальное состояние объектов требуют проверки на месте.",
+      "source": "release106-karay-walk",
+      "label": "Краеведческий маршрут по Карай-Салтыкову и окрестностям",
+      "url": "https://multiurok.ru/files/pokhod-vykhodnogo-dnia-po-selu-karai-saltykovo-i-e.html",
+      "checked": "2026-12-01"
+    }
   ]
 };
