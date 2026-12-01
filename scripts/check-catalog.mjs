@@ -81,6 +81,11 @@ for (const place of catalog.places) {
 }
 for (const route of catalog.routes) {
   assert(route.stops.every(id => ids.has(id)), route.id);
+  assert.equal(new Set(route.stops).size, route.stops.length, route.id);
+  assert.equal(route.navigationPoints, route.stops.filter(id => canNavigate(catalog.places.find(p=>p.id===id))).length, route.id + ': navigation count');
+  if (route.sourceStopCount !== undefined) {
+    assert(Number.isInteger(route.sourceStopCount) && route.sourceStopCount >= route.stops.length && route.published === true, route.id + ': invalid source stop count');
+  }
 }
 assert.equal(routePoints(catalog.places.filter(p => p.precision === 'unknown')).length, 0);
 const searchIndex = catalog.places.map(place => prepareSearch(place, ''));

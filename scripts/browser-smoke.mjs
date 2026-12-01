@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 import catalogSnapshot from '../data/catalog.js';
 import { trailEntries } from './route-directory.mjs';
 import { resolvePlaceProfileKey } from './place-types.mjs';
+import {buildPhotoQueue} from './photo-queue.mjs';
 const expectedTrails=trailEntries(catalogSnapshot,resolvePlaceProfileKey).length;
 const expectedCityPlaces=catalogSnapshot.places.filter(p=>p.locality==='Борисоглебск'&&p.area==='Борисоглебский городской округ'&&p.region==='Воронежская область').length;
 
@@ -841,7 +842,7 @@ try {
   await go(page,'/pomoch/#photo-requests');
   await visible(page,'#photo-filters');
   await page.locator('#photo-category').selectOption('stay');
-  assert.equal(await page.locator('#photo-groups [data-photo-id]:visible').count(),17);
+  assert.equal(await page.locator('#photo-groups [data-photo-id]:visible').count(),buildPhotoQueue(catalogSnapshot).missing.filter(p=>p.category==='stay').length);
   await page.locator('#photo-query').fill('Макашевка');
   assert.equal(await page.locator('#photo-groups [data-photo-id]:visible').count(),1);
   await visible(page,'#photo-groups [data-photo-id="makashevka-dvoriki"]');
