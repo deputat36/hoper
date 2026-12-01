@@ -1,25 +1,35 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import catalog from '../data/catalog.js';
-import {nearbyRecommendations,nearbyLabel,straightDistance,sameLocality} from '../nearby.js';
-const visits=JSON.parse(await readFile(new URL('../data/place-visits.json',import.meta.url),'utf8'));
-let cards=0,links=0;
+import {journeyRecommendations,journeyDistanceLabel} from '../journey-recommendations.js';
+import {straightDistance} from '../nearby.js';
+const {relations}=JSON.parse(await readFile(new URL('../data/place-visits.json',import.meta.url),'utf8'));
+let sights=0,lodging=0,sightCards=0,lodgingCards=0;
 for(const p of catalog.places){
- const exclude=(visits.relations??[]).flatMap(r=>r.from===p.id?[r.to]:r.to===p.id?[r.from]:[]);
- const recs=nearbyRecommendations(p,catalog.places,{exclude});
+ const recs=journeyRecommendations(p,catalog,{relations});
  const html=await readFile(new URL('..'+p.path+'index.html',import.meta.url),'utf8');
  const section=html.split('<!-- journey-suggestions:start -->')[1]?.split('<!-- journey-suggestions:end -->')[0];
  assert(section!==undefined,p.id);
- assert.equal((section.match(/data-nearby-id=/g)??[]).length,recs.length,p.id);
- if(recs.length)cards++;
- links+=recs.length;
- for(const r of recs){
-  assert(r.place.id!==p.id&&!exclude.includes(r.place.id)&&r.place.access!=='restricted');
-  assert(r.distance===null?sameLocality(p,r.place):r.distance<=10&&straightDistance(p,r.place)===r.distance);
-  assert(section.includes('data-nearby-id="'+r.place.id+'"'));
-  assert(section.includes(nearbyLabel(r)));
+ const nav=html.split('<!-- place-sections:start -->')[1]?.split('<!-- place-sections:end -->')[0];
+ assert(nav!==undefined,p.id);
+ const ids=[];
+ for(const [entries,attr,heading] of [[recs.sights,'nearby','nearby-h'],[recs.lodging,'lodging','lodging-h']]){
+  const found=[...section.matchAll(new RegExp('data-'+attr+'-id="([^"]+)"','g'))].map(m=>m[1]);
+  assert.deepEqual(found,entries.map(r=>r.place.id),p.id+' '+attr);
+  assert.equal(section.includes('id="'+heading+'"'),entries.length>0,p.id+' '+heading);
+  assert.equal(nav.includes('href="#'+heading+'"'),entries.length>0,p.id+' navigation');
+  ids.push(...found);
+  for(const entry of entries){
+   assert(section.includes('href="'+entry.place.path+'"'),p.id);
+   assert(section.includes(journeyDistanceLabel(entry)),p.id);
+  }
  }
- for(const r of catalog.routes.filter(r=>r.stops.includes(p.id)))assert(section.includes('href="'+r.path+'"'),p.id);
+ assert.equal(new Set(ids).size,ids.length,p.id+' duplicate');
+ assert.equal(section.includes('id="plans-h"'),recs.routes.length>0,p.id);
+ for(const route of recs.routes)assert(section.includes('href="'+route.path+'"'),p.id);
+ sights+=recs.sights.length;lodging+=recs.lodging.length;
+ if(recs.sights.length)sightCards++;
+ if(recs.lodging.length)lodgingCards++;
 }
 assert.equal(straightDistance({precision:'locality',lat:51,lon:42},{precision:'place',lat:51,lon:42}),null);
-console.log('Nearby: '+cards+' cards, '+links+' suggestions; exact navigation only for distances, no duplicate editorial relations.');
+console.log('Public journey suggestions: '+JSON.stringify({sightCards,sights,lodgingCards,lodging}));

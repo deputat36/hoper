@@ -1131,6 +1131,13 @@ try {
   await visible(staticPage,'#nearby-h');
   await visible(staticPage,'[data-nearby-id]');
   await visible(staticPage,'#plans-h');
+  await visible(staticPage,'#lodging-h');
+  await visible(staticPage,'[data-lodging-id]');
+  await visible(staticPage,'.place-sections a[href="#lodging-h"]');
+  const publicSuggestions=await staticPage.locator('[data-nearby-id],[data-lodging-id]').evaluateAll(els=>els.map(el=>({id:el.dataset.nearbyId??el.dataset.lodgingId,stay:Boolean(el.dataset.lodgingId)})));
+  assert.equal(new Set(publicSuggestions.map(r=>r.id)).size,publicSuggestions.length);
+  assert(publicSuggestions.every(r=>(catalogSnapshot.places.find(p=>p.id===r.id)?.category==='stay')===r.stay));
+  await overflow(staticPage);
   await go(staticPage,'/territorii/');
   assert.equal(await staticPage.locator('[data-geo-place]').count(),catalogSnapshot.places.length);
   await visible(staticPage,'.geo-locality summary');
