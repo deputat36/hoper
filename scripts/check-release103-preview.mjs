@@ -21,6 +21,7 @@ try{
  church.lat=52.118987;church.lon=42.217991;church.precision='place';church.nav=false;
  await writeFile(path,'export default '+JSON.stringify(catalog)+';\n');
  const csvPath='data/places.csv';let csv=await readFile(csvPath,'utf8');const lines=csv.split('\n');const row=lines.findIndex(line=>line.startsWith(church.id+';'));if(row<0)throw Error('New church CSV row missing');const cols=lines[row].split(';');if(cols.length<18)throw Error('Unexpected CSV schema for church');cols[8]='52.118987';cols[9]='42.217991';cols[10]='Объект';lines[row]=cols.join(';');await writeFile(csvPath,lines.join('\n'));
+ const registryPath='data/entity-registry.js';let registryRaw=await readFile(registryPath,'utf8');const registry=JSON.parse(registryRaw.slice(registryRaw.indexOf('export default ')+15).trim().replace(/;$/,''));const rzhaksaArea=registry.areas.find(a=>a.name==='Ржаксинский муниципальный округ');if(!rzhaksaArea)throw Error('Missing Rzhaksa area registry');if(!registry.localities.some(x=>x.areaId===rzhaksaArea.id&&x.name==='с. Большая Ржакса'))registry.localities.push({id:'geo-locality-080',areaId:rzhaksaArea.id,name:'с. Большая Ржакса',kind:'catalog_label'});await writeFile(registryPath,'export default '+JSON.stringify(registry)+';\\n');
  run('node',['scripts/build-place-cards.mjs']);
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const stopIds=route.stops,placeById=new Map(catalog.places.map(p=>[p.id,p]));
