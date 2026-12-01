@@ -841,7 +841,7 @@ try {
   await go(page,'/pomoch/#photo-requests');
   await visible(page,'#photo-filters');
   await page.locator('#photo-category').selectOption('stay');
-  assert.equal(await page.locator('#photo-groups [data-photo-id]:visible').count(),16);
+  assert.equal(await page.locator('#photo-groups [data-photo-id]:visible').count(),17);
   await page.locator('#photo-query').fill('Макашевка');
   assert.equal(await page.locator('#photo-groups [data-photo-id]:visible').count(),1);
   await visible(page,'#photo-groups [data-photo-id="makashevka-dvoriki"]');
