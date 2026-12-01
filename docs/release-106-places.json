@@ -36,11 +36,6 @@
       "label": "Уваровская епархия · Покровский храм в Ольховке",
       "checked": "2026-12-01"
     },
-    "release106-olkhovka-catalog": {
-      "url": "https://sobory.ru/article/?object=33235",
-      "label": "Соборы.ру · Покровская церковь в Ольховке",
-      "checked": "2026-12-01"
-    },
     "release106-russian-village": {
       "url": "https://russkayaderevna.ru/",
       "label": "Туристический комплекс «Русская деревня» · официальный сайт",
@@ -59,11 +54,6 @@
     "release106-spring-news": {
       "url": "https://gazetainzhavino.ru/news/culture/2025-08-05/zhurnalisty-inzhavinskoy-gazety-rasskazali-o-svyatom-istochnike-v-konkurse-gordost-tambovschiny-292224",
       "label": "Инжавинский вестник · Ключевской родник, 05.08.2025",
-      "checked": "2026-12-01"
-    },
-    "release106-spring-coordinates": {
-      "url": "https://svyato.info/7171-svjatojj-istochnik-kljuchevskijj-rodnik.html",
-      "label": "Святые источники · Ключевской родник, координаты требуют уточнения",
       "checked": "2026-12-01"
     },
     "release106-karay-walk": {
