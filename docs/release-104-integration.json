@@ -1,0 +1,151 @@
+{
+  "registry": {
+    "profiles": {
+      "tambov-tokarevka-liberator": "memorial",
+      "tambov-tokarevka-vladimir-church": "church",
+      "tambov-tokarevka-kalinovka-pokrov": "church",
+      "tambov-tokarevka-vasilevka-kazan": "church",
+      "tambov-tokarevka-sornoe-lake": "nature",
+      "tambov-tokarevka-mamontovo-spring": "nature"
+    },
+    "localities": [
+      "с. Калиновка",
+      "с. Васильевка",
+      "с. Семёновка",
+      "с. Мамонтово"
+    ],
+    "areaId": "geo-area-017"
+  },
+  "routeResearch": [
+    {
+      "id": "tokarevka-military-history",
+      "name": "Ратная слава земли Токарёвской",
+      "durationMinutes": 120,
+      "distanceKm": 3.8,
+      "source": "routes",
+      "stops": [
+        {
+          "id": "tambov-tokarevka-museum"
+        },
+        {
+          "id": "tambov-tokarevka-liberator"
+        },
+        {
+          "id": "tambov-tokarevka-memorial"
+        },
+        {
+          "label": "Обелиск участникам Великой Отечественной войны",
+          "status": "identity_pending"
+        }
+      ]
+    },
+    {
+      "id": "tokarevka-antiquity",
+      "name": "От древности до современности",
+      "durationMinutes": 360,
+      "distanceKm": 137,
+      "source": "routes",
+      "stops": [
+        {
+          "id": "tambov-tokarevka-museum"
+        },
+        {
+          "id": "tambov-tokarevka-memorial"
+        },
+        {
+          "id": "tambov-tokarevka-vasilevka-kazan"
+        },
+        {
+          "id": "tambov-tokarevka-mamontovo-spring"
+        },
+        {
+          "label": "Абакумовские курганы",
+          "status": "research_only_no_exact_coordinates"
+        },
+        {
+          "id": "tambov-tokarevka-sornoe-lake"
+        },
+        {
+          "label": "Покровский храм",
+          "status": "parish_identity_pending"
+        }
+      ]
+    },
+    {
+      "id": "tokarevka-33-cows",
+      "name": "33 коровы",
+      "durationMinutes": 240,
+      "distanceKm": 6,
+      "source": "routes",
+      "status": "research_only",
+      "stops": [
+        {
+          "id": "tambov-tokarevka-museum"
+        },
+        {
+          "id": "tambov-tokarevka-memorial"
+        },
+        {
+          "label": "Молочный цех ООО «Токаревское»",
+          "status": "permission_pending"
+        }
+      ]
+    },
+    {
+      "id": "zherdevka-district-sights",
+      "name": "Достопримечательности земли Жердевской",
+      "durationMinutes": 360,
+      "distanceKm": 72,
+      "source": "zherdevka",
+      "stops": [
+        {
+          "label": "с. Туголуково",
+          "status": "locality_only"
+        },
+        {
+          "label": "с. Вязовое",
+          "status": "locality_only"
+        },
+        {
+          "label": "г. Жердевка",
+          "status": "locality_only"
+        },
+        {
+          "label": "с. Питим",
+          "status": "locality_only"
+        },
+        {
+          "label": "г. Жердевка",
+          "status": "locality_only"
+        },
+        {
+          "label": "с. Сукмановка",
+          "status": "locality_only"
+        },
+        {
+          "label": "с. Демьян Бедный",
+          "status": "locality_only"
+        },
+        {
+          "label": "с. Шпикулово",
+          "status": "locality_only"
+        }
+      ]
+    }
+  ],
+  "coordinateCandidates": [
+    {
+      "id": "tambov-tokarevka-kalinovka-pokrov",
+      "lat": 51.862648,
+      "lon": 41.042721,
+      "source": "https://sobory.ru/article/?object=39859",
+      "nav": false,
+      "status": "published map point; verify in integration before enabling"
+    }
+  ],
+  "notes": [
+    "Museum identity resolved: Culture.ru address and school no. 2 agree with district museum listing. Do not create a duplicate.",
+    "Source spring direct fetch could not be decoded; search snippets and official regional itinerary support identity; verify access on site.",
+    "No route publication until unresolved stops are matched; route research is not navigation data."
+  ]
+}
