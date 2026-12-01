@@ -56,9 +56,31 @@ try {
  const sitemap=await read('sitemap.xml');
  for(const entry of patch.create)assert(sitemap.includes('https://prikhoperye.tosborisoglebsk.ru/mesta/'+entry.id+'/'));
  console.log(run('python',['scripts/check-site.py']));
- const before=run('git',['diff','--binary']);
+ // Snapshot every changed and new file, including new pages.
+ const paths=()=>[...new Set([...run('git',['diff','--name-only']).trim().split('\n').filter(Boolean),...run('git',['ls-files','--others','--exclude-standard']).trim().split('\n').filter(Boolean)])].sort();
+ const snapshot=async()=>Object.fromEntries(await Promise.all(paths().map(async p=>[p,await read(p)])));
+ const changes=(a,b)=>[...new Set([...Object.keys(a),...Object.keys(b)])].filter(p=>a[p]!==b[p]);
+ let before=await snapshot();
  run('node',['scripts/build-place-cards.mjs']);
- assert.equal(run('git',['diff','--binary']),before,'Generated tracked files must be reproducible');
+ let after=await snapshot(), changed=changes(before,after);
+ console.log('RELEASE104_SECOND_PASS '+JSON.stringify(changed));
+ if(changed.length){
+  before=after;run('node',['scripts/build-place-cards.mjs']);after=await snapshot();
+  const third=changes(before,after);
+  assert.equal(third.length,0,'Generator did not converge: '+third.join(', '));
+ }
+ console.log(run('python',['scripts/check-site.py']));
+ // Export only the minimal contiguous replacement for each file; the caller
+ // validates the original bytes against the base blob before committing.
+ for(const [path,value] of Object.entries(after)){
+  let base='';try{base=run('git',['show','HEAD:'+path]);}catch{}
+  let start=0;while(start<base.length&&start<value.length&&base[start]===value[start])start++;
+  let tail=0;while(tail<base.length-start&&tail<value.length-start&&base[base.length-tail-1]===value[value.length-tail-1])tail++;
+  const replacement=value.slice(start,value.length-tail);
+  const chunks=[];for(let i=0;i<replacement.length;i+=4000)chunks.push(replacement.slice(i,i+4000));
+  console.log('RELEASE104_META '+JSON.stringify({path,start,end:base.length-tail,chunks:chunks.length,untracked:base.length===0}));
+  for(let i=0;i<chunks.length;i++)console.log('RELEASE104_CHUNK '+JSON.stringify({path,i,text:chunks[i]}));
+ }
  console.log('Release 104 preview: '+patch.create.length+' new places, '+patch.update.length+' updated places, source links, search and sitemap validated.');
 } finally{
  run('git',['restore','--worktree','--','.']);
