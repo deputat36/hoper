@@ -3,6 +3,8 @@ import localityPages from '../data/locality-pages.js';
 import {canNavigate} from '../trip.js';
 import {guideText as esc,guideVideoLink} from '../collection-content.js';
 import {publishedPlaceVideoCounts,videosFor} from '../vk-videos.js';
+import {eventRows} from '../event-core.js';
+import {localityEventRows,renderLocalityEvents} from './event-pages.mjs';
 const labels={history:'История',museums:'Музеи',nature:'Природа',culture:'Культура',leisure:'Досуг',stay:'Ночлег'};
 const access={booking:'По записи',schedule:'По расписанию',outdoor:'На открытом воздухе',restricted:'Особые правила доступа',verify:'Условия уточняются'};
 export const localPlaces=(catalog,scope)=>catalog.places.filter(p=>p.locality===scope.locality&&p.area===scope.area&&p.region===scope.region);
@@ -12,7 +14,8 @@ function listing(p,videoCounts){
  const thumb=c?'<div class="city-thumb"><img src="'+esc(c.thumb)+'" width="'+c.thumbWidth+'" alt="'+esc(c.alt)+'" loading="lazy" decoding="async"><small>Фото '+esc(c.author)+' · '+esc(c.year)+' · <a href="'+esc(c.source)+'" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="'+esc(c.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(c.license)+'</a></small></div>':'';
  return '<li class="city-place" data-city-place="'+esc(p.id)+'">'+thumb+'<div class="city-place-copy"><h3><a href="'+esc(p.path)+'">'+esc(p.name)+'</a></h3><p class="city-meta">'+esc(access[p.access]??'Условия уточняются')+(p.address?' · '+esc(p.address):'')+'</p><p>'+esc(p.lead||p.intro)+'</p>'+guideVideoLink(p,videoCounts.get(p.id))+'</div></li>';
 }
-export async function buildLocalityPages(catalog,videoCatalog={videos:[]}){
+export async function buildLocalityPages(catalog,videoCatalog={videos:[]},eventData={events:{},occurrences:[]}){
+ const calendarRows=eventRows(eventData,catalog);
  const videoCounts=publishedPlaceVideoCounts(videoCatalog);
  for(const [slug,scope] of Object.entries(localityPages)){
   const path=new URL('../goroda/'+slug+'/index.html',import.meta.url);
@@ -39,13 +42,18 @@ export async function buildLocalityPages(catalog,videoCatalog={videos:[]}){
   const routes=localityRoutes(catalog,places);
   const nav=places.filter(canNavigate).length,photos=places.filter(p=>p.cover).length;
   const withVideos=places.filter(p=>videoCounts.has(p.id));
-  const overview='<section class="city-overview" aria-labelledby="city-overview-h"><h2 id="city-overview-h">Планируйте поездку</h2><p>'+esc(scope.area)+' · '+esc(scope.region)+'</p><div class="city-stats"><div><strong>'+places.length+'</strong>мест в каталоге</div><div><strong>'+nav+'</strong>точек для навигатора</div><div><strong>'+photos+'</strong>мест с фото</div><div><strong>'+routes.length+'</strong>готовых маршрутов с остановками здесь</div>'+(withVideos.length?'<div><strong>'+withVideos.length+'</strong>мест с видео</div>':'')+'</div><nav class="city-category-nav" aria-label="Разделы путеводителя">'+counts.map(g=>'<a href="#list-'+g.key+'">'+g.label+' <span>'+g.places.length+'</span></a>').join('')+(routes.length?'<a href="#locality-routes-h">Маршруты</a>':'')+(withVideos.length?'<a href="#locality-videos-h">Видео</a>':'')+'</nav><p class="city-note">Количество мест отражает текущий каталог, а не полный перечень объектов населённого пункта.</p></section>';
+  const localEvents=localityEventRows(calendarRows,scope);
+  const eventBlock=renderLocalityEvents(localEvents);
+  const overview='<section class="city-overview" aria-labelledby="city-overview-h"><h2 id="city-overview-h">Планируйте поездку</h2><p>'+esc(scope.area)+' · '+esc(scope.region)+'</p><div class="city-stats"><div><strong>'+places.length+'</strong>мест в каталоге</div><div><strong>'+nav+'</strong>точек для навигатора</div><div><strong>'+photos+'</strong>мест с фото</div><div><strong>'+routes.length+'</strong>готовых маршрутов с остановками здесь</div>'+(withVideos.length?'<div><strong>'+withVideos.length+'</strong>мест с видео</div>':'')+'</div><nav class="city-category-nav" aria-label="Разделы путеводителя">'+counts.map(g=>'<a href="#list-'+g.key+'">'+g.label+' <span>'+g.places.length+'</span></a>').join('')+(routes.length?'<a href="#locality-routes-h">Маршруты</a>':'')+(withVideos.length?'<a href="#locality-videos-h">Видео</a>':'')+(eventBlock?'<a href="#locality-events-h">Афиша</a>':'')+'</nav><p class="city-note">Количество мест отражает текущий каталог, а не полный перечень объектов населённого пункта.</p></section>';
   const routesBlock=routes.length?'<section class="guide-section" aria-labelledby="locality-routes-h"><h2 id="locality-routes-h">Готовые маршруты</h2><ul class="city-place-list">'+routes.map(r=>'<li class="city-place"><div class="city-place-copy"><h3><a href="'+esc(r.path)+'">'+esc(r.name)+'</a></h3><p>'+esc(r.summary)+'</p>'+guideVideoLink(r,videosFor('route',r.id,videoCatalog).length)+'</div></li>').join('')+'</ul></section>':'';
   const categories=counts.map(g=>'<section class="guide-section city-category" aria-labelledby="list-'+g.key+'"><h2 id="list-'+g.key+'">'+g.label+' <span class="city-section-count">'+g.places.length+'</span></h2>'+(g.key==='stay'?'<p class="city-note">Перед бронированием уточните условия. <a href="/sravnenie/">Сравнить варианты проживания</a></p>':'')+'<ul class="city-place-list">'+g.places.map(p=>listing(p,videoCounts)).join('\n')+'</ul></section>').join('\n');
   const videoBlock=withVideos.length?'<section class="guide-section" aria-labelledby="locality-videos-h"><h2 id="locality-videos-h">Места с видео</h2><p>Авторские видеоматериалы, непосредственно связанные с достопримечательностями этого населённого пункта.</p><ul>'+withVideos.map(p=>'<li><a href="'+esc(p.path+'#videos-h')+'">'+esc(p.name)+'</a> · '+videoCounts.get(p.id)+' видео</li>').join('')+'</ul><div class="guide-actions"><a class="button outline" href="/video/">Все видео путеводителя</a></div></section>':'';
   const additional=extra.length?'<section class="guide-section" aria-labelledby="city-extra-h"><h2 id="city-extra-h">Другие места в прежней подборке</h2><p>Эти объекты относятся к другим территориям. Проверьте расположение перед поездкой.</p><ul class="city-place-list">'+extra.map(p=>'<li class="city-place" data-locality-extra="'+esc(p.id)+'"><div class="city-place-copy"><h3><a href="'+esc(p.path)+'">'+esc(p.name)+'</a></h3><p>'+esc(p.locality)+' · '+esc(p.area)+' · '+esc(p.region)+'</p></div></li>').join('')+'</ul></section>':'';
   const help='<section class="city-overview city-help" aria-labelledby="city-help-h"><h2 id="city-help-h">Знаете это место?</h2><p>Поделитесь фотографиями и уточнениями. Помогите собрать живой путеводитель по вашему краю.</p><div class="guide-actions"><a class="button primary" href="/pomoch/">Предложить дополнение</a><a class="button outline" href="/pomoch/#photo-requests">Какие фото нужны</a></div></section>';
-  page=page.replace(marker,()=> '<!-- locality-directory:start -->\n'+overview+routesBlock+categories+videoBlock+additional+help+'\n<!-- locality-directory:end -->');
+  page=page.replace(marker,()=> '<!-- locality-directory:start -->\n' +overview+eventBlock+routesBlock+categories+videoBlock+additional+help+'\n<!-- locality-directory:end -->');
+  const eventScript='<script type="module" src="/events.js?v=event-core-2"></script>';
+  if(eventBlock&&!page.includes(eventScript))page=page.replace('</head>',()=>eventScript+'\n</head>');
+  if(!eventBlock)page=page.replace(eventScript+'\n','');
   await writeFile(path,page);
  }
 }
