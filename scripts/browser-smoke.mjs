@@ -39,6 +39,14 @@ try {
   await page.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
   await go(page,'/');
   await visible(page,'#hero-search');
+  await go(page,'/uslugi/');
+  await visible(page,'#svc-hoper-bike-rental');
+  await page.locator('#svc-hoper-bike-rental a[href="/mesta/tour-de-hoper/"]').first().click();
+  await visible(page,'a[href="/uslugi/#svc-hoper-bike-rental"]');
+  await go(page,'/poisk/?q='+encodeURIComponent('прокат велосипеда')+'&kind=service');
+  await visible(page,'#portal-results a[href="/uslugi/#svc-hoper-bike-rental"]');
+  await overflow(page);
+  await go(page,'/');
   assert(!await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname==='/data/search-index.js')));
   await page.locator('#hero-search').fill('Тур де Хопёр');
   await page.locator('#portal-search-link').click();
