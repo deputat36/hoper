@@ -4,6 +4,8 @@ import { resolvePlaceProfileKey } from './place-types.mjs';
 import {validateEvents} from '../event-core.js';
 import {providerRows} from './provider-core.mjs';
 import {navigationRows} from './navigation-core.mjs';
+import {mediaRows} from './media-core.mjs';
+import {validateVideoCatalog,parseVkVideoSource} from '../vk-videos.js';
 
 const fail = message => { throw new Error('Entity core: ' + message); };
 const key = (...parts) => JSON.stringify(parts);
@@ -16,7 +18,7 @@ const symmetric = new Set(['related_activity', 'historical_connection', 'nearby'
  * The graph is not a publication manifest: preserve route publication flags.
  * Geographic nodes reproduce catalogue labels, not verified municipal registers.
  */
-export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { strict = false, eventCatalog = null, providerCatalog = null, navigationCatalog = null } = {}) {
+export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { strict = false, eventCatalog = null, providerCatalog = null, navigationCatalog = null, mediaCatalog = null } = {}) {
   validateRelations(catalog,visits);
   if (registry.schemaVersion !== 1) fail('unsupported schema version');
   const nodes = new Map(), edges = [], edgeKeys = new Set(), issues = [];
@@ -109,6 +111,18 @@ export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { 
     for(const point of navigationRows(navigationCatalog,catalog,visits)){
       addNode({id:point.id,kind:'navigation_point',label:point.name,path:point.primary.path+'#'+point.id,pointKind:point.kind,precision:point.coordinates.type,lat:point.lat,lon:point.lon,access:point.access,routable:point.routable});
       for(const id of point.placeIds)addEdge({from:point.id,to:id,type:'orientation_for',source:point.sourceId,origin:'navigation'});
+    }
+  }
+  if(mediaCatalog){
+    validateVideoCatalog(mediaCatalog,catalog.places,catalog.routes);
+    const media=mediaRows(catalog,mediaCatalog,parseVkVideoSource);
+    for(const [id,author] of Object.entries(mediaCatalog.contributors)){
+      if(author.publicProfile===true)addNode({id:'author-'+id,kind:'author',label:author.name,path:'/avtory/'+id+'/'});
+    }
+    for(const m of [...media.photos,...media.videos]){
+      addNode({id:m.id,kind:'media',label:m.title,path:m.path,mediaKind:m.kind,rightsMode:m.rights.mode,license:m.rights.license,source:m.kind==='photo'?m.cover.source:m.source});
+      for(const p of [...m.places,...m.routes])addEdge({from:m.id,to:p.id,type:'depicts',origin:'media'});
+      if(m.kind==='video'&&mediaCatalog.contributors[m.video.contributorId].publicProfile===true)addEdge({from:m.id,to:'author-'+m.video.contributorId,type:'credited_to',origin:'media'});
     }
   }
   if (strict && issues.length) fail(JSON.stringify(issues));

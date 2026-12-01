@@ -6,6 +6,8 @@ import {providerRows} from './provider-core.mjs';
 import {patchPlaceServices,renderProviderDirectory} from './provider-pages.mjs';
 import {navigationRows} from './navigation-core.mjs';
 import {patchNavigationPoints,serializeNavigationIndex} from './navigation-pages.mjs';
+import {mediaRows} from './media-core.mjs';
+import {renderMediaLibrary,patchMediaLink} from './media-pages.mjs';
 const eventData=JSON.parse(await readFile(new URL('../data/events.json',import.meta.url),'utf8'));
 validateEvents(eventData,catalog);
 import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
@@ -16,7 +18,7 @@ import {localityDirectoryUrl} from './geographic-guides.mjs';
 import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
 import featureData from '../data/place-features.js';
 import videoCatalog from '../data/videos.js';
-import { renderVideoSection, validateVideoCatalog } from '../vk-videos.js';
+import { renderVideoSection, validateVideoCatalog,parseVkVideoSource } from '../vk-videos.js';
 import {buildPhotoQueue,photoCategoryLabels} from './photo-queue.mjs';
 
 const { sources: sourceIndex, places: editorial, relations = [] } = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
@@ -25,6 +27,7 @@ const formatDistance = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1
 const formatDate = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeZone: 'UTC' });
 const photoQueue = buildPhotoQueue(catalog);
 validateVideoCatalog(videoCatalog,catalog.places,catalog.routes);
+const mediaView=mediaRows(catalog,videoCatalog,parseVkVideoSource);
 const photoRequests = Object.fromEntries(photoQueue.missing.map(p=>[p.id,p.hint]));
 const accessLabels = {
   booking: 'По предварительной записи', schedule: 'По расписанию', outdoor: 'На открытом воздухе',
@@ -345,7 +348,7 @@ for (const place of catalog.places) {
   validateEditorial(place, edit, profile);
   const path = new URL(`../mesta/${place.id}/index.html`, import.meta.url);
   const before = await readFile(path, 'utf8');
-  const after = patchNavigationPoints(patchPlaceServices(patchVenueEvents(renderCard(before, place, edit, profile),eventRows(eventData,catalog,place.id)),place.id,providerView),place.id,navigationView);
+  const after = patchMediaLink(patchNavigationPoints(patchPlaceServices(patchVenueEvents(renderCard(before, place, edit, profile),eventRows(eventData,catalog,place.id)),place.id,providerView),place.id,navigationView),place.id,mediaView);
   if (before !== after) changes.push([path, after]);
 }
 for (const [path, html] of changes) await writeFile(path, html);
@@ -390,4 +393,8 @@ const providerBefore=await readFile(providerPath,'utf8');
 const providerAfter=renderProviderDirectory(providerBefore,providerView);
 if(providerBefore!==providerAfter)await writeFile(providerPath,providerAfter);
 await writeFile(new URL('../data/navigation-index.js',import.meta.url),serializeNavigationIndex(navigationView));
+const mediaPath=new URL('../media-library/index.html',import.meta.url);
+const mediaBefore=await readFile(mediaPath,'utf8');
+const mediaAfter=renderMediaLibrary(mediaBefore,mediaView);
+if(mediaBefore!==mediaAfter)await writeFile(mediaPath,mediaAfter);
 await import('./build-search-index.mjs');

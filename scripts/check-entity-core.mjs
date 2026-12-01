@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
 import registry from '../data/entity-registry.js';
+import videoCatalog from '../data/videos.js';
 import { resolvePlaceProfileKey } from './place-types.mjs';
 import { buildEntityGraph, relatedEntities } from './entity-core.mjs';
 
@@ -9,7 +10,9 @@ const visits = JSON.parse(await readFile(new URL('../data/place-visits.json', im
 const eventCatalog=JSON.parse(await readFile(new URL('../data/events.json',import.meta.url),'utf8'));
 const providerCatalog=JSON.parse(await readFile(new URL('../data/providers.json',import.meta.url),'utf8'));
 const navigationCatalog=JSON.parse(await readFile(new URL('../data/navigation-points.json',import.meta.url),'utf8'));
-const graph = buildEntityGraph(catalog, visits, registry, { strict: true,eventCatalog,providerCatalog,navigationCatalog });
+const graph = buildEntityGraph(catalog, visits, registry, { strict: true,eventCatalog,providerCatalog,navigationCatalog,mediaCatalog:videoCatalog });
+assert.equal(graph.nodes.filter(n=>n.kind==='media'&&n.mediaKind==='photo').length,new Set(catalog.places.filter(p=>p.cover).map(p=>p.cover.asset)).size);
+for(const p of catalog.places.filter(p=>p.cover))assert(relatedEntities(graph,p.id,'depicts').some(r=>r.entity.id==='media-photo-'+p.cover.asset));
 assert.equal(graph.nodes.filter(n=>n.kind==='navigation_point').length,navigationCatalog.points.length);
 for(const p of navigationCatalog.points){assert.deepEqual(relatedEntities(graph,p.id,'orientation_for').map(r=>r.entity.id),p.placeIds);assert.equal(graph.nodes.find(n=>n.id===p.id).routable,false);}
 assert.equal(graph.nodes.filter(n=>n.kind==='organization').length,providerCatalog.organizations.length);
