@@ -11,7 +11,7 @@ const plan=JSON.parse(await read('docs/release-106-integration.json'));
 assert.equal(patch.create.length,11);
 assert.equal(patch.update.length,0);
 assert.equal(patch.create.reduce((n,e)=>n+Object.keys(e.facts).length,0),34);
-assert.equal(Object.keys(patch.sources).length,18);
+assert.equal(Object.keys(patch.sources).length,16);
 const head=run('git',['rev-parse','HEAD']).trim();
 patch.base=head;
 const temp=await mkdtemp(join(tmpdir(),'hoper-release106-'));
@@ -88,7 +88,7 @@ try {
   console.log('RELEASE106_META '+JSON.stringify({path,start,end:baseText.length-tail,chunks:chunks.length,untracked:baseText.length===0}));
   for(let i=0;i<chunks.length;i++)console.log('RELEASE106_CHUNK '+JSON.stringify({path,i,text:chunks[i]}));
  }
- console.log('Release 106: 11 places, 34 facts, 18 sources, 3 relations, 4 route candidates; cards, profiles, search, sitemap, CSV, structured data, navigation safeguards and idempotency passed. Exported '+paths.length+' generated files.');
+ console.log('Release 106: 11 places, 34 facts, 16 linked sources plus 2 coordinate-evidence references, 3 relations, 4 route candidates; cards, profiles, search, sitemap, CSV, structured data, navigation safeguards and idempotency passed. Exported '+paths.length+' generated files.');
 
 } finally {
  await rm(temp,{recursive:true,force:true});
