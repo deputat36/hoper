@@ -1,0 +1,43 @@
+import {labels,singular,preparePortalIndex,searchPortal,archived} from './search-portal-core.js?v=1';
+const form=document.getElementById('portal-search-form'),input=document.getElementById('portal-query'),kind=document.getElementById('portal-kind'),archive=document.getElementById('portal-archive'),results=document.getElementById('portal-results'),status=document.getElementById('portal-status'),more=document.getElementById('portal-more');
+let index,limit=30;
+function read(){
+ const p=new URLSearchParams(location.search);
+ input.value=(p.get('q')||'').slice(0,120);kind.value=Object.hasOwn(labels,p.get('kind'))?p.get('kind'):'';archive.checked=p.get('archive')==='1';
+}
+function sync(){
+ const url=new URL(location.href),q=input.value.trim();
+ for(const [key,value] of [['q',q],['kind',kind.value],['archive',archive.checked?'1':'']])if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
+ history.replaceState(null,'',url);
+}
+function node(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;}
+function render(){
+ if(!index)return;
+ const q=input.value.trim(),r=searchPortal(index,{q,kind:kind.value,includeArchive:archive.checked});
+ results.replaceChildren();
+ if(!q){status.textContent='Введите название места, города, события или маршрута.';more.hidden=true;return;}
+ status.textContent=r.rows.length?(r.approximate?'Возможно, вы имели в виду: ':'Найдено: ')+r.rows.length:'Ничего не найдено. Попробуйте другое название, уберите фильтр или включите архив событий.';
+ const fragment=document.createDocumentFragment();
+ for(const row of r.rows.slice(0,limit)){
+  const li=node('li',null,'guide-list-item portal-result'),content=node('div'),label=node('p',singular[row.kind]+(archived(row)?' · Архив':''),'guide-list-location');
+  const h=node('h3'),link=node('a',row.name);link.href=row.path;h.append(link);
+  content.append(label,h);
+  if(row.context)content.append(node('p',row.context,'portal-context'));
+  if(row.summary)content.append(node('p',row.summary));
+  li.append(content);fragment.append(li);
+ }
+ results.append(fragment);
+ more.hidden=r.rows.length<=limit;
+}
+read();form.hidden=false;
+form.addEventListener('submit',e=>{e.preventDefault();limit=30;sync();render();});
+kind.addEventListener('change',()=>{limit=30;sync();render();});
+archive.addEventListener('change',()=>{limit=30;sync();render();});
+more.addEventListener('click',()=>{limit+=30;render();});
+window.addEventListener('popstate',()=>{read();limit=30;render();});
+try{
+ const {default:rows}=await import('./data/search-index.js?v=portal-1');
+ index=preparePortalIndex(rows);render();
+}catch{
+ status.textContent='Поисковый индекс не загрузился. Воспользуйтесь ссылками на разделы ниже или обновите страницу.';
+}
