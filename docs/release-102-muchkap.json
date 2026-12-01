@@ -1,0 +1,168 @@
+{
+  "base": "4cfbc6f1a79d9fb6fc9ebf7532e28442374fade9",
+  "sources": {
+    "release102-muchkap-guide": {
+      "url": "https://tur-muchkapskiy.ru/chto-posmotret/dostoprimechatelnosti-114088.html",
+      "label": "Муниципальный путеводитель Мучкапского округа · достопримечательности",
+      "checked": "2026-12-01"
+    },
+    "release102-pasternak-rah": {
+      "url": "https://rah.ru/news/detail.php?ID=21710",
+      "label": "Российская академия художеств · открытие памятника Пастернаку, 8 июля 2012 года",
+      "checked": "2026-12-01"
+    },
+    "release102-muchkap-mother": {
+      "url": "https://gazetamuchkap.ru/news/society/2023-11-26/fotografii-muchkaptsev-s-mamami-opublikovali-v-gazete-foto-212236",
+      "label": "Мучкапские новости · памятник матери, 26 ноября 2023 года",
+      "checked": "2026-12-01"
+    },
+    "release102-muchkap-church": {
+      "url": "https://uvar-eparhia.ru/index.php/blagochinnye-okruga/muchkapskoe-blagochinie/aleksandro-nevskij-hram-r-p-muchkapskij/",
+      "label": "Уваровская епархия · Александро-Невский храм",
+      "checked": "2026-12-01"
+    },
+    "release102-shapkino-school": {
+      "url": "https://gazetamuchkap.ru/news/society/2026-10-08/dalyokiy-kyrgyzstan-vstretilsya-s-istoriey-muchkapskogo-shapkino-346817",
+      "label": "Мучкапские новости · экскурсия по музею Шапкина, 8 октября 2026 года",
+      "checked": "2026-12-01"
+    },
+    "release102-shapkino-building": {
+      "url": "https://gazetamuchkap.ru/news/society/2026-08-19/episkop-ignatiy-posetil-selskie-prihody-muchkapskogo-blagochiniya-340276",
+      "label": "Мучкапские новости · историческое здание музея «Истоки», 19 августа 2026 года",
+      "checked": "2026-12-01"
+    },
+    "release102-shapkino-library": {
+      "url": "https://regionlib.ru/muchkap/about-10/",
+      "label": "Библиотеки Тамбовской области · адреса филиалов Мучкапской центральной библиотеки",
+      "checked": "2026-12-01"
+    }
+  },
+  "create": [],
+  "update": [
+    {
+      "id": "tambov-muchkap-pasternak",
+      "facts": {
+        "period": {
+          "text": "Памятник работы Зураба Церетели открыли 8 июля 2012 года.",
+          "source": "release102-pasternak-rah"
+        },
+        "viewpoint": {
+          "text": "По сообщению Российской академии художеств, в 1917 году поэт задержался в Мучкапе на несколько дней и написал здесь четыре стихотворения для книги «Сестра моя — жизнь».",
+          "source": "release102-pasternak-rah"
+        },
+        "location": {
+          "text": "Муниципальный путеводитель связывает памятник с железнодорожной станцией Мучкап; точка подхода отдельно не проверена.",
+          "source": "release102-muchkap-guide"
+        }
+      }
+    },
+    {
+      "id": "tambov-muchkap-mother",
+      "facts": {
+        "period": {
+          "text": "Скульптуру подарил Мучкапскому Зураб Церетели в конце лета 2010 года.",
+          "source": "release102-muchkap-guide"
+        },
+        "location": {
+          "text": "Расположена при въезде в посёлок. Безопасный пешеходный подход и парковку уточняйте на месте.",
+          "source": "release102-muchkap-mother"
+        },
+        "viewpoint": {
+          "text": "Образ матери с иконой посвящён благословению и благодарности родителям.",
+          "source": "release102-muchkap-guide"
+        }
+      }
+    },
+    {
+      "id": "tambov-muchkap-cranes",
+      "facts": {
+        "period": {
+          "text": "Мемориал открыли в июне 2011 года, приурочив церемонию ко Дню России.",
+          "source": "release102-muchkap-guide"
+        },
+        "viewpoint": {
+          "text": "Композиция Зураба Церетели с летящими журавлями посвящена погибшим в Великой Отечественной войне землякам.",
+          "source": "release102-muchkap-guide"
+        }
+      }
+    },
+    {
+      "id": "tambov-muchkap-ark",
+      "facts": {
+        "location": {
+          "text": "Центральная площадь Мучкапского.",
+          "source": "release102-muchkap-guide"
+        },
+        "facilities": {
+          "text": "Фонтан появился в 2008 году; муниципальный путеводитель описывает вечернюю подсветку. Работу воды и подсветки на выбранную дату нужно уточнить.",
+          "source": "release102-muchkap-guide"
+        }
+      }
+    },
+    {
+      "id": "tambov-muchkap-family-sculpture",
+      "facts": {
+        "location": {
+          "text": "Лужайка перед зданием ЗАГСа.",
+          "source": "release102-muchkap-guide"
+        },
+        "period": {
+          "text": "Скульптор Александр Рукавишников подарил композицию к открытию Дворца бракосочетания в 2012 году.",
+          "source": "release102-muchkap-guide"
+        },
+        "viewpoint": {
+          "text": "Группа лошадей передаёт идею семейных связей и заботы.",
+          "source": "release102-muchkap-guide"
+        }
+      }
+    },
+    {
+      "id": "tambov-muchkap-steam-locomotive",
+      "facts": {
+        "viewpoint": {
+          "text": "Паровоз привезли из Белгорода как подарок посёлку. Достоверная связь именно этого локомотива с поездками знаменитых людей не установлена.",
+          "source": "release102-muchkap-guide"
+        }
+      }
+    },
+    {
+      "id": "tambov-muchkap-aleksandr-nevsky",
+      "facts": {
+        "period": {
+          "text": "Строительство началось в 2008 году; освящение нового храма состоялось 12 сентября 2010 года.",
+          "source": "release102-muchkap-church"
+        },
+        "viewpoint": {
+          "text": "Над папертью находится подаренная Зурабом Церетели Иверская икона, выполненная в цветной глазури; на площади перед входом — памятник Александру Невскому.",
+          "source": "release102-muchkap-church"
+        }
+      }
+    },
+    {
+      "id": "tambov-shapkino-school-museum",
+      "facts": {
+        "exhibition": {
+          "text": "Коллекция знакомит с сельскими традициями и вещами, которые передавались в местных семьях. Основательница и хранительница — педагог Любовь Манаенкова.",
+          "source": "release102-shapkino-school"
+        },
+        "format": {
+          "text": "В октябре 2026 года музей принимал учебную делегацию из Кыргызстана. Индивидуальный визит в школьный музей следует согласовать заранее.",
+          "source": "release102-shapkino-school"
+        }
+      }
+    },
+    {
+      "id": "tambov-shapkino-istoki",
+      "facts": {
+        "location": {
+          "text": "Село Шапкино, улица Советская, 25, здание детской библиотеки.",
+          "source": "release102-shapkino-library"
+        },
+        "format": {
+          "text": "Музей «Истоки» размещается в здании XIX века, где прежде находилось волостное правление. Публикация августа 2026 года подтверждает размещение музея и библиотеки.",
+          "source": "release102-shapkino-building"
+        }
+      }
+    }
+  ]
+}
