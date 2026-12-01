@@ -1,0 +1,131 @@
+{
+  "base": "3d662fb0f6d19dfa346e34934798e98e3f292663",
+  "sources": {
+    "deep-bsk-museum": {
+      "url": "https://www.culture.ru/institutes/10519/borisoglebskii-istoriko-khudozhestvennyi-muzei",
+      "label": "Культура.РФ · Борисоглебский историко-художественный музей",
+      "checked": "2026-12-01"
+    },
+    "popov-collection": {
+      "label": "Новохопёрский краеведческий музей · галерея А. В. Попова",
+      "url": "https://www.novohopmuzei.ru/popov/khudozhestvennaya-galereya-im-a-v-popova",
+      "checked": "2026-11-28"
+    },
+    "dyakov": {
+      "label": "Администрация Балашова · экскурсии Дома Дьякова",
+      "url": "https://balashovadmin.ru/balashov/afisha/kraevedcheskij-muzej/636-tematicheskie-vystavki-i-peshekhodnye-ekskursii-po-istoricheskomu-tsentru-goroda/",
+      "checked": "2026-11-28"
+    },
+    "balashov-military": {
+      "label": "Культура.РФ · отдел воинской славы и адрес",
+      "url": "https://www.culture.ru/institutes/102178/otdel-voinskoi-slavy-g-balashova",
+      "checked": "2026-11-28"
+    },
+    "release117-uryupinsk-report": {
+      "label": "Администрация Урюпинска · ежегодный отчёт, музейные подразделения",
+      "url": "https://urupinsk.net/about/deyatelnost-administratsii/texs.php?ELEMENT_ID=21537",
+      "checked": "2026-12-01"
+    },
+    "release117-olshanka-museum": {
+      "label": "Тамбовский областной краеведческий музей · семинар о муниципальных музеях, 9 сентября 2026 года",
+      "url": "https://tmbmuseum.ru/mainmenu/news/relevant/9-sentyabrya-byl-proveden-oblastnoj-seminar-munitsipalnye-muzei-i-kulturnyj-turizm-kak-faktory-razvitiya-territorii",
+      "checked": "2026-12-01"
+    },
+    "pady-volost-heritage": {
+      "label": "«Общественное мнение» · сведения комитета об охране бывшего волостного правления",
+      "url": "https://om-saratov.ru/novosti/02-december-2024-i150376-dom-volostnogo-pravleniya",
+      "checked": "2026-11-28"
+    },
+    "release106-school-museum": {
+      "url": "https://multiurok.ru/files/issliedovatiel-skaia-kraieviedchieskaia-rabota-eks.html",
+      "label": "Краеведческая исследовательская работа · музейная комната Карай-Салтыково",
+      "checked": "2026-12-01"
+    },
+    "hoper-museum": {
+      "label": "Хопёрский заповедник · режим и экспозиция Музея природы",
+      "url": "https://hoperzap.ru/museum",
+      "checked": "2026-11-28"
+    },
+    "balashov-museum": {
+      "label": "Администрация Балашова · график и афиша краеведческого музея",
+      "url": "https://balashovadmin.ru/balashov/afisha/kraevedcheskij-muzej/",
+      "checked": "2026-11-28"
+    }
+  },
+  "create": [],
+  "update": [],
+  "relations": [
+    {
+      "from": "bsk-gallery",
+      "to": "bsk-museum",
+      "type": "museum_unit_of",
+      "source": "deep-bsk-museum"
+    },
+    {
+      "from": "novohopersk-popov-gallery",
+      "to": "novohopersk-museum",
+      "type": "museum_unit_of",
+      "source": "popov-collection"
+    },
+    {
+      "from": "balashov-dyakov-house",
+      "to": "balashov-local-museum",
+      "type": "museum_unit_of",
+      "source": "dyakov"
+    },
+    {
+      "from": "balashov-military-museum",
+      "to": "balashov-local-museum",
+      "type": "museum_unit_of",
+      "source": "balashov-military"
+    },
+    {
+      "from": "vg-goat-museum",
+      "to": "vg-uryupinsk-local-museum",
+      "type": "museum_unit_of",
+      "source": "release117-uryupinsk-report"
+    },
+    {
+      "from": "vg-uryupinsk-gallery",
+      "to": "vg-uryupinsk-local-museum",
+      "type": "museum_unit_of",
+      "source": "release117-uryupinsk-report"
+    },
+    {
+      "from": "tambov-moiseevo-alabushka-museum",
+      "to": "tambov-olshanka-museum",
+      "type": "same_museum",
+      "source": "release117-olshanka-museum"
+    },
+    {
+      "from": "tambov-olshanka-museum",
+      "to": "tambov-olshanka-resurrection",
+      "type": "historical_connection",
+      "source": "release117-olshanka-museum"
+    },
+    {
+      "from": "pady-volost-museum",
+      "to": "pady-naryshkin-estate",
+      "type": "historical_connection",
+      "source": "pady-volost-heritage"
+    },
+    {
+      "from": "tambov-inzhavino-karay-saltykovo-school-museum",
+      "to": "tambov-karay-saltykovo-estate",
+      "type": "historical_connection",
+      "source": "release106-school-museum"
+    },
+    {
+      "from": "varvarino-nature-museum",
+      "to": "hoper-reserve",
+      "type": "related_activity",
+      "source": "hoper-museum"
+    },
+    {
+      "from": "balashov-local-museum",
+      "to": "balashov-kuibyshev-park",
+      "type": "located_in",
+      "source": "balashov-museum"
+    }
+  ]
+}

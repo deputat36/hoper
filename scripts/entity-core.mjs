@@ -14,7 +14,7 @@ const fail = message => { throw new Error('Entity core: ' + message); };
 const key = (...parts) => JSON.stringify(parts);
 const validId = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 const relationTypes = new Set(Object.keys(relationLabels));
-const symmetric = new Set(['related_activity', 'historical_connection', 'nearby']);
+const symmetric = new Set(['related_activity', 'historical_connection', 'nearby', 'same_museum']);
 
 /**
  * Read-only projection over the existing catalogue and editorial facts.

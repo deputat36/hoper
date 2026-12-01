@@ -1774,6 +1774,16 @@
       "url": "https://forum.vgd.ru/post/1863/120100/p3750428.htm",
       "label": "ВГД · исторические сведения о Б.С. Веселовском и его захоронении в Бобылёвке",
       "checked": "2026-12-01"
+    },
+    "release117-uryupinsk-report": {
+      "label": "Администрация Урюпинска · ежегодный отчёт, музейные подразделения",
+      "url": "https://urupinsk.net/about/deyatelnost-administratsii/texs.php?ELEMENT_ID=21537",
+      "checked": "2026-12-01"
+    },
+    "release117-olshanka-museum": {
+      "label": "Тамбовский областной краеведческий музей · семинар о муниципальных музеях, 9 сентября 2026 года",
+      "url": "https://tmbmuseum.ru/mainmenu/news/relevant/9-sentyabrya-byl-proveden-oblastnoj-seminar-munitsipalnye-muzei-i-kulturnyj-turizm-kak-faktory-razvitiya-territorii",
+      "checked": "2026-12-01"
     }
   },
   "places": {
@@ -6909,6 +6919,78 @@
       "to": "bobylevka-trinity-church",
       "type": "historical_connection",
       "source": "release108-romanovka-tour"
+    },
+    {
+      "from": "bsk-gallery",
+      "to": "bsk-museum",
+      "type": "museum_unit_of",
+      "source": "deep-bsk-museum"
+    },
+    {
+      "from": "novohopersk-popov-gallery",
+      "to": "novohopersk-museum",
+      "type": "museum_unit_of",
+      "source": "popov-collection"
+    },
+    {
+      "from": "balashov-dyakov-house",
+      "to": "balashov-local-museum",
+      "type": "museum_unit_of",
+      "source": "dyakov"
+    },
+    {
+      "from": "balashov-military-museum",
+      "to": "balashov-local-museum",
+      "type": "museum_unit_of",
+      "source": "balashov-military"
+    },
+    {
+      "from": "vg-goat-museum",
+      "to": "vg-uryupinsk-local-museum",
+      "type": "museum_unit_of",
+      "source": "release117-uryupinsk-report"
+    },
+    {
+      "from": "vg-uryupinsk-gallery",
+      "to": "vg-uryupinsk-local-museum",
+      "type": "museum_unit_of",
+      "source": "release117-uryupinsk-report"
+    },
+    {
+      "from": "tambov-moiseevo-alabushka-museum",
+      "to": "tambov-olshanka-museum",
+      "type": "same_museum",
+      "source": "release117-olshanka-museum"
+    },
+    {
+      "from": "tambov-olshanka-museum",
+      "to": "tambov-olshanka-resurrection",
+      "type": "historical_connection",
+      "source": "release117-olshanka-museum"
+    },
+    {
+      "from": "pady-volost-museum",
+      "to": "pady-naryshkin-estate",
+      "type": "historical_connection",
+      "source": "pady-volost-heritage"
+    },
+    {
+      "from": "tambov-inzhavino-karay-saltykovo-school-museum",
+      "to": "tambov-karay-saltykovo-estate",
+      "type": "historical_connection",
+      "source": "release106-school-museum"
+    },
+    {
+      "from": "varvarino-nature-museum",
+      "to": "hoper-reserve",
+      "type": "related_activity",
+      "source": "hoper-museum"
+    },
+    {
+      "from": "balashov-local-museum",
+      "to": "balashov-kuibyshev-park",
+      "type": "located_in",
+      "source": "balashov-museum"
     }
   ]
 }
