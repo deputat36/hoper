@@ -53,7 +53,7 @@ assert(pitim.includes('1889')&&pitim.includes('1898')&&pitim.includes('расх�
 const nik=visits.places[church.id].facts.period.text;
 assert(nik.includes('1889')&&nik.includes('1911')&&nik.includes('1899–1911'));
 assert(visits.places['tambov-rzhaksa-semenovka-chapel'].facts.heritage.text.includes('1904'));
-assert(visits.places['tambov-rzhaksa-skazka'].facts.booking.text.includes('март 2022'));
+assert(visits.places['tambov-rzhaksa-skazka'].facts.booking.text.includes('марте 2022'));
 assert(visits.places['tambov-vyazovoe-predtechensky-well'].facts.terrain.text.includes('2007'));
 const sitemap=await read('sitemap.xml');
 for(const id of created)assert(sitemap.includes('https://prikhoperye.tosborisoglebsk.ru/mesta/'+id+'/'));
