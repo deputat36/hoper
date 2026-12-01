@@ -68,7 +68,7 @@ jobs:
           paths = subprocess.check_output(['git','ls-files','-m','-o','--exclude-standard','-z']).decode().split('\0')
           for path in sorted(set(paths)-{''}):
               assert not path.startswith('.github/') and '__pycache__' not in path, path
-              content = Path(path).read_text(encoding='utf-8')
+              content = Path(path).read_bytes().decode('utf-8')
               sha = subprocess.check_output(['git','hash-object',path],text=True).strip()
               chunks = [content[i:i+6000] for i in range(0,len(content),6000)] or ['']
               for i,chunk in enumerate(chunks):
