@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "points": [
+    {
+      "id": "nav-hoper-visitor-center",
+      "kind": "visitor_center",
+      "name": "Визит-центр Хопёрского заповедника",
+      "placeIds": [
+        "hoper-reserve",
+        "tour-de-hoper",
+        "hoper-kayak-route",
+        "hoper-legends-trail",
+        "hoper-russian-desman-trail",
+        "hoper-ecosystems-tour"
+      ],
+      "evidence": {
+        "placeId": "hoper-reserve",
+        "field": "start"
+      },
+      "coordinates": {
+        "type": "catalog_reference",
+        "placeId": "hoper-reserve"
+      },
+      "note": "Ориентир для оформления разрешения и уточнения условий. Не подтверждает место входа на тропу, начала сплава или встречи с экскурсоводом.",
+      "access": "verify",
+      "addressSearch": true
+    },
+    {
+      "id": "nav-tour-de-hoper-start",
+      "kind": "start",
+      "name": "Начало веломаршрута",
+      "placeIds": [
+        "tour-de-hoper"
+      ],
+      "evidence": {
+        "placeId": "tour-de-hoper",
+        "field": "start"
+      },
+      "coordinates": {
+        "type": "none"
+      },
+      "note": "Уточните точку старта при оформлении разрешения.",
+      "access": "restricted"
+    },
+    {
+      "id": "nav-hoper-kayak-start",
+      "kind": "start",
+      "name": "Место выхода на воду",
+      "placeIds": [
+        "hoper-kayak-route"
+      ],
+      "evidence": {
+        "placeId": "hoper-kayak-route",
+        "field": "start"
+      },
+      "coordinates": {
+        "type": "none"
+      },
+      "note": "Точка старта не подтверждена; согласуйте выход на воду с отделом охраны.",
+      "access": "restricted"
+    },
+    {
+      "id": "nav-hoper-kayak-finish",
+      "kind": "finish",
+      "name": "Выход с водного маршрута",
+      "placeIds": [
+        "hoper-kayak-route"
+      ],
+      "evidence": {
+        "placeId": "hoper-kayak-route",
+        "field": "start"
+      },
+      "coordinates": {
+        "type": "none"
+      },
+      "note": "Район Новохопёрска — ориентир, а не точная точка высадки.",
+      "access": "restricted"
+    },
+    {
+      "id": "nav-hoper-kayak-island",
+      "kind": "overnight",
+      "name": "Остров на Хопре — первая разрешённая стоянка",
+      "placeIds": [
+        "hoper-kayak-route"
+      ],
+      "evidence": {
+        "placeId": "hoper-kayak-route",
+        "question": "Где разрешено останавливаться на ночёвку?"
+      },
+      "coordinates": {
+        "type": "published_dms",
+        "lat": "51°17′04,15″",
+        "lon": "41°51′30,39″"
+      },
+      "note": "Стоянка на водном маршруте по опубликованной схеме; не автомобильный подъезд. Согласуйте ночёвку и актуальную схему с отделом охраны.",
+      "access": "restricted"
+    },
+    {
+      "id": "nav-hoper-kayak-varvarino",
+      "kind": "overnight",
+      "name": "Варварино, квартал № 122 — вторая стоянка",
+      "placeIds": [
+        "hoper-kayak-route"
+      ],
+      "evidence": {
+        "placeId": "hoper-kayak-route",
+        "question": "Где разрешено останавливаться на ночёвку?"
+      },
+      "coordinates": {
+        "type": "published_dms",
+        "lat": "51°11′47,25″",
+        "lon": "41°43′08,64″"
+      },
+      "note": "Стоянка на водном маршруте по опубликованной схеме; не автомобильный подъезд. Согласуйте ночёвку и актуальную схему с отделом охраны.",
+      "access": "restricted"
+    },
+    {
+      "id": "nav-hoper-kayak-rogovaya",
+      "kind": "overnight",
+      "name": "Роговая коса, квартал № 141 — третья стоянка",
+      "placeIds": [
+        "hoper-kayak-route"
+      ],
+      "evidence": {
+        "placeId": "hoper-kayak-route",
+        "question": "Где разрешено останавливаться на ночёвку?"
+      },
+      "coordinates": {
+        "type": "published_dms",
+        "lat": "51°10′08,30″",
+        "lon": "41°38′00,06″"
+      },
+      "note": "Стоянка на водном маршруте по опубликованной схеме; не автомобильный подъезд. Согласуйте ночёвку и актуальную схему с отделом охраны.",
+      "access": "restricted"
+    },
+    {
+      "id": "nav-hoper-camping-site",
+      "kind": "overnight",
+      "name": "Площадка для собственной палатки",
+      "placeIds": [
+        "hoper-reserve-camping"
+      ],
+      "evidence": {
+        "placeId": "hoper-reserve-camping",
+        "field": "facilities"
+      },
+      "coordinates": {
+        "type": "none"
+      },
+      "note": "Точное место стоянки уточняйте в заявке на разрешение.",
+      "access": "restricted"
+    },
+    {
+      "id": "nav-hoper-auto-meeting",
+      "kind": "meeting",
+      "name": "Место встречи с экскурсоводом",
+      "placeIds": [
+        "hoper-ecosystems-tour"
+      ],
+      "evidence": {
+        "placeId": "hoper-ecosystems-tour",
+        "field": "booking"
+      },
+      "coordinates": {
+        "type": "none"
+      },
+      "note": "Точку встречи подтвердите при предварительной записи.",
+      "access": "verify"
+    },
+    {
+      "id": "nav-povorino-museum-parking",
+      "kind": "parking",
+      "name": "Парковка при краеведческом музее",
+      "placeIds": [
+        "povorino-local-museum"
+      ],
+      "evidence": {
+        "placeId": "povorino-local-museum",
+        "field": "location"
+      },
+      "coordinates": {
+        "type": "none"
+      },
+      "note": "Парковка упомянута источником, точный въезд не установлен.",
+      "access": "verify"
+    },
+    {
+      "id": "nav-povorino-square-parking",
+      "kind": "parking",
+      "name": "Парковка при сквере",
+      "placeIds": [
+        "povorino-yubileyny-square"
+      ],
+      "evidence": {
+        "placeId": "povorino-yubileyny-square",
+        "field": "parking"
+      },
+      "coordinates": {
+        "type": "none"
+      },
+      "note": "Точные координаты и условия въезда не установлены.",
+      "access": "verify"
+    },
+    {
+      "id": "nav-zefir-parking",
+      "kind": "parking",
+      "name": "Парковка гостевого дома",
+      "placeIds": [
+        "balashov-stay-zefir"
+      ],
+      "evidence": {
+        "placeId": "balashov-stay-zefir",
+        "field": "parking"
+      },
+      "coordinates": {
+        "type": "none"
+      },
+      "note": "Уточните въезд и наличие мест при бронировании.",
+      "access": "verify"
+    },
+    {
+      "id": "nav-bsk-equestrian-entrance",
+      "kind": "entrance",
+      "name": "Вход на конноспортивную площадку",
+      "placeIds": [
+        "bsk-equestrian"
+      ],
+      "evidence": {
+        "placeId": "bsk-equestrian",
+        "field": "location"
+      },
+      "coordinates": {
+        "type": "none"
+      },
+      "note": "Не путайте адрес площадки с адресом спортивной школы или пунктом приёма заявлений.",
+      "access": "verify"
+    }
+  ]
+}

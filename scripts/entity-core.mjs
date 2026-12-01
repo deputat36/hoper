@@ -3,6 +3,7 @@ import defaultRegistry from '../data/entity-registry.js';
 import { resolvePlaceProfileKey } from './place-types.mjs';
 import {validateEvents} from '../event-core.js';
 import {providerRows} from './provider-core.mjs';
+import {navigationRows} from './navigation-core.mjs';
 
 const fail = message => { throw new Error('Entity core: ' + message); };
 const key = (...parts) => JSON.stringify(parts);
@@ -15,7 +16,7 @@ const symmetric = new Set(['related_activity', 'historical_connection', 'nearby'
  * The graph is not a publication manifest: preserve route publication flags.
  * Geographic nodes reproduce catalogue labels, not verified municipal registers.
  */
-export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { strict = false, eventCatalog = null, providerCatalog = null } = {}) {
+export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { strict = false, eventCatalog = null, providerCatalog = null, navigationCatalog = null } = {}) {
   validateRelations(catalog,visits);
   if (registry.schemaVersion !== 1) fail('unsupported schema version');
   const nodes = new Map(), edges = [], edgeKeys = new Set(), issues = [];
@@ -102,6 +103,12 @@ export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { 
       addNode({id:s.id,kind:'service',label:s.name,path:'/uslugi/#'+s.id,serviceKind:s.kind});
       addEdge({from:s.providerId,to:s.id,type:s.kind==='activity'?'regulates_activity':'offers',source:s.facts[0].source,origin:'providers'});
       addEdge({from:s.id,to:s.placeId,type:'available_at',source:s.facts[0].source,origin:'providers'});
+    }
+  }
+  if(navigationCatalog){
+    for(const point of navigationRows(navigationCatalog,catalog,visits)){
+      addNode({id:point.id,kind:'navigation_point',label:point.name,path:point.primary.path+'#'+point.id,pointKind:point.kind,precision:point.coordinates.type,lat:point.lat,lon:point.lon,access:point.access,routable:point.routable});
+      for(const id of point.placeIds)addEdge({from:point.id,to:id,type:'orientation_for',source:point.sourceId,origin:'navigation'});
     }
   }
   if (strict && issues.length) fail(JSON.stringify(issues));

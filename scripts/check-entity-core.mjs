@@ -8,7 +8,10 @@ import { buildEntityGraph, relatedEntities } from './entity-core.mjs';
 const visits = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
 const eventCatalog=JSON.parse(await readFile(new URL('../data/events.json',import.meta.url),'utf8'));
 const providerCatalog=JSON.parse(await readFile(new URL('../data/providers.json',import.meta.url),'utf8'));
-const graph = buildEntityGraph(catalog, visits, registry, { strict: true,eventCatalog,providerCatalog });
+const navigationCatalog=JSON.parse(await readFile(new URL('../data/navigation-points.json',import.meta.url),'utf8'));
+const graph = buildEntityGraph(catalog, visits, registry, { strict: true,eventCatalog,providerCatalog,navigationCatalog });
+assert.equal(graph.nodes.filter(n=>n.kind==='navigation_point').length,navigationCatalog.points.length);
+for(const p of navigationCatalog.points){assert.deepEqual(relatedEntities(graph,p.id,'orientation_for').map(r=>r.entity.id),p.placeIds);assert.equal(graph.nodes.find(n=>n.id===p.id).routable,false);}
 assert.equal(graph.nodes.filter(n=>n.kind==='organization').length,providerCatalog.organizations.length);
 assert.equal(graph.nodes.filter(n=>n.kind==='service').length,providerCatalog.services.length);
 for(const s of providerCatalog.services){assert.equal(relatedEntities(graph,s.id,s.kind==='activity'?'regulates_activity':'offers')[0].entity.id,s.providerId);assert.equal(relatedEntities(graph,s.id,'available_at')[0].entity.id,s.placeId);}
