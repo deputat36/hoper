@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "events": {
+    "tsarevna-lyagushka": {
+      "title": "«Царевна-лягушка»",
+      "kind": "Музыкальная сказка",
+      "minimumAge": 6
+    },
+    "golubtsy-po-obyavleniyu": {
+      "title": "«Голубцы по объявлению»",
+      "kind": "Спектакль",
+      "minimumAge": 16
+    },
+    "v-gostyakh-u-skazki": {
+      "title": "«В гостях у сказки. Приключения Ушастика и зажигательные проказы Злорадии»",
+      "kind": "Детский спектакль",
+      "minimumAge": 0
+    },
+    "pletenie-iz-ekolozy": {
+      "title": "Плетение из эколозы",
+      "kind": "Мастер-класс",
+      "minimumAge": 12
+    },
+    "kogda-ya-vyrastu": {
+      "title": "«Когда я вырасту, я стану…»",
+      "kind": "Интерактивный моноспектакль",
+      "minimumAge": 6
+    },
+    "prestizh": {
+      "title": "Арт-фестиваль эстрады «Престиж»",
+      "kind": "Фестиваль",
+      "minimumAge": 6
+    },
+    "staromodnaya-komediya": {
+      "title": "«Старомодная комедия»",
+      "kind": "Спектакль",
+      "minimumAge": 12
+    },
+    "golos-epokhi": {
+      "title": "«Голос эпохи»",
+      "kind": "Спектакль",
+      "minimumAge": 12
+    }
+  },
+  "occurrences": [
+    {
+      "id": "tsarevna-lyagushka-2026-11-28",
+      "eventId": "tsarevna-lyagushka",
+      "venueId": "bsk-drama",
+      "start": "2026-11-28T11:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1167",
+        "label": "Билеты и время показа",
+        "checked": null
+      }
+    },
+    {
+      "id": "golubtsy-po-obyavleniyu-2026-11-28",
+      "eventId": "golubtsy-po-obyavleniyu",
+      "venueId": "bsk-drama",
+      "start": "2026-11-28T18:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1168",
+        "label": "Билеты и время показа",
+        "checked": null
+      }
+    },
+    {
+      "id": "v-gostyakh-u-skazki-2026-11-29",
+      "eventId": "v-gostyakh-u-skazki",
+      "venueId": "bsk-drama",
+      "start": "2026-11-29T11:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1174",
+        "label": "Билеты и время показа",
+        "checked": null
+      }
+    },
+    {
+      "id": "pletenie-iz-ekolozy-2026-12-04",
+      "eventId": "pletenie-iz-ekolozy",
+      "venueId": "bsk-crafts",
+      "start": "2026-12-04T14:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://mybsk.ru/master-klass-po-pleteniyu-iz-ekolozy-12-13/",
+        "label": "Программа и запись",
+        "checked": null
+      }
+    },
+    {
+      "id": "kogda-ya-vyrastu-2026-12-05",
+      "eventId": "kogda-ya-vyrastu",
+      "venueId": "bsk-drama",
+      "start": "2026-12-05T11:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1219",
+        "label": "Билеты и время показа",
+        "checked": null
+      }
+    },
+    {
+      "id": "prestizh-2026-12-05",
+      "eventId": "prestizh",
+      "venueId": "bsk-zvezdny",
+      "start": "2026-12-05T12:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://mybsk.ru/art-festival-prestizh-6/",
+        "label": "Анонс фестиваля",
+        "checked": null
+      }
+    },
+    {
+      "id": "staromodnaya-komediya-2026-12-13",
+      "eventId": "staromodnaya-komediya",
+      "venueId": "bsk-drama",
+      "start": "2026-12-13T17:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1225",
+        "label": "Билеты и время показа",
+        "checked": null
+      }
+    },
+    {
+      "id": "golos-epokhi-2026-12-18",
+      "eventId": "golos-epokhi",
+      "venueId": "bsk-drama",
+      "start": "2026-12-18T18:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1226",
+        "label": "Билеты и время показа",
+        "checked": null
+      }
+    },
+    {
+      "id": "v-gostyakh-u-skazki-2026-12-20",
+      "eventId": "v-gostyakh-u-skazki",
+      "venueId": "bsk-drama",
+      "start": "2026-12-20T11:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1230",
+        "label": "Билеты и время показа",
+        "checked": null
+      }
+    }
+  ]
+}

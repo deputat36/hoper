@@ -1,5 +1,9 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
+import {validateEvents,eventRows} from '../event-core.js';
+import {patchCalendar,patchVenueEvents} from './event-pages.mjs';
+const eventData=JSON.parse(await readFile(new URL('../data/events.json',import.meta.url),'utf8'));
+validateEvents(eventData,catalog);
 import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
 import { fields, placeType, resolvePlaceProfileKey } from './place-types.mjs';
 import { buildPublicGuides } from './public-guides.mjs';
@@ -333,7 +337,7 @@ for (const place of catalog.places) {
   validateEditorial(place, edit, profile);
   const path = new URL(`../mesta/${place.id}/index.html`, import.meta.url);
   const before = await readFile(path, 'utf8');
-  const after = renderCard(before, place, edit, profile);
+  const after = patchVenueEvents(renderCard(before, place, edit, profile),eventRows(eventData,catalog,place.id));
   if (before !== after) changes.push([path, after]);
 }
 for (const [path, html] of changes) await writeFile(path, html);
@@ -366,6 +370,10 @@ const updatedForm = marked(withCount,'photo-groups',groupedRequests);
 if (updatedForm !== formHtml) await writeFile(formPath, updatedForm);
 
 await buildPublicGuides(catalog, sourceIndex);
+const calendarPath=new URL('../afisha/index.html',import.meta.url);
+const calendarBefore=await readFile(calendarPath,'utf8');
+const calendarAfter=patchCalendar(calendarBefore,eventRows(eventData,catalog));
+if(calendarBefore!==calendarAfter)await writeFile(calendarPath,calendarAfter);
 
 // Regenerate the planner's evidence index along with public place cards.
 await import('./build-visit-readiness.mjs');

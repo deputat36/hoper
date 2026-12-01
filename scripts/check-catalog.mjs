@@ -17,7 +17,8 @@ const visits = JSON.parse(await readFile(siteFile('/data/place-visits.json'), 'u
 validateFeatures(catalog, visits);
 assert.deepEqual(insightContext, Object.fromEntries(catalog.places.filter(p=>Object.hasOwn(featureData.records,p.id)).map(p=>[p.id,{id:p.id,category:p.category,distanceKm:p.distanceKm??null}])));
 validateCollections(catalog);
-const entityGraph = buildEntityGraph(catalog, visits);
+const eventCatalog=JSON.parse(await readFile(siteFile('/data/events.json'),'utf8'));
+const entityGraph = buildEntityGraph(catalog, visits, undefined, {eventCatalog});
 if (entityGraph.issues.length) console.warn('Entity registry needs updates:', JSON.stringify(entityGraph.issues));
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 assert.equal(urls.length, new Set(urls).size);
