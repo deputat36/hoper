@@ -2,6 +2,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
 import {validateEvents,eventRows} from '../event-core.js';
 import {patchCalendar,patchVenueEvents} from './event-pages.mjs';
+import {providerRows} from './provider-core.mjs';
+import {patchPlaceServices,renderProviderDirectory} from './provider-pages.mjs';
 const eventData=JSON.parse(await readFile(new URL('../data/events.json',import.meta.url),'utf8'));
 validateEvents(eventData,catalog);
 import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
@@ -28,6 +30,8 @@ const accessLabels = {
 };
 import {relationLabels,validateRelations} from '../relation-core.js';
 validateRelations(catalog,{sources:sourceIndex,relations});
+const providers=JSON.parse(await readFile(new URL('../data/providers.json',import.meta.url),'utf8'));
+const providerView=providerRows(providers,catalog,{sources:sourceIndex,places:editorial});
 
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -337,7 +341,7 @@ for (const place of catalog.places) {
   validateEditorial(place, edit, profile);
   const path = new URL(`../mesta/${place.id}/index.html`, import.meta.url);
   const before = await readFile(path, 'utf8');
-  const after = patchVenueEvents(renderCard(before, place, edit, profile),eventRows(eventData,catalog,place.id));
+  const after = patchPlaceServices(patchVenueEvents(renderCard(before, place, edit, profile),eventRows(eventData,catalog,place.id)),place.id,providerView);
   if (before !== after) changes.push([path, after]);
 }
 for (const [path, html] of changes) await writeFile(path, html);
@@ -377,4 +381,8 @@ if(calendarBefore!==calendarAfter)await writeFile(calendarPath,calendarAfter);
 
 // Regenerate the planner's evidence index along with public place cards.
 await import('./build-visit-readiness.mjs');
+const providerPath=new URL('../uslugi/index.html',import.meta.url);
+const providerBefore=await readFile(providerPath,'utf8');
+const providerAfter=renderProviderDirectory(providerBefore,providerView);
+if(providerBefore!==providerAfter)await writeFile(providerPath,providerAfter);
 await import('./build-search-index.mjs');

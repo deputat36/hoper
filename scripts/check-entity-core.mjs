@@ -7,7 +7,11 @@ import { buildEntityGraph, relatedEntities } from './entity-core.mjs';
 
 const visits = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
 const eventCatalog=JSON.parse(await readFile(new URL('../data/events.json',import.meta.url),'utf8'));
-const graph = buildEntityGraph(catalog, visits, registry, { strict: true,eventCatalog });
+const providerCatalog=JSON.parse(await readFile(new URL('../data/providers.json',import.meta.url),'utf8'));
+const graph = buildEntityGraph(catalog, visits, registry, { strict: true,eventCatalog,providerCatalog });
+assert.equal(graph.nodes.filter(n=>n.kind==='organization').length,providerCatalog.organizations.length);
+assert.equal(graph.nodes.filter(n=>n.kind==='service').length,providerCatalog.services.length);
+for(const s of providerCatalog.services){assert.equal(relatedEntities(graph,s.id,s.kind==='activity'?'regulates_activity':'offers')[0].entity.id,s.providerId);assert.equal(relatedEntities(graph,s.id,'available_at')[0].entity.id,s.placeId);}
 assert.equal(graph.nodes.filter(n=>n.kind==='event').length,Object.keys(eventCatalog.events).length);
 assert.equal(graph.nodes.filter(n=>n.kind==='event_occurrence').length,eventCatalog.occurrences.length);
 for(const session of eventCatalog.occurrences){

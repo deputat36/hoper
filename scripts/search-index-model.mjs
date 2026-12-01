@@ -12,7 +12,7 @@ export function patchAreaIds(html,registry){
  return html.replace(/<section class="geo-area"(?: id="[^"]+")?>(?=<h3>[^<]+<small>[^<]+<\/small><\/h3><div class="geo-localities"><details class="geo-locality" id="[^"]+" data-region="([^"]+)" data-area="([^"]+)")/g,(_match,region,area)=>'<section class="geo-area" id="'+esc(areaId(registry,decode(region),decode(area)))+'">');
 }
 
-export function buildSearchIndex(catalog,registry,eventData,videoData,geoHtml,guides,localityPages){
+export function buildSearchIndex(catalog,registry,eventData,videoData,geoHtml,guides,localityPages,providerEntries=[]){
  const rows=[],ids=new Set(),paths=new Set(),byPlace=new Map(catalog.places.map(p=>[p.id,p]));
  const category={nature:"Природа",museums:"Музеи",history:"История и архитектура",culture:"Культура",leisure:"Досуг и отдых",stay:"Ночлег"};
  const add=(row)=>{
@@ -65,6 +65,7 @@ export function buildSearchIndex(catalog,registry,eventData,videoData,geoHtml,gu
   if(paths.has(path))continue;
   add({id:"video-"+v.id,kind:"video",name:v.title,path,context:author.name,summary:brief(v.description),keywords:["видео видеоролик",...linked.flatMap(p=>[p.name,p.locality,p.region]),...linkedRoutes.map(r=>r.name)].join(" ")});
  }
+ for(const entry of providerEntries)add(entry);
  return rows.sort((a,b)=>a.id.localeCompare(b.id,"en"));
 }
 
