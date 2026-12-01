@@ -1,6 +1,7 @@
 import {validateRelations,relationLabels} from '../relation-core.js';
 import defaultRegistry from '../data/entity-registry.js';
 import { resolvePlaceProfileKey } from './place-types.mjs';
+import {validateEvents} from '../event-core.js';
 
 const fail = message => { throw new Error('Entity core: ' + message); };
 const key = (...parts) => JSON.stringify(parts);
@@ -13,7 +14,7 @@ const symmetric = new Set(['related_activity', 'historical_connection', 'nearby'
  * The graph is not a publication manifest: preserve route publication flags.
  * Geographic nodes reproduce catalogue labels, not verified municipal registers.
  */
-export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { strict = false } = {}) {
+export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { strict = false, eventCatalog = null } = {}) {
   validateRelations(catalog,visits);
   if (registry.schemaVersion !== 1) fail('unsupported schema version');
   const nodes = new Map(), edges = [], edgeKeys = new Set(), issues = [];
@@ -79,6 +80,16 @@ export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { 
       fail('invalid editorial relation ' + JSON.stringify(relation));
     }
     addEdge({ from, to, type, source, origin: 'editorial' });
+  }
+  if(eventCatalog){
+    validateEvents(eventCatalog,catalog);
+    for(const [id,event] of Object.entries(eventCatalog.events))addNode({id:'event-'+id,kind:'event',label:event.title});
+    for(const session of eventCatalog.occurrences){
+      const id='event-occurrence-'+session.id;
+      addNode({id,kind:'event_occurrence',label:eventCatalog.events[session.eventId].title,path:'/afisha/#'+session.id,start:session.start,end:session.end,status:session.status});
+      addEdge({from:id,to:'event-'+session.eventId,type:'occurrence_of',origin:'events'});
+      addEdge({from:id,to:session.venueId,type:'takes_place_at',origin:'events'});
+    }
   }
   if (strict && issues.length) fail(JSON.stringify(issues));
   return { nodes: [...nodes.values()], edges, issues };

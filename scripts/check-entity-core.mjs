@@ -6,7 +6,16 @@ import { resolvePlaceProfileKey } from './place-types.mjs';
 import { buildEntityGraph, relatedEntities } from './entity-core.mjs';
 
 const visits = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
-const graph = buildEntityGraph(catalog, visits, registry, { strict: true });
+const eventCatalog=JSON.parse(await readFile(new URL('../data/events.json',import.meta.url),'utf8'));
+const graph = buildEntityGraph(catalog, visits, registry, { strict: true,eventCatalog });
+assert.equal(graph.nodes.filter(n=>n.kind==='event').length,Object.keys(eventCatalog.events).length);
+assert.equal(graph.nodes.filter(n=>n.kind==='event_occurrence').length,eventCatalog.occurrences.length);
+for(const session of eventCatalog.occurrences){
+  const id='event-occurrence-'+session.id;
+  assert.equal(relatedEntities(graph,id,'occurrence_of')[0].entity.id,'event-'+session.eventId);
+  assert.equal(relatedEntities(graph,id,'takes_place_at')[0].entity.id,session.venueId);
+  assert(relatedEntities(graph,session.venueId,'takes_place_at').some(x=>x.entity.id===id));
+}
 assert.equal(graph.issues.length, 0);
 assert.equal(graph.nodes.filter(node => node.kind === 'place').length, catalog.places.length);
 assert.equal(graph.nodes.filter(node => node.kind === 'route').length, catalog.routes.length);
