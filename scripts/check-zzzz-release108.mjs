@@ -101,31 +101,6 @@ try{
   assert.match(second,/Applied: 0 file\(s\)\./,'Repeated import changed files');
   console.log(preview.trim().split('\n').at(-1),applied.trim().split('\n').at(-1),second.trim());
   console.log(entity.trim(),site.trim().split('\n').at(-1));
-  // Temporarily export verified generated files against the exact CI merge revision.
-  if(process.env.GITHUB_HEAD_REF==='research/romanovsky-108'){
-    const paths=[...new Set([
-      ...run(work,'git',['diff','--name-only']).trim().split(/\r?\n/).filter(Boolean),
-      ...run(work,'git',['ls-files','--others','--exclude-standard']).trim().split(/\r?\n/).filter(Boolean)
-    ])].sort();
-    console.log('HOPER108_EXPORT '+JSON.stringify({head,count:paths.length}));
-    for(const path of paths){
-      let base='',blob=null;
-      try{blob=run(work,'git',['rev-parse','HEAD:'+path]).trim();base=run(work,'git',['show','HEAD:'+path]);}catch{assert.equal(blob,null);}
-      const value=await read(work,path);
-      let start=0;while(start<base.length&&start<value.length&&base[start]===value[start])start++;
-      let tail=0;while(tail<base.length-start&&tail<value.length-start&&base[base.length-tail-1]===value[value.length-tail-1])tail++;
-      const replacement=value.slice(start,value.length-tail);
-      const chunks=[];
-      for(let i=0;i<replacement.length;){
-        let end=Math.min(i+4000,replacement.length);
-        if(end<replacement.length&&/[\uD800-\uDBFF]/.test(replacement[end-1]))end--;
-        chunks.push(replacement.slice(i,end));i=end;
-      }
-      console.log('HOPER108_META '+JSON.stringify({path,blob,start,end:base.length-tail,baseLength:base.length,newLength:value.length,chunks:chunks.length}));
-      for(let i=0;i<chunks.length;i++)console.log('HOPER108_CHUNK '+JSON.stringify({path,i,text:chunks[i]}));
-    }
-    console.log('HOPER108_EXPORT_END '+paths.length);
-  }
   console.log('Romanovsky release preview OK: '+catalog.places.length+' places; sources, search, sitemap, CSV, profiles, coordinates, relations and repeat import verified.');
 }finally{
   if(added)run(root,'git',['worktree','remove','--force',work]);
