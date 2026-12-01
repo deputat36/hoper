@@ -9,6 +9,8 @@ import {patchNavigationPoints,serializeNavigationIndex} from './navigation-pages
 import {mediaRows} from './media-core.mjs';
 import {renderMediaLibrary,patchMediaLink} from './media-pages.mjs';
 import {historicalRows} from './history-core.mjs';
+import {timelineRows} from './timeline-core.mjs';
+import {renderTimeline,patchPlaceTimeline} from './timeline-pages.mjs';
 import {renderHistoryDirectory,patchHistoricalPeople,renderPersonPage,patchHistorySitemap} from './history-pages.mjs';
 const eventData=JSON.parse(await readFile(new URL('../data/events.json',import.meta.url),'utf8'));
 validateEvents(eventData,catalog);
@@ -41,6 +43,7 @@ const providers=JSON.parse(await readFile(new URL('../data/providers.json',impor
 const providerView=providerRows(providers,catalog,{sources:sourceIndex,places:editorial});
 const navigationData=JSON.parse(await readFile(new URL('../data/navigation-points.json',import.meta.url),'utf8'));
 const navigationView=navigationRows(navigationData,catalog,{sources:sourceIndex,places:editorial});
+const timelineView=timelineRows(JSON.parse(await readFile(new URL('../data/historical-timeline.json',import.meta.url),'utf8')),catalog,{sources:sourceIndex,places:editorial});
 const historicalView=historicalRows(JSON.parse(await readFile(new URL('../data/historical-people.json',import.meta.url),'utf8')),catalog,{sources:sourceIndex,places:editorial});
 
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
@@ -352,7 +355,7 @@ for (const place of catalog.places) {
   const path = new URL(`../mesta/${place.id}/index.html`, import.meta.url);
   const before = await readFile(path, 'utf8');
   const after = patchMediaLink(patchNavigationPoints(patchPlaceServices(patchVenueEvents(renderCard(before, place, edit, profile),eventRows(eventData,catalog,place.id)),place.id,providerView),place.id,navigationView),place.id,mediaView);
-  const withPeople=patchHistoricalPeople(after,place.id,historicalView);
+  const withPeople=patchPlaceTimeline(patchHistoricalPeople(after,place.id,historicalView),place.id,timelineView);
   if (before !== withPeople) changes.push([path, withPeople]);
 }
 for (const [path, html] of changes) await writeFile(path, html);
@@ -412,4 +415,8 @@ for(const person of historicalView){
 }
 const historySitemap=new URL('../sitemap.xml',import.meta.url);
 await writeFile(historySitemap,patchHistorySitemap(await readFile(historySitemap,'utf8'),historicalView));
+const timelinePath=new URL('../istoriya/index.html',import.meta.url);
+const timelineBefore=await readFile(timelinePath,'utf8');
+const timelineAfter=renderTimeline(timelineBefore,timelineView);
+if(timelineBefore!==timelineAfter)await writeFile(timelinePath,timelineAfter);
 await import('./build-search-index.mjs');

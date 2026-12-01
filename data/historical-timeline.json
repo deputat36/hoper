@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "id": "hist-kazan-1703",
+      "placeId": "bsk-kazan",
+      "fact": "period",
+      "year": 1703,
+      "precision": "year",
+      "kind": "foundation",
+      "title": "Деревянная Казанская церковь"
+    },
+    {
+      "id": "hist-kazan-1811",
+      "placeId": "bsk-kazan",
+      "fact": "period",
+      "year": 1811,
+      "precision": "year",
+      "kind": "construction",
+      "title": "Разрешение на строительство каменного Казанского храма"
+    },
+    {
+      "id": "hist-station-1869",
+      "placeId": "bsk-station",
+      "fact": "period",
+      "year": 1869,
+      "precision": "year",
+      "kind": "construction",
+      "title": "Проект пассажирского здания вокзала Борисоглебска"
+    },
+    {
+      "id": "hist-station-1871",
+      "placeId": "bsk-station",
+      "fact": "period",
+      "year": 1871,
+      "precision": "year",
+      "kind": "opening",
+      "title": "Начало эксплуатации вокзала Борисоглебска"
+    },
+    {
+      "id": "hist-station-management",
+      "placeId": "bsk-station",
+      "fact": "viewpoint",
+      "year": 1871,
+      "endYear": 1893,
+      "precision": "range",
+      "kind": "use",
+      "title": "Управление Грязе-Царицынской железной дороги"
+    },
+    {
+      "id": "hist-gorky-1888",
+      "placeId": "bsk-gorky-house",
+      "fact": "period",
+      "year": 1888,
+      "precision": "year",
+      "kind": "life",
+      "title": "Алексей Пешков в Борисоглебске"
+    },
+    {
+      "id": "hist-modern-1915",
+      "placeId": "bsk-modern-cinema",
+      "fact": "period",
+      "year": 1915,
+      "precision": "year",
+      "kind": "opening",
+      "title": "Первые сеансы электротеатра «Модерн»"
+    },
+    {
+      "id": "hist-modern-1945",
+      "placeId": "bsk-modern-cinema",
+      "fact": "period",
+      "year": 1945,
+      "precision": "year",
+      "kind": "use",
+      "title": "Электротеатр получает название «Победа»"
+    },
+    {
+      "id": "hist-club-1880s",
+      "placeId": "bsk-merchant-club",
+      "fact": "period",
+      "year": 1880,
+      "endYear": 1889,
+      "precision": "decade",
+      "kind": "foundation",
+      "title": "Появление купеческого клуба"
+    },
+    {
+      "id": "hist-club-1915",
+      "placeId": "bsk-merchant-club",
+      "fact": "period",
+      "year": 1915,
+      "precision": "year",
+      "kind": "use",
+      "title": "Здание приспособлено под женское училище"
+    },
+    {
+      "id": "hist-club-1916",
+      "placeId": "bsk-merchant-club",
+      "fact": "period",
+      "year": 1916,
+      "precision": "year",
+      "kind": "use",
+      "title": "Женское училище становится гимназией"
+    },
+    {
+      "id": "hist-club-hospital",
+      "placeId": "bsk-merchant-club",
+      "fact": "viewpoint",
+      "year": 1942,
+      "endYear": 1943,
+      "precision": "range",
+      "kind": "use",
+      "title": "В здании размещается эвакогоспиталь"
+    },
+    {
+      "id": "hist-uprava-printing",
+      "placeId": "bsk-gorodskaya-uprava",
+      "fact": "period",
+      "year": 1918,
+      "endYear": 1925,
+      "precision": "range",
+      "kind": "use",
+      "title": "Типография в здании городской управы"
+    },
+    {
+      "id": "hist-nedelin-1962",
+      "placeId": "bsk-nedelin",
+      "fact": "period",
+      "year": 1962,
+      "precision": "year",
+      "kind": "construction",
+      "title": "Изготовление памятника Неделину"
+    },
+    {
+      "id": "hist-nedelin-1964",
+      "placeId": "bsk-nedelin",
+      "fact": "period",
+      "year": 1964,
+      "precision": "day",
+      "kind": "opening",
+      "title": "Торжественное открытие памятника Неделину",
+      "date": "1964-11-05"
+    },
+    {
+      "id": "hist-nedelin-2002",
+      "placeId": "bsk-nedelin",
+      "fact": "viewpoint",
+      "year": 2002,
+      "precision": "year",
+      "kind": "reconstruction",
+      "title": "Реконструкция площади имени Неделина"
+    },
+    {
+      "id": "hist-library-1897",
+      "placeId": "bsk-childrens-library-tretyakov",
+      "fact": "format",
+      "year": 1897,
+      "precision": "year",
+      "kind": "opening",
+      "title": "Открытие первой публичной библиотеки"
+    },
+    {
+      "id": "hist-library-1990",
+      "placeId": "bsk-childrens-library-tretyakov",
+      "fact": "format",
+      "year": 1990,
+      "precision": "year",
+      "kind": "use",
+      "title": "Детская библиотека размещается в историческом доме"
+    },
+    {
+      "id": "hist-olshanka-church",
+      "placeId": "tambov-olshanka-resurrection",
+      "fact": "period",
+      "year": 1843,
+      "endYear": 1860,
+      "precision": "range",
+      "kind": "construction",
+      "title": "Строительство Воскресенского храма в Ольшанке"
+    },
+    {
+      "id": "hist-uvarovo-1840",
+      "placeId": "tambov-uvarovo-cathedral",
+      "fact": "period",
+      "year": 1840,
+      "precision": "year",
+      "kind": "opening",
+      "title": "Открытие каменного храма в Уварове"
+    },
+    {
+      "id": "hist-uvarovo-2013",
+      "placeId": "tambov-uvarovo-cathedral",
+      "fact": "period",
+      "year": 2013,
+      "precision": "year",
+      "kind": "use",
+      "title": "Храм получает статус кафедрального собора"
+    },
+    {
+      "id": "hist-makhrovka-1904",
+      "placeId": "makhrovka-kazan-church",
+      "fact": "period",
+      "year": 1904,
+      "precision": "year",
+      "kind": "opening",
+      "title": "Освящение первого деревянного храма в Махровке"
+    },
+    {
+      "id": "hist-makhrovka-2017",
+      "placeId": "makhrovka-kazan-church",
+      "fact": "period",
+      "year": 2017,
+      "precision": "month",
+      "kind": "opening",
+      "title": "Освящение нынешнего храма в Махровке",
+      "date": "2017-07"
+    },
+    {
+      "id": "hist-uryupino-1871",
+      "placeId": "vg-uryupino-wooden-station",
+      "fact": "period",
+      "year": 1871,
+      "precision": "year",
+      "kind": "construction",
+      "title": "Строительство деревянного вокзала в Урюпинске"
+    }
+  ]
+}
