@@ -32,6 +32,10 @@ for(const id of ['tambov-vyazovoe-park','tambov-vyazovoe-predtechensky-well','ta
 }
 const locality=registry.localities.find(x=>x.name==='с. Большая Ржакса'&&x.areaId==='geo-area-016');
 assert(locality,'Missing locality registry for Bolshaya Rzhaksa');
+assert.equal(registry.placeProfiles['tambov-vyazovoe-park'],'park');
+assert.equal(registry.placeProfiles['tambov-vyazovoe-predtechensky-well'],'nature');
+assert.equal(registry.placeProfiles['tambov-rzhaksa-skazka'],'culture');
+assert.equal(registry.placeProfiles['tambov-rzhaksa-bolshaya-nikolsky-church'],'church');
 const route=catalog.routes.find(x=>x.id==='vyazovoe-savala');
 const stops=['tambov-vyazovoe-park','tambov-vyazovoe-john-baptist','tambov-vyazovoe-savala-waterfall','tambov-vyazovoe-simkina-gora','tambov-vyazovoe-predtechensky-well'];
 assert.equal(route.published,true);assert.deepEqual(route.stops,stops);assert.equal(route.navigationPoints,0);
