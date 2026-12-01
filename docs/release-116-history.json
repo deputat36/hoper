@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "base": "2edaccc371dc42cf48387c638aa369c9a5614c22",
+  "people": {
+    "create": [
+      {
+        "id": "person-luke-voyno-yasenetsky",
+        "name": "Святитель Лука (В. Ф. Войно-Ясенецкий)",
+        "aliases": [
+          "В. Ф. Войно-Ясенецкий",
+          "Лука Крымский",
+          "Святитель Лука"
+        ],
+        "role": "Святитель",
+        "summary": "История пребывания Войно-Ясенецкого в Романовке представлена в мини-музее при Центральной библиотеке, памятной табличке на вокзале и храме Рождества Христова.",
+        "links": [
+          {
+            "placeId": "saratov-romanovka-luke-museum",
+            "kind": "documented_at",
+            "fact": "exhibition"
+          },
+          {
+            "placeId": "saratov-romanovka-station-luke-plaque",
+            "kind": "commemorated_at",
+            "fact": "facilities"
+          },
+          {
+            "placeId": "romanovka-nativity-church",
+            "kind": "commemorated_at",
+            "fact": "heritage"
+          }
+        ]
+      },
+      {
+        "id": "person-boris-veselovsky",
+        "name": "Борис Степанович Веселовский",
+        "aliases": [
+          "Б. С. Веселовский",
+          "Борис Веселовский"
+        ],
+        "role": "Управляющий имениями Львовых",
+        "summary": "Веселовский (1829–1911) управлял имениями Львовых в 1863–1888 годах. Похоронен в Бобылёвке; точное место захоронения следует уточнять у краеведов.",
+        "links": [
+          {
+            "placeId": "saratov-bobylevka-veselovsky-grave",
+            "kind": "commemorated_at",
+            "fact": "period"
+          }
+        ]
+      },
+      {
+        "id": "person-pavlovsky",
+        "name": "Е. Н. Павловский",
+        "aliases": [
+          "Павловский"
+        ],
+        "role": "Учёный",
+        "summary": "Материалы о жизни и научной деятельности Павловского хранятся в школьном музее Борисоглебска. Адрес экспозиции требует дополнительного согласования.",
+        "links": [
+          {
+            "placeId": "bsk-pavlovsky-school-museum",
+            "kind": "documented_at",
+            "fact": "exhibition"
+          }
+        ]
+      },
+      {
+        "id": "person-alexander-solomentsev",
+        "name": "Александр Соломенцев",
+        "aliases": [
+          "А. Соломенцев"
+        ],
+        "role": "Краевед",
+        "summary": "По инициативе краеведа в 1973 году в Новохопёрске появилась экспозиция советско-чехословацкой дружбы, которая впоследствии вошла в состав краеведческого музея.",
+        "links": [
+          {
+            "placeId": "novohopersk-museum",
+            "kind": "documented_at",
+            "fact": "format"
+          }
+        ]
+      }
+    ],
+    "update": [
+      {
+        "id": "person-rachmaninov",
+        "appendLinks": [
+          {
+            "placeId": "bobylevka-trinity-church",
+            "kind": "documented_at",
+            "fact": "heritage"
+          }
+        ],
+        "summary": "Музыкальное наследие композитора объединяет Ивановку Тамбовской области, памятное место в селе Красном Воронежской области и историю имения Львовых в Бобылёвке Саратовской области. Связь с Бобылёвкой не означает подтверждённого посещения именно храма."
+      }
+    ]
+  },
+  "timeline": {
+    "create": [
+      {
+        "id": "hist-bsk-museum-1913",
+        "placeId": "bsk-museum",
+        "fact": "format",
+        "year": 1913,
+        "precision": "year",
+        "kind": "foundation",
+        "title": "Начало истории Борисоглебского историко-художественного музея"
+      },
+      {
+        "id": "hist-bsk-gallery-2001",
+        "placeId": "bsk-gallery",
+        "fact": "format",
+        "year": 2001,
+        "precision": "month",
+        "kind": "opening",
+        "title": "Открытие картинной галереи Шолохова",
+        "date": "2001-05"
+      },
+      {
+        "id": "hist-novohop-friendship-1973",
+        "placeId": "novohopersk-museum",
+        "fact": "format",
+        "year": 1973,
+        "precision": "year",
+        "kind": "opening",
+        "title": "Создание экспозиции советско-чехословацкой дружбы"
+      },
+      {
+        "id": "hist-novohop-museum-1985",
+        "placeId": "novohopersk-museum",
+        "fact": "format",
+        "year": 1985,
+        "precision": "year",
+        "kind": "use",
+        "title": "Краеведческий музей получает официальный статус"
+      },
+      {
+        "id": "hist-novohop-museum-1986",
+        "placeId": "novohopersk-museum",
+        "fact": "format",
+        "year": 1986,
+        "precision": "year",
+        "kind": "opening",
+        "title": "Начало приёма посетителей краеведческого музея"
+      },
+      {
+        "id": "hist-novohop-cathedral-1865",
+        "placeId": "novohopersk-resurrection-cathedral",
+        "fact": "period",
+        "year": 1865,
+        "precision": "month",
+        "kind": "opening",
+        "title": "Освящение Воскресенского собора",
+        "date": "1865-10"
+      },
+      {
+        "id": "hist-novohop-bell-tower-1893",
+        "placeId": "novohopersk-resurrection-cathedral",
+        "fact": "period",
+        "year": 1893,
+        "precision": "year",
+        "kind": "construction",
+        "title": "Постройка отдельной колокольни Воскресенского собора"
+      },
+      {
+        "id": "hist-povorino-heroes-2019",
+        "placeId": "povorino-heroes-alley",
+        "fact": "period",
+        "year": 2019,
+        "precision": "year",
+        "kind": "opening",
+        "title": "Открытие Аллеи Героев"
+      },
+      {
+        "id": "hist-povorino-local-wars-2020",
+        "placeId": "povorino-local-wars-memorial",
+        "fact": "period",
+        "year": 2020,
+        "precision": "day",
+        "kind": "construction",
+        "title": "Сообщение об установке памятника ветеранам локальных войн",
+        "date": "2020-07-13"
+      },
+      {
+        "id": "hist-podgornoe-church-1869",
+        "placeId": "saratov-podgornoe-archangel-church",
+        "fact": "period",
+        "year": 1869,
+        "precision": "year",
+        "kind": "construction",
+        "title": "Решение прихожан о строительстве каменной церкви"
+      },
+      {
+        "id": "hist-podgornoe-church-1889",
+        "placeId": "saratov-podgornoe-archangel-church",
+        "fact": "period",
+        "year": 1889,
+        "precision": "year",
+        "kind": "construction",
+        "title": "Постройка церкви Михаила Архангела"
+      },
+      {
+        "id": "hist-romanovka-luke-museum-2014",
+        "placeId": "saratov-romanovka-luke-museum",
+        "fact": "exhibition",
+        "year": 2014,
+        "precision": "year",
+        "kind": "use",
+        "title": "С 2014 года при библиотеке действует мини-музей святителя Луки"
+      },
+      {
+        "id": "hist-romanovka-luke-monument-2026",
+        "placeId": "romanovka-nativity-church",
+        "fact": "heritage",
+        "year": 2026,
+        "precision": "year",
+        "kind": "construction",
+        "title": "Установка памятника святителю Луке возле храма"
+      },
+      {
+        "id": "hist-krasnoarmeysky-memorial-2022",
+        "placeId": "saratov-krasnoarmeysky-wwii-memorial",
+        "fact": "period",
+        "year": 2022,
+        "precision": "day",
+        "kind": "opening",
+        "title": "Открытие памятника воинам-землякам",
+        "date": "2022-10-18"
+      },
+      {
+        "id": "hist-mordovsky-karay-memorial-2025",
+        "placeId": "saratov-mordovsky-karay-kalyakin-memorial",
+        "fact": "period",
+        "year": 2025,
+        "precision": "year",
+        "kind": "reconstruction",
+        "title": "Замена памятника Р. Г. Калякину новым"
+      },
+      {
+        "id": "hist-pavlovsky-museum-1988",
+        "placeId": "bsk-pavlovsky-school-museum",
+        "fact": "exhibition",
+        "year": 1988,
+        "precision": "day",
+        "kind": "opening",
+        "title": "Открытие школьного музея по данным областного каталога",
+        "date": "1988-10-27"
+      }
+    ]
+  }
+}
