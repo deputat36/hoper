@@ -37,7 +37,7 @@ try{
  html=html.replace('Сверьте полный порядок остановок с опубликованным описанием. Уточните состояние грунтовых подъездов и береговых троп.','Муниципальный маршрут: 6 км и около 3 часов на все пять остановок. Эти параметры относятся ко всей экскурсии, а не к отдельному месту. Уточните подъезды и состояние береговых троп перед поездкой.');
  const plan=stopIds.join(',');
  html=html.replace(/data-guide-plan="[^"]*"/,'data-guide-plan="'+plan+'"');
- html=html.replace(/href="\/?#trip=[^"]*"/,'href="/?trip='+encodeURIComponent(plan)+'&amp;move=auto#planner"');
+ html=html.replace(/href="\/\?trip=[^"]*"/,'href="/?trip='+encodeURIComponent(plan)+'&amp;move=auto#planner"');
  html=html.replace(/<ol class="guide-list">[\s\S]*?<\/ol>/,'<ol class="guide-list">'+items+'</ol>');
  const note='<section class="guide-section" aria-labelledby="route-scope-h"><h2 id="route-scope-h">Официальный маршрут и карта Прихопёрья</h2><p>В муниципальном описании маршрут включает пять остановок: парк села Вязовое, Иоанно-Предтеченский храм, водопад на Савале, Симкину гору и святой источник «Предтеченский колодец». Для всей экскурсии указаны 6 км и около 3 часов.</p><p>Все пять остановок теперь имеют отдельные карточки на портале. Однако точные точки подъезда и начала прогулки пока не подтверждены, поэтому карта не предлагает навигационный трек. Не считайте координаты населённого пункта точкой входа к объекту.</p><p><a href="https://tur-zherdevskiy.ru/chto-posmotret/ekskursionnye-marshruty-123793.html" target="_blank" rel="noopener noreferrer">Официальное описание маршрута Жердевского округа</a></p></section>';
  html=html.replace('<section class="guide-section" aria-labelledby="sources-h">',note+'<section class="guide-section" aria-labelledby="sources-h">');
