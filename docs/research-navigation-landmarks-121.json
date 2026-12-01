@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-01",
+  "base": "59e6bacd56f364b5f846c9c9e44606cb2e0c1908",
+  "issue": 119,
+  "publicationAllowed": false,
+  "notes": "Исследованы шесть карточек. Подтверждение здания/исторического ориентира не является подтверждением общедоступного входа. Не менять координаты, precision, nav или access автоматически.",
+  "records": [
+    {
+      "id": "bsk-kazan",
+      "status": "existing_building_coordinate_confirmed",
+      "lat": 51.370034,
+      "lon": 42.064639,
+      "source": "https://sobory.ru/article/?object=11664",
+      "note": "Координаты совпадают с текущей карточкой. Источник не подтверждает вход. Контакт прихода добавлен в патч."
+    },
+    {
+      "id": "bsk-volkonsky-plaque",
+      "status": "facade_confirmed",
+      "source": "https://ria-glas.ru/2026/novosti/v-borisoglebske-ustanovili-pamyatnyj-znak-knyazyu-sergeyu-volkonskomu/",
+      "note": "Не повышать nav: false: школьная территория; точка наблюдения с улицы неизвестна."
+    },
+    {
+      "id": "povorino-district-library",
+      "status": "address_and_official_website_reference",
+      "source": "https://oubvrn.ru/kollegam/munitsipalnye-biblioteki-voronezhskoj-oblasti-rabotayushchie-s-molodezhyu",
+      "operatorWebsite": "https://mb-povorino.vrn.muzkult.ru/",
+      "note": "Адрес и телефон совпадают. Сайт указан областной библиотекой, прямой доступ 403. Координаты в общих справочниках не приняты: не удалось связать их с конкретной записью библиотеки."
+    },
+    {
+      "id": "povorino-heroes-alley",
+      "status": "square_confirmed",
+      "source": "https://riavrn.ru/districts/povorinsky/v-povorino-otkryli-alleyu-geroev/",
+      "note": "Комсомольская площадь подтверждена. Координаты не получены. Не считать запланированные в 2019 году скамейки и освещение существующими."
+    },
+    {
+      "id": "griban-mashzavod-embankment",
+      "status": "historical_infrastructure",
+      "source": "https://riavrn.ru/districts/gribanovsky/komfortnoe-preobrazhenie-kak-v-gribanovskom-rajone-blagoustraivayut-ulicy-parki-skvery-i-dvory/",
+      "note": "2021 — первый этап, 2022 — второй. Не заявлять актуальные условия купания, туалеты или безбарьерность."
+    },
+    {
+      "id": "griban-mashzavod-square",
+      "status": "historical_landmark",
+      "source": "https://riavrn.ru/projects/lenin/",
+      "corroboratingSource": "https://riavrn.ru/districts/gribanovsky/komfortnoe-preobrazhenie-kak-v-gribanovskom-rajone-blagoustraivayut-ulicy-parki-skvery-i-dvory/",
+      "note": "Памятник у дома 13 — исторический ориентир; репортаж 2023 года подтверждает сквер возле памятника. Не переносить координаты жилого дома на сквер."
+    }
+  ]
+}

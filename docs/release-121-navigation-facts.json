@@ -1,0 +1,104 @@
+{
+  "base": "232a9a257228b78b984dc4b52be53d7461c7f184",
+  "sources": {
+    "nav121-kazan-contacts": {
+      "url": "https://borisoglebsk.blagochin.ru/kontakty/",
+      "label": "Борисоглебское благочиние · контакты храмов",
+      "checked": "2026-12-01"
+    },
+    "nav121-volkonsky-facade": {
+      "url": "https://ria-glas.ru/2026/novosti/v-borisoglebske-ustanovili-pamyatnyj-znak-knyazyu-sergeyu-volkonskomu/",
+      "label": "Глас-Медиа · открытие памятной доски",
+      "checked": "2026-12-01"
+    },
+    "deep-povorino-library": {
+      "url": "https://oubvrn.ru/kollegam/munitsipalnye-biblioteki-voronezhskoj-oblasti-rabotayushchie-s-molodezhyu",
+      "label": "Воронежская областная юношеская библиотека · муниципальные библиотеки",
+      "checked": "2026-12-01"
+    },
+    "deep-povorino-alley": {
+      "url": "https://riavrn.ru/districts/povorinsky/v-povorino-otkryli-alleyu-geroev/",
+      "label": "РИА Воронеж · открытие Аллеи Героев, 2019",
+      "checked": "2026-12-01"
+    },
+    "griban-pond": {
+      "label": "РИА «Воронеж» · работы на набережной Машзаводского пруда",
+      "url": "https://riavrn.ru/districts/gribanovsky/komfortnoe-preobrazhenie-kak-v-gribanovskom-rajone-blagoustraivayut-ulicy-parki-skvery-i-dvory/",
+      "checked": "2026-11-28"
+    },
+    "nav121-griban-lenin": {
+      "url": "https://riavrn.ru/projects/lenin/",
+      "label": "РИА Воронеж · история памятника на Машзаводской улице",
+      "checked": "2026-12-01"
+    }
+  },
+  "create": [],
+  "update": [
+    {
+      "id": "bsk-kazan",
+      "facts": {
+        "contacts": {
+          "text": "Благочиние публикует телефон Казанского прихода. Уточните по нему время посещения и порядок входа.",
+          "source": "nav121-kazan-contacts",
+          "phone": {
+            "number": "+74735465236",
+            "label": "+7 (47354) 6-52-36"
+          }
+        }
+      }
+    },
+    {
+      "id": "bsk-volkonsky-plaque",
+      "facts": {
+        "location": {
+          "text": "Памятный знак находится на фасаде бывшей Александровской мужской гимназии, ныне школы № 5. Сергей Волконский был её почётным попечителем в 1886–1917 годах. Публичный подход к доске отдельно не подтверждён.",
+          "source": "nav121-volkonsky-facade"
+        }
+      }
+    },
+    {
+      "id": "povorino-district-library",
+      "facts": {
+        "location": {
+          "text": "В областном справочнике библиотек указан адрес Советская, 81.",
+          "source": "deep-povorino-library"
+        }
+      },
+      "action": {
+        "label": "Сайт и контакты в областном справочнике",
+        "source": "deep-povorino-library"
+      }
+    },
+    {
+      "id": "povorino-heroes-alley",
+      "facts": {
+        "viewpoint": {
+          "text": "При открытии мемориала 6 сентября 2019 года на площади находились десять бюстов, в том числе дважды Героя Советского Союза Алексея Прохорова и Героя Социалистического Труда Виктора Шебордаева.",
+          "source": "deep-povorino-alley"
+        }
+      }
+    },
+    {
+      "id": "griban-mashzavod-embankment",
+      "facts": {
+        "accessibility": {
+          "text": "В публикации от 8 февраля 2023 года описаны дорожка вдоль берега, настил, ограждения и лестницы. Текущее состояние покрытий, наличие безбарьерного подхода и работа санитарной инфраструктуры не проверены.",
+          "source": "griban-pond"
+        }
+      }
+    },
+    {
+      "id": "griban-mashzavod-square",
+      "facts": {
+        "location": {
+          "text": "Исторический ориентир — памятник Ленину, перенесённый в 1963 году к дому № 13 на Машзаводской улице. Современный вход в сквер и точка для навигатора пока не подтверждены.",
+          "source": "nav121-griban-lenin"
+        },
+        "facilities": {
+          "text": "В репортаже 2023 года описаны игровая зона, тренажёры, прогулочные дорожки, арка и фигуры медведей. Их нынешнее состояние уточняйте перед поездкой.",
+          "source": "griban-pond"
+        }
+      }
+    }
+  ]
+}
