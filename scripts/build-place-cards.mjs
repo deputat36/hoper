@@ -8,6 +8,8 @@ import {navigationRows} from './navigation-core.mjs';
 import {patchNavigationPoints,serializeNavigationIndex} from './navigation-pages.mjs';
 import {mediaRows} from './media-core.mjs';
 import {renderMediaLibrary,patchMediaLink} from './media-pages.mjs';
+import {historicalRows} from './history-core.mjs';
+import {renderHistoryDirectory,patchHistoricalPeople} from './history-pages.mjs';
 const eventData=JSON.parse(await readFile(new URL('../data/events.json',import.meta.url),'utf8'));
 validateEvents(eventData,catalog);
 import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
@@ -39,6 +41,7 @@ const providers=JSON.parse(await readFile(new URL('../data/providers.json',impor
 const providerView=providerRows(providers,catalog,{sources:sourceIndex,places:editorial});
 const navigationData=JSON.parse(await readFile(new URL('../data/navigation-points.json',import.meta.url),'utf8'));
 const navigationView=navigationRows(navigationData,catalog,{sources:sourceIndex,places:editorial});
+const historicalView=historicalRows(JSON.parse(await readFile(new URL('../data/historical-people.json',import.meta.url),'utf8')),catalog,{sources:sourceIndex,places:editorial});
 
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -349,7 +352,8 @@ for (const place of catalog.places) {
   const path = new URL(`../mesta/${place.id}/index.html`, import.meta.url);
   const before = await readFile(path, 'utf8');
   const after = patchMediaLink(patchNavigationPoints(patchPlaceServices(patchVenueEvents(renderCard(before, place, edit, profile),eventRows(eventData,catalog,place.id)),place.id,providerView),place.id,navigationView),place.id,mediaView);
-  if (before !== after) changes.push([path, after]);
+  const withPeople=patchHistoricalPeople(after,place.id,historicalView);
+  if (before !== withPeople) changes.push([path, withPeople]);
 }
 for (const [path, html] of changes) await writeFile(path, html);
 const context = Object.fromEntries(catalog.places.filter(p=>Object.hasOwn(featureData.records,p.id))
@@ -397,4 +401,8 @@ const mediaPath=new URL('../media-library/index.html',import.meta.url);
 const mediaBefore=await readFile(mediaPath,'utf8');
 const mediaAfter=renderMediaLibrary(mediaBefore,mediaView);
 if(mediaBefore!==mediaAfter)await writeFile(mediaPath,mediaAfter);
+const historicalPath=new URL('../lyudi/index.html',import.meta.url);
+const historicalBefore=await readFile(historicalPath,'utf8');
+const historicalAfter=renderHistoryDirectory(historicalBefore,historicalView);
+if(historicalBefore!==historicalAfter)await writeFile(historicalPath,historicalAfter);
 await import('./build-search-index.mjs');

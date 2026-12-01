@@ -5,6 +5,7 @@ import {validateEvents} from '../event-core.js';
 import {providerRows} from './provider-core.mjs';
 import {navigationRows} from './navigation-core.mjs';
 import {mediaRows} from './media-core.mjs';
+import {historicalRows} from './history-core.mjs';
 import {validateVideoCatalog,parseVkVideoSource} from '../vk-videos.js';
 
 const fail = message => { throw new Error('Entity core: ' + message); };
@@ -18,7 +19,7 @@ const symmetric = new Set(['related_activity', 'historical_connection', 'nearby'
  * The graph is not a publication manifest: preserve route publication flags.
  * Geographic nodes reproduce catalogue labels, not verified municipal registers.
  */
-export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { strict = false, eventCatalog = null, providerCatalog = null, navigationCatalog = null, mediaCatalog = null } = {}) {
+export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { strict = false, eventCatalog = null, providerCatalog = null, navigationCatalog = null, mediaCatalog = null, historicalCatalog = null } = {}) {
   validateRelations(catalog,visits);
   if (registry.schemaVersion !== 1) fail('unsupported schema version');
   const nodes = new Map(), edges = [], edgeKeys = new Set(), issues = [];
@@ -123,6 +124,12 @@ export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { 
       addNode({id:m.id,kind:'media',label:m.title,path:m.path,mediaKind:m.kind,rightsMode:m.rights.mode,license:m.rights.license,source:m.kind==='photo'?m.cover.source:m.source});
       for(const p of [...m.places,...m.routes])addEdge({from:m.id,to:p.id,type:'depicts',origin:'media'});
       if(m.kind==='video'&&mediaCatalog.contributors[m.video.contributorId].publicProfile===true)addEdge({from:m.id,to:'author-'+m.video.contributorId,type:'credited_to',origin:'media'});
+    }
+  }
+  if(historicalCatalog){
+    for(const person of historicalRows(historicalCatalog,catalog,visits)){
+      addNode({id:person.id,kind:'person',label:person.name,path:person.path,role:person.role});
+      for(const link of person.links)addEdge({from:person.id,to:link.placeId,type:link.kind,source:link.evidence.source,origin:'history'});
     }
   }
   if (strict && issues.length) fail(JSON.stringify(issues));
