@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import catalog from '../data/catalog.js';
+import sources from '../data/place-sources.js';
+import {readFile} from 'node:fs/promises';
+import {auditCatalog} from './audit-catalog.mjs';
+const visits=JSON.parse(await readFile(new URL('../data/place-visits.json',import.meta.url),'utf8'));
+const a=auditCatalog(catalog,visits,sources),s=a.stats;
+assert.equal(s.total,catalog.places.length);
+assert.equal(s.placePrecision+s.localityPrecision+s.unknownPrecision,s.total);
+assert.equal(s.sourceLinks,s.total);
+assert.equal(a.queue.filter(p=>p.missing.includes('photo')).length,s.total-s.photos);
+assert.equal(a.queue.filter(p=>p.missing.includes('structured_facts')).length,s.total-s.structured);
+assert.equal(a.queue.filter(p=>p.missing.includes('precise_location')).length,s.total-s.placePrecision);
+for(const groups of [a.regions,a.categories])for(const k of Object.keys(s))assert.equal(Object.values(groups).reduce((n,r)=>n+r[k],0),s[k]);
+assert.deepEqual(auditCatalog(catalog,visits,sources),a);
+console.log('Editorial audit: '+JSON.stringify(s));

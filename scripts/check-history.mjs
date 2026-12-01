@@ -21,3 +21,8 @@ assert.equal(searchPortal(preparePortalIndex(search),{q:'Пастернак',kin
 
 const sitemap=await read('sitemap.xml');assert.equal(patchHistorySitemap(sitemap,rows),sitemap);
 for(const p of rows){const html=await read(p.path.slice(1)+'index.html');assert.equal(renderPersonPage(page,p),html);assert(html.includes('id="'+p.id+'"'));assert(page.includes('href="'+p.path+'"'));assert(sitemap.includes(p.path+'</loc>'));assert(html.includes('"@type":"Person"'));for(const l of p.links)assert(html.includes('href="'+l.place.path+'"'));}
+
+const volkonsky=rows.find(p=>p.id==='person-volkonsky');
+assert.equal(volkonsky.name,'Сергей Михайлович Волконский');
+assert.equal(volkonsky.role,'Театральный деятель и литератор');
+assert(!volkonsky.aliases.includes('С. Г. Волконский'));

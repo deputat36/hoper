@@ -39,6 +39,12 @@ try {
   await page.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
   await go(page,'/');
   await visible(page,'#hero-search');
+  await visible(page,'.home-explore-links a[href="/temy/istoriya/"]');
+  await page.locator('.home-explore-links a[href="/temy/istoriya/"]').click();
+  await visible(page,'#history-resources-h');
+  await page.locator('#history-resources-h + ul a[href="/stati/"]').click();
+  await visible(page,'a[href="/stati/literary-borisoglebsk/"]');
+  await overflow(page);
   await go(page,'/poisk/?q='+encodeURIComponent('Алексей Пешков')+'&kind=person');
   await visible(page,'#portal-results a[href="/lyudi/gorky/"]');
   await page.locator('#portal-results a[href="/lyudi/gorky/"]').click();
