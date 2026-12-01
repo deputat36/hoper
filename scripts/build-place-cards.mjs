@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
 import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
-import { fields, placeType } from './place-types.mjs';
+import { fields, placeType, resolvePlaceProfileKey } from './place-types.mjs';
 import { buildPublicGuides } from './public-guides.mjs';
 import {nearbyRecommendations,nearbyLabel} from '../nearby.js';
 import {localityDirectoryUrl} from './geographic-guides.mjs';
@@ -147,7 +147,7 @@ ${row(addressLabel, escape(address))}
 </div>
 ${exact ? '' : `<p class="place-location-note">${escape(precisionNote)}</p>`}
 ${quickFacts.length ? `<dl class="place-key-details place-quick-facts">${quickFacts.map(id => factRow(id, facts[id])).join('\n')}</dl>` : ''}
-<a class="place-plan-link" href="#planning-h">Подробности поездки</a>
+<a class="place-plan-link" href="#planning-h">Подробности поездки</a>${resolvePlaceProfileKey(place) === 'trail' ? '\n<a class="place-plan-link" href="/marshruty/#route-trails-h">Другие природные маршруты</a>' : ''}
 <details class="place-address-details"><summary>Район и расстояние</summary><p>${escape(location)}</p>${!distance || (approximate && place.locality === 'Борисоглебск') ? '' : `<p>От Борисоглебска ${escape(distance.toLowerCase())} по прямой.</p>`}</details>
 </aside>`;
 }

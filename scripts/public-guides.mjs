@@ -1,6 +1,8 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import features from '../data/place-features.js';
 import { guideDate, guideText, guideVideoLink, publicCollection } from '../collection-content.js';
+import { trailEntries, patchTrailSection } from './route-directory.mjs';
+import { resolvePlaceProfileKey } from './place-types.mjs';
 import { snapshotDate } from './place-insights-page.mjs';
 import {buildLocalityPages} from './locality-guides.mjs';
 import {buildGeographicDirectory} from './geographic-guides.mjs';
@@ -91,7 +93,8 @@ async function updateRoutes(catalog) {
   const path = fileUrl('marshruty/index.html');
   const page = replaceRegion(await readFile(path, 'utf8'), /<!-- route-cards:start -->[\s\S]*?<!-- route-cards:end -->/,
     '<!-- route-cards:start -->\n' + routeGroups + '\n<!-- route-cards:end -->', 'route directory');
-  await writeFile(path, withBreadcrumbs(page, 'Маршруты', null, catalog.routes));
+  const trails = trailEntries(catalog, resolvePlaceProfileKey);
+  await writeFile(path, withBreadcrumbs(patchTrailSection(page, trails), 'Маршруты', null, [...catalog.routes, ...trails]));
   for (const route of catalog.routes) {
     const detail = fileUrl(route.path.slice(1) + 'index.html');
     const current = await readFile(detail, 'utf8');
