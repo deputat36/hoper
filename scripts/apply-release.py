@@ -306,7 +306,7 @@ def main():
     base = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     with tempfile.TemporaryDirectory(prefix='hoper-release-') as tmp:
         files = Path(tmp)
-        for directory in ['data', 'scripts', 'mesta', 'pomoch', 'podborki', 'marshruty', 'goroda', 'territorii', 'avtory', 'video', 'afisha', 'temy', 'uslugi', 'media-library', 'lyudi', 'istoriya']:
+        for directory in ['data', 'scripts', 'mesta', 'pomoch', 'podborki', 'marshruty', 'goroda', 'territorii', 'avtory', 'video', 'afisha', 'temy', 'uslugi', 'media-library', 'lyudi', 'istoriya', 'stati']:
             shutil.copytree(ROOT / directory, files / directory)
         for file in ['index.html', 'sitemap.xml', 'trip.js', 'features.js', 'collections.js',
                      'collection-content.js', 'place-insights.js', 'relation-core.js', 'nearby.js',
@@ -319,7 +319,7 @@ def main():
                    files / 'app.js', files / 'style.css', files / 'guide.css', files / 'guide-actions.js', files / 'vk-videos.js',
                    files / 'marshruty/index.html', *(files / 'marshruty').glob('*/index.html'),
                    *(files / 'podborki').glob('*/index.html'),
-                   files / 'avtory/index.html', *(files / 'avtory').glob('*/index.html'), files / 'video/index.html', files / 'afisha/index.html', files / 'uslugi/index.html', files / 'media-library/index.html', files / 'istoriya/index.html', files / 'lyudi/index.html', *(files / 'lyudi').glob('*/index.html'),
+                   files / 'avtory/index.html', *(files / 'avtory').glob('*/index.html'), files / 'video/index.html', files / 'afisha/index.html', files / 'uslugi/index.html', files / 'media-library/index.html', files / 'istoriya/index.html', files / 'stati/index.html', *(files / 'stati').glob('*/index.html'), files / 'lyudi/index.html', *(files / 'lyudi').glob('*/index.html'),
                    *(files / 'goroda').glob('*/index.html'),
                    files / 'territorii/index.html', *(files / 'territorii').glob('*/index.html'),
                    *list((files / 'data').iterdir()),
