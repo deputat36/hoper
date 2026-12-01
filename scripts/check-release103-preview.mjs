@@ -25,8 +25,8 @@ try{
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const stopIds=route.stops,placeById=new Map(catalog.places.map(p=>[p.id,p]));
  const tone=id=>id.includes('park')?'leisure':id.includes('church')?'history':id.includes('well')?'nature':'nature';
- const note=id=>id==='tambov-vyazovoe-john-baptist'?'Вход или подъезд уточняется':'Ориентир по населённому пункту; точка для навигатора не подтверждена';
- const items=stopIds.map((id,i)=>{const p=placeById.get(id);if(!p)throw Error('Missing stop '+id);return '<li class="guide-list-item" style="--tone:var(--'+tone(id)+')"><span class="guide-list-icon"><span class="stop-number" aria-hidden="true">'+(i+1)+'</span></span><div><h3><a href="'+esc(p.path)+'">'+esc(p.name)+'</a></h3><p class="guide-list-location">'+esc(p.locality)+'</p><p>'+esc(p.intro)+'</p><span class="position-tag caution">'+esc(note(id))+'</span></div></li>';}).join('');
+ const routeNote=id=>id==='tambov-vyazovoe-john-baptist'?'Вход или подъезд уточняется':'Ориентир по населённому пункту; точка для навигатора не подтверждена';
+ const items=stopIds.map((id,i)=>{const p=placeById.get(id);if(!p)throw Error('Missing stop '+id);return '<li class="guide-list-item" style="--tone:var(--'+tone(id)+')"><span class="guide-list-icon"><span class="stop-number" aria-hidden="true">'+(i+1)+'</span></span><div><h3><a href="'+esc(p.path)+'">'+esc(p.name)+'</a></h3><p class="guide-list-location">'+esc(p.locality)+'</p><p>'+esc(p.intro)+'</p><span class="position-tag caution">'+esc(routeNote(id))+'</span></div></li>';}).join('');
  const routePath='marshruty/vyazovoe-savala/index.html';let html=await readFile(routePath,'utf8');
  html=html.replace('<title>Долина Савалы у Вязового — маршрут | Прихопёрье</title>','<title>Долина Савалы у Вязового: 5 остановок, 6 км | Прихопёрье</title>');
  html=html.replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="Пять остановок муниципального маршрута «Красоты земли Вязовской»: парк, храм, водопад на Савале, Симкина гора и Предтеченский колодец. 6 км, около 3 часов.">');
