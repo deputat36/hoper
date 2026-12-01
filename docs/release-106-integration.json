@@ -1,0 +1,199 @@
+{
+  "profiles": {
+    "tambov-inzhavino-ternovoe-mikhailo-church": "church",
+    "tambov-inzhavino-kurdyuki-kazan-church": "church",
+    "tambov-inzhavino-morshan-pokrov-church": "church",
+    "tambov-inzhavino-olkhovka-pokrov-church": "church",
+    "tambov-inzhavino-russkaya-derevnya": "stay",
+    "tambov-inzhavino-barskaya-gora": "nature",
+    "tambov-inzhavino-klyuchevsky-spring": "nature",
+    "tambov-inzhavino-karay-saltykovo-school-museum": "schoolMuseum",
+    "tambov-inzhavino-damir-memory": "memorial",
+    "tambov-inzhavino-parevka-ascension-church": "church",
+    "tambov-inzhavino-parevka-old-ascension-building": "architecture"
+  },
+  "localities": [
+    "с. Терновое",
+    "д. Курдюки",
+    "с. Моршань",
+    "с. Ольховка",
+    "с. Карандеевка",
+    "с. Паревка",
+    "с. Карай-Салтыково"
+  ],
+  "areaId": "geo-area-014",
+  "routes": [
+    {
+      "name": "По Чичеринским местам",
+      "distanceKm": 16,
+      "durationMinutes": 200,
+      "source": "release106-routes",
+      "status": "official_route_research",
+      "stops": [
+        {
+          "label": "Центральная площадь Инжавино",
+          "status": "not_yet_catalogued"
+        },
+        {
+          "id": "tambov-inzhavino-museum"
+        },
+        {
+          "id": "tambov-inzhavino-ternovoe-mikhailo-church"
+        },
+        {
+          "id": "tambov-inzhavino-russkaya-derevnya"
+        },
+        {
+          "id": "tambov-karaul-chicherin-estate"
+        }
+      ]
+    },
+    {
+      "name": "Культурно-историческое наследие Инжавинского округа. Карай-Салтыково",
+      "distanceKm": 22,
+      "durationMinutes": 180,
+      "source": "release106-routes",
+      "status": "official_route_research",
+      "stops": [
+        {
+          "label": "Центральная площадь Инжавино",
+          "status": "not_yet_catalogued"
+        },
+        {
+          "id": "tambov-inzhavino-museum"
+        },
+        {
+          "id": "tambov-inzhavino-damir-memory"
+        },
+        {
+          "id": "tambov-voroninsky-reserve"
+        },
+        {
+          "id": "tambov-karay-saltykovo-estate"
+        },
+        {
+          "id": "tambov-karay-saltykovo-mill"
+        }
+      ]
+    },
+    {
+      "name": "Путешествие по историческим местам родного края",
+      "distanceKm": 15,
+      "durationMinutes": 135,
+      "source": "release106-routes",
+      "status": "official_route_research",
+      "stops": [
+        {
+          "label": "Центральная площадь Инжавино",
+          "status": "not_yet_catalogued"
+        },
+        {
+          "id": "tambov-inzhavino-museum"
+        },
+        {
+          "id": "tambov-inzhavino-parevka-ascension-church"
+        },
+        {
+          "id": "tambov-inzhavino-barskaya-gora"
+        },
+        {
+          "id": "tambov-inzhavino-klyuchevsky-spring"
+        }
+      ]
+    },
+    {
+      "name": "Карай-Салтыково и окрестности",
+      "distanceKm": 5,
+      "durationMinutes": null,
+      "source": "release106-karay-walk",
+      "status": "community_route_research",
+      "stops": [
+        {
+          "id": "tambov-inzhavino-karay-saltykovo-school-museum"
+        },
+        {
+          "id": "tambov-inzhavino-damir-memory"
+        },
+        {
+          "label": "Река Ворона",
+          "status": "waterbody_stop_not_catalogued"
+        },
+        {
+          "id": "tambov-karay-saltykovo-estate"
+        },
+        {
+          "id": "tambov-karay-saltykovo-mill"
+        }
+      ]
+    }
+  ],
+  "coordinateCandidates": [
+    {
+      "id": "tambov-inzhavino-ternovoe-mikhailo-church",
+      "lat": 52.302732,
+      "lon": 42.474712,
+      "source": "release106-ternovoe-church",
+      "status": "candidate_only_not_enabled"
+    },
+    {
+      "id": "tambov-inzhavino-kurdyuki-kazan-church",
+      "lat": 52.503387,
+      "lon": 42.252029,
+      "source": "release106-kurdyuki-church",
+      "status": "candidate_only_not_enabled"
+    },
+    {
+      "id": "tambov-inzhavino-morshan-pokrov-church",
+      "lat": 52.209119,
+      "lon": 42.840269,
+      "source": "release106-morshan-church",
+      "status": "candidate_only_not_enabled"
+    },
+    {
+      "id": "tambov-inzhavino-olkhovka-pokrov-church",
+      "lat": 52.438887,
+      "lon": 42.548971,
+      "source": "release106-olkhovka-catalog",
+      "status": "candidate_only_not_enabled"
+    },
+    {
+      "id": "tambov-inzhavino-barskaya-gora",
+      "lat": 52.44483,
+      "lon": 42.58538,
+      "source": "release106-barskaya-field",
+      "status": "candidate_only_not_enabled"
+    },
+    {
+      "id": "tambov-inzhavino-klyuchevsky-spring",
+      "lat": 52.441333,
+      "lon": 42.5658,
+      "source": "release106-spring-coordinates",
+      "status": "explicitly_unverified_candidate"
+    },
+    {
+      "id": "tambov-inzhavino-russkaya-derevnya",
+      "lat": 52.28402,
+      "lon": 42.42149,
+      "source": "https://katalogturbaz.ru/russia/tambovskaja-oblast/russkaya-derevnya",
+      "status": "candidate_only_not_enabled"
+    },
+    {
+      "id": "tambov-inzhavino-parevka-ascension-church",
+      "lat": 52.432625,
+      "lon": 42.578707,
+      "source": "release106-ascension",
+      "status": "candidate_only_not_enabled"
+    }
+  ],
+  "notes": [
+    "Do not enable map navigation from candidate coordinates in this release. Confirm building entrance or public visitor approach, not village centroid.",
+    "Barsskaya Gora: last field road may be impassable after rain; no formal facilities; no coordinate enabled.",
+    "Klyuchevsky source: do not claim medicinal properties or drinking-water safety; coordinates explicitly require clarification.",
+    "Olkhovka church: official eparchy date 1912 conflicts with Sobory catalogue's second-half-19th-century dating; preserve both versions.",
+    "Parevka: distinguish new wooden church (started 2011, recorded not active in Sobory) from old stone church now used as village club.",
+    "Damir memory card describes two different locations: plaque at the former/operating medical unit and gravestone at village cemetery; do not put one pin until both are verified.",
+    "Russian Village: official site accessible to search index but direct crawl returns redirect; official address and telephone are corroborated by current listings. No prices imported.",
+    "Route page has three official itineraries; the central square start lacks a dedicated catalog entity. Do not publish routes as navigation until that start and exact stop geometry are confirmed.",
+    "Community 5 km walk around Karay-Saltykovo is a research lead, not an official route. Duration and current access not confirmed."
+  ]
+}
