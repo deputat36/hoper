@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-01",
+  "scope": "Исследование VK для туристического портала «Прихопёрье»",
+  "contributorId": "alisher-sharipov",
+  "channelPlaylistsUrl": "https://vkvideo.ru/@36region_rus/playlists",
+  "existingData": {
+    "editorialCatalogue": {
+      "path": "data/videos.js",
+      "registeredPlaylists": 12,
+      "playlistsPendingReview": 12,
+      "registeredVideos": 0
+    },
+    "previousResearch": {
+      "path": "docs/research-36-region.json",
+      "sources": 10,
+      "videoLeads": 6,
+      "placeLeads": 1
+    }
+  },
+  "status": "blocked_at_source",
+  "blockedSource": {
+    "url": "https://vkvideo.ru/@36region_rus/playlists",
+    "reason": "При открытии VK Видео облачный браузер заблокировал страницу авторизации login.vk.ru. Содержимое канала не наблюдалось."
+  },
+  "processed": {
+    "sources": [],
+    "playlists": [],
+    "videos": [],
+    "partiallyProcessedVideos": [],
+    "cataloguePlaces": []
+  },
+  "pending": {
+    "playlistStatus": "12 ранее зарегистрированных плейлистов ожидают проверки",
+    "channelCompleteness": "unknown",
+    "videos": "unknown",
+    "placeEnrichment": "not_started"
+  },
+  "newResults": {
+    "playlists": 0,
+    "videos": 0,
+    "videosLinkedToPlaces": 0,
+    "facts": 0,
+    "enrichedPlaces": 0,
+    "placeCandidates": 0,
+    "photoCandidates": 0,
+    "sources": 0,
+    "conflicts": 0
+  },
+  "lastAction": "Сверены реестр видеокаталога и предыдущее исследование. Новых первичных данных из VK нет.",
+  "nextAction": "После получения предоставленного пользователем списка или снимков страниц сверить состав канала с 12 зарегистрированными плейлистами. Собрать метаданные роликов, устранить дубли по VK ID, затем привязать записи к ID мест и маршрутов и перейти к обогащению карточек."
+}
