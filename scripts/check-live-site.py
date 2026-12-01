@@ -114,6 +114,8 @@ def main():
         "/marshruty/",
         "/marshruty/borisoglebsk-center/",
         "/podborki/parking/",
+        "/lyudi/",
+        "/lyudi/gorky/",
     ]
     if any(BASE + path not in urls for path in sample_paths):
         raise RuntimeError("A representative page is missing from sitemap")

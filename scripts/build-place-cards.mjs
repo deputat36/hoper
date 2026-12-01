@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
 import {validateEvents,eventRows} from '../event-core.js';
 import {patchCalendar,patchVenueEvents} from './event-pages.mjs';
@@ -9,7 +9,7 @@ import {patchNavigationPoints,serializeNavigationIndex} from './navigation-pages
 import {mediaRows} from './media-core.mjs';
 import {renderMediaLibrary,patchMediaLink} from './media-pages.mjs';
 import {historicalRows} from './history-core.mjs';
-import {renderHistoryDirectory,patchHistoricalPeople} from './history-pages.mjs';
+import {renderHistoryDirectory,patchHistoricalPeople,renderPersonPage,patchHistorySitemap} from './history-pages.mjs';
 const eventData=JSON.parse(await readFile(new URL('../data/events.json',import.meta.url),'utf8'));
 validateEvents(eventData,catalog);
 import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
@@ -405,4 +405,11 @@ const historicalPath=new URL('../lyudi/index.html',import.meta.url);
 const historicalBefore=await readFile(historicalPath,'utf8');
 const historicalAfter=renderHistoryDirectory(historicalBefore,historicalView);
 if(historicalBefore!==historicalAfter)await writeFile(historicalPath,historicalAfter);
+for(const person of historicalView){
+  const dir=new URL('..'+person.path,import.meta.url);
+  await mkdir(dir,{recursive:true});
+  await writeFile(new URL('index.html',dir),renderPersonPage(historicalAfter,person));
+}
+const historySitemap=new URL('../sitemap.xml',import.meta.url);
+await writeFile(historySitemap,patchHistorySitemap(await readFile(historySitemap,'utf8'),historicalView));
 await import('./build-search-index.mjs');

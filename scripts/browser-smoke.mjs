@@ -40,12 +40,12 @@ try {
   await go(page,'/');
   await visible(page,'#hero-search');
   await go(page,'/poisk/?q='+encodeURIComponent('Алексей Пешков')+'&kind=person');
-  await visible(page,'#portal-results a[href="/lyudi/#person-gorky"]');
-  await page.locator('#portal-results a[href="/lyudi/#person-gorky"]').click();
+  await visible(page,'#portal-results a[href="/lyudi/gorky/"]');
+  await page.locator('#portal-results a[href="/lyudi/gorky/"]').click();
   await visible(page,'#person-gorky');
   await page.locator('#person-gorky a[href="/mesta/bsk-gorky-house/"]').click();
   await visible(page,'#place-people-h');
-  await page.locator('a[href="/lyudi/#person-gorky"]').click();
+  await page.locator('a[href="/lyudi/gorky/"]').click();
   await visible(page,'#person-gorky');
   await overflow(page);
   await go(page,'/media-library/');
