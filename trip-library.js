@@ -2,19 +2,20 @@ import {stopKey,roundTripKey} from './trip.js';
 import {timeKey} from './trip-time.js';
 import {dayPlanKey} from './trip-days.js';
 import {expenseKey} from './trip-expenses.js';
+import {tripEventKey,validateEventSelection} from './trip-events.js';
 
 export const libraryKey='prikhoperye100.trip.library.v1';
 export const tripModeKey='prikhoperye100.trip.mode.v1';
 export const libraryLimit=40;
-const keys=[stopKey,roundTripKey,timeKey,dayPlanKey,tripModeKey,expenseKey];
-const empty=['[]','0',null,null,'auto',null];
+const keys=[stopKey,roundTripKey,timeKey,dayPlanKey,tripModeKey,expenseKey,tripEventKey];
+const empty=['[]','0',null,null,'auto',null,null];
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const cleanName=value=>typeof value==='string'?value.trim().slice(0,100):'';
-const validSnapshot=value=>Array.isArray(value)&&(value.length===5||value.length===keys.length)&&value.every(v=>v===null||typeof v==='string');
+const validSnapshot=value=>Array.isArray(value)&&([5,6,keys.length].includes(value.length))&&value.every(v=>v===null||typeof v==='string');
 
 function normalize(raw){
   if(!validSnapshot(raw))throw Error('invalid snapshot');
-  if(raw.length===5)raw=[...raw,null];
+  raw=[...raw];while(raw.length<keys.length)raw.push(null);
   const stops=JSON.parse(raw[0]??'[]');
   if(!Array.isArray(stops)||stops.some(id=>typeof id!=='string'))throw Error('invalid stops');
   for(const field of [2,3,5]){
@@ -22,7 +23,8 @@ function normalize(raw){
     const parsed=JSON.parse(raw[field]);
     if(!parsed||Array.isArray(parsed)||typeof parsed!=='object')throw Error('invalid settings');
   }
-  return [JSON.stringify(stops),raw[1]==='1'?'1':'0',raw[2],raw[3],raw[4]==='pd'?'pd':'auto',raw[5]];
+  if(raw[6]!==null)validateEventSelection(JSON.parse(raw[6]));
+  return [JSON.stringify(stops),raw[1]==='1'?'1':'0',raw[2],raw[3],raw[4]==='pd'?'pd':'auto',raw[5],raw[6]];
 }
 export function createTripLibrary(getStorage){
   function read(){
@@ -73,7 +75,7 @@ export function createTripLibrary(getStorage){
   }
   return {
     list(){
-      try{return {ok:true,trips:read().trips.map(t=>({id:t.id,name:t.name,count:JSON.parse(t.snapshot[0]??'[]').length,mode:t.snapshot[4],round:t.snapshot[1]==='1'}))};}
+      try{return {ok:true,trips:read().trips.map(t=>({id:t.id,name:t.name,count:JSON.parse(t.snapshot[0]??'[]').length,mode:t.snapshot[4],round:t.snapshot[1]==='1',events:Object.keys(JSON.parse(normalize(t.snapshot)[6]??'{}')).length}))};}
       catch{return {ok:false,trips:[],issue:'storage'};}
     },
     save(name){

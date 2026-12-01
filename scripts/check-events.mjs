@@ -23,7 +23,7 @@ for(const venue of new Set(rows.map(r=>r.venueId))){
  assert.equal(patchVenueEvents(page,own),page);
  for(const row of rows)assert.equal(page.includes('href="/afisha/#'+row.id+'"'),row.venueId===venue);
  const removed=patchVenueEvents(page,[]);
- assert(!removed.includes('data-event-preview')&&!removed.includes('/events.js?v=event-core-2'));
+ assert(!removed.includes('data-event-preview')&&!removed.includes('/events.js?v=event-core-3'));
 }
 const duplicate=structuredClone(data);duplicate.occurrences.push({...rows[0],id:'duplicate-test'});
 assert.throws(()=>validateEvents(duplicate,catalog),/Duplicate occurrence/);

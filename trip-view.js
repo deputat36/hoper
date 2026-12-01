@@ -1,6 +1,6 @@
 import { canNavigate, navigationLabel, routeIn2Gis, routeInYandex, sharedTripLimit, tripShareUrl, tripText } from './trip.js';
 
-export function createTripView({ trip, icon, escape, linkPlace, onChange, onMap, onBuild, onMode }) {
+export function createTripView({ trip, icon, escape, linkPlace, onChange, onMap, onBuild, onMode, eventText=()=>'' }) {
   const $ = id => document.getElementById(id);
   const stops = $('trip-stops');
   const summary = $('trip-summary');
@@ -118,7 +118,7 @@ export function createTripView({ trip, icon, escape, linkPlace, onChange, onMap,
     }
   }
   copyButton.addEventListener('click', () =>
-    copyPlan(copyButton, tripText(trip.places(),trip.isRoundTrip()), 'План скопирован', 'Скопировать план'));
+    copyPlan(copyButton, tripText(trip.places(),trip.isRoundTrip())+eventText(), 'План скопирован', 'Скопировать план'));
   shareButton.addEventListener('click', () =>
     copyPlan(shareButton, tripShareUrl(trip.places(), mode.value, location.origin,trip.isRoundTrip()), 'Ссылка скопирована', 'Поделиться ссылкой'));
   return { render, updateButtons };

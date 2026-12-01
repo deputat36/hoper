@@ -51,7 +51,7 @@ export async function buildLocalityPages(catalog,videoCatalog={videos:[]},eventD
   const additional=extra.length?'<section class="guide-section" aria-labelledby="city-extra-h"><h2 id="city-extra-h">Другие места в прежней подборке</h2><p>Эти объекты относятся к другим территориям. Проверьте расположение перед поездкой.</p><ul class="city-place-list">'+extra.map(p=>'<li class="city-place" data-locality-extra="'+esc(p.id)+'"><div class="city-place-copy"><h3><a href="'+esc(p.path)+'">'+esc(p.name)+'</a></h3><p>'+esc(p.locality)+' · '+esc(p.area)+' · '+esc(p.region)+'</p></div></li>').join('')+'</ul></section>':'';
   const help='<section class="city-overview city-help" aria-labelledby="city-help-h"><h2 id="city-help-h">Знаете это место?</h2><p>Поделитесь фотографиями и уточнениями. Помогите собрать живой путеводитель по вашему краю.</p><div class="guide-actions"><a class="button primary" href="/pomoch/">Предложить дополнение</a><a class="button outline" href="/pomoch/#photo-requests">Какие фото нужны</a></div></section>';
   page=page.replace(marker,()=> '<!-- locality-directory:start -->\n' +overview+eventBlock+routesBlock+categories+videoBlock+additional+help+'\n<!-- locality-directory:end -->');
-  const eventScript='<script type="module" src="/events.js?v=event-core-2"></script>';
+  const eventScript='<script type="module" src="/events.js?v=event-core-3"></script>';
   if(eventBlock&&!page.includes(eventScript))page=page.replace('</head>',()=>eventScript+'\n</head>');
   if(!eventBlock)page=page.replace(eventScript+'\n','');
   await writeFile(path,page);

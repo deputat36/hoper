@@ -13,7 +13,7 @@ function renderOccurrence(s){return `<li id="${escape(s.id)}" class="guide-list-
 function renderVenueEvents(rows){if(!rows.length)return "";return `<section class="guide-section" aria-labelledby="place-events-h" data-event-preview><h2 id="place-events-h">События на площадке</h2><p>Даты из опубликованной афиши. Перед визитом уточните время, изменения и наличие билетов у организатора.</p><p data-event-empty hidden>Новых дат пока нет.</p><ul class="guide-list">${rows.map(s=>`<li class="guide-list-item" ${dataAttrs(s)}><div><time class="guide-list-location" datetime="${escape(s.start)}">${escape(eventDateLabel(s.start))}</time><h3><a href="/afisha/#${escape(s.id)}">${escape(s.event.title)}</a></h3><p>${escape(details(s))}${statusLabel(s)?" · "+escape(statusLabel(s)):""}</p></div></li>`).join("\n")}</ul><p><a href="/afisha/?venue=${escape(rows[0].venueId)}#afisha-calendar">Вся афиша площадки</a></p></section>`;}
 export function patchVenueEvents(page,rows){
  const marker=/<!-- place-events:start -->[\s\S]*?<!-- place-events:end -->\n?/;
- const script='<script type="module" src="/events.js?v=event-core-2"></script>';
+ const script='<script type="module" src="/events.js?v=event-core-3"></script>';
  if(!rows.length)return page.replace(marker,"").replace(script+"\n","").replace(script,"");
  const block="<!-- place-events:start -->\n"+renderVenueEvents(rows)+"\n<!-- place-events:end -->\n";
  if(marker.test(page))page=page.replace(marker,()=>block);else{if(!page.includes("<!-- journey-suggestions:start -->"))throw Error("Missing place events insertion point");page=page.replace("<!-- journey-suggestions:start -->",()=>block+"<!-- journey-suggestions:start -->");}
