@@ -57,6 +57,15 @@ try {
   await page.locator('a[href="/istoriya/#hist-gorky-1888"]').click();
   await visible(page,'#hist-gorky-1888');
   await overflow(page);
+  await go(page,'/poisk/?q='+encodeURIComponent('Литературный Борисоглебск')+'&kind=article');
+  await visible(page,'#portal-results a[href="/stati/literary-borisoglebsk/"]');
+  await page.locator('#portal-results a[href="/stati/literary-borisoglebsk/"]').click();
+  await visible(page,'#article-related-h');
+  await page.locator('a[href="/mesta/bsk-gorky-house/"]').first().click();
+  await visible(page,'#place-articles-h');
+  await page.locator('a[href="/stati/literary-borisoglebsk/"]').click();
+  await visible(page,'#article-related-h');
+  await overflow(page);
   await go(page,'/media-library/');
   await visible(page,'#media-photo-bsk-gallery-polyakov');
   await page.locator('#media-query').fill('Полякова');

@@ -24,7 +24,9 @@ export function renderPersonPage(directory,p){
 export function patchHistorySitemap(xml,rows){
  const clean=xml.replace(/<url><loc>https:\/\/prikhoperye\.tosborisoglebsk\.ru\/lyudi\/[a-z0-9-]+\/<\/loc><\/url>/g,'');
  if(!clean.includes('</urlset>'))throw Error('Invalid sitemap');
- return clean.replace('</urlset>',()=>[...rows].sort((a,b)=>a.path.localeCompare(b.path,'en')).map(p=>'<url><loc>'+domain+p.path+'</loc></url>').join('')+'</urlset>');
+ const block=[...rows].sort((a,b)=>a.path.localeCompare(b.path,'en')).map(p=>'<url><loc>'+domain+p.path+'</loc></url>').join('');
+ const anchor=clean.includes('<url><loc>'+domain+'/stati/</loc></url>')?'<url><loc>'+domain+'/stati/</loc></url>':'</urlset>';
+ return clean.replace(anchor,()=>block+anchor);
 }
 export function patchHistoricalPeople(page,id,rows){
  const clean=page.replace(/<!-- place-people:start -->[\s\S]*?<!-- place-people:end -->/,'');

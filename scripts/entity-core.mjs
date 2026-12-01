@@ -7,6 +7,7 @@ import {navigationRows} from './navigation-core.mjs';
 import {mediaRows} from './media-core.mjs';
 import {historicalRows} from './history-core.mjs';
 import {timelineRows} from './timeline-core.mjs';
+import {articleRows} from './article-core.mjs';
 import {validateVideoCatalog,parseVkVideoSource} from '../vk-videos.js';
 
 const fail = message => { throw new Error('Entity core: ' + message); };
@@ -20,7 +21,7 @@ const symmetric = new Set(['related_activity', 'historical_connection', 'nearby'
  * The graph is not a publication manifest: preserve route publication flags.
  * Geographic nodes reproduce catalogue labels, not verified municipal registers.
  */
-export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { strict = false, eventCatalog = null, providerCatalog = null, navigationCatalog = null, mediaCatalog = null, historicalCatalog = null, timelineCatalog = null } = {}) {
+export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { strict = false, eventCatalog = null, providerCatalog = null, navigationCatalog = null, mediaCatalog = null, historicalCatalog = null, timelineCatalog = null, articleCatalog = null } = {}) {
   validateRelations(catalog,visits);
   if (registry.schemaVersion !== 1) fail('unsupported schema version');
   const nodes = new Map(), edges = [], edgeKeys = new Set(), issues = [];
@@ -136,6 +137,10 @@ export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { 
   if(timelineCatalog){for(const e of timelineRows(timelineCatalog,catalog,visits)){
     addNode({id:e.id,kind:'historical_event',label:e.title,path:e.path,year:e.year,precision:e.precision});
     addEdge({from:e.id,to:e.placeId,type:'history_at',source:e.evidence.source,origin:'timeline'});
+  }}
+  if(articleCatalog){for(const a of articleRows(articleCatalog,catalog,visits,historicalCatalog,timelineCatalog)){
+    addNode({id:a.id,kind:'article',label:a.title,path:a.path});
+    for(const id of [...a.places.map(p=>p.id),...a.personIds,...a.historyIds,...a.routeIds])addEdge({from:a.id,to:id,type:'article_about',origin:'articles'});
   }}
   if (strict && issues.length) fail(JSON.stringify(issues));
   return { nodes: [...nodes.values()], edges, issues };
