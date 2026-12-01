@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import catalogSnapshot from '../data/catalog.js';
+import { trailEntries } from './route-directory.mjs';
+import { resolvePlaceProfileKey } from './place-types.mjs';
+const expectedTrails=trailEntries(catalogSnapshot,resolvePlaceProfileKey).length;
 const expectedCityPlaces=catalogSnapshot.places.filter(p=>p.locality==='Борисоглебск'&&p.area==='Борисоглебский городской округ'&&p.region==='Воронежская область').length;
 
 const base = 'http://127.0.0.1:8765';
@@ -787,7 +790,13 @@ try {
   assert.equal(await page.locator('#collection-results li').count(),2);
   assert(!await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname==='/data/catalog.js')));
   await go(page,'/marshruty/');
-  assert.equal(await page.locator('.route-card').count(),13);
+  assert.equal(await page.locator('.route-card:not(.trail-card)').count(),catalogSnapshot.routes.length);
+  assert.equal(await page.locator('.trail-card').count(),expectedTrails);
+  await page.locator('.trail-card a[href="/mesta/tour-de-hoper/"]').click();
+  await visible(page,'a[href="/marshruty/#route-trails-h"]');
+  await page.locator('a[href="/marshruty/#route-trails-h"]').click();
+  await visible(page,'#route-trails-h');
+  await overflow(page);
   await page.locator('.route-card a[href="/marshruty/varvarino-nature/"]').click();
   await visible(page,'.breadcrumbs a[href="/marshruty/"]');
   await go(page,'/?q='+encodeURIComponent('куда пойти с детьми в Борисоглебске')+'#catalog');
@@ -1001,7 +1010,9 @@ try {
   assert.equal(await staticPage.locator('[data-city-place]').count(),expectedCityPlaces);
   await visible(staticPage,'#locality-routes-h');
   await go(staticPage,'/marshruty/');
-  assert.equal(await staticPage.locator('.route-card a').count(),13);
+  assert.equal(await staticPage.locator('.route-card:not(.trail-card) a').count(),catalogSnapshot.routes.length);
+  assert.equal(await staticPage.locator('.trail-card a').count(),expectedTrails);
+  await visible(staticPage,'.trail-card a[href="/mesta/hoper-kayak-route/"]');
   await nojs.close();
   // Test non-empty catalogue with isolated synthetic module response; never publish test videos.
   const videoCatalogContext=await browser.newContext({viewport:{width:1440,height:900}});

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
+import { trailEntries, patchTrailSection } from './route-directory.mjs';
+import { resolvePlaceProfileKey } from './place-types.mjs';
 import data from '../data/public-place-context.js';
 import features from '../data/place-features.js';
 import { publicCollection } from '../collection-content.js';
@@ -28,6 +30,17 @@ for (const id of ['pool', 'bath', 'guided', 'parking', 'food']) {
 
 const routes = await read('marshruty/index.html');
 assert.equal((routes.match(/class="route-card"/g) ?? []).length, catalog.routes.length);
+const trails = trailEntries(catalog, resolvePlaceProfileKey);
+assert.equal((routes.match(/class="route-card trail-card"/g) ?? []).length, trails.length);
+assert.equal(patchTrailSection(routes, trails), routes, 'Trail section must be reproducible');
+for (const trail of trails) {
+  assert.equal((routes.match(new RegExp('href="' + trail.path + '"', 'g')) ?? []).length, 1, trail.id);
+  assert((await read(trail.path.slice(1) + 'index.html')).includes('href="/marshruty/#route-trails-h"'), trail.id);
+}
+const routeSchema = JSON.parse(routes.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+const routeItems = routeSchema['@graph'].find(node => node['@type'] === 'ItemList').itemListElement;
+assert.equal(routeItems.length, catalog.routes.length + trails.length);
+assert.equal(new Set(routeItems.map(item => item.url)).size, routeItems.length);
 for (const route of catalog.routes) {
   assert(routes.includes('href="' + route.path + '"'), route.id);
   assert((await read(route.path.slice(1) + 'index.html')).includes('href="/marshruty/"'), route.id);

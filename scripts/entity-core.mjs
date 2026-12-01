@@ -59,7 +59,7 @@ export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { 
   for (const place of catalog.places) {
     const profileKey = resolvePlaceProfileKey(place, registry);
     if (!Object.hasOwn(registry.placeProfiles, place.id) && place.profileKey === undefined) issues.push({ code: 'implicit_profile', id: place.id });
-    addNode({ id: place.id, kind: 'place', label: place.name, category: place.category, profileKey, path: place.path });
+    addNode({ id: place.id, kind: 'place', label: place.name, category: place.category, profileKey, path: place.path, ...(profileKey === 'trail' ? { routeKind: 'nature_route' } : {}) });
     const regionId = regions.get(place.region);
     const areaId = areas.get(key(regionId, place.area));
     const localityId = localities.get(key(areaId, place.locality));
@@ -67,7 +67,7 @@ export function buildEntityGraph(catalog, visits, registry = defaultRegistry, { 
     else addEdge({ from: place.id, to: localityId, type: 'part_of', origin: 'catalogue' });
   }
   for (const route of catalog.routes) {
-    addNode({ id: route.id, kind: 'route', label: route.name, path: route.path, published: route.published === true });
+    addNode({ id: route.id, kind: 'route', label: route.name, path: route.path, routeKind: 'itinerary', published: route.published === true });
     for (const [index, stop] of route.stops.entries()) {
       if (!placeIds.has(stop)) fail('unknown route stop ' + stop);
       addEdge({ from: route.id, to: stop, type: 'route_stop', position: index + 1, origin: 'catalogue' });

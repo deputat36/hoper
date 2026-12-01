@@ -14,7 +14,12 @@ for (const place of catalog.places) {
   assert.equal(resolvePlaceProfileKey({ ...place, name: 'Новое название' }, registry), resolvePlaceProfileKey(place, registry), place.id);
   assert.equal(relatedEntities(graph, place.id, 'part_of').length, 1, place.id);
 }
+for (const place of catalog.places) {
+  const node = graph.nodes.find(n => n.id === place.id);
+  assert.equal(node.routeKind, resolvePlaceProfileKey(place, registry) === 'trail' ? 'nature_route' : undefined);
+}
 for (const route of catalog.routes) {
+  assert.equal(graph.nodes.find(n => n.id === route.id).routeKind, 'itinerary');
   const stops = relatedEntities(graph, route.id, 'route_stop').sort((a, b) => a.edge.position - b.edge.position);
   assert.deepEqual(stops.map(stop => stop.entity.id), route.stops, route.id);
   assert.equal(graph.nodes.find(node => node.id === route.id).published, route.published === true, route.id);
