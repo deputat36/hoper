@@ -14,5 +14,10 @@ assert.deepEqual(search.filter(r=>r.kind==='article'),articleSearchRows(rows).so
 assert(searchPortal(preparePortalIndex(search),{q:'Литературный Борисоглебск',kind:'article'}).rows.some(a=>a.id==='article-literary-borisoglebsk'));
 for(const kind of Object.keys(labels))assert(singular[kind],kind);
 assert.equal(singular.person,'Историческая личность');assert.equal(singular.history,'Историческое событие');
+const {patchHistorySitemap}=await import('./history-pages.mjs');
+const {historicalRows}=await import('./history-core.mjs');
+const historical=historicalRows(people,catalog,visits);
+assert.equal(patchHistorySitemap(sitemap,historical),sitemap);
+assert.equal(patchArticleSitemap(patchHistorySitemap(sitemap,historical),rows),sitemap);
 const bad=structuredClone(data);bad.articles[0].sections[0].facts[0].fact='__missing__';assert.throws(()=>articleRows(bad,catalog,visits,people,timeline),/Invalid article evidence/);
 console.log('Articles: '+rows.length+' entries, validated source and entity links.');
