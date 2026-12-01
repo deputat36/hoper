@@ -1302,6 +1302,28 @@ export default {
       }
     }
   ],
+  "tambov-tokarevka-museum": [
+    {
+      "key": "booking",
+      "text": "Региональный туристический портал указывает музей организатором трёх районных экскурсий. Договоритесь о программе и времени посещения заранее.",
+      "source": "release104-routes",
+      "label": "Туристический портал Тамбовской области · маршруты Токарёвского округа",
+      "url": "https://visit-tambov.ru/tokarevskii_mo",
+      "checked": "2026-12-01",
+      "phone": {
+        "number": "+79585698753",
+        "label": "+7 (958) 569-87-53"
+      }
+    },
+    {
+      "key": "contacts",
+      "text": "Экскурсионная деятельность музея началась в январе 2008 года в здании школы № 2. В карточке «Культура.РФ» указан адрес: Советская, 36.",
+      "source": "release104-museum",
+      "label": "Культура.РФ · Токарёвский краеведческий музей",
+      "url": "https://www.culture.ru/institutes/94740/tokarevskii-kraevedcheskii-muzei",
+      "checked": "2026-12-01"
+    }
+  ],
   "tambov-vyazovoe-predtechensky-well": [
     {
       "key": "restrictions",
@@ -1319,6 +1341,16 @@ export default {
       "source": "release103-skazka-znt",
       "label": "Знамя труда · выставка старинных вещей в центре «Сказка», 4 марта 2022 года",
       "url": "https://gazetarzhaksa.ru/news/culture/2022-03-04/v-rzhaksinskom-rayone-otkrylas-vystavka-starinnyh-veschey-i-predmetov-byta-128764",
+      "checked": "2026-12-01"
+    }
+  ],
+  "tambov-tokarevka-sornoe-lake": [
+    {
+      "key": "restrictions",
+      "text": "Озеро включено в экскурсию «От древности до современности». Сведений о подготовленной пляжной инфраструктуре в описании маршрута нет.",
+      "source": "release104-routes",
+      "label": "Туристический портал Тамбовской области · маршруты Токарёвского округа",
+      "url": "https://visit-tambov.ru/tokarevskii_mo",
       "checked": "2026-12-01"
     }
   ]

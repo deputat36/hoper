@@ -1509,6 +1509,46 @@
       "url": "https://eparhia-tmb.ru/hramy-i-monastyri/nosovskij-spaso-preobrazhenskij-muzhskoj-monastyr/",
       "label": "Тамбовская митрополия · история Носовского монастыря",
       "checked": "2026-12-01"
+    },
+    "release104-municipal": {
+      "url": "https://tur-tokarevskiy.ru/chto-posmotret/dostoprimechatelnosti-114093.html",
+      "label": "Токарёвский муниципальный округ · достопримечательности",
+      "checked": "2026-12-01"
+    },
+    "release104-routes": {
+      "url": "https://visit-tambov.ru/tokarevskii_mo",
+      "label": "Туристический портал Тамбовской области · маршруты Токарёвского округа",
+      "checked": "2026-12-01"
+    },
+    "release104-vladimir": {
+      "url": "https://gazetatokarevka.ru/news/society/2026-02-19/vladimirskaya-tserkov-v-tokaryovke-otkryvaetsya-posle-remonta-21-fevralya-317157",
+      "label": "Маяк · открытие Владимирского храма после ремонта, 19 февраля 2026",
+      "checked": "2026-12-01"
+    },
+    "release104-kalinovka": {
+      "url": "https://sobory.ru/article/?object=39859",
+      "label": "Соборы.ру · Покровская церковь в Калиновке",
+      "checked": "2026-12-01"
+    },
+    "release104-jubilee": {
+      "url": "https://gazetatokarevka.ru/news/society/2026-01-01/200-let-sluzheniya-na-tokaryovskoy-zemle-311588",
+      "label": "Маяк · 200 лет служения, 1 января 2026",
+      "checked": "2026-12-01"
+    },
+    "release104-vasilevka": {
+      "url": "https://likengo.ru/tambov/places/interesnye-mesta/hramy/kazanskaya-cerkov-176231.html",
+      "label": "Like&Go · Казанская церковь в Васильевке",
+      "checked": "2026-12-01"
+    },
+    "release104-spring": {
+      "url": "https://svyato.info/12374-rodnik-mamontovskiy-svyatoy-istochnik-selo-mamontovo.html",
+      "label": "Святые источники · Мамонтовский родник",
+      "checked": "2026-12-01"
+    },
+    "release104-museum": {
+      "url": "https://www.culture.ru/institutes/94740/tokarevskii-kraevedcheskii-muzei",
+      "label": "Культура.РФ · Токарёвский краеведческий музей",
+      "checked": "2026-12-01"
     }
   },
   "places": {
@@ -5436,6 +5476,18 @@
         "format": {
           "text": "В афише учреждения представлены обзорная экскурсия и программа о героях Токарёвского края. Наличие сеанса на выбранную дату проверяйте отдельно.",
           "source": "release101-tokarevka-culture"
+        },
+        "booking": {
+          "text": "Региональный туристический портал указывает музей организатором трёх районных экскурсий. Договоритесь о программе и времени посещения заранее.",
+          "source": "release104-routes",
+          "phone": {
+            "number": "+79585698753",
+            "label": "+7 (958) 569-87-53"
+          }
+        },
+        "contacts": {
+          "text": "Экскурсионная деятельность музея началась в январе 2008 года в здании школы № 2. В карточке «Культура.РФ» указан адрес: Советская, 36.",
+          "source": "release104-museum"
         }
       },
       "action": {
@@ -5740,6 +5792,98 @@
         "heritage": {
           "text": "По местному биографическому рассказу, Мария Матвеева родилась в 1904 году, в детстве потеряла зрение и позднее способность ходить. На протяжении десятилетий к ней обращались за духовным советом и поддержкой.",
           "source": "release103-rzhaksa-guide"
+        }
+      }
+    },
+    "tambov-tokarevka-liberator": {
+      "facts": {
+        "period": {
+          "text": "Открыт в 1968 году, к юбилею Советской Армии и Военно-морского флота.",
+          "source": "release104-municipal"
+        },
+        "viewpoint": {
+          "text": "Включён отдельной остановкой в экскурсию «Ратная слава земли Токарёвской».",
+          "source": "release104-routes"
+        }
+      }
+    },
+    "tambov-tokarevka-vladimir-church": {
+      "facts": {
+        "period": {
+          "text": "Строительство началось в 2014 году; освящение состоялось в декабре 2015 года.",
+          "source": "release104-municipal"
+        },
+        "interiorDetails": {
+          "text": "Проект архитектора С. И. Чибисова включает ротонду, трапезную и двухъярусную колокольню.",
+          "source": "release104-municipal"
+        },
+        "services": {
+          "text": "Объявлено открытие после ремонта 21 февраля 2026 года; это не расписание богослужений.",
+          "source": "release104-vladimir"
+        }
+      }
+    },
+    "tambov-tokarevka-kalinovka-pokrov": {
+      "facts": {
+        "period": {
+          "text": "«Соборы.ру» указывает 1818–1825 годы, муниципальное описание — 1819–1825. В обоих случаях завершение строительства относится к 1825 году.",
+          "source": "release104-kalinovka"
+        },
+        "interiorDetails": {
+          "text": "Местная газета отмечает, что первоначально храм был пятикупольным; сохранился с одним большим куполом.",
+          "source": "release104-jubilee"
+        },
+        "heritage": {
+          "text": "В советский период здание использовалось для хранения зерна и ремонтных работ; службы возобновились в 1946 году по данным муниципального описания.",
+          "source": "release104-municipal"
+        }
+      }
+    },
+    "tambov-tokarevka-vasilevka-kazan": {
+      "facts": {
+        "period": {
+          "text": "Храм построен в 1835 году; возвращён верующим в 1993 году по муниципальному описанию.",
+          "source": "release104-municipal"
+        },
+        "interiorDetails": {
+          "text": "Храм имеет крестообразный план, ротонду, колонные портики и колокольню.",
+          "source": "release104-vasilevka"
+        }
+      }
+    },
+    "tambov-tokarevka-sornoe-lake": {
+      "facts": {
+        "terrain": {
+          "text": "Муниципальный путеводитель описывает подвижный остров на озере. Состояние на день посещения не проверено.",
+          "source": "release104-municipal"
+        },
+        "restrictions": {
+          "text": "Озеро включено в экскурсию «От древности до современности». Сведений о подготовленной пляжной инфраструктуре в описании маршрута нет.",
+          "source": "release104-routes"
+        }
+      }
+    },
+    "tambov-tokarevka-mamontovo-spring": {
+      "facts": {
+        "start": {
+          "text": "В описании родника от 28 февраля 2018 года указан ориентир при въезде в село Мамонтово. Современный подъезд и координаты точки входа требуют проверки.",
+          "source": "release104-spring"
+        },
+        "terrain": {
+          "text": "Источник включён в маршрут «От древности до современности».",
+          "source": "release104-routes"
+        }
+      }
+    },
+    "tambov-tokarevka-memorial": {
+      "facts": {
+        "period": {
+          "text": "Комплекс сооружён в 2010 году к 65-летию Победы.",
+          "source": "release104-municipal"
+        },
+        "viewpoint": {
+          "text": "Три части мемориала: Аллея Героев с бюстом Алексея Рязанова, композиция с именами погибших земляков и часовня-памятник.",
+          "source": "release104-municipal"
         }
       }
     }
