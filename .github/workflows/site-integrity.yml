@@ -58,3 +58,19 @@ jobs:
           node scripts/build-place-cards.mjs
           python scripts/check-site.py
           for script in scripts/check-*.mjs; do node "$script"; done
+
+      - name: Export verified release files for review
+        if: github.event_name == 'pull_request' && github.head_ref == 'content/ternovka-museums-nature-86'
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          paths = subprocess.check_output(['git','ls-files','-m','-o','--exclude-standard','-z']).decode().split('\0')
+          for path in sorted(set(paths)-{''}):
+              assert not path.startswith('.github/') and '__pycache__' not in path, path
+              content = Path(path).read_text(encoding='utf-8')
+              sha = subprocess.check_output(['git','hash-object',path],text=True).strip()
+              chunks = [content[i:i+6000] for i in range(0,len(content),6000)] or ['']
+              for i,chunk in enumerate(chunks):
+                  print('RELEASE86_EXPORT '+json.dumps([path,sha,i,len(chunks),chunk],ensure_ascii=False))
+          PY
