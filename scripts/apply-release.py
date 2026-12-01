@@ -319,7 +319,7 @@ def main():
                    files / 'app.js', files / 'style.css', files / 'guide.css', files / 'guide-actions.js', files / 'vk-videos.js',
                    files / 'marshruty/index.html', *(files / 'marshruty').glob('*/index.html'),
                    *(files / 'podborki').glob('*/index.html'),
-                   files / 'avtory/index.html', *(files / 'avtory').glob('*/index.html'), files / 'video/index.html', files / 'afisha/index.html', files / 'uslugi/index.html', files / 'media-library/index.html', files / 'lyudi/index.html',
+                   files / 'avtory/index.html', *(files / 'avtory').glob('*/index.html'), files / 'video/index.html', files / 'afisha/index.html', files / 'uslugi/index.html', files / 'media-library/index.html', files / 'lyudi/index.html', *(files / 'lyudi').glob('*/index.html'),
                    *(files / 'goroda').glob('*/index.html'),
                    files / 'territorii/index.html', *(files / 'territorii').glob('*/index.html'),
                    *list((files / 'data').iterdir()),

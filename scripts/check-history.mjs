@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import catalog from '../data/catalog.js';
 import search from '../data/search-index.js';
 import {historicalRows,historicalSearchRows} from './history-core.mjs';
-import {renderHistoryDirectory,patchHistoricalPeople} from './history-pages.mjs';
+import {renderHistoryDirectory,patchHistoricalPeople,renderPersonPage,patchHistorySitemap} from './history-pages.mjs';
 import {preparePortalIndex,searchPortal} from '../search-portal-core.js';
 const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
 const data=JSON.parse(await read('data/historical-people.json')),visits=JSON.parse(await read('data/place-visits.json'));
@@ -18,3 +18,6 @@ console.log('Historical people: '+rows.length+' entries, '+rows.reduce((n,p)=>n+
 const direct=structuredClone(data);const person=direct.people.find(p=>p.links.some(l=>l.evidence));person.links.find(l=>l.evidence).evidence.source='__missing__';assert.throws(()=>historicalRows(direct,catalog,visits),/Invalid historical connection/);
 const both=structuredClone(data);both.people[0].links[0].evidence={source:'release77-gorky-baggage',text:'duplicate'};assert.throws(()=>historicalRows(both,catalog,visits),/Invalid historical connection/);
 assert.equal(searchPortal(preparePortalIndex(search),{q:'Пастернак',kind:'person'}).rows[0].id,'person-pasternak');
+
+const sitemap=await read('sitemap.xml');assert.equal(patchHistorySitemap(sitemap,rows),sitemap);
+for(const p of rows){const html=await read(p.path.slice(1)+'index.html');assert.equal(renderPersonPage(page,p),html);assert(html.includes('id="'+p.id+'"'));assert(page.includes('href="'+p.path+'"'));assert(sitemap.includes(p.path+'</loc>'));assert(html.includes('"@type":"Person"'));for(const l of p.links)assert(html.includes('href="'+l.place.path+'"'));}

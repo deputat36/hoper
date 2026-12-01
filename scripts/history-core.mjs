@@ -18,7 +18,7 @@ export function historicalRows(data,catalog,visits){
    seen.add(link.placeId+'|'+link.kind);
    return {...link,place,evidence:fact,source};
   });
-  return {...person,path:'/lyudi/#'+person.id,links};
+  return {...person,path:'/lyudi/'+person.id.slice(7)+'/',links};
  });
 }
 export function historicalSearchRows(rows){
