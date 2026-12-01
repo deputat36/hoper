@@ -34,6 +34,14 @@ assert(renderVideoSection('place',place.id,fixture).includes('Видео о ме
 assert(renderVideoSection('route',route.id,fixture).includes('Видео по маршруту'));
 assert(renderVideoSection('place','bsk-gallery',fixture).includes('Алишер Шарипов'));
 assert.equal(renderVideoSection('place','bsk-drama',fixture),'');
+const linkOnly={...fixture,videos:[{...fixture.videos[0],externalOnly:true,durationSeconds:4309}]};
+assert.equal(validateVideoCatalog(linkOnly,catalog.places,catalog.routes).published,1);
+const linkHtml=renderVideoSection('place',place.id,linkOnly);
+assert.match(linkHtml,/1:11:49/);
+assert(linkHtml.includes('https://vkvideo.ru/video-139157852_456239750'));
+assert.doesNotMatch(linkHtml,/data-vk-video-play|video_ext.php|<iframe/);
+assert.match(renderVideoSection('place',place.id,fixture),/data-vk-video-play/);
+assert.throws(()=>validateVideoCatalog({...linkOnly,videos:[{...linkOnly.videos[0],durationSeconds:-1}]},catalog.places,catalog.routes),/durationSeconds/);
 const escaped={...fixture,videos:[{...fixture.videos[0],title:'<img src=x onerror=alert(1)>'}]};
 assert(!renderVideoSection('place',place.id,escaped).includes('<img src=x'));
 assert.throws(()=>validateVideoCatalog({...fixture,videos:[...fixture.videos,{...fixture.videos[0]}]},catalog.places,catalog.routes),/ID видео/);
