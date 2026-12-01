@@ -5,6 +5,8 @@
 import assert from 'node:assert/strict';
 import { isDeepStrictEqual as equal } from 'node:util';
 import { readFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import catalog from '../data/catalog.js';
 import { validateRelations } from '../relation-core.js';
 import { fields, placeType } from './place-types.mjs';
@@ -16,7 +18,7 @@ const norm = v => String(v ?? '').toLocaleLowerCase('ru').replace(/ё/g,'е')
   .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const locality = v => norm(v).replace(/^(?:село|с|деревня|д|город|г|поселок|пос|пгт|п|хутор|х)\s+/u,'');
 const area = v => norm(v).replace(/\s+(?:муниципальный округ|муниципальный район|городской округ|район)$/u,'');
-const addr = v => norm(v).replace(/\b(?:ул|улица)\s+/gu,'').replace(/\b(?:дом|д)\s+(?=\d)/gu,'');
+const addr = v => norm(v).replace(/(?:^|\s)(?:ул|улица)(?=\s)/gu,' ').replace(/(?:^|\s)(?:дом|д)\s+(?=\d)/gu,' ').replace(/\s+/g,' ').trim();
 const scope = p => [norm(p.region),area(p.area),locality(p.locality)].join('|');
 const aliases = p => Array.isArray(p.aliases) ? p.aliases.filter(text).map(norm) : [];
 const urlKey = v => {try { const u=new URL(v); if(u.protocol!=='https:'||u.username||u.password)return null;
@@ -53,7 +55,7 @@ export function preflight(patch, existing, editorial) {
       fail('source_shape',sid,'HTTPS source, label and valid calendar date required');continue;
     }
     if(Object.hasOwn(editorial.sources,sid)&&!equal(editorial.sources[sid],s))fail('source_conflict',sid,'Existing source metadata differs');
-    const matches=Object.entries(editorial.sources).filter(([k,v])=>k!==sid&&urlKey(v.url)===urlKey(s.url)).map(([k])=>k);
+    const matches=Object.entries(sourceIndex).filter(([k,v])=>k!==sid&&urlKey(v?.url)===urlKey(s.url)).map(([k])=>k);
     if(matches.length)warn('source_url_reuse',sid,matches);
   }
   for(const entry of patch.create){
@@ -128,11 +130,11 @@ export function preflight(patch, existing, editorial) {
   return result();
 }
 
-const base='a'.repeat(40),p={id:'a',name:'Ёлка',region:regions[0],area:'Районский район',locality:'село Тест',category:'history',address:'1',intro:'Описание',see:'Осмотр',visit:'Уточнить',access:'verify'};
+const base='a'.repeat(40),p={id:'a',name:'Ёлка',region:regions[0],area:'Районский район',locality:'село Тест',category:'history',address:'ул. Лесная, д. 1',intro:'Описание',see:'Осмотр',visit:'Уточнить',access:'verify'};
 const s={url:'https://example.org/',label:'Источник',checked:'2026-01-01'};
 const f={text:'Сведения',source:'s'};
 const existing={places:[p]},ed={sources:{},places:{},relations:[]};
-const fresh={base,sources:{s},create:[{id:'b',place:{...p,id:'b',name:'Елка',locality:'с. Тест'},facts:{location:f}}],update:[]};
+const fresh={base,sources:{s},create:[{id:'b',place:{...p,id:'b',name:'Елка',locality:'с. Тест',address:'Лесная улица, 1'},facts:{location:f}}],update:[]};
 let report=preflight(fresh,existing,ed);
 assert.equal(report.ok,true);assert.ok(report.warnings.some(w=>w.code==='name_or_alias_candidate'));
 assert.ok(report.warnings.some(w=>w.code==='shared_address_candidate'));
@@ -148,6 +150,8 @@ if(process.argv[2]){
   const patch=JSON.parse(await readFile(process.argv[2],'utf8'));
   const editorial=JSON.parse(await readFile(new URL('../data/place-visits.json',import.meta.url),'utf8'));
   const review=preflight(patch,catalog,editorial);
+  const head=execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(new URL('../',import.meta.url)),encoding:'utf8'}).trim();
+  if(patch.base!==head)review.warnings.push({code:'base_review',id:null,detail:'Patch base differs from HEAD; reconcile before applying',head});
   console.log(JSON.stringify(review,null,2));
   if(!review.ok)process.exitCode=1;
 }else console.log('Research patch preflight fixtures: OK');
