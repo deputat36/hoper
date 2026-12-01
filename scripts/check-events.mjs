@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import catalog from '../data/catalog.js';
 import {validateEvents,eventRows,isUpcoming,eventDateLabel} from '../event-core.js';
-import {patchCalendar,patchVenueEvents} from './event-pages.mjs';
+import {patchCalendar,patchVenueEvents,localityEventRows,renderLocalityEvents,eventScope} from './event-pages.mjs';
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 const data=JSON.parse(await read('data/events.json'));
 assert.equal(validateEvents(data,catalog),data.occurrences.length);
@@ -23,7 +23,7 @@ for(const venue of new Set(rows.map(r=>r.venueId))){
  assert.equal(patchVenueEvents(page,own),page);
  for(const row of rows)assert.equal(page.includes('href="/afisha/#'+row.id+'"'),row.venueId===venue);
  const removed=patchVenueEvents(page,[]);
- assert(!removed.includes('data-event-preview')&&!removed.includes('/events.js?v=event-core-1'));
+ assert(!removed.includes('data-event-preview')&&!removed.includes('/events.js?v=event-core-2'));
 }
 const duplicate=structuredClone(data);duplicate.occurrences.push({...rows[0],id:'duplicate-test'});
 assert.throws(()=>validateEvents(duplicate,catalog),/Duplicate occurrence/);
@@ -32,6 +32,19 @@ for(const mutation of [
 ]){
  const invalid=structuredClone(data);mutation(invalid.occurrences[0]);assert.throws(()=>validateEvents(invalid,catalog),/Invalid occurrence/);
 }
+const scope={region:'Воронежская область',area:'Борисоглебский городской округ',locality:'Борисоглебск'};
+const cityRows=localityEventRows(rows,scope);
+assert(cityRows.length>0);
+assert.equal(localityEventRows(rows,{...scope,area:'Другой район'}).length,0);
+const cityPage=await read('goroda/borisoglebsk/index.html');
+assert(cityPage.includes(renderLocalityEvents(cityRows)));
+assert(cityPage.includes('href="#locality-events-h"'));
+assert(calendar.includes('id="event-filter-venue"'));
+assert(calendar.includes('id="event-filter-scope"'));
+assert(calendar.includes('id="event-filter-kind"'));
+assert(calendar.includes('data-event-venue="bsk-drama"'));
+assert((await read('mesta/bsk-drama/index.html')).includes('/afisha/?venue=bsk-drama#afisha-calendar'));
+assert.equal(renderLocalityEvents([]),'');
 const sample={status:'scheduled',start:'2026-12-01T12:00:00+03:00',end:null};
 const now=Date.parse(sample.start);
 assert(isUpcoming(sample,now-1));

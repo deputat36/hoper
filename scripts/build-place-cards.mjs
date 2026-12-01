@@ -369,7 +369,7 @@ const withCount = marked(withPriority,'photo-coverage',count);
 const updatedForm = marked(withCount,'photo-groups',groupedRequests);
 if (updatedForm !== formHtml) await writeFile(formPath, updatedForm);
 
-await buildPublicGuides(catalog, sourceIndex);
+await buildPublicGuides(catalog, sourceIndex, eventData);
 const calendarPath=new URL('../afisha/index.html',import.meta.url);
 const calendarBefore=await readFile(calendarPath,'utf8');
 const calendarAfter=patchCalendar(calendarBefore,eventRows(eventData,catalog));

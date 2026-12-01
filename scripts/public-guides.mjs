@@ -116,7 +116,7 @@ async function updateRoutes(catalog) {
   }
 }
 
-export async function buildPublicGuides(catalog, sources) {
+export async function buildPublicGuides(catalog, sources, eventData) {
   validateVideoCatalog(videoCatalog,catalog.places,catalog.routes);
   const videoCounts=publishedPlaceVideoCounts(videoCatalog);
   const places = catalog.places
@@ -128,7 +128,7 @@ export async function buildPublicGuides(catalog, sources) {
 
   await updateCollections(places, snapshotDate(sources));
   await updateRoutes(catalog);
-  await buildLocalityPages(catalog,videoCatalog);
+  await buildLocalityPages(catalog,videoCatalog,eventData);
   await buildGeographicDirectory(catalog);
   await buildAuthorPages(catalog,videoCatalog);
   await buildVideoLibrary(catalog,videoCatalog);
