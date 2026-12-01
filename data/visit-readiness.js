@@ -1301,5 +1301,25 @@ export default {
         "label": "+7 (47347) 6-95-67"
       }
     }
+  ],
+  "tambov-vyazovoe-predtechensky-well": [
+    {
+      "key": "restrictions",
+      "text": "Санитарное качество воды и актуальное состояние купели в использованном путеводителе не оценивались. Не считайте историческое описание воды подтверждением её пригодности для питья.",
+      "source": "release103-spring-library",
+      "label": "Централизованная библиотечная система Тамбова · путеводитель «Святые источники земли Тамбовской», 2018",
+      "url": "https://www.cls-tambov.ru/ru/bib_recommendations/pdf/%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D0%B5%20%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B8.pdf",
+      "checked": "2026-12-01"
+    }
+  ],
+  "tambov-rzhaksa-skazka": [
+    {
+      "key": "booking",
+      "text": "Объявленные в марте 2022 года часы 9:00–16:00 относились к временной выставке старинных вещей. Использовать их как действующее расписание центра нельзя; условия визита нужно уточнить заранее.",
+      "source": "release103-skazka-znt",
+      "label": "Знамя труда · выставка старинных вещей в центре «Сказка», 4 марта 2022 года",
+      "url": "https://gazetarzhaksa.ru/news/culture/2022-03-04/v-rzhaksinskom-rayone-otkrylas-vystavka-starinnyh-veschey-i-predmetov-byta-128764",
+      "checked": "2026-12-01"
+    }
   ]
 };
