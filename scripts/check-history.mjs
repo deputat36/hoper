@@ -14,3 +14,7 @@ assert.deepEqual(search.filter(r=>r.kind==='person'),historicalSearchRows(rows).
 assert(searchPortal(preparePortalIndex(search),{q:'Алексей Пешков',kind:'person'}).rows.some(p=>p.id==='person-gorky'));
 const bad=structuredClone(data);bad.people[0].links[0].fact='__missing__';assert.throws(()=>historicalRows(bad,catalog,visits),/Invalid historical connection/);
 console.log('Historical people: '+rows.length+' entries, '+rows.reduce((n,p)=>n+p.links.length,0)+' source-backed connections.');
+
+const direct=structuredClone(data);const person=direct.people.find(p=>p.links.some(l=>l.evidence));person.links.find(l=>l.evidence).evidence.source='__missing__';assert.throws(()=>historicalRows(direct,catalog,visits),/Invalid historical connection/);
+const both=structuredClone(data);both.people[0].links[0].evidence={source:'release77-gorky-baggage',text:'duplicate'};assert.throws(()=>historicalRows(both,catalog,visits),/Invalid historical connection/);
+assert.equal(searchPortal(preparePortalIndex(search),{q:'Пастернак',kind:'person'}).rows[0].id,'person-pasternak');
