@@ -4,7 +4,7 @@ import {straightDistance,nearbyLabel} from './nearby.js';
 const collator=new Intl.Collator('ru-RU');
 const textPresent=v=>typeof v==='string'&&v.trim().length>0;
 const sameKnownLocality=(a,b)=>['region','area','locality'].every(k=>textPresent(a[k])&&textPresent(b[k])&&a[k]===b[k]);
-const available=p=>['outdoor','schedule','booking','verify','open'].includes(p.access);
+const available=p=>['outdoor','schedule','booking','verify'].includes(p.access);
 // A hold is an explicit editorial decision backed by an unchanged source fact.
 // Rechecking an old source does not establish that the hazard has disappeared.
 export function validateRecommendationHolds(catalog,visits,data){

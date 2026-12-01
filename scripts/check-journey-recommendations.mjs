@@ -8,7 +8,7 @@ const {relations}=visits;
 const holds=validateRecommendationHolds(catalog,visits,JSON.parse(await readFile(new URL('../data/recommendation-holds.json',import.meta.url),'utf8')));
 assert(holds.has('novohopersk-krymskaya-gorka'));
 assert.throws(()=>validateRecommendationHolds(catalog,visits,{schemaVersion:1,holds:[{...holds.get('novohopersk-krymskaya-gorka'),text:'changed'}]}),/invalid evidence/);
-const base={region:'Область',area:'Район',locality:'Село',lat:51,lon:42,precision:'place',access:'open',nav:true,category:'history'};
+const base={region:'Область',area:'Район',locality:'Село',lat:51,lon:42,precision:'place',access:'outdoor',nav:true,category:'history'};
 const p=(id,extra={})=>({...base,id,name:id,...extra});
 const origin=p('origin');
 const fixtures=[origin,p('sight',{lon:42.01}),p('hotel',{category:'stay',lon:42.02}),p('far',{lon:43}),p('far-hotel',{category:'stay',lon:43}),p('unknown',{precision:'locality'}),p('other-locality',{precision:'locality',locality:'Другое'}),p('closed',{access:'restricted'}),p('related'),p('hotel-related',{category:'stay'}),p('hotel-unknown',{category:'stay',precision:'locality'}),p('hotel-20',{category:'stay',lon:42.24}),p('sight-20',{lon:42.24})];

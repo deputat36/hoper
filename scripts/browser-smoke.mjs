@@ -1137,9 +1137,9 @@ try {
   await visible(staticPage,'#lodging-h');
   await visible(staticPage,'[data-lodging-id]');
   await visible(staticPage,'.place-sections a[href="#lodging-h"]');
-  const publicSuggestions=await staticPage.locator('[data-nearby-id],[data-lodging-id]').evaluateAll(els=>els.map(el=>({id:el.dataset.nearbyId??el.dataset.lodgingId,stay:Boolean(el.dataset.lodgingId)})));
+  const publicSuggestions=await staticPage.locator('[data-nearby-id],[data-lodging-id],[data-conditional-id]').evaluateAll(els=>els.map(el=>({id:el.dataset.nearbyId??el.dataset.lodgingId??el.dataset.conditionalId,stay:Boolean(el.dataset.lodgingId),conditional:Boolean(el.dataset.conditionalId)})));
   assert.equal(new Set(publicSuggestions.map(r=>r.id)).size,publicSuggestions.length);
-  assert(publicSuggestions.every(r=>(catalogSnapshot.places.find(p=>p.id===r.id)?.category==='stay')===r.stay));
+  assert(publicSuggestions.every(r=>{const p=catalogSnapshot.places.find(p=>p.id===r.id);return p&&(r.conditional?p.access==='verify':(p.category==='stay')===r.stay&&p.access!=='verify');}));
   await overflow(staticPage);
   await go(staticPage,'/mesta/novohopersk-krymskaya-gorka/');
   await visible(staticPage,'[data-visit-hold="novohopersk-krymskaya-gorka"]');
