@@ -143,6 +143,7 @@ export default {
     "karachan-cosmas": "church",
     "karachan-culture": "culture",
     "karachan-golden-fund": "reserve",
+    "kostino-otdelets-istoki-museum": "schoolMuseum",
     "krasnoe-rachmaninov-square": "park",
     "listopadovka-nativity-church": "church",
     "listopadovka-school-museum": "schoolMuseum",
@@ -163,6 +164,7 @@ export default {
     "mirolyubie-roller-park": "activity",
     "mordovsky-karay-pokrov-church": "church",
     "narodnoe-cultural-center": "culture",
+    "nikitovka-village-school-museum": "schoolMuseum",
     "nikolskaya-krucha": "reserve",
     "novohopersk-hoper-embankment": "park",
     "novohopersk-krestovozdvizhensky": "church",
@@ -171,6 +173,7 @@ export default {
     "novohopersk-popov-gallery": "gallery",
     "novohopersk-resurrection-cathedral": "church",
     "novomakarovo-serafim-monastery": "church",
+    "novotroitskoe-history-school-museum": "schoolMuseum",
     "pady-estate-park": "reserve",
     "pady-naryshkin-estate": "architecture",
     "pady-pokrov-church": "church",
@@ -254,7 +257,10 @@ export default {
     "tellerman-kornakovsky-trail": "trail",
     "tellerman-tayozhnitsy-alley": "reserve",
     "ternovka-district-culture": "culture",
+    "ternovka-forest-mosaic": "reserve",
     "ternovka-iskusstvenny-les": "reserve",
+    "ternovka-local-museum": "museum",
+    "ternovka-nature-festival": "reserve",
     "ternovka-recreation-park": "park",
     "tour-de-hoper": "trail",
     "tretyaki-art-gallery": "gallery",
@@ -872,6 +878,30 @@ export default {
       "id": "geo-locality-075",
       "areaId": "geo-area-008",
       "name": "Поворинский район",
+      "kind": "catalog_label"
+    },
+    {
+      "id": "geo-locality-076",
+      "areaId": "geo-area-009",
+      "name": "Новотроицкое",
+      "kind": "catalog_label"
+    },
+    {
+      "id": "geo-locality-077",
+      "areaId": "geo-area-009",
+      "name": "Никитовка",
+      "kind": "catalog_label"
+    },
+    {
+      "id": "geo-locality-078",
+      "areaId": "geo-area-009",
+      "name": "Костино-Отделец",
+      "kind": "catalog_label"
+    },
+    {
+      "id": "geo-locality-079",
+      "areaId": "geo-area-009",
+      "name": "Терновский район",
       "kind": "catalog_label"
     }
   ]

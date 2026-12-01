@@ -1259,5 +1259,47 @@ export default {
       "url": "https://bgocbs.ru/biblioteki-sistemy/gorodskaya-biblioteka-1",
       "checked": "2026-11-30"
     }
+  ],
+  "novotroitskoe-history-school-museum": [
+    {
+      "key": "contacts",
+      "text": "В каталоге указан телефон школы; актуальность контакта следует проверить.",
+      "source": "release86-school-registry",
+      "label": "Центр «Орион» · каталог школьных музеев Терновского района",
+      "url": "https://orioncentr.ru/documents/school-museum/katalog-shkolnyh-muzeev/ternovskij-rajon/",
+      "checked": "2026-12-01",
+      "phone": {
+        "number": "+74734763192",
+        "label": "+7 (47347) 6-31-92"
+      }
+    }
+  ],
+  "nikitovka-village-school-museum": [
+    {
+      "key": "contacts",
+      "text": "Телефон из регионального каталога; актуальность уточняется.",
+      "source": "release86-school-registry",
+      "label": "Центр «Орион» · каталог школьных музеев Терновского района",
+      "url": "https://orioncentr.ru/documents/school-museum/katalog-shkolnyh-muzeev/ternovskij-rajon/",
+      "checked": "2026-12-01",
+      "phone": {
+        "number": "+74734762537",
+        "label": "+7 (47347) 6-25-37"
+      }
+    }
+  ],
+  "kostino-otdelets-istoki-museum": [
+    {
+      "key": "contacts",
+      "text": "Контакт образовательной организации в каталоге Музея Победы: k-otdelets.ternov@govvrn.ru.",
+      "source": "release86-otdelets",
+      "label": "Музей Победы · школьный музей «Отдельские истоки»",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-kostino-otdelskaya-sosh-ternovskiy-rayon-s-kostino-otdelets/",
+      "checked": "2026-12-01",
+      "phone": {
+        "number": "+74734769567",
+        "label": "+7 (47347) 6-95-67"
+      }
+    }
   ]
 };
