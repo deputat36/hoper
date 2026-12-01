@@ -91,27 +91,6 @@ try{
  assert.deepEqual(await snapshot(),first,'Generation is not reproducible');
  console.log(entity.trim(),site.trim().split('\n').at(-1));
  console.log('History release preview: '+priorPeople+' -> '+people.people.length+' people, '+priorTimeline+' -> '+timeline.events.length+' timeline entries.');
- // Temporary UTF-8 export for connector-only handoff. No publication or credentials.
- if(process.env.GITHUB_HEAD_REF==='research/history-links-116'){
-   const paths=Object.keys(first);
-   console.log('HOPER116_EXPORT '+JSON.stringify({head,count:paths.length}));
-   for(const path of paths){
-     let base='',blob=null;
-     try{blob=run(work,'git',['rev-parse','HEAD:'+path]).trim();base=run(work,'git',['show','HEAD:'+path]);}catch{assert.equal(blob,null);}
-     const value=first[path];
-     let start=0;while(start<base.length&&start<value.length&&base[start]===value[start])start++;
-     let tail=0;while(tail<base.length-start&&tail<value.length-start&&base[base.length-tail-1]===value[value.length-tail-1])tail++;
-     const replacement=value.slice(start,value.length-tail),chunks=[];
-     for(let i=0;i<replacement.length;){
-       let end=Math.min(i+4000,replacement.length);
-       if(end<replacement.length&&/[\uD800-\uDBFF]/.test(replacement[end-1]))end--;
-       chunks.push(replacement.slice(i,end));i=end;
-     }
-     console.log('HOPER116_META '+JSON.stringify({path,blob,start,end:base.length-tail,baseLength:base.length,newLength:value.length,chunks:chunks.length}));
-     for(let i=0;i<chunks.length;i++)console.log('HOPER116_CHUNK '+JSON.stringify({path,i,text:chunks[i]}));
-   }
-   console.log('HOPER116_EXPORT_END '+paths.length);
- }
 }finally{
  if(added)run(root,'git',['worktree','remove','--force',work]);
  await rm(temp,{recursive:true,force:true});
