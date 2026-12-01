@@ -48,7 +48,8 @@ function withBreadcrumbs(html, name, directory, items) {
 function routeCard(route, showIcon) {
   const count = route.stops.length;
   const points = route.navigationPoints;
-  const label = count + ' ' + stopNouns[plural.select(count)] + ' · ' +
+  const described = route.sourceStopCount ?? count;
+  const label = described + ' ' + stopNouns[plural.select(described)] + (described > count ? ' · ' + count + ' в плане' : '') + ' · ' +
     (points ? points + ' для навигатора' : 'точки для навигатора уточняются');
   const icon = showIcon ? '<svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>' : '';
   return '<article class="route-card"><div class="route-label">' + icon +

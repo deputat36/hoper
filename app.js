@@ -337,7 +337,9 @@ function routeDetail(route) {
   return '<article class="detail-main"><div class="route-label">' + icon('route') + html(route.area) + '</div>' +
     '<h2 id="detail-title">' + html(route.name) + '</h2><p class="detail-intro">' + html(route.summary) + '</p>' +
     renderVideoSection('route',route.id,videoCatalog) +
-    '<h3>' + (route.published ? 'Точки ориентирования' : 'Остановки') + '</h3><ol class="route-stops">' + links + '</ol>' +
+    '<h3>' + (route.published ? 'Точки ориентирования' : 'Остановки') + '</h3>' +
+    ((route.sourceStopCount ?? route.stops.length) > route.stops.length ? '<p class="detail-footnote">В официальном описании: ' + route.sourceStopCount + '. В план можно добавить: ' + route.stops.length + '. Остальные остановки указаны на странице маршрута.</p>' : '') +
+    '<ol class="route-stops">' + links + '</ol>' +
     '<h3>Перед поездкой</h3><p>' + html(route.visit) + '</p>' +
     (route.sources.length ? '<h3>Источники</h3>' + sourcesList(route.sources) : '') +
     '<div class="detail-actions"><button class="button primary" type="button" data-add-idea="' + route.id + '">' + icon('plus') +
