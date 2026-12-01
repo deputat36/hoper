@@ -1384,6 +1384,46 @@
       "label": "Дирекция ООПТ · «Лесокультурная мозаика»",
       "url": "https://ooptvrn.ru/oopt/lesokulturnaya-mozaika/",
       "checked": "2026-12-01"
+    },
+    "release101-uvarovo-repair": {
+      "url": "https://www.interfax-russia.ru/index.php/center/news/muzey-v-tambovskom-uvarovo-otkroyut-v-2027g-posle-rekonstrukcii-v-zdanii-xix-veka",
+      "label": "Интерфакс · реконструкция музея, 11 ноября 2026 года",
+      "checked": "2026-12-01"
+    },
+    "release101-uvarovo-culture": {
+      "url": "https://www.culture.ru/institutes/87258/kraevedcheskii-muzei-g-uvarovo",
+      "label": "Культура.РФ · музей Уварова и коллекции",
+      "checked": "2026-12-01"
+    },
+    "release101-zherdevka-culture": {
+      "url": "https://www.culture.ru/institutes/21105/zherdevskii-narodnyi-kraevedcheskii-muzei",
+      "label": "Культура.РФ · Жердевский музей",
+      "checked": "2026-12-01"
+    },
+    "release101-zherdevka-tour": {
+      "url": "https://www.culture.ru/events/6174353/ekskursiya-iz-zala-v-zal-perekhodya?institute=21105",
+      "label": "Культура.РФ · описание экскурсии Жердевского музея",
+      "checked": "2026-12-01"
+    },
+    "release101-tokarevka-tour": {
+      "url": "https://www.culture.ru/events/6410368/ekskursiya-po-ekspozicii-tokarevskogo-kraevedcheskogo-muzeya?institute=94740",
+      "label": "Культура.РФ · содержание экскурсии Токарёвского музея",
+      "checked": "2026-12-01"
+    },
+    "release101-tokarevka-culture": {
+      "url": "https://www.culture.ru/institutes/94740/tokarevskii-kraevedcheskii-muzei",
+      "label": "Культура.РФ · Токарёвский музей",
+      "checked": "2026-12-01"
+    },
+    "release101-russian-estate": {
+      "url": "https://www.culture.ru/institutes/81633/uvarovskii-raionnyi-kraevedcheskii-muzei-russkaya-usadba",
+      "label": "Культура.РФ · Русская усадьба",
+      "checked": "2026-12-01"
+    },
+    "release101-shpikulovo": {
+      "url": "https://www.culture.ru/institutes/100491/muzei-istorii-s-shpikulovo",
+      "label": "Культура.РФ · музей истории Шпикулова",
+      "checked": "2026-12-01"
     }
   },
   "places": {
@@ -5256,6 +5296,102 @@
           "text": "Опытные смешанные лесные культуры; официальный источник отмечает научное и рекреационное значение, но не приводит туристический маршрут.",
           "source": "release86-forest-mosaic"
         }
+      }
+    },
+    "tambov-uvarovo-museum": {
+      "facts": {
+        "format": {
+          "text": "Музей основан в 1966 году. По сообщению от 11.11.2026, оснащение ремонтируемого здания 1843 года постройки планируется завершить в 2027 году. Уточните место и возможность посещения до выезда.",
+          "source": "release101-uvarovo-repair"
+        },
+        "exhibition": {
+          "text": "В коллекции есть археологические находки, семейные материалы Воейковых и Рахманиновых, рукописи Петра Ширяева и рояль XIX века, на котором играл С. В. Рахманинов.",
+          "source": "release101-uvarovo-culture"
+        },
+        "location": {
+          "text": "В справочнике указан адрес Базарная, 4А. Из-за ремонта заранее проверьте актуальный адрес приёма посетителей.",
+          "source": "release101-uvarovo-culture"
+        }
+      },
+      "action": {
+        "label": "Информация о музее",
+        "source": "release101-uvarovo-culture"
+      }
+    },
+    "tambov-zherdevka-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "В фондах и экспозициях более 2,5 тыс. предметов; среди них мебель из Носовского монастыря и произведение А. Антипова о монастыре.",
+          "source": "release101-zherdevka-culture"
+        },
+        "format": {
+          "text": "В описании обзорной экскурсии — местные ремёсла, крестьянский быт рубежа XIX–XX веков и история земляков военных лет. Актуальность программы уточните у музея.",
+          "source": "release101-zherdevka-tour"
+        },
+        "location": {
+          "text": "Улица Первомайская, 124. Уточните вход в музей перед посещением.",
+          "source": "release101-zherdevka-culture"
+        }
+      },
+      "action": {
+        "label": "Информация о музее",
+        "source": "release101-zherdevka-culture"
+      }
+    },
+    "tambov-tokarevka-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "Экспозиция включает вещи сельского быта, предметы православной культуры, фотографии и документы земляков военных лет.",
+          "source": "release101-tokarevka-tour"
+        },
+        "location": {
+          "text": "Токарёвка, улица Советская, 36.",
+          "source": "release101-tokarevka-culture"
+        },
+        "format": {
+          "text": "В афише учреждения представлены обзорная экскурсия и программа о героях Токарёвского края. Наличие сеанса на выбранную дату проверяйте отдельно.",
+          "source": "release101-tokarevka-culture"
+        }
+      },
+      "action": {
+        "label": "Информация о музее",
+        "source": "release101-tokarevka-culture"
+      }
+    },
+    "tambov-moiseevo-alabushka-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "Представлены подлинные вещи крестьянского быта и семьи Воейковых-Поленовых, письма, документы и копии произведений В. Д. Поленова.",
+          "source": "release101-russian-estate"
+        },
+        "location": {
+          "text": "Село Моисеево-Алабушка, улица Советская, строение 129.",
+          "source": "release101-russian-estate"
+        },
+        "format": {
+          "text": "В описании музея указаны экскурсии и программы для пожилых посетителей. Согласуйте условия конкретной программы заранее.",
+          "source": "release101-russian-estate"
+        }
+      },
+      "action": {
+        "label": "Информация о музее",
+        "source": "release101-russian-estate"
+      }
+    },
+    "tambov-shpikulovo-village-museum": {
+      "facts": {
+        "exhibition": {
+          "text": "В справке музея указано около 550 предметов. Отдельная тема посвящена совхозу «Шпикуловский», его работникам и мастерским.",
+          "source": "release101-shpikulovo"
+        },
+        "location": {
+          "text": "Село Шпикулово, улица Проезжая, дом 24.",
+          "source": "release101-shpikulovo"
+        }
+      },
+      "action": {
+        "label": "Информация о музее",
+        "source": "release101-shpikulovo"
       }
     }
   },
