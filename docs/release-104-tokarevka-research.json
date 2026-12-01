@@ -1,0 +1,389 @@
+{
+  "status": "research_candidate_not_published",
+  "base": "4013d50b1e7daa863f6c069f4e8dff7b4cb51fc3",
+  "checked": "2026-12-01",
+  "baseline": {
+    "places": 314,
+    "tokarevkaPlaces": 2
+  },
+  "sources": {
+    "municipal": {
+      "url": "https://tur-tokarevskiy.ru/chto-posmotret/dostoprimechatelnosti-114093.html",
+      "label": "Токарёвский муниципальный округ · достопримечательности",
+      "checked": "2026-12-01"
+    },
+    "routes": {
+      "url": "https://visit-tambov.ru/tokarevskii_mo",
+      "label": "Туристический портал Тамбовской области · маршруты Токарёвского округа",
+      "checked": "2026-12-01"
+    },
+    "zherdevka": {
+      "url": "https://tur-zherdevskiy.ru/chto-posmotret/ekskursionnye-marshruty-123793.html",
+      "label": "Жердевский муниципальный округ · экскурсионные маршруты",
+      "checked": "2026-12-01"
+    },
+    "monument": {
+      "url": "https://pomnim.1sept.ru/5214",
+      "label": "Карта памяти · памятник воину-освободителю",
+      "checked": "2026-12-01"
+    },
+    "kalinovka": {
+      "url": "https://sobory.ru/article/?object=39859",
+      "label": "Соборы.ру · Покровская церковь в Калиновке",
+      "checked": "2026-12-01"
+    },
+    "jubilee": {
+      "url": "https://gazetatokarevka.ru/news/society/2026-01-01/200-let-sluzheniya-na-tokaryovskoy-zemle-311588",
+      "label": "Маяк · 200 лет служения, 1 января 2026",
+      "checked": "2026-12-01"
+    },
+    "vladimir": {
+      "url": "https://gazetatokarevka.ru/news/society/2026-02-19/vladimirskaya-tserkov-v-tokaryovke-otkryvaetsya-posle-remonta-21-fevralya-317157",
+      "label": "Маяк · открытие Владимирского храма после ремонта, 19 февраля 2026",
+      "checked": "2026-12-01"
+    },
+    "vasilevka": {
+      "url": "https://likengo.ru/tambov/places/interesnye-mesta/hramy/kazanskaya-cerkov-176231.html",
+      "label": "Like&Go · Казанская церковь в Васильевке",
+      "checked": "2026-12-01"
+    },
+    "spring": {
+      "url": "https://svyato.info/12374-rodnik-mamontovskiy-svyatoy-istochnik-selo-mamontovo.html",
+      "label": "Святые источники · Мамонтовский родник",
+      "checked": "2026-12-01"
+    }
+  },
+  "create": [
+    {
+      "id": "tambov-tokarevka-liberator",
+      "profile": "memorial",
+      "place": {
+        "id": "tambov-tokarevka-liberator",
+        "name": "Монумент Воину-освободителю в Токарёвке",
+        "category": "history",
+        "region": "Тамбовская область",
+        "area": "Токарёвский муниципальный округ",
+        "locality": "р. п. Токарёвка",
+        "address": "",
+        "intro": "Памятник советскому солдату, отдельный от военно-исторического мемориального комплекса 2010 года.",
+        "see": "Монумент установлен в 1968 году. Его можно включить в прогулку по памятным местам посёлка.",
+        "visit": "Точную точку подхода и текущее состояние благоустройства нужно уточнить.",
+        "access": "verify"
+      },
+      "facts": {
+        "period": {
+          "text": "Открыт в 1968 году, к юбилею Советской Армии и Военно-морского флота.",
+          "source": "municipal"
+        },
+        "meaning": {
+          "text": "Включён отдельной остановкой в экскурсию «Ратная слава земли Токарёвской».",
+          "source": "routes"
+        }
+      },
+      "related": [
+        "tambov-tokarevka-memorial",
+        "tambov-tokarevka-museum"
+      ]
+    },
+    {
+      "id": "tambov-tokarevka-vladimir-church",
+      "profile": "church",
+      "place": {
+        "id": "tambov-tokarevka-vladimir-church",
+        "name": "Владимирский храм в Токарёвке",
+        "category": "history",
+        "region": "Тамбовская область",
+        "area": "Токарёвский муниципальный округ",
+        "locality": "р. п. Токарёвка",
+        "address": "",
+        "intro": "Современный православный храм с архитектурой, обращённой к традиции классицизма.",
+        "see": "Обратите внимание на округлый объём над основным четвериком и колокольню.",
+        "visit": "Местная газета сообщила о возобновлении работы с 21 февраля 2026 года после ремонта. Расписание служб и условия визита уточняйте отдельно.",
+        "access": "verify"
+      },
+      "facts": {
+        "period": {
+          "text": "Строительство началось в 2014 году; освящение состоялось в декабре 2015 года.",
+          "source": "municipal"
+        },
+        "interiorDetails": {
+          "text": "Проект архитектора С. И. Чибисова включает ротонду, трапезную и двухъярусную колокольню.",
+          "source": "municipal"
+        },
+        "service": {
+          "text": "Объявлено открытие после ремонта 21 февраля 2026 года; это не расписание богослужений.",
+          "source": "vladimir"
+        }
+      },
+      "related": [
+        "tambov-tokarevka-museum"
+      ]
+    },
+    {
+      "id": "tambov-tokarevka-kalinovka-pokrov",
+      "profile": "church",
+      "place": {
+        "id": "tambov-tokarevka-kalinovka-pokrov",
+        "name": "Покровская церковь в Калиновке",
+        "category": "history",
+        "region": "Тамбовская область",
+        "area": "Токарёвский муниципальный округ",
+        "locality": "с. Калиновка",
+        "address": "",
+        "intro": "Исторический сельский храм, освящённый в 1825 году.",
+        "see": "В сохранившемся каменном здании можно увидеть архитектуру начала XIX века.",
+        "visit": "Уточняйте доступ внутрь и расписание у прихода.",
+        "access": "verify"
+      },
+      "facts": {
+        "period": {
+          "text": "Источники расходятся в начале строительства (1818 или 1819 год), но сходятся на завершении в 1825 году.",
+          "source": "kalinovka"
+        },
+        "history": {
+          "text": "В советский период здание использовалось для хранения зерна и ремонтных работ; службы возобновились в 1946 году по данным муниципального описания.",
+          "source": "municipal"
+        },
+        "interiorDetails": {
+          "text": "Местная газета отмечает, что первоначально храм был пятикупольным; сохранился с одним большим куполом.",
+          "source": "jubilee"
+        }
+      },
+      "related": []
+    },
+    {
+      "id": "tambov-tokarevka-vasilevka-kazan",
+      "profile": "church",
+      "place": {
+        "id": "tambov-tokarevka-vasilevka-kazan",
+        "name": "Казанская церковь в Васильевке",
+        "category": "history",
+        "region": "Тамбовская область",
+        "area": "Токарёвский муниципальный округ",
+        "locality": "с. Васильевка",
+        "address": "",
+        "intro": "Каменный храм XIX века, построенный на средства помещика Василия Сатина.",
+        "see": "Снаружи выделяются классические портики, купол и высокая колокольня.",
+        "visit": "Проверить адрес, время служб и возможность осмотра интерьера перед поездкой.",
+        "access": "verify"
+      },
+      "facts": {
+        "period": {
+          "text": "Храм построен в 1835 году; возвращён верующим в 1993 году по муниципальному описанию.",
+          "source": "municipal"
+        },
+        "interiorDetails": {
+          "text": "Крестообразная композиция с ротондой, портиками и колокольней.",
+          "source": "vasilevka"
+        }
+      },
+      "related": []
+    },
+    {
+      "id": "tambov-tokarevka-sornoe-lake",
+      "profile": "nature",
+      "place": {
+        "id": "tambov-tokarevka-sornoe-lake",
+        "name": "Озеро Сорное",
+        "category": "nature",
+        "region": "Тамбовская область",
+        "area": "Токарёвский муниципальный округ",
+        "locality": "с. Семёновка",
+        "address": "",
+        "intro": "Водоём, известный по муниципальному описанию плавающим островом.",
+        "see": "Интерес представляет перемещение растительного острова под действием ветра; его положение и состояние меняются.",
+        "visit": "Не подтверждены безопасная тропа, разрешённость купания и подъезд. Наблюдать только с доступного устойчивого берега.",
+        "access": "verify"
+      },
+      "facts": {
+        "terrain": {
+          "text": "Муниципальный путеводитель описывает подвижный остров на озере. Состояние на день посещения не проверено.",
+          "source": "municipal"
+        },
+        "restrictions": {
+          "text": "Включено в экскурсию «От древности до современности»; это не подтверждение оборудованного пляжа.",
+          "source": "routes"
+        }
+      },
+      "related": []
+    },
+    {
+      "id": "tambov-tokarevka-mamontovo-spring",
+      "profile": "nature",
+      "place": {
+        "id": "tambov-tokarevka-mamontovo-spring",
+        "name": "Мамонтовский святой источник",
+        "category": "nature",
+        "region": "Тамбовская область",
+        "area": "Токарёвский муниципальный округ",
+        "locality": "с. Мамонтово",
+        "address": "",
+        "intro": "Родник, включённый в районный экскурсионный маршрут.",
+        "see": "Источник расположен в окрестностях въезда в село по опубликованному описанию 2018 года.",
+        "visit": "Положение входа, состояние подхода и санитарное качество воды не подтверждены. Не считать воду питьевой без проверки.",
+        "access": "verify"
+      },
+      "facts": {
+        "start": {
+          "text": "Описание источника указывает расположение к югу от дороги при въезде в Мамонтово; точную навигационную точку не публиковать без проверки.",
+          "source": "spring"
+        },
+        "terrain": {
+          "text": "Источник включён в маршрут «От древности до современности».",
+          "source": "routes"
+        }
+      },
+      "related": []
+    }
+  ],
+  "updates": [
+    {
+      "id": "tambov-tokarevka-memorial",
+      "facts": {
+        "period": {
+          "text": "Комплекс открыт в 2010 году.",
+          "source": "municipal"
+        },
+        "composition": {
+          "text": "В комплекс входят аллея героев, памятная композиция и часовня.",
+          "source": "municipal"
+        }
+      },
+      "note": "Merge without overwriting existing facts; separate from 1968 monument."
+    },
+    {
+      "id": "tambov-tokarevka-museum",
+      "note": "Do not merge with Museum of Tokarevsky district (school no. 2) until identity confirmed. Route labels vary.",
+      "source": "routes"
+    }
+  ],
+  "routes": [
+    {
+      "id": "tokarevka-military-history",
+      "name": "Ратная слава земли Токарёвской",
+      "durationMinutes": 120,
+      "distanceKm": 3.8,
+      "source": "routes",
+      "stops": [
+        {
+          "id": "tambov-tokarevka-museum"
+        },
+        {
+          "id": "tambov-tokarevka-liberator"
+        },
+        {
+          "id": "tambov-tokarevka-memorial"
+        },
+        {
+          "label": "Обелиск участникам Великой Отечественной войны",
+          "status": "identity_pending"
+        }
+      ]
+    },
+    {
+      "id": "tokarevka-antiquity",
+      "name": "От древности до современности",
+      "durationMinutes": 360,
+      "distanceKm": 137,
+      "source": "routes",
+      "stops": [
+        {
+          "label": "Музей Токарёвского района",
+          "status": "identity_pending"
+        },
+        {
+          "id": "tambov-tokarevka-memorial"
+        },
+        {
+          "id": "tambov-tokarevka-vasilevka-kazan"
+        },
+        {
+          "id": "tambov-tokarevka-mamontovo-spring"
+        },
+        {
+          "label": "Абакумовские курганы",
+          "status": "research_only_no_exact_coordinates"
+        },
+        {
+          "id": "tambov-tokarevka-sornoe-lake"
+        },
+        {
+          "label": "Покровский храм",
+          "status": "parish_identity_pending"
+        }
+      ]
+    },
+    {
+      "id": "tokarevka-33-cows",
+      "name": "33 коровы",
+      "durationMinutes": 240,
+      "distanceKm": 6,
+      "source": "routes",
+      "status": "research_only",
+      "stops": [
+        {
+          "label": "Музей Токарёвского района",
+          "status": "identity_pending"
+        },
+        {
+          "id": "tambov-tokarevka-memorial"
+        },
+        {
+          "label": "Молочный цех ООО «Токаревское»",
+          "status": "permission_pending"
+        }
+      ]
+    },
+    {
+      "id": "zherdevka-district-sights",
+      "name": "Достопримечательности земли Жердевской",
+      "durationMinutes": 360,
+      "distanceKm": 72,
+      "source": "zherdevka",
+      "stops": [
+        {
+          "label": "с. Туголуково",
+          "status": "locality_only"
+        },
+        {
+          "label": "с. Вязовое",
+          "status": "locality_only"
+        },
+        {
+          "label": "г. Жердевка",
+          "status": "locality_only"
+        },
+        {
+          "label": "с. Питим",
+          "status": "locality_only"
+        },
+        {
+          "label": "г. Жердевка",
+          "status": "locality_only"
+        },
+        {
+          "label": "с. Сукмановка",
+          "status": "locality_only"
+        },
+        {
+          "label": "с. Демьян Бедный",
+          "status": "locality_only"
+        },
+        {
+          "label": "с. Шпикулово",
+          "status": "locality_only"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    "Route duration and distance describe complete organizer itinerary, not segment or individual place.",
+    "Preserve repeated Zherdevka stop.",
+    "No exact coordinates, prices, opening hours or road geometry fabricated.",
+    "Resolve actual church on historical route and separate museum identities before binding.",
+    "Do not expose archaeological coordinates or encourage excavation.",
+    "Check profile field keys against current registry, use only existing schema.",
+    "No photos without rights verification.",
+    "Verify latest main and ongoing branches before integration; generate all derived pages/search/sitemap and test before merging."
+  ]
+}
