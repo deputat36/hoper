@@ -1,0 +1,36 @@
+{
+  "placeProfiles": {
+    "ternovka-local-museum": "museum",
+    "novotroitskoe-history-school-museum": "schoolMuseum",
+    "nikitovka-village-school-museum": "schoolMuseum",
+    "kostino-otdelets-istoki-museum": "schoolMuseum",
+    "ternovka-nature-festival": "reserve",
+    "ternovka-forest-mosaic": "reserve"
+  },
+  "localities": [
+    {
+      "id": "geo-locality-076",
+      "areaId": "geo-area-009",
+      "name": "Новотроицкое",
+      "kind": "catalog_label"
+    },
+    {
+      "id": "geo-locality-077",
+      "areaId": "geo-area-009",
+      "name": "Никитовка",
+      "kind": "catalog_label"
+    },
+    {
+      "id": "geo-locality-078",
+      "areaId": "geo-area-009",
+      "name": "Костино-Отделец",
+      "kind": "catalog_label"
+    },
+    {
+      "id": "geo-locality-079",
+      "areaId": "geo-area-009",
+      "name": "Терновский район",
+      "kind": "catalog_label"
+    }
+  ]
+}
