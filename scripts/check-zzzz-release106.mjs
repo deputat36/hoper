@@ -75,8 +75,8 @@ try {
  const second=run('python',['scripts/apply-release.py',patchPath,'--write']);
  assert.match(second,/Applied: 0 file\(s\)\./,'Release patch is not idempotent');
  const paths=[...new Set([
-  ...run('git',['diff','--name-only']).trim().split('\\n').filter(Boolean),
-  ...run('git',['ls-files','--others','--exclude-standard']).trim().split('\\n').filter(Boolean)
+  ...run('git',['diff','--name-only']).trim().split(/\\r?\\n/).filter(Boolean),
+  ...run('git',['ls-files','--others','--exclude-standard']).trim().split(/\\r?\\n/).filter(Boolean)
 ])].sort();
  for(const path of paths){
   let baseText='';try{baseText=run('git',['show','HEAD:'+path]);}catch{}
