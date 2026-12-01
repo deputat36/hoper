@@ -1,0 +1,114 @@
+{
+  "profiles": {
+    "saratov-podgornoe-archangel-church": "church",
+    "saratov-podgornoe-school-museum": "schoolMuseum",
+    "saratov-podgornoe-civil-war-obelisk": "memorial",
+    "saratov-podgornoe-wwii-memorial": "memorial",
+    "saratov-podgornoe-bogatyrka": "nature",
+    "saratov-mordovsky-karay-school-museum": "schoolMuseum",
+    "saratov-mordovsky-karay-wwii-memorial": "memorial",
+    "saratov-mordovsky-karay-kalyakin-memorial": "memorial",
+    "saratov-krasnoarmeysky-volkonsky-estate": "architecture",
+    "saratov-krasnoarmeysky-wwii-memorial": "memorial",
+    "saratov-romanovka-luke-museum": "library",
+    "saratov-romanovka-station-luke-plaque": "station",
+    "saratov-bobylevka-veselovsky-grave": "memorial"
+  },
+  "localities": [
+    "Подгорное",
+    "п. Красноармейский"
+  ],
+  "areaId": "geo-area-011",
+  "routes": [
+    {
+      "name": "Романовский край: Волконские, святитель Лука и Бобылёвка",
+      "status": "organized_group_route_research",
+      "source": "release108-romanovka-tour",
+      "distanceKm": null,
+      "durationMinutes": null,
+      "stops": [
+        {
+          "id": "saratov-krasnoarmeysky-volkonsky-estate"
+        },
+        {
+          "id": "romanovka-nativity-church"
+        },
+        {
+          "id": "saratov-romanovka-luke-museum"
+        },
+        {
+          "label": "Смотровая площадка Романовки",
+          "status": "точное место не установлено"
+        },
+        {
+          "id": "saratov-romanovka-station-luke-plaque"
+        },
+        {
+          "id": "bobylevka-trinity-church"
+        },
+        {
+          "id": "saratov-bobylevka-veselovsky-grave"
+        }
+      ]
+    },
+    {
+      "name": "Велотур в историю — 2026",
+      "status": "event_route_research_only",
+      "source": "release108-podgornoe-museum-visit",
+      "distanceKm": null,
+      "durationMinutes": null,
+      "plannedDayDistanceKm": 70,
+      "stops": [
+        {
+          "label": "Старт у кинотеатра в Романовке",
+          "status": "точная точка старта не установлена"
+        },
+        {
+          "id": "saratov-podgornoe-school-museum"
+        },
+        {
+          "id": "saratov-krasnoarmeysky-volkonsky-estate"
+        },
+        {
+          "id": "saratov-podgornoe-bogatyrka"
+        }
+      ]
+    }
+  ],
+  "coordinateCandidates": [
+    {
+      "id": "saratov-podgornoe-archangel-church",
+      "lat": 51.667425,
+      "lon": 42.810964,
+      "source": "release108-podgornoe-church-catalog",
+      "status": "candidate_only_not_enabled"
+    },
+    {
+      "id": "saratov-romanovka-luke-museum",
+      "source": "https://xn---64-6cdadj8dplidv5f.xn--p1ai/о-библиотеке/",
+      "status": "address_verified_but_coordinate_not_enabled"
+    },
+    {
+      "id": "saratov-krasnoarmeysky-volkonsky-estate",
+      "source": "release108-romanovka-tour",
+      "status": "no_precise_public_entrance"
+    },
+    {
+      "id": "saratov-podgornoe-bogatyrka",
+      "source": "release108-podgornoe-museum-visit",
+      "status": "archaeological_sensitivity_no_coordinate"
+    }
+  ],
+  "notes": [
+    "Do not publish exact coordinates for the Bogatyrka archaeological landscape or individual graves.",
+    "Podgornoye school museum is active and received visitors in the 2026 Velotur; visits must be arranged with school/guide.",
+    "Combine the old Zemstvo school and the school museum 'Pages of Memory' in Mordovsky Karay as one entity to avoid duplicating the same school site.",
+    "Romanovka's Central Library Feshina mini-museum (Lenina 71A) is distinct from the existing local-history corner at the other library address.",
+    "The Romanovka water tower is not a tourist attraction: the previous structure was emergency and a new tower was installed in October 2026. Do not reuse outdated photographs or map pins.",
+    "Do not publish the former bank building and 1967 time capsule as an attraction until the capsule's current status and exact location are confirmed.",
+    "The 2026 Romanovsky group tour is organized by the Balashov local history museum; it is not a regularly scheduled public route. Do not invent distance, duration, price or a road track.",
+    "The 2026 Velotur originally planned a 70 km day but the organizers changed the programme due to cold rain and wind. The event itinerary is not a verified public cycling route.",
+    "The Bobylevka manor house of the Lvovs is a lost ensemble; the surviving Trinity church and Veselovsky grave are separate entities. Do not create a fictitious preserved manor house.",
+    "Integration on the current catalog preserves existing introduction and highlight text; new details are added as linked editorial facts and search terms instead of overwriting established descriptions."
+  ]
+}
