@@ -20,7 +20,9 @@ function render(){
  const fragment=document.createDocumentFragment();
  for(const row of r.rows.slice(0,limit)){
   const li=node('li',null,'guide-list-item portal-result'),content=node('div'),label=node('p',singular[row.kind]+(archived(row)?' · Архив':''),'guide-list-location');
-  const h=node('h3'),link=node('a',row.name);link.href=row.path;h.append(link);
+  const h=node('h3'),link=node('a',row.name);link.href=row.path;
+  if(row.kind==='event'&&row.context)link.setAttribute('aria-label',row.name+' — '+row.context);
+  h.append(link);
   content.append(label,h);
   if(row.context)content.append(node('p',row.context,'portal-context'));
   if(row.summary)content.append(node('p',row.summary));

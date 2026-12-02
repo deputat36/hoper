@@ -4,7 +4,7 @@ import { navigationReferences } from './data/navigation-index.js?v=2';
 import { validLocation, distanceBetween } from './map-location.js?v=2';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
 import { createMap } from './map.js?v=group-access-1';
-import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=endpoints-1';
+import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=storage-status-1';
 import { proposeTripOrder } from './trip-optimize.js?v=2';
 import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=3';
 import {tripEventKey} from './trip-events.js';
@@ -624,7 +624,8 @@ function updateIdeaButton() {
 }
 
 function refreshItinerary() {
-  persistTripMode();
+  const modeStored = persistTripMode();
+  $('trip-storage-warning').hidden = modeStored && trip.draftIsStored();
   renderEndpointControls();
   resetRoad();
   renderTimeSummary();
@@ -865,6 +866,7 @@ function loadLibraryDraft(id){
   if(!result.ok){libraryFeedback(result,'');return;}
   // Reload all independent plan stores together; never combine two trips.
   restoreTripMode();trip.reload();timeBudget.reload();dayPlan.reload();expenses.reload();eventPlanner.refresh();
+  $('trip-storage-warning').hidden = true;
   resetRoad();renderEndpointControls();tripView.render();updateIdeaButton();
   if(state.tripOnly&&!trip.places().length)clearFilters();
   render();
@@ -1187,7 +1189,7 @@ function flagFavorite(id) {
   try {
     localStorage.setItem(bookmarkKey, JSON.stringify([...saved]));
   } catch {
-    if (!$('detail').open) notify('Избранное сохранено до закрытия страницы');
+    notify('Изменение избранного действует до обновления страницы. Браузер не записал данные.');
   }
   if (state.savedOnly) render();
   else updateSaved();
@@ -1248,9 +1250,11 @@ function showView(view, scroll = false) {
   if (scroll) moveToCatalog();
 }
 
-let toastTimer;
+let toastTimer, activeToast;
 function notify(message) {
-  const toast = $('toast');
+  const toast = $(detail.open ? 'detail-toast' : fullscreenMap.open ? 'map-toast' : 'toast');
+  if (activeToast && activeToast !== toast) activeToast.hidden = true;
+  activeToast = toast;
   toast.hidden = false;
   toast.textContent = message;
   clearTimeout(toastTimer);
@@ -1357,7 +1361,8 @@ document.addEventListener('click', event => {
     if (selected) trip.remove(id);
     else trip.add([id]);
     updateTrip();
-    if (!detail.open) notify(selected ? 'Остановка убрана' : 'Остановка в вашем маршруте');
+    if (!trip.draftIsStored()) notify('Изменение маршрута действует до обновления страницы. План можно скопировать.');
+    else if (!detail.open) notify(selected ? 'Остановка убрана' : 'Остановка в вашем маршруте');
     return;
   }
   const importIdea = event.target.closest('[data-add-idea]');

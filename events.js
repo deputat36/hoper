@@ -35,8 +35,14 @@ const fromElement=el=>({start:el.dataset.eventStart,end:el.dataset.eventEnd??nul
 function updateCalendar(){
   const now=Date.now();
   if(upcomingList&&archiveList&&empty){
-    const all=[...upcomingList.children,...archiveList.children].sort((a,b)=>Date.parse(a.dataset.eventStart)-Date.parse(b.dataset.eventStart)||a.id.localeCompare(b.id));
-    for(const item of all)(isUpcoming(fromElement(item),now)?upcomingList:archiveList).append(item);
+    const all=[...upcomingList.children,...archiveList.children];
+    for(const item of all){
+      const list=isUpcoming(fromElement(item),now)?upcomingList:archiveList;
+      if(item.parentElement===list)continue;
+      const next=[...list.children].find(other=>Date.parse(other.dataset.eventStart)>Date.parse(item.dataset.eventStart)||
+        (Date.parse(other.dataset.eventStart)===Date.parse(item.dataset.eventStart)&&other.id.localeCompare(item.id)>0));
+      list.insertBefore(item,next??null);
+    }
     for(const item of all)item.hidden=!filterMatches(item);
     const upcomingCount=[...upcomingList.children].filter(item=>!item.hidden).length;
     const archiveCount=[...archiveList.children].filter(item=>!item.hidden).length;
@@ -59,7 +65,7 @@ function updateCalendar(){
   syncEventActions(now);
 }
 function syncEventActions(now){
- let selected;try{selected=readTripEvents(()=>localStorage);}catch{return;}
+ let selected={};try{selected=readTripEvents(()=>localStorage);}catch{}
  for(const item of document.querySelectorAll('[data-event-start]')){
   const id=item.id||item.querySelector('a[href^="/afisha/#"]')?.getAttribute('href')?.slice(9);
   if(!id)continue;
@@ -73,7 +79,7 @@ function syncEventActions(now){
    const message=document.createElement('span');message.setAttribute('role','status');
    actions.append(button,link,message);item.lastElementChild.append(actions);
    button.addEventListener('click',()=>{
-    let before;try{before=readTripEvents(()=>localStorage);}catch{message.textContent='Хранилище недоступно.';return;}
+    let before;try{before=readTripEvents(()=>localStorage);}catch{message.textContent='Браузер заблокировал сохранение события.';return;}
     const remove=Object.hasOwn(before,id);
     if(!remove&&!(item.dataset.eventStatus==='scheduled'&&Date.parse(item.dataset.eventStart)>Date.now())){message.textContent='Дата уже наступила или изменилась.';return;}
     const r=changeTripEvent(()=>localStorage,id,remove?'remove':'add');
@@ -87,14 +93,20 @@ function syncEventActions(now){
  }
 }
 window.addEventListener('storage',e=>{if(e.key===tripEventKey)syncEventActions(Date.now());});
-function openArchiveTarget(){
+function openArchiveTarget(focus=false){
   if(!archiveList||!location.hash)return;
   let id;
   try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
   const target=document.getElementById(id);
-  if(target&&archiveList.contains(target)&&!target.hidden){archive.open=true;}
+  if(!target?.matches('[data-event-start]')||target.hidden)return;
+  if(archiveList.contains(target))archive.open=true;
+  if(focus){
+    target.tabIndex=-1;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'center'});
+  }
 }
 updateCalendar();
-window.addEventListener('pageshow',updateCalendar);
-window.addEventListener('hashchange',openArchiveTarget);
+window.addEventListener('pageshow',()=>{updateCalendar();openArchiveTarget(true);});
+window.addEventListener('hashchange',()=>openArchiveTarget(true));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCalendar();});
