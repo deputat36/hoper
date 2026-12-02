@@ -24,7 +24,7 @@ def verify_settings(settings,host):
     require(settings.get('build_type')=='workflow','Pages source must be GitHub Actions')
     require(settings.get('cname')==host,'Pages Custom domain differs from artifact CNAME')
     u=urlsplit(settings.get('html_url') or '')
-    require(u.hostname==host and u.path in ('','/') and not u.query and not u.fragment,'Unexpected Pages URL')
+    require(u.scheme=='https' and u.netloc==host and u.path in ('','/') and not u.query and not u.fragment,'Unexpected Pages URL')
 def file_inventory(root):
     root=Path(root)
     files={}
@@ -43,12 +43,24 @@ def verify_record(site,report,revision,host):
     require(data.get('schema')=='prikhoperye-public-release-v1' and data.get('revision')==revision and data.get('host')==host,'Artifact identity mismatch')
     require((site/'CNAME').read_text().strip()==host,'Artifact CNAME changed')
     require(file_inventory(site)==data.get('files'),'Artifact files changed')
+def manifest_digest(report):
+    return hashlib.sha256(report.read_bytes()).hexdigest()
+def verify_approval(mode,report,expected):
+    require(mode in ('preview','publish','rollback'),'Invalid operation')
+    digest=manifest_digest(report)
+    if mode=='preview':
+        require(not expected,'Preview must not contain a release digest')
+    else:
+        require(re.fullmatch(r'[a-f0-9]{64}',expected),'Approved preview SHA-256 required')
+        require(digest==expected,'Prepared artifact differs from approved preview')
+    return digest
 def main():
     a=argparse.ArgumentParser(description=__doc__);sub=a.add_subparsers(dest='command',required=True)
     v=sub.add_parser('revision');v.add_argument('mode');v.add_argument('revision');v.add_argument('main');v.add_argument('host');v.add_argument('confirmation')
     s=sub.add_parser('settings');s.add_argument('settings',type=Path);s.add_argument('host')
     for command in ('record','verify'):
         p=sub.add_parser(command);p.add_argument('site',type=Path);p.add_argument('report',type=Path);p.add_argument('revision');p.add_argument('host')
+    d=sub.add_parser('approval');d.add_argument('mode');d.add_argument('report',type=Path);d.add_argument('expected')
     x=a.parse_args()
     if x.command=='revision':
         verify_revision(x.mode,x.revision,x.main,x.host,x.confirmation)
@@ -56,6 +68,8 @@ def main():
         subprocess.run(['git','merge-base','--is-ancestor',x.revision,x.main],check=True)
     elif x.command=='settings':verify_settings(json.loads(x.settings.read_text(encoding='utf-8')),x.host)
     elif x.command=='record':record(x.site,x.report,x.revision,x.host)
+    elif x.command=='approval':
+        print(verify_approval(x.mode,x.report,x.expected));return
     else:verify_record(x.site,x.report,x.revision,x.host)
     print('Release guard: OK ('+x.command+')')
 if __name__=='__main__':main()
