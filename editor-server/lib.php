@@ -36,12 +36,20 @@ CREATE INDEX IF NOT EXISTS inbox_state ON inbox(state, created_at);
 CREATE INDEX IF NOT EXISTS photos_inbox ON photos(inbox_id);
 CREATE INDEX IF NOT EXISTS photos_hash ON photos(sha256);");
     account_migrate($db);
+    intake_migrate($db);
 }
 function account_migrate(PDO $db):void{
     $db->exec("CREATE TABLE IF NOT EXISTS editor_access(editor_id INTEGER PRIMARY KEY REFERENCES editors(id),role TEXT NOT NULL CHECK(role IN ('editor','intake')),nonce TEXT NOT NULL)");
     $db->exec("CREATE TABLE IF NOT EXISTS editor_managers(editor_id INTEGER PRIMARY KEY REFERENCES editors(id)); CREATE TABLE IF NOT EXISTS account_audit(id INTEGER PRIMARY KEY,actor_id INTEGER REFERENCES editors(id),target_id INTEGER NOT NULL REFERENCES editors(id),action TEXT NOT NULL,created_at TEXT NOT NULL)");
 }
 function account_stamp(array $u):string{return hash('sha256',$u['password_hash']."\0".$u['role']."\0".$u['nonce']."\0".(int)($u['manager']??0));}
+function intake_migrate(PDO $db):void{
+    $db->exec("CREATE TABLE IF NOT EXISTS intake_receipts(editor_id INTEGER NOT NULL REFERENCES editors(id),token TEXT NOT NULL,payload_sha TEXT NOT NULL,inbox_id TEXT NOT NULL REFERENCES inbox(id),created_at TEXT NOT NULL,PRIMARY KEY(editor_id,token))");
+}
+function intake_form_token():string{
+    $token=$_POST['submission_token']??null;
+    return ($_POST['action']??null)==='add'&&is_string($token)&&preg_match('/^[a-f0-9]{32}$/D',$token)?$token:ident();
+}
 function now_utc(): string {return gmdate('c');}
 function ident(): string {return bin2hex(random_bytes(16));}
 function h(mixed $v): string {return htmlspecialchars((string)$v, ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
@@ -112,13 +120,24 @@ function collect_uploads(array $files): array {
     }
     return $rows;
 }
-function add_inbox(PDO $db,string $dir,int $editor,array $data,array $photos): string {
+function add_inbox(PDO $db,string $dir,int $editor,array $data,array $photos,string $token=''): string {
     $place=field($data,'place_id',160);$name=field($data,'place_name',1000);$note=field($data,'note',40000);$author=field($data,'author',1000);$rights=field($data,'rights',30);
     if($place!==''&&!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$place))throw new InvalidArgumentException('Некорректный ID места.');
     if(!isset(RIGHTS[$rights])||($note===''&&!$photos))throw new InvalidArgumentException('Добавьте текст или фотографии и укажите статус разрешения.');
+    if($token!==''&&!preg_match('/^[a-f0-9]{32}$/D',$token))throw new InvalidArgumentException('Форма отправки устарела. Обновите страницу.');
+    $fingerprint=hash('sha256',json_encode([$place,$name,$note,$author,$rights,array_map(fn($p)=>[$p['sha256'],$p['filename'],$p['bytes']],$photos)],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE));
     $id=ident();$now=now_utc();$moved=[];
-    $db->beginTransaction();
+    // Serialize receipt lookup and insertion with all original-file writes.
+    $db->exec('BEGIN IMMEDIATE');
     try{
+        if($token!==''){
+            $q=$db->prepare('SELECT payload_sha,inbox_id FROM intake_receipts WHERE editor_id=? AND token=?');
+            $q->execute([$editor,$token]);$receipt=$q->fetch();
+            if($receipt){
+                if(!hash_equals($receipt['payload_sha'],$fingerprint))throw new InvalidArgumentException('По этой форме материал уже принят, но содержимое изменилось. Для новой отправки откройте новую форму.');
+                $db->exec('COMMIT');return $receipt['inbox_id'];
+            }
+        }
         $q=$db->prepare('INSERT INTO inbox(id,created_at,updated_at,place_id,place_name,note,author,rights,editor_id) VALUES(?,?,?,?,?,?,?,?,?)');$q->execute([$id,$now,$now,$place,$name,$note,$author,$rights,$editor]);
         $q=$db->prepare('INSERT INTO photos(id,inbox_id,filename,mime,bytes,sha256,width,height) VALUES(?,?,?,?,?,?,?,?)');
         foreach($photos as $p){
@@ -128,8 +147,9 @@ function add_inbox(PDO $db,string $dir,int $editor,array $data,array $photos): s
             $q->execute([$pid,$id,$p['filename'],$p['mime'],$p['bytes'],$p['sha256'],$p['width'],$p['height']]);
         }
         $db->prepare('INSERT INTO audit(inbox_id,editor_id,created_at,previous_state,new_state,note) VALUES(?,?,?,NULL,?,?)')->execute([$id,$editor,$now,'new','Материалы приняты']);
-        $db->commit();return $id;
-    }catch(Throwable $e){if($db->inTransaction())$db->rollBack();foreach($moved as $f)@unlink($f);throw $e;}
+        if($token!=='')$db->prepare('INSERT INTO intake_receipts(editor_id,token,payload_sha,inbox_id,created_at) VALUES(?,?,?,?,?)')->execute([$editor,$token,$fingerprint,$id,$now]);
+        $db->exec('COMMIT');return $id;
+    }catch(Throwable $e){$db->exec('ROLLBACK');foreach($moved as $f)@unlink($f);throw $e;}
 }
 function change_state(PDO $db,int $editor,string $id,int $version,string $state,string $note): void {
     if(!isset(STATES[$state])||$state==='published')throw new InvalidArgumentException('Публикация пока выполняется через проверенный выпуск.');
