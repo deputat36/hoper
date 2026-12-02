@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-FILES=('lib.php','media.php','catalog.php','links.php','handoff.php','release.php','media-view.php',
+FILES=('lib.php','storage.php','media.php','catalog.php','links.php','handoff.php','release.php','media-view.php',
        'place-editor.php','place-view.php','provider-editor.php','provider-view.php','plan-editor.php','plan-view.php','heritage-editor.php','heritage-view.php','video-editor.php','video-view.php','comparison-editor.php','comparison-view.php','assistant.php','assistant-view.php','quality.php','quality-view.php','quality-profiles.json','catalog-sync.php','server-health.php','server-health-view.php','workspace.php','workspace-view.php','tasks.php','tasks-view.php','partners.php','partners-view.php','accounts.php','intake-view.php','staff.php','staff-view.php','assignments.php','publication.php','publication-view.php','setup.php','verify-install.php','first-install.php','service.php','service-mode.php','preflight.php','maintenance.py','release-worker.py','public/index.php',
        'public/style.css','public/catalog.js','public/plan.js','public/intake.js')
 def git(*args):
