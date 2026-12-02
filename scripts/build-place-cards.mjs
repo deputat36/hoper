@@ -169,7 +169,7 @@ ${hold ? `<p class="place-access caution" data-visit-hold>${escape(facts[hold.fi
 ${row(addressLabel, escape(address))}
 </dl>
 <div class="guide-actions place-visit-actions">${buttons.join('')}${call}
-<button class="button outline" data-guide-trip="${place.id}" type="button" aria-pressed="false" hidden>${icon('route')}<span>В маршрут</span></button>
+<button class="button outline" data-guide-trip="${place.id}" type="button" aria-pressed="false" hidden>${icon('route')}<span>В маршрут</span></button>${resolvePlaceProfileKey(place) === 'trail' ? '\n<a class="button outline" href="/#planner">Открыть мой маршрут</a>' : ''}
 <button class="button outline guide-save" data-guide-save="${place.id}" type="button" aria-pressed="false" aria-label="В избранное" title="В избранное" hidden>${icon('bookmark')}</button>
 <button class="button outline guide-save" data-guide-share type="button" aria-label="Поделиться карточкой" title="Поделиться карточкой" hidden>${icon('share')}</button>${place.category === 'stay' ? '\n<a class="button outline" href="/sravnenie/?add=' + escape(place.id) + '">Сравнить жильё</a>' : ''}
 </div>
