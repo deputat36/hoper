@@ -6,6 +6,22 @@ const buttons = [...document.querySelectorAll('[data-guide-trip], [data-guide-pl
 const storage = () => localStorage;
 const toast = document.getElementById('guide-toast');
 const shareButton = document.querySelector('[data-guide-share]');
+// A place card gets a contextual planner link only while its stop is selected.
+// Keep the existing permanent link on trail pages instead of duplicating it.
+const placePlannerLinks = new Map();
+for (const button of buttons) {
+  if (!button.matches('.place-page [data-guide-trip]')) continue;
+  const actions = button.closest('.guide-actions');
+  if (!actions || actions.querySelector('a[href="/#planner"]')) continue;
+  const link = document.createElement('a');
+  link.href = '/#planner';
+  link.className = 'button outline';
+  link.textContent = 'Открыть мой маршрут';
+  link.hidden = true;
+  link.dataset.guidePlannerLink = '';
+  actions.append(link);
+  placePlannerLinks.set(button, link);
+}
 let timer;
 
 function announce(message) {
@@ -39,7 +55,9 @@ function sync() {
         button.title = title;
         button.setAttribute('aria-label', title);
       } else {
-        label.textContent = selected ? 'В маршруте' : 'В маршрут';
+        label.textContent = selected ? 'В маршруте — убрать' : 'В маршрут';
+        const plannerLink = placePlannerLinks.get(button);
+        if (plannerLink) plannerLink.hidden = !selected;
       }
     }
   }
