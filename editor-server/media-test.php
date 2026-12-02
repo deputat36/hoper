@@ -30,6 +30,9 @@ try{
  check(media_photo($db,$id)['state']==='needs-source','Editing invalidates approval');
  rejects(fn()=>edit_inbox($db,1,$inbox,2,['note'=>'старое','rights'=>'unknown']),'Stale inbox accepted');
  check(count(media_ready(media_photo($db,$id),media_get($db,$id),media_derivative($db,$id)))===2,'Recheck rights');
- check((int)$db->query('SELECT COUNT(*) FROM photo_audit')->fetchColumn()===2,'Photo history');
+ change_state($db,1,$inbox,3,'accepted','Checked again');
+ media_save($db,$id,1,1,array_replace($metadata,['alt'=>'Уточнённая подпись']));
+ check(media_photo($db,$id)['state']==='needs-source','Photo metadata edit invalidates approval');
+ check((int)$db->query('SELECT COUNT(*) FROM photo_audit')->fetchColumn()===3,'Photo history');
  echo "editor-media: OK\n";
 }finally{unset($db);foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::CHILD_FIRST) as $p){if($p->isDir())rmdir($p->getPathname());else unlink($p->getPathname());}rmdir($dir);}
