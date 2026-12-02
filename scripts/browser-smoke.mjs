@@ -156,6 +156,15 @@ try {
     await page.getByRole('link',{name:/С детьми на 2–3 часа/}).click();
     await visible(page,'#family-short-trip');
   }
+  await go(page,'/poisk/?q='+encodeURIComponent('Что посмотреть в Борисоглебске за полдня'));
+  await page.locator('#portal-results a[href="/marshruty/borisoglebsk-center/"]').click();
+  await visible(page,'#half-day-h');
+  await page.getByRole('link',{name:'Открыть план на полдня'}).click();
+  await visible(page,'#incoming-trip');
+  assert.deepEqual(await page.locator('#incoming-trip-stops a').evaluateAll(links=>links.map(a=>a.pathname)),[
+    '/mesta/bsk-museum/','/mesta/bsk-deribezov/','/mesta/bsk-gallery/','/mesta/bsk-volkonsky-lamp/',
+  ]);
+  await page.locator('#incoming-trip-close').click();
   await go(page,'/');
   await page.locator('#more-ideas summary').click();
   await visible(page,'#guide-directory-h');
