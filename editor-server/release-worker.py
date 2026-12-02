@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Trusted CLI release worker. Run outside the web process with a dedicated GitHub credential.
+Never merges a PR. No secrets or private source data are included in Git.
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import tempfile
+from pathlib import Path
+from urllib.request import urlopen
+
+REPO='deputat36/hoper'
+REMOTE='https://github.com/'+REPO+'.git'
+SITE='https://prikhoperye.tosborisoglebsk.ru'
+SAFE_ENV={k:v for k,v in os.environ.items() if k in ('PATH','HOME','LANG','LC_ALL','TMPDIR','SYSTEMROOT','SSL_CERT_FILE','SSL_CERT_DIR')}
+SAFE_ENV.update({'GIT_TERMINAL_PROMPT':'0','PYTHONDONTWRITEBYTECODE':'1'})
+# Git credentials are configured only for the CLI worker account.
+GIT_ENV={**os.environ,'GIT_TERMINAL_PROMPT':'0','GH_PROMPT_DISABLED':'1'}
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def require(ok,msg):
+    if not ok:raise RuntimeError(msg)
+def cmd(args,cwd=None,auth=False):
+    r=subprocess.run(args,cwd=cwd,env=GIT_ENV if auth else SAFE_ENV,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=180,check=False)
+    if r.returncode:raise RuntimeError('Failed: '+args[0]+' '+args[1]+' (exit '+str(r.returncode)+')')
+    return r.stdout.strip()
+def transition(db,job,old,new,**values):
+    allowed={'checked_sha','tree_sha','summary','pr_number'}
+    require(set(values)<=allowed,'Invalid fields')
+    with db:
+        fields={'status':new,'updated_at':now(),**values}
+        cur=db.execute('UPDATE release_jobs SET '+','.join(k+'=?' for k in fields)+' WHERE id=? AND status=?',(*fields.values(),job,old))
+        require(cur.rowcount==1,'Concurrent state change')
+        db.execute('INSERT INTO release_audit(job_id,created_at,status,actor) VALUES(?,?,?,?)',(job,now(),new,'worker'))
+def claim(db):
+    with db:
+        db.execute('BEGIN IMMEDIATE')
+        row=db.execute("SELECT * FROM release_jobs WHERE status IN ('queued','approved') ORDER BY CASE status WHEN 'approved' THEN 0 ELSE 1 END,created_at,id LIMIT 1").fetchone()
+        if not row:return None
+        new='checking' if row['status']=='queued' else 'submitting'
+        db.execute('UPDATE release_jobs SET status=?,updated_at=? WHERE id=?',(new,now(),row['id']))
+        db.execute('INSERT INTO release_audit(job_id,created_at,status,actor) VALUES(?,?,?,?)',(row['id'],now(),new,'worker'))
+        return dict(row)
+def package_path(root,row):
+    require(re.fullmatch('[a-f0-9]{32}',row['id']) is not None,'Invalid job ID')
+    p=root/'release-queue'/(row['id']+'.zip')
+    require(p.is_file() and not p.is_symlink() and p.stat().st_size<=17*1024*1024,'Invalid package')
+    require(hashlib.sha256(p.read_bytes()).hexdigest()==row['package_sha'],'Package changed')
+    return p
+def verify_source(db,row):
+    q=db.execute("""SELECT i.version AS iv,i.state,i.rights,m.version AS mv,l.version AS lv,d.generation
+    FROM inbox i JOIN photos p ON p.inbox_id=i.id JOIN photo_editorial m ON m.photo_id=p.id
+    JOIN photo_links_revision l ON l.photo_id=p.id JOIN photo_derivatives d ON d.photo_id=p.id
+    WHERE p.id=? AND i.id=?""",(row['photo_id'],row['inbox_id'])).fetchone()
+    require(q and tuple(q)==(row['inbox_version'],'accepted','confirmed',row['metadata_version'],row['links_version'],row['generation']),'Approved material changed')
+def validate_paths(paths,asset):
+    fixed={'data/catalog.js','media/photos/'+asset+'.webp','media/photos/'+asset+'-thumb.webp'}
+    require(all(p in fixed or re.fullmatch(r'mesta/[a-z0-9-]+/index.html',p) or p in {'media-library/index.html','data/search-index.js','data/public-search.js','data/portal-search.js','data/entity-registry.js','data/place-insights-context.js','pomoch/index.html','data/public-search-index.js'} for p in paths),'Unexpected generated path; manual review required')
+def build(root,db,row,work):
+    verify_source(db,row);package=package_path(root,row)
+    cmd(['git','clone','--quiet','--no-tags','--single-branch','--branch','main',REMOTE,str(work)])
+    sha=cmd(['git','rev-parse','HEAD'],work)
+    require(row['status']!='approved' or sha==row['checked_sha'],'Main changed after approval; prepare a new release')
+    args=['python3','scripts/import-photo-handoff.py',str(package)]
+    if row['gallery_only']:args.append('--gallery-only')
+    cmd(args,work);cmd(args+['--write'],work)
+    cmd(['node','scripts/build-place-cards.mjs'],work)
+    cmd(['python3','scripts/check-site.py'],work)
+    for check in sorted((work/'scripts').glob('check-*.mjs')):
+        cmd(['node',str(check.relative_to(work))],work)
+    cmd(['git','add','-A'],work)
+    paths=cmd(['git','diff','--cached','--name-only'],work).splitlines()
+    asset='editor-'+row['photo_id']
+    require(paths,'No changes to publish')
+    validate_paths(paths,asset)
+    require('data/catalog.js' in paths and 'media/photos/'+asset+'.webp' in paths,'Incomplete release changes')
+    tree=cmd(['git','write-tree'],work)
+    summary=cmd(['git','diff','--cached','--stat'],work)
+    require(len(summary)<20000,'Too many changed files')
+    return sha,tree,summary
+def process(root,db,row,submit):
+    old='checking' if row['status']=='queued' else 'submitting'
+    external=False
+    try:
+        if old=='submitting' and not submit:
+            transition(db,row['id'],old,'approved');return
+        with tempfile.TemporaryDirectory(prefix='hoper-release-') as tmp:
+            work=Path(tmp)/'repo'
+            sha,tree,summary=build(root,db,row,work)
+            if old=='checking':
+                transition(db,row['id'],old,'review',checked_sha=sha,tree_sha=tree,summary=summary);return
+            require(tree==row['tree_sha'],'Preview differs from approved content')
+            verify_source(db,row)
+            # Check remote revision once more before any public write.
+            remote=cmd(['git','ls-remote',REMOTE,'refs/heads/main']).split()
+            require(remote and remote[0]==sha,'Main changed before submission')
+            branch='editor/photo-'+row['id']
+            cmd(['git','-c','user.name=Prikhoperye editor','-c','user.email=editor@users.noreply.github.com','commit','-m','Add reviewed photograph to place galleries'],work)
+            # From here an ambiguous network failure requires manual reconciliation.
+            external=True
+            cmd(['git','push','origin','HEAD:refs/heads/'+branch],work,auth=True)
+            cmd(['gh','pr','create','--repo',REPO,'--base','main','--head',branch,'--draft','--title','Добавить проверенную фотографию','--body','Фото прошло редакционную проверку и локальные тесты. Проверьте изменения и CI. Автоматическое объединение отключено.'],work,auth=True)
+            pr=json.loads(cmd(['gh','pr','view',branch,'--repo',REPO,'--json','number,state,isDraft,headRefName'],work,auth=True))
+            require(pr['state']=='OPEN' and pr['isDraft'] and pr['headRefName']==branch and type(pr['number']) is int,'Unexpected pull request')
+            transition(db,row['id'],old,'draft',pr_number=pr['number'])
+    except Exception as e:
+        # Do not place subprocess logs, credentials or private content in the database.
+        transition(db,row['id'],old,'attention' if external else 'failed',summary=str(e)[:1000] if isinstance(e,RuntimeError) else 'Не удалось подготовить выпуск; требуется проверка оператора.')
+def reconcile(root,db,job):
+    row=db.execute('SELECT * FROM release_jobs WHERE id=?',(job,)).fetchone()
+    require(row and row['status'] in ('draft','merged','attention'),'No reconcilable job')
+    branch='editor/photo-'+job
+    pr=json.loads(cmd(['gh','pr','view',branch,'--repo',REPO,'--json','number,state,headRefName'],auth=True))
+    require(pr['headRefName']==branch and type(pr['number']) is int,'Unexpected PR')
+    old=row['status']
+    if pr['state']=='CLOSED':
+        transition(db,job,old,'cancelled',pr_number=pr['number']);return
+    if pr['state']=='OPEN':
+        if old=='attention':transition(db,job,old,'draft',pr_number=pr['number'])
+        return
+    require(pr['state']=='MERGED','Unknown PR state')
+    if old!='merged':transition(db,job,old,'merged',pr_number=pr['number'])
+    # Do not mark the whole intake as published: it can contain other photos/text.
+    import zipfile
+    with zipfile.ZipFile(package_path(root,row)) as z:m=json.loads(z.read('photo-release.json'))
+    for f in m['files']:
+        require(re.fullmatch(r'media/photos/editor-[a-f0-9]{32}(?:-thumb)?\.webp',f['path']),'Invalid live path')
+        with urlopen(SITE+'/'+f['path'],timeout=20) as res:
+            require(res.geturl()==SITE+'/'+f['path'],'Unexpected redirect')
+            require(hashlib.sha256(res.read(8*1024*1024+1)).hexdigest()==f['sha256'],'Live file not deployed yet')
+    for t in m['targets']:
+        require(re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*',t['place_id']),'Invalid live place')
+        url=SITE+'/mesta/'+t['place_id']+'/'
+        with urlopen(url,timeout=20) as res:
+            require(res.geturl()==url and m['asset'].encode() in res.read(4*1024*1024),'Live gallery not deployed yet')
+    transition(db,job,'merged','live')
+def main():
+    a=argparse.ArgumentParser(description=__doc__)
+    a.add_argument('--data',required=True,type=Path);a.add_argument('--submit',action='store_true',help='Allow explicitly approved jobs to create draft PRs')
+    a.add_argument('--reconcile',metavar='JOB')
+    args=a.parse_args();root=args.data.resolve(strict=True)
+    require((root/'editor.sqlite').is_file() and not (root/'editor.sqlite').is_symlink(),'Invalid private database')
+    db=sqlite3.connect(root/'editor.sqlite',timeout=10);db.row_factory=sqlite3.Row
+    db.execute('PRAGMA foreign_keys=ON')
+    if args.reconcile:
+        require(re.fullmatch('[a-f0-9]{32}',args.reconcile),'Invalid job ID')
+        reconcile(root,db,args.reconcile);return
+    row=claim(db)
+    if row:process(root,db,row,args.submit)
+if __name__=='__main__':main()
