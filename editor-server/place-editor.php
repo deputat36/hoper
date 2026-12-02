@@ -45,7 +45,7 @@ function place_mutate(PDO $db,int $editor,string $id,int $version,string $action
    }
   }elseif($action==='place-fact'){
    $key=field($input,'field',60);if(!isset(PLACE_FIELDS[$key]))throw new InvalidArgumentException('Выберите поле.');
-   $b['facts'][$key]=['text'=>field($input,'text',12000),'label'=>field($input,'label',1000),'url'=>field($input,'url',3000),'checked'=>field($input,'checked',10),'confirmed'=>($input['confirmed']??'')==='1'];
+   $b['facts'][$key]=['text'=>field($input,'text',12000),'label'=>field($input,'label',1000),'url'=>field($input,'url',3000),'checked'=>field($input,'checked',10),'confirmed'=>($input['confirmed']??'')==='1','phone_number'=>field($input,'phone_number',40),'phone_label'=>field($input,'phone_label',200)];
   }elseif($action==='place-remove'){
    $key=field($input,'field',60);unset($b['facts'][$key]);
   }elseif($action==='place-rebase'){
@@ -79,6 +79,11 @@ function place_patch(array $r,?array $catalog):array{
   $sid='editor-'.$r['id'].'-'.strtolower($k);$source=['label'=>$f['label'],'url'=>$f['url'],'checked'=>$f['checked']];
   if(isset($c['visits']['sources'][$sid])&&$c['visits']['sources'][$sid]!==$source)throw new InvalidArgumentException('Конфликт источника.');
   $sources[$sid]=$source;$facts[$k]=['text'=>$f['text'],'source'=>$sid];
+  $number=$f['phone_number']??'';$label=$f['phone_label']??'';
+  if($number!==''||$label!==''){
+   if(!preg_match('/^\+[1-9][0-9]{7,14}$/D',$number)||$label==='')throw new InvalidArgumentException('Проверьте публичный телефон: международный номер и подпись.');
+   $facts[$k]['phone']=['number'=>$number,'label'=>$label];
+  }elseif(isset($b['previous'][$k]['phone']))throw new InvalidArgumentException('У опубликованного факта есть телефон. Сохраните или уточните его; удаление требует отдельного выпуска.');
   if(isset($b['previous'][$k]))$previous[$k]=$b['previous'][$k];
  }
  $entry=['id'=>$id,'facts'=>$facts];$out=['base'=>$c['sha'],'sources'=>$sources,'create'=>[],'update'=>[]];
