@@ -16,10 +16,14 @@ function catalog_parse(string $raw,string $sha):array{
   $row['aliases']=array_values(array_filter(is_array($p['aliases']??null)?$p['aliases']:[],'is_string'));
   $row['cover']=is_array($p['cover']??null)?$p['cover']:null;
   $row['gallery']=is_array($p['gallery']??null)?$p['gallery']:[];
+  $row['profileKey']=is_string($p['profileKey']??null)?$p['profileKey']:'';
+  $row['precision']=is_string($p['precision']??null)?$p['precision']:'unknown';
+  $row['mapPoint']=in_array($row['precision'],['place','locality'],true)&&is_numeric($p['lat']??null)&&is_numeric($p['lon']??null)&&abs((float)$p['lat'])<=90&&abs((float)$p['lon'])<=180&&((float)$p['lat']!=0||(float)$p['lon']!=0);
+  $row['nav']=($p['nav']??false)===true;
   $places[$id]=$row;
  }
  uasort($places,fn($a,$b)=>strcmp($a['name'],$b['name']));
- return ['sha'=>$sha,'fetched_at'=>now_utc(),'places'=>$places,'routes'=>$data['routes']??[]];
+ return ['sha'=>$sha,'fetched_at'=>now_utc(),'places'=>$places,'routes'=>$data['routes']??[],'featured'=>$data['featured']??[]];
 }
 function catalog_http(string $url,int $max):string{
  if(!extension_loaded('curl'))throw new RuntimeException('cURL required');
@@ -43,6 +47,11 @@ function catalog_refresh(string $dir):array{
   if(($data['schemaVersion']??null)!==1||!is_array($data[$key==='timeline'?'events':$key]??null))throw new RuntimeException('Invalid historical snapshot');
   $history[$key]=$data;
  }
+ $registry=trim(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/entity-registry.js',4*1048576));
+ if(!str_starts_with($registry,'export default ')||!str_ends_with($registry,';'))throw new RuntimeException('Invalid profile registry');
+ $registry=json_decode(substr($registry,15,-1),true,512,JSON_THROW_ON_ERROR);
+ if(!is_array($registry['placeProfiles']??null))throw new RuntimeException('Invalid profile registry');
+ $snapshot['profiles']=$registry['placeProfiles'];
  $snapshot['video']=video_catalog_parse(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/videos.js',4*1048576));
  $snapshot['visits']=$visits;$snapshot['providers']=$providers;$snapshot['events']=$events;$snapshot['history']=$history;
  $temp=tempnam($dir,'catalog-');if($temp===false)throw new RuntimeException('Cannot write catalog');
