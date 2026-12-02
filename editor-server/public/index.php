@@ -3,6 +3,8 @@ declare(strict_types=1);
 require dirname(__DIR__).'/lib.php';
 require dirname(__DIR__).'/media.php';
 require dirname(__DIR__).'/catalog.php';
+require dirname(__DIR__).'/links.php';
+require dirname(__DIR__).'/handoff.php';
 ini_set('display_errors','0');
 umask(0077);
 header('Cache-Control: no-store, private');
@@ -17,7 +19,7 @@ if (!in_array(strtolower((string)($_SERVER['HTTPS']??'')),['on','1'],true)) {
 try{
     $dir=private_dir();$db=db($dir);
     if(!is_dir($dir.'/sessions')||!is_dir($dir.'/photos')||!is_file($dir.'/editor.sqlite'))throw new RuntimeException('Run CLI setup');
-    media_migrate($db);
+    media_migrate($db);links_migrate($db);
     ini_set('session.save_path',$dir.'/sessions');ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');
     session_name('PrikhoperyeEditor');
     session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
@@ -52,6 +54,19 @@ try{
                     if(!preg_match('/^[a-f0-9]{32}$/D',$id)||!$version)throw new InvalidArgumentException('Некорректная запись.');
                     $q=$db->prepare('SELECT place_id FROM inbox WHERE id=?');$q->execute([$id]);$previous=$q->fetchColumn();
                     edit_inbox($db,(int)$user['id'],$id,$version,catalog_input($catalog,$_POST,is_string($previous)?$previous:''));$_SESSION['flash']='Сведения изменены; запись возвращена на проверку.';
+                }elseif(in_array($action,['links-save','media-handoff'],true)){
+                    $id=field($_POST,'id',32);media_photo($db,$id);$return='?media='.$id;
+                    $v=filter_var($_POST['links_version']??null,FILTER_VALIDATE_INT);
+                    if($v===false||$v===null||$v<0)throw new InvalidArgumentException('Некорректная версия связей.');
+                    if($action==='links-save'){
+                        links_save($db,$id,(int)$user['id'],$v,$catalog,$_POST);$_SESSION['flash']='Связи сохранены. Проверьте материал перед выпуском.';
+                    }else{
+                        $mv=filter_var($_POST['metadata_version']??null,FILTER_VALIDATE_INT);
+                        if($mv===false||$mv===null||$mv<1)throw new InvalidArgumentException('Некорректная версия сведений.');
+                        $temp=media_handoff($db,$dir,$id,$catalog,field($_POST,'catalog_sha',40),$mv,$v,field($_POST,'generation',32));
+                        session_write_close();
+                        try{header('Content-Type: application/zip');header('Content-Disposition: attachment; filename=photo-release-'.$id.'.zip');header('Content-Length: '.filesize($temp));readfile($temp);}finally{@unlink($temp);}exit;
+                    }
                 }elseif(in_array($action,['media-save','media-prepare'],true)){
                     $id=field($_POST,'id',32);$p=media_photo($db,$id);
                     $return='?media='.$id;
@@ -71,6 +86,7 @@ try{
         if(!$path){http_response_code(404);exit;}
         session_write_close();header('Content-Type: image/webp');header('Content-Length: '.filesize($path));readfile($path);exit;
     }
+    if($method==='POST'&&$error!==''&&str_starts_with($return,'?media='))$_GET['media']=substr($return,7);
     if(isset($_GET['media'])){
         if(!$user){http_response_code(403);exit;}
         try{media_photo($db,field($_GET,'media',32));}catch(InvalidArgumentException $e){http_response_code(404);exit;}
