@@ -15,7 +15,9 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: pdo_sqlite, fileinfo
+          extensions: pdo_sqlite, fileinfo, gd, exif
           coverage: none
       - run: find editor-server -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php editor-server/test.php
+
+      - run: php -d memory_limit=256M editor-server/media-test.php
