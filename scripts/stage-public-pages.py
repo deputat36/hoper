@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 EXCLUDE={'editor-server','editor-preview','.github','scripts','docs'}
 EXCLUDED_FILES={'README.md','LICENSE','LICENSE.md','CONTRIBUTING.md','CHANGELOG.md','package.json','package-lock.json','pyproject.toml','requirements.txt'}
 ROOT_NAMES={'CNAME','.nojekyll','robots.txt','sitemap.xml','manifest.json'}
-ASSET_DIRS={'data','media','assets','fonts','icons','images','img','vendor','css','js','travel-backup'}
+ASSET_DIRS={'data','media','assets','fonts','icons','images','img','vendor','css','js','travel-backup','poisk'}
 STATIC_SUFFIXES={'.html','.js','.mjs','.css','.json','.geojson','.csv','.xml','.txt','.svg','.png','.jpg','.jpeg','.webp','.gif','.avif','.ico','.woff','.woff2','.ttf','.otf','.webmanifest','.pdf','.gpx','.kml'}
 REQUIRED={'index.html','CNAME','.nojekyll','data/catalog.js','media-library/index.html','sitemap.xml','robots.txt'}
 
