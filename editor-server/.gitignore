@@ -1,0 +1,4 @@
+/private/
+*.sqlite
+*.sqlite-*
+.env
