@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="./guide.css">
   <link rel="stylesheet" href="/trip-events.css?v=1">
   <link rel="modulepreload" href="./data/catalog.js?v=mural-date-1">
-  <script type="module" src="./app.js?v=group-access-1"></script>
+  <script type="module" src="./app.js?v=storage-status-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -253,6 +253,7 @@
         <div><h2 id="planner-title" tabindex="-1">Мой маршрут</h2><p>Добавьте места из каталога или готовой подборки и расставьте их в порядке поездки.</p></div>
       </div>
       <div class="trip-library-bar"><button id="trip-save-open" class="button primary" type="button" hidden>Сохранить маршрут</button><button id="trip-library-open" class="button outline" type="button">Мои путешествия <span id="trip-library-count"></span></button><span class="trip-note">Текущий маршрут — рабочий черновик.</span></div>
+      <p id="trip-storage-warning" class="trip-note" role="status" hidden>Браузер не записал изменения маршрута. Они видны на этой странице. Чтобы унести план с собой, воспользуйтесь кнопкой «Скопировать план».</p>
       <section id="trip-events" class="guide-section" aria-labelledby="trip-events-h"><h3 id="trip-events-h">События в путешествии</h3><p>События имеют собственную дату и время. Добавляйте их в афише, а площадки — в остановки маршрута.</p><p id="trip-event-status" role="status">Выберите событие в афише.</p><ul id="trip-event-list" class="trip-event-list"></ul><div class="guide-actions"><a class="button outline" href="/afisha/">Выбрать событие</a></div><p class="trip-note">Сохранённые путешествия включают события. Печатный план и копирование текста с остановками включают расписание; ссылка на маршрут пока передаёт только остановки.</p></section>
       <section id="incoming-trip" class="incoming-trip" aria-labelledby="incoming-trip-title" hidden>
         <h3 id="incoming-trip-title">Маршрут по ссылке</h3>
@@ -376,7 +377,7 @@
     <div class="map-area-header"><h2 id="trip-optimize-title">Улучшение порядка остановок</h2><button id="trip-optimize-close" class="icon-button" type="button" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div class="trip-optimize-content"><p><span id="trip-optimize-constraint">Первая и последняя остановки сохраняются.</span> Оценка по прямой, без учёта дорог, времени работы и пробок.</p><p id="trip-optimize-status" role="status"></p><div id="trip-optimize-comparison" class="trip-optimize-comparison" hidden><div>Сейчас<strong id="trip-optimize-before"></strong></div><div>Предложение<strong id="trip-optimize-after"></strong></div></div><ol id="trip-optimize-order"></ol><button id="trip-optimize-apply" class="button primary" type="button" hidden>Применить порядок</button></div>
   </dialog>
-  <dialog id="map-fullscreen" class="map-fullscreen-dialog" aria-label="Карта Прихопёрья на весь экран"></dialog>
+  <dialog id="map-fullscreen" class="map-fullscreen-dialog" aria-label="Карта Прихопёрья на весь экран"><div id="map-toast" class="toast" role="status" hidden></div></dialog>
   <dialog id="filter-dialog" class="filter-dialog" aria-labelledby="filter-title">
     <form id="filter-form">
       <div class="filter-head">
@@ -426,6 +427,7 @@
     <div class="detail-shell">
       <button id="detail-close" class="close-detail" type="button" aria-label="Закрыть карточку" autofocus><svg class="icon"><use href="#i-close"/></svg></button>
       <div id="detail-content"></div>
+      <div id="detail-toast" class="toast" role="status" hidden></div>
     </div>
   </dialog>
   <div id="toast" class="toast" role="status" hidden></div>
