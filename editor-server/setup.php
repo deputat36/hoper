@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+require __DIR__.'/lib.php';
+if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
+umask(0077);
+try{
+    $login=$argv[1]??'';
+    if(!preg_match('/^[a-zA-Z0-9._-]{3,64}$/D',$login))throw new InvalidArgumentException('Usage: php setup.php LOGIN (password on stdin)');
+    $password=rtrim((string)fgets(STDIN,1025),"\r\n");
+    if(strlen($password)<14||strlen($password)>72)throw new InvalidArgumentException('Password must be 14–72 bytes.');
+    $dir=private_dir();
+    foreach(['photos','sessions'] as $name){$p=$dir.'/'.$name;if(!is_dir($p)&&!mkdir($p,0700))throw new RuntimeException('Cannot create '.$name);}
+    $db=db($dir);migrate($db);
+    $hash=password_hash($password,PASSWORD_DEFAULT);
+    $db->prepare('INSERT INTO editors(login,password_hash) VALUES(?,?) ON CONFLICT(login) DO UPDATE SET password_hash=excluded.password_hash,enabled=1')->execute([$login,$hash]);
+    chmod($dir.'/editor.sqlite',0600);
+    fwrite(STDOUT,"Editor configured.\n");
+}catch(Throwable $e){fwrite(STDERR,$e->getMessage()."\n");exit(1);}
