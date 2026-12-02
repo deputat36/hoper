@@ -42,6 +42,7 @@ function catalog_refresh(string $dir):array{
   if(($data['schemaVersion']??null)!==1||!is_array($data[$key==='timeline'?'events':$key]??null))throw new RuntimeException('Invalid historical snapshot');
   $history[$key]=$data;
  }
+ $snapshot['video']=video_catalog_parse(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/videos.js',4*1048576));
  $snapshot['visits']=$visits;$snapshot['providers']=$providers;$snapshot['events']=$events;$snapshot['history']=$history;
  $temp=tempnam($dir,'catalog-');if($temp===false)throw new RuntimeException('Cannot write catalog');
  try{
@@ -74,4 +75,26 @@ function catalog_select(?array $snapshot,string $selected='',string $name='place
   echo '<option value="'.h($p['id']).'" data-search="'.h($search).'"'.($p['id']===$selected?' selected':'').'>'.h(catalog_label($p)).'</option>';
  }
  echo '</select></label></div>';
+}
+
+ // Read the existing data-only JS literal without executing JavaScript.
+function video_catalog_parse(string $raw):array{
+ $raw=trim($raw);$offset=0;$out='';$started=false;
+ $pattern='~\G(?:\s+|//[^\r\n]*|/\*[\s\S]*?\*/|("(?:[^"\\\\]|\\\\.)*")|([A-Za-z_][A-Za-z0-9_]*)(?=\s*:)|(true|false|null)\b|(-?(?:0|[1-9][0-9]*))|([{}\[\]:,;])|(export\s+default\b))~';
+ while($offset<strlen($raw)){
+  if(!preg_match($pattern,$raw,$m,PREG_UNMATCHED_AS_NULL,$offset))throw new RuntimeException('Unsupported video catalog syntax');
+  $offset+=strlen($m[0]);
+  if(($m[6]??null)!==null){if($started||$out!=='')throw new RuntimeException('Unexpected export');$started=true;continue;}
+  if(!isset($m[1])&&!isset($m[2])&&!isset($m[3])&&!isset($m[4])&&!isset($m[5]))continue;
+  if(!$started)throw new RuntimeException('Expected export default');
+  if(isset($m[1]))$out.=$m[1];
+  elseif(isset($m[2]))$out.=json_encode($m[2],JSON_THROW_ON_ERROR);
+  elseif(isset($m[3]))$out.=$m[3];
+  elseif(isset($m[4]))$out.=$m[4];
+  elseif($m[5]===';'){if(trim(substr($raw,$offset))!=='')throw new RuntimeException('Unexpected trailing code');break;}
+  else $out.=$m[5];
+ }
+ $data=json_decode($out,true,512,JSON_THROW_ON_ERROR);
+ if(!$started||!is_array($data['contributors']??null)||!is_array($data['videos']??null)||!is_array($data['playlists']??[]))throw new RuntimeException('Invalid video catalog');
+ return $data;
 }
