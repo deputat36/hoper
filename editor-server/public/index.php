@@ -66,7 +66,7 @@ try{
                     $v=filter_var($_POST['links_version']??null,FILTER_VALIDATE_INT);
                     if($v===false||$v===null||$v<0)throw new InvalidArgumentException('Некорректная версия связей.');
                     if($action==='links-save'){
-                        release_assert_unlocked($db,$photo['inbox_id']);
+                        release_assert_photo_editable($db,$photo);
                         links_save($db,$id,(int)$user['id'],$v,$catalog,$_POST);$_SESSION['flash']='Связи сохранены. Проверьте материал перед выпуском.';
                     }else{
                         $mv=filter_var($_POST['metadata_version']??null,FILTER_VALIDATE_INT);
@@ -84,7 +84,7 @@ try{
                 }elseif(in_array($action,['media-save','media-prepare'],true)){
                     $id=field($_POST,'id',32);$p=media_photo($db,$id);
                     $return='?media='.$id;
-                    release_assert_unlocked($db,$p['inbox_id']);
+                    release_assert_photo_editable($db,$p);
                     if($p['state']==='published')throw new InvalidArgumentException('Снимок опубликован.');
                     if($action==='media-save'){
                         $v=filter_var($_POST['version']??null,FILTER_VALIDATE_INT);if($v===false||$v===null||$v<0)throw new InvalidArgumentException('Некорректная версия.');
