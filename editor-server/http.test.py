@@ -12,6 +12,7 @@ import sqlite3
 import subprocess
 import tempfile
 import time
+import zipfile
 from pathlib import Path
 from urllib.parse import urlencode
 from PIL import Image
@@ -24,6 +25,19 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
     env={**os.environ,'PRIKHOPERYE_EDITOR_DATA':str(data)}
     password='fixture-password-12345'
     subprocess.run(['php',str(ROOT/'setup.php'),'editor'],env=env,input=password+'\n',text=True,check=True)
+    # Bootstrap the actual public snapshot without external requests.
+    archive=root/'bootstrap.zip'
+    subprocess.run(['python3',str(ROOT.parent/'scripts/package-catalog-bootstrap.py'),str(archive)],check=True)
+    subprocess.run(['php',str(ROOT/'catalog-sync.php'),'--offline',str(archive)],env=env,check=True)
+    original_cache=(data/'catalog.json').read_bytes()
+    actual=json.loads(original_cache)
+    check(len(actual['places'])>0 and 'profiles' in actual and 'video' in actual,'Full offline bootstrap')
+    corrupt=root/'corrupt.zip'
+    with zipfile.ZipFile(archive) as source,zipfile.ZipFile(corrupt,'w') as dest:
+        for name in source.namelist():
+            dest.writestr(name,b'bad' if name=='providers.json' else source.read(name))
+    check(subprocess.run(['php',str(ROOT/'catalog-sync.php'),'--offline',str(corrupt)],env=env,capture_output=True).returncode!=0,'Corrupt bootstrap rejected')
+    check((data/'catalog.json').read_bytes()==original_cache,'Failed bootstrap preserves cache')
     router=root/'router.php'
     router.write_text("<?php $_SERVER['HTTPS']='on'; if (parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH)==='/') {require "+repr(str(ROOT/'public/index.php'))+"; return true;} return false;")
     with socket.socket() as sock:
@@ -60,6 +74,11 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             check(form('/',{'action':'login','csrf':'bad','login':'editor','password':password})[0]==400,'CSRF rejected')
             check(form('/',{'action':'login','csrf':token,'login':'editor','password':password})[0]==303,'Login works')
             status,html,_=req('GET','/');check(status==200 and 'Принять материалы'.encode() in html,'Authenticated dashboard');token=csrf(html)
+            # Visit each module on the real snapshot with and without authentication.
+            for path,label in [('places','Черновики'),('providers','Организации и услуги'),('plans','Маршруты и события'),('heritage','История, личности и статьи'),('videos','Авторы, видео и плейлисты'),('compare','Тогда и сейчас'),('quality','Центр качества каталога')]:
+                check(req('GET','/?'+path+'=1',send_cookie=False)[0]==403,'Anonymous module rejected: '+path)
+                status,html,_=req('GET','/?'+path+'=1')
+                check(status==200 and label.encode() in html,'Authenticated module: '+path)
             b=io.BytesIO();Image.new('RGB',(800,400),(23,90,120)).save(b,format='JPEG');raw=b.getvalue()
             boundary='fixtureBoundary987654'
             parts=[]
@@ -96,6 +115,16 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             status,html,_=req('GET','/'+location)
             check(status==200 and 'Вернуть в работу'.encode() in html and 'Сохранить черновик'.encode() not in html,'Archive is read-only')
             check(form('/',{'csrf':token,'action':'place-restore','draft':did,'version':'2'})[0]==303,'Restore draft')
+            check(req('GET','/?assistant=1&draft='+did,send_cookie=False)[0]==403,'Anonymous assistant rejected')
+            status,html,_=req('GET','/?assistant=1&draft='+did)
+            check(status==200 and 'Разбор материала'.encode() in html,'Authenticated assistant')
+            check(form('/',{'csrf':token,'action':'assist-store','draft':did,'draft_version':'3','review_version':'0','excerpt':'Музей работает с 10:00 до 17:00.'})[0]==303,'Assistant local review')
+            status,html,_=req('GET','/?assistant=1&draft='+did)
+            check(status==200 and 'Добавить как непроверенный факт'.encode() in html,'Assistant suggestions')
+            check(form('/',{'csrf':token,'action':'assist-apply','draft':did,'draft_version':'3','review_version':'1','index':'0'})[0]==303,'Transfer unconfirmed suggestion')
+            db=sqlite3.connect(data/'editor.sqlite')
+            draft=json.loads(db.execute('SELECT body FROM place_drafts WHERE id=?',(did,)).fetchone()[0]);db.close()
+            check(draft['facts']['hours']['confirmed'] is False,'Assistant does not approve facts')
             check(form('/',{'csrf':token,'action':'logout'})[0]==303,'Logout')
             check(req('GET','/?photo='+pid)[0]==403,'Logged-out access denied')
         finally:
