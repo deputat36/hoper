@@ -18,7 +18,7 @@ function catalog_parse(string $raw,string $sha):array{
   $row['gallery']=is_array($p['gallery']??null)?$p['gallery']:[];
   $row['profileKey']=is_string($p['profileKey']??null)?$p['profileKey']:'';
   $row['precision']=is_string($p['precision']??null)?$p['precision']:'unknown';
-  $row['mapPoint']=in_array($row['precision'],['place','locality'],true)&&is_numeric($p['lat']??null)&&is_numeric($p['lon']??null)&&abs((float)$p['lat'])<=90&&abs((float)$p['lon'])<=180&&((float)$p['lat']!=0||(float)$p['lon']!=0);
+  $row['mapPoint']=in_array($row['precision'],['place','locality'],true)&&(is_int($p['lat']??null)||is_float($p['lat']??null))&&(is_int($p['lon']??null)||is_float($p['lon']??null))&&abs((float)$p['lat'])<=90&&abs((float)$p['lon'])<=180&&((float)$p['lat']!=0||(float)$p['lon']!=0);
   $row['nav']=($p['nav']??false)===true;
   $places[$id]=$row;
  }
