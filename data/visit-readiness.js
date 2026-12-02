@@ -1700,5 +1700,19 @@ export default {
       "checked": "2026-12-01",
       "safetyHold": true
     }
+  ],
+  "rusanovo-vvedensky-church": [
+    {
+      "key": "contacts",
+      "text": "Уточните в приходе время богослужений и возможность посещения по телефону, опубликованному на его сайте.",
+      "source": "rusanovo-parish-contacts",
+      "label": "Введенский приход Русанова · адрес и телефон",
+      "url": "https://rusanovo.cerkov.ru/",
+      "checked": "2026-12-02",
+      "phone": {
+        "number": "+74734830414",
+        "label": "+7 (47348) 3-04-14"
+      }
+    }
   ]
 };
