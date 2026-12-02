@@ -7,6 +7,7 @@ from urllib.parse import urljoin, urlsplit, unquote
 from urllib.robotparser import RobotFileParser
 import csv
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -15,9 +16,14 @@ DOMAIN = 'https://' + (ROOT / 'CNAME').read_text().strip()
 HOST = urlsplit(DOMAIN).netloc
 errors = []
 warnings = []
+RETIRED_MUSEUM_HOST = re.compile(r'https?://(?:www\.)?bormus\.ru(?=[:/?#\s"\x27<]|$)', re.IGNORECASE)
 
 def fail(message):
     errors.append(message)
+
+def check_retired_links(path, source):
+    if RETIRED_MUSEUM_HOST.search(source):
+        fail(f'Retired museum URL: {path.relative_to(ROOT)}')
 
 def module(path):
     text = (ROOT / path).read_text(encoding='utf-8').strip()
@@ -37,7 +43,9 @@ class Page(HTMLParser):
         self.meta = {}
         self.schema = []
         self.capture = None
-        self.feed(path.read_text(encoding='utf-8'))
+        source = path.read_text(encoding='utf-8')
+        check_retired_links(path, source)
+        self.feed(source)
         self.close()
 
     def handle_starttag(self, tag, attrs):
@@ -95,6 +103,9 @@ for file in ROOT.rglob('*.html'):
     if any(part.startswith('.') or part == 'node_modules' for part in file.relative_to(ROOT).parts):
         continue
     pages[file.resolve()] = Page(file)
+for file in (ROOT / 'data').rglob('*'):
+    if file.is_file() and file.suffix in ('.js', '.json', '.csv'):
+        check_retired_links(file, file.read_text(encoding='utf-8'))
 
 robots = RobotFileParser()
 robots.parse((ROOT / 'robots.txt').read_text().splitlines())

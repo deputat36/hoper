@@ -1,4 +1,4 @@
-import catalog from './data/catalog.js?v=places-77';
+import catalog from './data/catalog.js?v=museum-source-1';
 import navigationIndex from './data/navigation-index.js?v=1';
 const navigationPlaces=new Set(navigationIndex);
 import { validLocation, distanceBetween } from './map-location.js?v=1';
