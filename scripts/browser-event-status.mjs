@@ -7,8 +7,9 @@ import {tripEventKey} from '../trip-events.js';
 import {patchCalendar} from './event-pages.mjs';
 
 export async function checkSessionStatuses(browser,base,width){
- const fixture={schemaVersion:1,events:{'test-series':{title:'Проверка сеансов',kind:'Спектакль',minimumAge:null}},
-  occurrences:[1,2,3].map(n=>({id:'test-session-'+n,eventId:'test-series',venueId:'bsk-drama',
+ const fixture={schemaVersion:1,events:{'test-series':{title:'Проверка сеансов',kind:'Спектакль',minimumAge:null},
+  'test-other-series':{title:'Проверка фильтров',kind:'Мастер-класс',minimumAge:null}},
+  occurrences:[1,2,3,4].map(n=>({id:'test-session-'+n,eventId:n===4?'test-other-series':'test-series',venueId:n===4?'bsk-crafts':'bsk-drama',
    start:'2027-01-0'+n+'T13:00:00+03:00',end:'2027-01-0'+n+'T14:00:00+03:00',status:'scheduled',
    source:{label:'Тестовый источник',url:'https://example.com/',checked:null}}))};
  const template=await readFile(new URL('../afisha/index.html',import.meta.url),'utf8');
@@ -76,6 +77,28 @@ export async function checkSessionStatuses(browser,base,width){
   assert.equal(await toggle(1).count(),0);
   assert.equal(await toggle(2).count(),0);
   assert.equal(await toggle(3).getAttribute('aria-pressed'),'true');
+  // A shared session URL must not be hidden by an incompatible venue filter.
+  const kind=encodeURIComponent('Спектакль');
+  await go('/afisha/?venue=bsk-crafts&kind='+kind+'#test-session-2');
+  await page.waitForFunction(()=>document.activeElement.id==='test-session-2');
+  assert(await row(2).isVisible());
+  assert(await page.locator('#afisha-archive').evaluate(el=>el.open));
+  assert.equal(await page.locator('#event-filter-venue').inputValue(),'');
+  assert.equal(await page.locator('#event-filter-kind').inputValue(),'Спектакль');
+  assert(!new URL(page.url()).searchParams.has('venue'));
+  // An intentional filter change must not be undone by the old anchor on reload.
+  await page.locator('#event-filter-venue').selectOption('bsk-crafts');
+  assert(await row(2).isHidden());
+  assert.equal(new URL(page.url()).hash,'#afisha-calendar');
+  await page.reload();
+  assert.equal(await page.locator('#event-filter-venue').inputValue(),'bsk-crafts');
+  assert(await row(2).isHidden());
+  // A subsequent explicit session anchor takes precedence again.
+  await page.evaluate(()=>{location.hash='test-session-3';});
+  await page.waitForFunction(()=>document.activeElement.id==='test-session-3');
+  assert(await row(3).isVisible());
+  assert.equal(await page.locator('#event-filter-venue').inputValue(),'');
+  assert.equal(await page.locator('#event-filter-kind').inputValue(),'Спектакль');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
   await go('/#planner');
   await page.locator('#trip-library-open').click();
