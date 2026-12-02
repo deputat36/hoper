@@ -28,6 +28,8 @@ for(const [q,paths] of [
  ['Что посмотреть за два часа', ['/podborki/borisoglebsk-po-puti/', '/marshruty/borisoglebsk-center/']],
  ['Куда сходить в Борисоглебске на 2–3 часа', ['/podborki/borisoglebsk-po-puti/', '/marshruty/borisoglebsk-center/']],
  ['Где поесть по дороге', ['/podborki/food/']],
+ ['Куда сходить с детьми на 2–3 часа в Борисоглебске', ['/podborki/borisoglebsk-s-detmi/']],
+ ['Борисоглебск с семьёй на 2 часа', ['/podborki/borisoglebsk-s-detmi/']],
 ]){
  const result=searchPortal(index,{q,now});
  assert(result.guidance,q);

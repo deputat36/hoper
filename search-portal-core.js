@@ -10,6 +10,11 @@ function matchGeneric(entry,terms){return terms.every(t=>entry.words.some(w=>w.s
 
 const tripSuggestions = [
  {
+  query: /^(?:(?:куда сходить|что посмотреть) (?:в борисоглебске )?|борисоглебск )с (?:детьми|семьей) (?:за|на) (?:два|2|два три|2 3) часа(?: в борисоглебске)?$/u,
+  paths: ['/podborki/borisoglebsk-s-detmi/'],
+  guidance: 'Семейный план на 2–3 часа в Борисоглебске. Две остановки и запасной вариант в помещении.',
+ },
+ {
   query: /^(?:(?:где|куда) (?:погулять|прогуляться|сходить) зимой|зимняя прогулка|прогулка зимой)$/u,
   paths: ['/podborki/parki-i-skvery/', '/temy/muzei/'],
   guidance: 'Подборки для прогулки и для отдыха в помещении. Перед выходом проверьте сезонный доступ и часы работы.',
@@ -30,19 +35,19 @@ export function searchPortal(index,{q='',kind='',includeArchive=false,now=Date.n
  const term=normalize(q),terms=portalTerms(q);
  if(!term||!terms.length)return {rows:[],approximate:false};
  const allowed=index.filter(x=>(!kind||x.row.kind===kind||(kind==='place'&&x.row.alsoPlace))&&(includeArchive||!archived(x.row,now)));
- const places=allowed.filter(x=>x.row.kind==='place'||x.row.alsoPlace);
- const other=allowed.filter(x=>x.row.kind!=='place'&&!x.row.alsoPlace);
- const p=searchPlaces(places.map(x=>x.entry),terms);
- const matched=new Set(p.approximate?[]:p.matches);
- let hits=[...places.filter(x=>matched.has(x.entry)),...other.filter(x=>matchGeneric(x.entry,terms))];
- let approximate=false;
- if(!hits.length&&!kind){
+ if(!kind){
   const suggestion=tripSuggestions.find(({query})=>query.test(term));
   if(suggestion){
    const rows=suggestion.paths.map(path=>allowed.find(({row})=>row.path===path)?.row).filter(Boolean);
    if(rows.length)return {rows,approximate:false,guidance:suggestion.guidance};
   }
  }
+ const places=allowed.filter(x=>x.row.kind==='place'||x.row.alsoPlace);
+ const other=allowed.filter(x=>x.row.kind!=='place'&&!x.row.alsoPlace);
+ const p=searchPlaces(places.map(x=>x.entry),terms);
+ const matched=new Set(p.approximate?[]:p.matches);
+ let hits=[...places.filter(x=>matched.has(x.entry)),...other.filter(x=>matchGeneric(x.entry,terms))];
+ let approximate=false;
  if(!hits.length){
   const fallback=searchPlaces(allowed.map(x=>x.entry),terms);
   if(fallback.approximate){const found=new Set(fallback.matches);hits=allowed.filter(x=>found.has(x.entry));approximate=hits.length>0;}
