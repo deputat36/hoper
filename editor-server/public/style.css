@@ -10,3 +10,5 @@ figure{margin:16px 0}.preview{display:block;max-width:100%;height:auto;border-ra
 .route-stop{border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}.route-stop .top{flex-wrap:wrap;gap:6px}
 
 .comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.comparison-grid .route-stop{min-width:0}.comparison-grid img{max-width:100%;height:auto}@media(max-width:560px){.comparison-grid{grid-template-columns:1fr}}
+
+.quality-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:12px 0}.quality-stats>div,.quality-stats>a{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;padding:12px;gap:4px;overflow-wrap:anywhere}.quality-stats strong{font-size:1.55rem;font-variant-numeric:tabular-nums}.quality-rank{font-size:.875rem;white-space:nowrap}
