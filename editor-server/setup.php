@@ -16,7 +16,9 @@ require __DIR__.'/partners.php';
 if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
 umask(0077);
 try{
-    $login=$argv[1]??'';
+    $intake=($argv[1]??'')==='--intake';
+    $login=$intake?($argv[2]??''):($argv[1]??'');
+    if(count($argv)!==($intake?3:2))throw new InvalidArgumentException('Usage: php setup.php LOGIN | --intake LOGIN | --migrate-only');
     $migrateOnly=$login==='--migrate-only';
     if($migrateOnly){
         $dir=private_dir();
@@ -31,7 +33,15 @@ try{
     $db=db($dir);migrate($db);media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);provider_migrate($db);plan_migrate($db);heritage_migrate($db);video_migrate($db);comparison_migrate($db);assist_migrate($db);task_migrate($db);partner_migrate($db);media_dir($dir);release_dir($dir);
     if($migrateOnly){fwrite(STDOUT,"Schema updated without changing accounts.\n");exit;}
     $hash=password_hash($password,PASSWORD_DEFAULT);
-    $db->prepare('INSERT INTO editors(login,password_hash) VALUES(?,?) ON CONFLICT(login) DO UPDATE SET password_hash=excluded.password_hash,enabled=1')->execute([$login,$hash]);
+    $db->exec('BEGIN IMMEDIATE');
+    try{
+        $q=$db->prepare('SELECT id FROM editors WHERE login=?');$q->execute([$login]);$existing=$q->fetchColumn();
+        if($intake&&$existing)throw new InvalidArgumentException('Existing account: use accounts.php to change its role.');
+        if($intake&&!(int)$db->query("SELECT COUNT(*) FROM editors e LEFT JOIN editor_access a ON a.editor_id=e.id WHERE e.enabled=1 AND COALESCE(a.role,'editor')='editor'")->fetchColumn())throw new InvalidArgumentException('Create a trusted editor first.');
+        $db->prepare('INSERT INTO editors(login,password_hash) VALUES(?,?) ON CONFLICT(login) DO UPDATE SET password_hash=excluded.password_hash')->execute([$login,$hash]);
+        if($intake)$db->prepare('INSERT INTO editor_access(editor_id,role,nonce) VALUES(?,?,?)')->execute([(int)$db->lastInsertId(),'intake',ident()]);
+        $db->exec('COMMIT');
+    }catch(Throwable $e){$db->exec('ROLLBACK');throw $e;}
     chmod($dir.'/editor.sqlite',0600);
     fwrite(STDOUT,"Editor configured.\n");
 }catch(Throwable $e){fwrite(STDERR,$e->getMessage()."\n");exit(1);}
