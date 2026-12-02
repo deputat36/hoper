@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__.'/lib.php';
+require __DIR__.'/media.php';
 if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
 umask(0077);
 try{
@@ -10,7 +11,7 @@ try{
     if(strlen($password)<14||strlen($password)>72)throw new InvalidArgumentException('Password must be 14–72 bytes.');
     $dir=private_dir();
     foreach(['photos','sessions'] as $name){$p=$dir.'/'.$name;if(!is_dir($p)&&!mkdir($p,0700))throw new RuntimeException('Cannot create '.$name);}
-    $db=db($dir);migrate($db);
+    $db=db($dir);migrate($db);media_migrate($db);media_dir($dir);
     $hash=password_hash($password,PASSWORD_DEFAULT);
     $db->prepare('INSERT INTO editors(login,password_hash) VALUES(?,?) ON CONFLICT(login) DO UPDATE SET password_hash=excluded.password_hash,enabled=1')->execute([$login,$hash]);
     chmod($dir.'/editor.sqlite',0600);
