@@ -14,6 +14,7 @@ require dirname(__DIR__).'/video-editor.php';
 require dirname(__DIR__).'/comparison-editor.php';
 require dirname(__DIR__).'/assistant.php';
 require dirname(__DIR__).'/quality.php';
+require dirname(__DIR__).'/server-health.php';
 ini_set('display_errors','0');
 umask(0077);
 header('Cache-Control: no-store, private');
@@ -234,6 +235,10 @@ try{
         parse_str(substr($return,1),$target);$_GET=array_replace($_GET,$target);
     }
     if($method==='POST'&&$error!==''&&$return==='?quality=1')$_GET['quality']='1';
+    if(isset($_GET['health'])){
+        if(!$user){http_response_code(403);exit;}
+        require dirname(__DIR__).'/server-health-view.php';exit;
+    }
     if(isset($_GET['quality'])){
         if(!$user){http_response_code(403);exit;}
         require dirname(__DIR__).'/quality-view.php';exit;
@@ -305,6 +310,7 @@ try{
 <main><?php if($error): ?><p role="alert" class="error"><?=h($error)?></p><?php endif; ?><?php if($flash): ?><p role="status" class="notice"><?=h($flash)?></p><?php endif; ?>
 <?php if(!$user): ?><section><h1>Вход в редакцию</h1><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><label>Логин<input name="login" required autocomplete="username"></label><label>Пароль<input name="password" type="password" required autocomplete="current-password"></label><button class="primary" name="action" value="login">Войти</button></form></section>
 <?php else: ?>
+<section><p><a href="?health=1">Проверить настройки рабочего сервера →</a></p></section>
 <section><div class="top"><div><h2>Каталог портала</h2><p class="muted"><?php if($catalog): ?><?=h(count($catalog['places']))?> мест · версия <?=h(substr($catalog['sha'],0,8))?> · <?=h($catalog['fetched_at'])?><?php else: ?>Каталог ещё не загружен. Приём материалов без привязки доступен.<?php endif; ?></p></div><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><button name="action" value="catalog-refresh">Обновить каталог</button></form></div></section>
 <section><div class="top"><div><h2>Редактор мест</h2><p class="muted">Новые карточки и уточнение опубликованных сведений.</p></div><a href="?places=1">Открыть редактор мест →</a></div></section>
 <section><div class="top"><div><h2>Организации и услуги</h2><p class="muted">Экскурсии, прокат, размещение и другие подтверждённые услуги.</p></div><a href="?providers=1">Открыть редактор →</a></div></section>
