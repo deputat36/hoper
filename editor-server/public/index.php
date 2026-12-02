@@ -7,6 +7,7 @@ require dirname(__DIR__).'/links.php';
 require dirname(__DIR__).'/handoff.php';
 require dirname(__DIR__).'/release.php';
 require dirname(__DIR__).'/place-editor.php';
+require dirname(__DIR__).'/provider-editor.php';
 ini_set('display_errors','0');
 umask(0077);
 header('Cache-Control: no-store, private');
@@ -24,7 +25,7 @@ if (!in_array(strtolower((string)($_SERVER['HTTPS']??'')),['on','1'],true)) {
 try{
     $dir=private_dir();$db=db($dir);
     if(!is_dir($dir.'/sessions')||!is_dir($dir.'/photos')||!is_file($dir.'/editor.sqlite'))throw new RuntimeException('Run CLI setup');
-    media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);
+    media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);provider_migrate($db);
     ini_set('session.save_path',$dir.'/sessions');ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');
     session_name('PrikhoperyeEditor');
     session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
@@ -44,7 +45,19 @@ try{
                 session_regenerate_id(true);$_SESSION=['editor_id'=>$id,'login_at'=>time(),'last'=>time(),'csrf'=>bin2hex(random_bytes(32))];
             }elseif($user){
                 if($action==='logout'){$_SESSION=[];session_destroy();}
-                elseif($action==='place-new'){
+                elseif($action==='provider-new'){
+                    $return='?providers=1';$id=provider_new($db,(int)$user['id'],$catalog,$_POST);$return='?providers=1&draft='.$id;$_SESSION['flash']='Черновик создан.';
+                }elseif(in_array($action,['provider-save','provider-export'],true)){
+                    $id=field($_POST,'draft',32);$draft=provider_get($db,$id);$return='?providers=1&draft='.$id;
+                    $v=filter_var($_POST['version']??null,FILTER_VALIDATE_INT);
+                    if(!$v||(int)$draft['version']!==$v)throw new InvalidArgumentException('Черновик изменился. Обновите страницу.');
+                    if($action==='provider-export'){
+                        if(($_POST['public_confirm']??'')!=='1')throw new InvalidArgumentException('Подтвердите проверку публичных данных.');
+                        $patch=provider_patch($draft,$catalog);
+                        session_write_close();header('Content-Type: application/json; charset=utf-8');header('Content-Disposition: attachment; filename=provider-release-'.$id.'.json');echo json_encode($patch,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT);exit;
+                    }
+                    provider_save($db,(int)$user['id'],$id,$v,$_POST);$_SESSION['flash']='Черновик сохранён.';
+                }elseif($action==='place-new'){
                     $return='?places=1';$id=place_draft_new($db,(int)$user['id'],$catalog,$_POST);$return='?places=1&draft='.$id;$_SESSION['flash']='Черновик создан.';
                 }elseif(in_array($action,['place-header','place-fact','place-remove','place-rebase','place-export','place-link','place-unlink','place-archive','place-restore'],true)){
                     $id=field($_POST,'draft',32);$draft=place_draft($db,$id);$return='?places=1&draft='.$id;
@@ -124,6 +137,13 @@ try{
     if($method==='POST'&&$error!==''&&str_starts_with($return,'?places=1')){
         parse_str(substr($return,1),$target);$_GET=array_replace($_GET,$target);
     }
+    if($method==='POST'&&$error!==''&&str_starts_with($return,'?providers=1')){
+        parse_str(substr($return,1),$target);$_GET=array_replace($_GET,$target);
+    }
+    if(isset($_GET['providers'])){
+        if(!$user){http_response_code(403);exit;}
+        require dirname(__DIR__).'/provider-view.php';exit;
+    }
     if(isset($_GET['places'])){
         if(!$user){http_response_code(403);exit;}
         require dirname(__DIR__).'/place-view.php';exit;
@@ -169,6 +189,7 @@ try{
 <?php else: ?>
 <section><div class="top"><div><h2>Каталог портала</h2><p class="muted"><?php if($catalog): ?><?=h(count($catalog['places']))?> мест · версия <?=h(substr($catalog['sha'],0,8))?> · <?=h($catalog['fetched_at'])?><?php else: ?>Каталог ещё не загружен. Приём материалов без привязки доступен.<?php endif; ?></p></div><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><button name="action" value="catalog-refresh">Обновить каталог</button></form></div></section>
 <section><div class="top"><div><h2>Редактор мест</h2><p class="muted">Новые карточки и уточнение опубликованных сведений.</p></div><a href="?places=1">Открыть редактор мест →</a></div></section>
+<section><div class="top"><div><h2>Организации и услуги</h2><p class="muted">Экскурсии, прокат, размещение и другие подтверждённые услуги.</p></div><a href="?providers=1">Открыть редактор →</a></div></section>
 <section><h1>Принять материалы</h1><p>Фото и текст сохраняются в закрытом хранилище, без публикации на сайте.</p><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><?php catalog_select($catalog,is_string($_POST['place_id']??null)?$_POST['place_id']:''); ?><label>Название, если места пока нет в каталоге<input name="place_name" maxlength="250" value="<?=h(is_string($_POST['place_name']??null)?$_POST['place_name']:'')?>"></label><label>Что прислали<textarea name="note" rows="4" maxlength="10000"><?=h(is_string($_POST['note']??null)?$_POST['note']:'')?></textarea></label><div class="grid"><label>Автор / источник<input name="author" maxlength="250" value="<?=h(is_string($_POST['author']??null)?$_POST['author']:'')?>"></label><label>Права на размещение<select name="rights"><?php foreach(RIGHTS as $k=>$label): ?><option value="<?=h($k)?>" <?=($_POST['rights']??'unknown')===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label></div><label>Фотографии — до 10 за раз, JPEG / PNG / WebP<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple></label><p class="muted">До 15 МБ на файл, до 60 МБ суммарно. Оригиналы не изменяются.</p><button class="primary" name="action" value="add">Сохранить материалы</button></form></section>
 <section><h2>Входящие материалы</h2><form method="get" class="grid"><label>Поиск<input type="search" name="q" value="<?=h($search)?>" placeholder="Место, автор, текст"></label><label>Статус<select name="state"><option value="">Все записи</option><?php foreach(STATES as $k=>$label): ?><option value="<?=h($k)?>" <?=$filter===$k?'selected':''?>><?=h($label)?> (<?=h($counts[$k]??0)?>)</option><?php endforeach; ?></select></label><button>Найти</button></form>
 <?php if(!$rows): ?><p>Записей пока нет.</p><?php endif; ?>
