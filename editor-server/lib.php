@@ -7,7 +7,7 @@ const STATES = ['new'=>'Новое','needs-source'=>'Нужно подтверж
 const RIGHTS = ['unknown'=>'Уточнить','confirmed'=>'Разрешение получено (проверить)','denied'=>'Нет разрешения'];
 function private_dir(): string {
     $configured = getenv('PRIKHOPERYE_EDITOR_DATA');
-    $dir = realpath($configured ?: dirname(__DIR__).'/private');
+    $dir = realpath($configured ?: __DIR__.'/private');
     if ($dir === false || !is_dir($dir) || !is_writable($dir)) throw new RuntimeException('Private directory unavailable');
     $root = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
     if (PHP_SAPI !== 'cli' && (!$root || $dir === $root || str_starts_with($dir, $root.DIRECTORY_SEPARATOR))) throw new RuntimeException('Private directory inside document root');
@@ -133,4 +133,21 @@ function change_state(PDO $db,int $editor,string $id,int $version,string $state,
         $db->prepare('INSERT INTO audit(inbox_id,editor_id,created_at,previous_state,new_state,note) VALUES(?,?,?,?,?,?)')->execute([$id,$editor,$now,$old['state'],$state,$note]);
         $db->commit();
     }catch(Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+}
+
+function edit_inbox(PDO $db,int $editor,string $id,int $version,array $data):void{
+ $place=field($data,'place_id',160);$name=field($data,'place_name',1000);$note=field($data,'note',40000);$author=field($data,'author',1000);$rights=field($data,'rights',30);
+ if(($place!==''&&!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$place))||!isset(RIGHTS[$rights]))throw new InvalidArgumentException('Проверьте место и права.');
+ $db->beginTransaction();
+ try{
+  $q=$db->prepare('SELECT * FROM inbox WHERE id=?');$q->execute([$id]);$old=$q->fetch();
+  if(!$old||$old['state']==='published'||(int)$old['version']!==$version)throw new InvalidArgumentException('Запись изменилась. Обновите страницу.');
+  if($note===''){$q=$db->prepare('SELECT COUNT(*) FROM photos WHERE inbox_id=?');$q->execute([$id]);if(!(int)$q->fetchColumn())throw new InvalidArgumentException('Нельзя оставить пустой материал.');}
+  $now=now_utc();$state='needs-source';
+  $q=$db->prepare('UPDATE inbox SET place_id=?,place_name=?,note=?,author=?,rights=?,state=?,updated_at=?,version=version+1 WHERE id=? AND version=?');
+  $q->execute([$place,$name,$note,$author,$rights,$state,$now,$id,$version]);if($q->rowCount()!==1)throw new InvalidArgumentException('Конфликт изменения.');
+  $before=array_intersect_key($old,array_flip(['place_id','place_name','note','author','rights']));
+  $db->prepare('INSERT INTO audit(inbox_id,editor_id,created_at,previous_state,new_state,note) VALUES(?,?,?,?,?,?)')->execute([$id,$editor,$now,$old['state'],$state,'Исправлены сведения. Предыдущие значения: '.json_encode($before,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR)]);
+  $db->commit();
+ }catch(Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
 }
