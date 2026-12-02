@@ -36,6 +36,7 @@ jobs:
       - run: php editor-server/quality-test.php
       - run: node editor-server/quality-profile.test.mjs
       - run: node --check editor-server/public/plan.js
+      - run: node --check editor-server/public/intake.js
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
