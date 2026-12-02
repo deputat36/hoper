@@ -15,6 +15,7 @@ require dirname(__DIR__).'/comparison-editor.php';
 require dirname(__DIR__).'/assistant.php';
 require dirname(__DIR__).'/quality.php';
 require dirname(__DIR__).'/server-health.php';
+require dirname(__DIR__).'/workspace.php';
 ini_set('display_errors','0');
 umask(0077);
 header('Cache-Control: no-store, private');
@@ -235,6 +236,10 @@ try{
         parse_str(substr($return,1),$target);$_GET=array_replace($_GET,$target);
     }
     if($method==='POST'&&$error!==''&&$return==='?quality=1')$_GET['quality']='1';
+    if(isset($_GET['work'])){
+        if(!$user){http_response_code(403);exit;}
+        require dirname(__DIR__).'/workspace-view.php';exit;
+    }
     if(isset($_GET['health'])){
         if(!$user){http_response_code(403);exit;}
         require dirname(__DIR__).'/server-health-view.php';exit;
@@ -289,11 +294,12 @@ try{
     }
     $rows=[];$photosBy=[];$historyBy=[];$counts=[];$filter='';$search='';$page=1;$hasNext=false;
     if($user){
+        $db->sqliteCreateFunction('editor_search_norm','place_norm',1);
         $filter=field($_GET,'state',30);if(!isset(STATES[$filter]))$filter='';
         $search=field($_GET,'q',400);$page=max(1,min(1000,(int)($_GET['page']??1)));
         $sql='SELECT * FROM inbox WHERE 1=1';$args=[];
         if($filter!==''){$sql.=' AND state=?';$args[]=$filter;}
-        if($search!==''){$sql.=' AND (instr(place_name,?)>0 OR instr(place_id,?)>0 OR instr(note,?)>0 OR instr(author,?)>0)';array_push($args,$search,$search,$search,$search);}
+        if($search!==''){$sql.=' AND (instr(editor_search_norm(place_name),?)>0 OR instr(editor_search_norm(place_id),?)>0 OR instr(editor_search_norm(note),?)>0 OR instr(editor_search_norm(author),?)>0)';$term=place_norm($search);array_push($args,$term,$term,$term,$term);}
         $sql.=' ORDER BY created_at DESC,id DESC LIMIT 31 OFFSET '.(($page-1)*30);
         $q=$db->prepare($sql);$q->execute($args);$rows=$q->fetchAll();$hasNext=count($rows)>30;$rows=array_slice($rows,0,30);
         $counts=$db->query('SELECT state,COUNT(*) n FROM inbox GROUP BY state')->fetchAll(PDO::FETCH_KEY_PAIR);
@@ -310,17 +316,12 @@ try{
 <main><?php if($error): ?><p role="alert" class="error"><?=h($error)?></p><?php endif; ?><?php if($flash): ?><p role="status" class="notice"><?=h($flash)?></p><?php endif; ?>
 <?php if(!$user): ?><section><h1>Вход в редакцию</h1><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><label>Логин<input name="login" required autocomplete="username"></label><label>Пароль<input name="password" type="password" required autocomplete="current-password"></label><button class="primary" name="action" value="login">Войти</button></form></section>
 <?php else: ?>
-<section><p><a href="?health=1">Проверить настройки рабочего сервера →</a></p></section>
-<section><div class="top"><div><h2>Каталог портала</h2><p class="muted"><?php if($catalog): ?><?=h(count($catalog['places']))?> мест · версия <?=h(substr($catalog['sha'],0,8))?> · <?=h($catalog['fetched_at'])?><?php else: ?>Каталог ещё не загружен. Приём материалов без привязки доступен.<?php endif; ?></p></div><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><button name="action" value="catalog-refresh">Обновить каталог</button></form></div></section>
-<section><div class="top"><div><h2>Редактор мест</h2><p class="muted">Новые карточки и уточнение опубликованных сведений.</p></div><a href="?places=1">Открыть редактор мест →</a></div></section>
-<section><div class="top"><div><h2>Организации и услуги</h2><p class="muted">Экскурсии, прокат, размещение и другие подтверждённые услуги.</p></div><a href="?providers=1">Открыть редактор →</a></div></section>
-<section><div class="top"><div><h2>Маршруты и афиша</h2><p class="muted">Последовательность остановок, даты и условия посещения.</p></div><a href="?plans=1">Открыть редактор →</a></div></section>
-<section><div class="top"><div><h2>История, личности и статьи</h2><p class="muted">Биографии, хронология и краеведческие материалы.</p></div><a href="?heritage=1">Открыть редактор →</a></div></section>
-<section><div class="top"><div><h2>Авторы и видео</h2><p class="muted">Профили авторов, подборки VK, отдельные ролики и права.</p></div><a href="?videos=1">Открыть редактор →</a></div></section>
-<section><div class="top"><div><h2>Тогда и сейчас</h2><p class="muted">Архивные и современные фотографии одного места.</p></div><a href="?compare=1">Открыть редактор →</a></div></section>
-<section><div class="top"><div><h2>Качество каталога</h2><p class="muted">Недостающие сведения, актуализация, фотографии и координаты.</p></div><a href="?quality=1">Открыть центр качества →</a></div></section>
-<section><h1>Принять материалы</h1><p>Фото и текст сохраняются в закрытом хранилище, без публикации на сайте.</p><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><?php catalog_select($catalog,is_string($_POST['place_id']??null)?$_POST['place_id']:''); ?><label>Название, если места пока нет в каталоге<input name="place_name" maxlength="250" value="<?=h(is_string($_POST['place_name']??null)?$_POST['place_name']:'')?>"></label><label>Что прислали<textarea name="note" rows="4" maxlength="10000"><?=h(is_string($_POST['note']??null)?$_POST['note']:'')?></textarea></label><div class="grid"><label>Автор / источник<input name="author" maxlength="250" value="<?=h(is_string($_POST['author']??null)?$_POST['author']:'')?>"></label><label>Права на размещение<select name="rights"><?php foreach(RIGHTS as $k=>$label): ?><option value="<?=h($k)?>" <?=($_POST['rights']??'unknown')===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label></div><label>Фотографии — до 10 за раз, JPEG / PNG / WebP<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple></label><p class="muted">До 15 МБ на файл, до 60 МБ суммарно. Оригиналы не изменяются.</p><button class="primary" name="action" value="add">Сохранить материалы</button></form></section>
-<section><h2>Входящие материалы</h2><form method="get" class="grid"><label>Поиск<input type="search" name="q" value="<?=h($search)?>" placeholder="Место, автор, текст"></label><label>Статус<select name="state"><option value="">Все записи</option><?php foreach(STATES as $k=>$label): ?><option value="<?=h($k)?>" <?=$filter===$k?'selected':''?>><?=h($label)?> (<?=h($counts[$k]??0)?>)</option><?php endforeach; ?></select></label><button>Найти</button></form>
+<?php work_nav(isset($_GET['inbox'])?'inbox':'home'); ?>
+<section><div class="top"><div><h2>Рабочий стол</h2><p class="muted">Новые материалы и незавершённые задачи.</p></div><a href="?work=1">Все черновики →</a></div><div class="quality-stats"><?php foreach(['new','needs-source','accepted'] as $s): ?><a href="?inbox=1&amp;state=<?=h($s)?>#inbox"><strong><?=h($counts[$s]??0)?></strong><small><?=h(STATES[$s])?></small></a><?php endforeach; ?></div></section>
+<section><details><summary>Все разделы и настройки</summary><div class="module-grid">
+<?php foreach(['places'=>'Места','providers'=>'Организации и услуги','plans'=>'Маршруты и афиша','heritage'=>'История и статьи','videos'=>'Авторы и видео','compare'=>'Тогда и сейчас','quality'=>'Качество каталога','health'=>'Диагностика сервера'] as $key=>$label): ?><a href="?<?=h($key)?>=1"><?=h($label)?> →</a><?php endforeach; ?></div><p class="muted"><?php if($catalog): ?><?=h(count($catalog['places']))?> мест · версия <?=h(substr($catalog['sha'],0,8))?> · <?=h($catalog['fetched_at'])?><?php else: ?>Каталог не загружен. Приём материалов доступен.<?php endif; ?></p><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><button name="action" value="catalog-refresh">Обновить каталог</button></form></details></section>
+<section id="intake"><h1>Принять материалы</h1><p>Фото и текст сохраняются в закрытом хранилище, без публикации на сайте.</p><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><?php catalog_select($catalog,is_string($_POST['place_id']??null)?$_POST['place_id']:''); ?><label>Название, если места пока нет в каталоге<input name="place_name" maxlength="250" value="<?=h(is_string($_POST['place_name']??null)?$_POST['place_name']:'')?>"></label><label>Что прислали<textarea name="note" rows="4" maxlength="10000"><?=h(is_string($_POST['note']??null)?$_POST['note']:'')?></textarea></label><div class="grid"><label>Автор / источник<input name="author" maxlength="250" value="<?=h(is_string($_POST['author']??null)?$_POST['author']:'')?>"></label><label>Права на размещение<select name="rights"><?php foreach(RIGHTS as $k=>$label): ?><option value="<?=h($k)?>" <?=($_POST['rights']??'unknown')===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label></div><label>Фотографии — до 10 за раз, JPEG / PNG / WebP<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple></label><p class="muted">До 15 МБ на файл, до 60 МБ суммарно. Оригиналы не изменяются.</p><button class="primary" name="action" value="add">Сохранить материалы</button></form></section>
+<section id="inbox"><h2>Входящие материалы</h2><form method="get" class="grid"><label>Поиск<input type="search" name="q" value="<?=h($search)?>" placeholder="Место, автор, текст"></label><label>Статус<select name="state"><option value="">Все записи</option><?php foreach(STATES as $k=>$label): ?><option value="<?=h($k)?>" <?=$filter===$k?'selected':''?>><?=h($label)?> (<?=h($counts[$k]??0)?>)</option><?php endforeach; ?></select></label><button>Найти</button></form>
 <?php if(!$rows): ?><p>Записей пока нет.</p><?php endif; ?>
 <?php foreach($rows as $r): ?><article class="item"><div class="top"><h3><?=h($r['place_name']?:($r['place_id']?:'Место не определено'))?></h3><span class="status"><?=h(STATES[$r['state']]??$r['state'])?></span></div><p class="muted"><?=h($r['created_at'])?><?php if(isset($catalog['places'][$r['place_id']])): ?> · <a target="_blank" rel="noopener noreferrer" href="https://prikhoperye.tosborisoglebsk.ru/mesta/<?=h($r['place_id'])?>/">Открыть место на портале</a><?php endif; ?></p><p class="note"><?=h($r['note'])?></p><p>Автор: <?=h($r['author']?:'не указан')?> · <?=h(RIGHTS[$r['rights']]??$r['rights'])?></p>
 <?php foreach($photosBy[$r['id']]??[] as $p): ?><p><a href="?photo=<?=h($p['id'])?>">Скачать <?=h($p['filename'])?></a> · <a href="?media=<?=h($p['id'])?>">Редактировать фото</a> <span class="muted"><?=h($p['width'])?> × <?=h($p['height'])?> · <?=h(round($p['bytes']/1048576,2))?> МБ</span></p><?php endforeach; ?>
