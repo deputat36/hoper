@@ -114,7 +114,7 @@ try {
   await go(page,'/');
   assert(!await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname==='/data/search-index.js')));
   await page.locator('#hero-search').fill('Тур де Хопёр');
-  await page.locator('#portal-search-link').click();
+  await page.locator('#hero-search').press('Enter');
   await visible(page,'#portal-results a[href="/mesta/tour-de-hoper/"]');
   assert.equal(new URL(page.url()).searchParams.get('q'),'Тур де Хопёр');
   await page.locator('#portal-kind').selectOption('route');
@@ -129,8 +129,13 @@ try {
   assert(await page.locator('#catalog').evaluate(el=>Boolean(el.compareDocumentPosition(document.getElementById('more-ideas'))&Node.DOCUMENT_POSITION_FOLLOWING)));
   await page.locator('#hero-search').fill('Хопёрский заповедник');
   await page.locator('#hero-form button[type="submit"]').click();
-  await visible(page,'#card-grid h3 a[href="/mesta/hoper-reserve/"]');
+  await visible(page,'#portal-results a[href="/mesta/hoper-reserve/"]');
+  assert.equal(new URL(page.url()).pathname,'/poisk/');
   assert.equal(new URL(page.url()).searchParams.get('q'),'Хопёрский заповедник');
+  await go(page,'/');
+  await page.locator('.hero-actions a[href="/podborki/borisoglebsk-s-detmi/"]').click();
+  await visible(page,'main a[href="/mesta/bsk-city-park/"]');
+  await go(page,'/');
   await page.locator('#more-ideas summary').click();
   await visible(page,'#guide-directory-h');
   await go(page,'/#planner');
@@ -1038,6 +1043,10 @@ try {
   assert(await phone.locator('#hero-search').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight));
   assert.equal(await phone.locator('details.home-disclosure[open]').count(),0);
   await overflow(phone);
+  await phone.setViewportSize({width:320,height:844});
+  await overflow(phone);
+  await visible(phone,'.home-header .site-nav a[href="/pomoch/"]');
+  await phone.setViewportSize({width:390,height:844});
   await phone.locator('#open-filters').click();
   await visible(phone,'#filter-dialog');
   await overflow(phone);

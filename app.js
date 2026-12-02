@@ -186,7 +186,6 @@ function readFilterUrl() {
   for (const [id, param] of Object.entries(checkboxFilters)) $(id).checked = params.get(param) === '1';
   appliedFilters = readFilterFields();
   $('query').value = (params.get('q') || '').slice(0, 120);
-  $('hero-search').value = $('query').value;
   $('sort').value = selectValue('sort', params.get('sort'), 'featured');
 }
 
@@ -579,7 +578,6 @@ function render() {
 function clearSearchAndFilters() {
   appliedFilters = { ...filterDefaults };
   $('query').value = '';
-  $('hero-search').value = '';
   $('sort').value = 'featured';
   state.category = 'all';
 }
@@ -1372,15 +1370,10 @@ document.addEventListener('click', event => {
   openDetail('route', detailLink.dataset.route);
 });
 
-function refreshSearch() {
-  $('hero-search').value = $('query').value;
-  refreshCatalog();
-}
-
-$('query').addEventListener('input', refreshSearch);
+$('query').addEventListener('input', refreshCatalog);
 $('clear-query').addEventListener('click', () => {
   $('query').value = '';
-  refreshSearch();
+  refreshCatalog();
   $('query').focus();
 });
 $('sort').addEventListener('change', refreshCatalog);
@@ -1562,14 +1555,6 @@ $('incoming-trip-add').addEventListener('click', () => {
   notify('Остановки добавлены в ваш маршрут');
 });
 $('incoming-trip-close').addEventListener('click', closeIncoming);
-$('hero-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const term = $('hero-search').value.trim();
-  clearFilters();
-  $('hero-search').value = term;
-  $('query').value = term;
-  showView('list', true);
-});
 $('saved-nav').addEventListener('click', () => {
   const show = !state.savedOnly;
   clearFilters();

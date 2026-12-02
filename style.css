@@ -545,6 +545,10 @@ main > .route-section { background:var(--section-bg); border-block:1px solid var
   .hero-actions { margin-top:4px; }
   .home-disclosure > summary { padding:13px; }
 }
+@media(max-width:359px) {
+  .home-header .site-nav { flex-wrap:wrap; gap:0 6px; }
+  .home-header .site-nav a { font-size:.8125rem; }
+}
 /* Map previews: anchored above the map, bottom panel on narrow screens. */
 .map-preview { position:absolute; z-index:4; width:min(320px,calc(100% - 24px)); max-height:calc(100% - 52px); overflow:auto; overscroll-behavior:contain; background:#fff; border:1px solid var(--border); border-radius:12px; box-shadow:0 8px 28px #253c3a35; color:var(--ink); }
 .map-preview-header { position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 10px; border-bottom:1px solid var(--border); background:#fff; font-size:.8rem; color:var(--muted); }
