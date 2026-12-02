@@ -35,7 +35,7 @@ if (!in_array(strtolower((string)($_SERVER['HTTPS']??'')),['on','1'],true)) {
 try{
     $dir=private_dir();$db=db($dir);
     if(!is_dir($dir.'/sessions')||!is_dir($dir.'/photos')||!is_file($dir.'/editor.sqlite'))throw new RuntimeException('Run CLI setup');
-    media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);provider_migrate($db);plan_migrate($db);heritage_migrate($db);video_migrate($db);comparison_migrate($db);assist_migrate($db);task_migrate($db);partner_migrate($db);
+    account_migrate($db);media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);provider_migrate($db);plan_migrate($db);heritage_migrate($db);video_migrate($db);comparison_migrate($db);assist_migrate($db);task_migrate($db);partner_migrate($db);
     ini_set('session.save_path',$dir.'/sessions');ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');
     session_name('PrikhoperyeEditor');
     session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
@@ -44,6 +44,11 @@ try{
     $catalog=$user?catalog_read($dir):null;
     $method=$_SERVER['REQUEST_METHOD']??'GET';
     $return='./';
+    // Intake is a separate least-privilege surface. Deny by default before dispatch.
+    $intakeOnly=$user&&$user['role']==='intake';
+    if($intakeOnly&&($_GET!==[]||!in_array($method,['GET','POST'],true)||($method==='POST'&&!in_array($_POST['action']??null,['add','logout'],true)))){
+        http_response_code(403);exit('Недостаточно прав для этого действия.');
+    }
     if($method==='POST'){
         try{
             if(!$_POST&&!$_FILES&&(int)($_SERVER['CONTENT_LENGTH']??0)>0)throw new InvalidArgumentException('Не удалось принять форму: возможно, превышен допустимый объём загрузки. Сократите партию и повторите.');
@@ -225,6 +230,9 @@ try{
             header('Location: '.$return,true,303);exit;
         }catch(InvalidArgumentException $e){http_response_code(400);$error=$e->getMessage();}
     }elseif($method!=='GET'){http_response_code(405);exit;}
+    if($intakeOnly){
+        require dirname(__DIR__).'/intake-view.php';exit;
+    }
     if(isset($_GET['derivative'])){
         if(!$user){http_response_code(403);exit;}
         try{$id=field($_GET,'derivative',32);$path=media_file($db,$dir,$id,($_GET['size']??'')!=='full');}catch(InvalidArgumentException $e){http_response_code(404);exit;}
