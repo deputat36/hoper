@@ -9,8 +9,11 @@ $sha=str_repeat('a',40);$c=catalog_parse('export default {"places":[{"id":"museu
 $c['visits']=['places'=>['museum'=>['facts'=>['hours'=>['text'=>'По записи','source'=>'site']]],'park'=>['facts'=>['booking'=>['text'=>'Запись','source'=>'site']]]],'sources'=>['site'=>['label'=>'Сайт','url'=>'https://example.org','checked'=>'2026-01-01']]];
 $c['providers']=['schemaVersion'=>1,'organizations'=>[['id'=>'org-museum','placeId'=>'museum','source'=>'site']],'services'=>[]];
 $org=provider_new($db,1,$c,['kind'=>'organizations']);provider_save($db,1,$org,1,['placeId'=>'museum','source'=>'site','confirmed'=>'1']);
+provider_save($db,1,$org,2,['placeId'=>'museum','source'=>'site','confirmed'=>'1']);
 rejects(fn()=>provider_patch(provider_get($db,$org),$c),'Duplicate org accepted');
-provider_save($db,1,$org,2,['placeId'=>'park','source'=>'site','confirmed'=>'1','note'=>'PRIVATE-NOTE']);
+provider_save($db,1,$org,3,['placeId'=>'park','source'=>'site','confirmed'=>'1','note'=>'PRIVATE-NOTE']);
+rejects(fn()=>provider_patch(provider_get($db,$org),$c),'Changed place evidence must be reselected');
+provider_save($db,1,$org,4,['placeId'=>'park','source'=>'site','confirmed'=>'1','note'=>'PRIVATE-NOTE']);
 $p=provider_patch(provider_get($db,$org),$c);check($p['previous']===null&&!str_contains(json_encode($p),'PRIVATE-NOTE'),'Private fields excluded');
 $svc=provider_new($db,1,$c,['kind'=>'services']);
 $f=['placeId'=>'museum','providerId'=>'org-museum','kind'=>'excursion','name'=>'Экскурсия','factKeys'=>['hours'],'confirmed'=>'1','note'=>'PRIVATE-NOTE'];
