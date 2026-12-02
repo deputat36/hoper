@@ -14,6 +14,16 @@ if(form){
   summary.className=error?'error':'muted';
  }
  input.addEventListener('change',validate);
- form.addEventListener('submit',e=>{validate();if(!input.checkValidity()){e.preventDefault();input.reportValidity();}});
+ const submit=form.querySelector('button[type=submit]');
+ let sending=false;
+ form.addEventListener('submit',e=>{
+  if(sending){e.preventDefault();return;}
+  validate();
+  if(!input.checkValidity()){e.preventDefault();input.reportValidity();return;}
+  sending=true;
+  if(submit)submit.disabled=true;
+  summary.textContent='Материалы отправляются. Не закрывайте страницу и не нажимайте повторно.';
+ });
+ window.addEventListener('pageshow',()=>{sending=false;if(submit)submit.disabled=false;validate();});
  validate();
 }
