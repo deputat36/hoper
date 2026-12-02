@@ -35,10 +35,12 @@ try{
     $hash=password_hash($password,PASSWORD_DEFAULT);
     $db->exec('BEGIN IMMEDIATE');
     try{
+        $first=!(int)$db->query('SELECT COUNT(*) FROM editors')->fetchColumn();
         $q=$db->prepare('SELECT id FROM editors WHERE login=?');$q->execute([$login]);$existing=$q->fetchColumn();
         if($intake&&$existing)throw new InvalidArgumentException('Existing account: use accounts.php to change its role.');
         if($intake&&!(int)$db->query("SELECT COUNT(*) FROM editors e LEFT JOIN editor_access a ON a.editor_id=e.id WHERE e.enabled=1 AND COALESCE(a.role,'editor')='editor'")->fetchColumn())throw new InvalidArgumentException('Create a trusted editor first.');
         $db->prepare('INSERT INTO editors(login,password_hash) VALUES(?,?) ON CONFLICT(login) DO UPDATE SET password_hash=excluded.password_hash')->execute([$login,$hash]);
+        if($first&&!$intake)$db->prepare('INSERT INTO editor_managers(editor_id) VALUES(?)')->execute([(int)$db->lastInsertId()]);
         if($intake)$db->prepare('INSERT INTO editor_access(editor_id,role,nonce) VALUES(?,?,?)')->execute([(int)$db->lastInsertId(),'intake',ident()]);
         $db->exec('COMMIT');
     }catch(Throwable $e){$db->exec('ROLLBACK');throw $e;}
