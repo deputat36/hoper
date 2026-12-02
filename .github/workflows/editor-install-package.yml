@@ -2,9 +2,9 @@ name: Editor installation package
 on:
   push:
     branches: [editor/admin-mvp]
-    paths: ['editor-server/**', 'scripts/package-editor.py', 'scripts/stage-public-pages.py', '.github/workflows/editor-install-package.yml']
+    paths: ['editor-server/**', 'scripts/package-editor.py', 'scripts/package-catalog-bootstrap.py', 'scripts/stage-public-pages.py', '.github/workflows/editor-install-package.yml']
   pull_request:
-    paths: ['editor-server/**', 'scripts/package-editor.py', 'scripts/stage-public-pages.py', '.github/workflows/editor-install-package.yml']
+    paths: ['editor-server/**', 'scripts/package-editor.py', 'scripts/package-catalog-bootstrap.py', 'scripts/stage-public-pages.py', '.github/workflows/editor-install-package.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,3 +38,15 @@ jobs:
           python scripts/stage-public-pages.py "$RUNNER_TEMP/public-pages"
           test ! -e "$RUNNER_TEMP/public-pages/editor-server"
           test ! -e "$RUNNER_TEMP/public-pages/editor-preview"
+      - name: Checkout current public catalog only
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: bootstrap-source
+          persist-credentials: false
+      - run: python scripts/package-catalog-bootstrap.py "$RUNNER_TEMP/prikhoperye-catalog-bootstrap.zip" --repo bootstrap-source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prikhoperye-catalog-bootstrap
+          path: ${{ runner.temp }}/prikhoperye-catalog-bootstrap.zip
+          retention-days: 14
