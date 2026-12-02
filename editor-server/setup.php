@@ -4,6 +4,7 @@ require __DIR__.'/lib.php';
 require __DIR__.'/media.php';
 require __DIR__.'/links.php';
 require __DIR__.'/release.php';
+require __DIR__.'/place-editor.php';
 if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
 umask(0077);
 try{
@@ -19,7 +20,7 @@ try{
     $dir=private_dir();
     }
     foreach(['photos','sessions'] as $name){$p=$dir.'/'.$name;if(!is_dir($p)&&!mkdir($p,0700))throw new RuntimeException('Cannot create '.$name);}
-    $db=db($dir);migrate($db);media_migrate($db);links_migrate($db);release_migrate($db);media_dir($dir);release_dir($dir);
+    $db=db($dir);migrate($db);media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);media_dir($dir);release_dir($dir);
     if($migrateOnly){fwrite(STDOUT,"Schema updated without changing accounts.\n");exit;}
     $hash=password_hash($password,PASSWORD_DEFAULT);
     $db->prepare('INSERT INTO editors(login,password_hash) VALUES(?,?) ON CONFLICT(login) DO UPDATE SET password_hash=excluded.password_hash,enabled=1')->execute([$login,$hash]);
