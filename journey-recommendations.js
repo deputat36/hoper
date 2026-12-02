@@ -1,10 +1,11 @@
 import {straightDistance,nearbyLabel} from './nearby.js';
+import {recommendationHolds} from './trip-readiness.js?v=2';
 
 // One allocation for all geographic recommendation blocks. Editorial links retain priority.
 const collator=new Intl.Collator('ru-RU');
 const textPresent=v=>typeof v==='string'&&v.trim().length>0;
 const sameKnownLocality=(a,b)=>['region','area','locality'].every(k=>textPresent(a[k])&&textPresent(b[k])&&a[k]===b[k]);
-const available=p=>p.access!=='restricted';
+const available=p=>p.access!=='restricted'&&!recommendationHolds.has(p.id);
 function ranked(place,places,exclude,category,radius){
  return places.filter(p=>!exclude.has(p.id)&&available(p)&&category(p)).map(p=>({
   place:p,distance:straightDistance(place,p),local:sameKnownLocality(place,p)

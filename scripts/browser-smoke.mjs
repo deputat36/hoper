@@ -777,6 +777,23 @@ try {
   await visible(readyPage,'#trip-readiness-dialog[open] [data-readiness-stop="hoper-reserve"]');
   await overflow(readyPage);
   await readyPage.locator('#trip-readiness-close').click();
+  const safetyId='novohopersk-krymskaya-gorka';
+  await go(readyPage,'/mesta/'+safetyId+'/');
+  await visible(readyPage,'[data-visit-hold] a[href="#evidence-nav123-gorka-warning"]');
+  await overflow(readyPage);
+  await go(readyPage,'/?place='+safetyId);
+  await visible(readyPage,'#detail[open] [data-visit-hold]');
+  await go(readyPage,'/?q='+encodeURIComponent('Крымская горка')+'#catalog');
+  const safetyLink='#card-grid a[href="/mesta/'+safetyId+'/"]';
+  await visible(readyPage,safetyLink);
+  await readyPage.locator('#card-grid [data-focus-map="'+safetyId+'"]').click();
+  await visible(readyPage,'#map-preview [data-visit-hold]');
+  await go(readyPage,'/?trip='+safetyId+'#planner');
+  await visible(readyPage,'#incoming-trip [data-visit-hold]');
+  await readyPage.locator('#incoming-trip-add').click();
+  await readyPage.locator('#trip-readiness-open').click();
+  await visible(readyPage,'[data-readiness-stop="'+safetyId+'"] dl');
+  assert.match(await readyPage.locator('[data-readiness-stop="'+safetyId+'"]').innerText(),/Не планируйте посещение до подтверждения безопасности/);
   await readinessContext.close();
   // A published schedule is compared only with explicitly entered dates/times.
   const scheduleContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});

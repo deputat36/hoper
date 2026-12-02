@@ -20,6 +20,7 @@ import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
 import { fields, placeType, resolvePlaceProfileKey } from './place-types.mjs';
 import { buildPublicGuides } from './public-guides.mjs';
 import {journeyRecommendations,journeyDistanceLabel} from '../journey-recommendations.js';
+import {recommendationHolds,validateRecommendationHolds} from '../trip-readiness.js?v=2';
 import {localityDirectoryUrl} from './geographic-guides.mjs';
 import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
 import featureData from '../data/place-features.js';
@@ -28,6 +29,7 @@ import { renderVideoSection, validateVideoCatalog,parseVkVideoSource } from '../
 import {buildPhotoQueue,photoCategoryLabels} from './photo-queue.mjs';
 
 const { sources: sourceIndex, places: editorial, relations = [] } = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
+validateRecommendationHolds(catalog, {sources:sourceIndex, places:editorial});
 const snapshotAsOf = snapshotDate(sourceIndex);
 const formatDistance = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const formatDate = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeZone: 'UTC' });
@@ -132,6 +134,7 @@ ${checked || ''}
 
 function visitCard(place, profile, edit, quickFacts) {
   const { facts = {}, sources = {}, action } = edit;
+  const hold = recommendationHolds.get(place.id);
   const exact = canNavigate(place);
   const externalMap = action?.kind === 'map';
   const restricted = place.access === 'restricted';
@@ -151,7 +154,7 @@ function visitCard(place, profile, edit, quickFacts) {
   const mapLabel = exact ? 'На карте' : (approximate || restricted) ? 'Ориентир на карте' : 'Поиск на карте';
   const reservationsFirst = action && (place.category === 'stay' || ['MovieTheater', 'PerformingArtsTheater'].includes(profile.schema));
   const mapFirst = exact && !reservationsFirst;
-  const map = external(placeMapUrl(place), mapLabel, mapFirst ? 'button primary' : 'button outline');
+  const map = hold ? '' : external(placeMapUrl(place), mapLabel, mapFirst ? 'button primary' : 'button outline');
   const website = action ? external(sources[action.source].url, action.label, mapFirst && !externalMap ? 'button outline' : 'button primary') :
     place.official && validWebUrl(place.official) ? external(place.official, profile.sourceLabel, 'button outline') : '';
   const buttons = externalMap ? [website] : mapFirst ? [map, website] : [website, map];
@@ -161,7 +164,8 @@ function visitCard(place, profile, edit, quickFacts) {
   return `<aside class="guide-aside place-visit" aria-labelledby="visit-h">
 <h2 id="visit-h">${escape(profile.visit)}</h2>
 <p class="place-access${restricted || place.access === 'verify' ? ' caution' : ''}">${escape(access)}</p>
-<dl class="place-key-details">
+${hold ? `<p class="place-access caution" data-visit-hold>${escape(facts[hold.field].text)} ${evidenceLink(hold.source)}</p>
+` : ''}<dl class="place-key-details">
 ${row(addressLabel, escape(address))}
 </dl>
 <div class="guide-actions place-visit-actions">${buttons.join('')}${call}
