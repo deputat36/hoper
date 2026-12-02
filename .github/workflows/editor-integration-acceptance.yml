@@ -73,6 +73,19 @@ jobs:
               for p,h in m['files'].items():assert hashlib.sha256(z.read('editor-server/'+p)).hexdigest()==h
               z.extractall(sys.argv[2])
           PY
+      - name: Verify extracted installation and detect tampering
+        run: |
+          install="$RUNNER_TEMP/installed/editor-server"
+          revision=$(git rev-parse HEAD)
+          php "$install/verify-install.php" "$revision"
+          touch "$install/public/unexpected.txt"
+          if php "$install/verify-install.php" "$revision"; then exit 1; fi
+          rm "$install/public/unexpected.txt"
+          cp "$install/public/style.css" "$RUNNER_TEMP/style.css.original"
+          printf '\n/* tamper fixture */\n' >> "$install/public/style.css"
+          if php "$install/verify-install.php" "$revision"; then exit 1; fi
+          mv "$RUNNER_TEMP/style.css.original" "$install/public/style.css"
+          php "$install/verify-install.php" "$revision"
       - name: Test installed package with pinned main catalog and export photo
         run: |
           EDITOR_TEST_INSTALL="$RUNNER_TEMP/installed/editor-server" EDITOR_TEST_PHOTO_PACKAGE="$RUNNER_TEMP/actual-photo.zip" python editor-server/http.test.py
