@@ -361,9 +361,9 @@ export default {
       "key": "contacts",
       "text": "Благочиние публикует телефон Казанского прихода. Уточните по нему время посещения и порядок входа.",
       "source": "nav121-kazan-contacts",
-      "label": "Борисоглебское благочиние · контакты храмов",
-      "url": "https://borisoglebsk.blagochin.ru/kontakty/",
-      "checked": "2026-12-01",
+      "label": "Борисоглебское благочиние · список храмов и контакты",
+      "url": "https://borisoglebsk.blagochin.ru/xramy/",
+      "checked": "2026-12-02",
       "phone": {
         "number": "+74735465236",
         "label": "+7 (47354) 6-52-36"
@@ -508,6 +508,16 @@ export default {
         "number": "+79521093777",
         "label": "+7 (952) 109-37-77"
       }
+    }
+  ],
+  "bsk-volkonsky-plaque": [
+    {
+      "key": "restrictions",
+      "text": "Видимость доски с общедоступного тротуара не подтверждена. Если с улицы её не видно, согласуйте осмотр с администрацией школы.",
+      "source": "nav121-volkonsky-facade",
+      "label": "Глас-Медиа · открытие памятной доски",
+      "url": "https://ria-glas.ru/2026/novosti/v-borisoglebske-ustanovili-pamyatnyj-znak-knyazyu-sergeyu-volkonskomu/",
+      "checked": "2026-12-01"
     }
   ],
   "balashov-film-pobeda": [
@@ -905,11 +915,11 @@ export default {
   "bsk-kaverin-estate": [
     {
       "key": "restrictions",
-      "text": "В областном реестре по адресу Ленинская, 63 числится здание школы-интерната. Осматривайте архитектуру с общественной улицы, не заходя на территорию учреждения без согласования.",
+      "text": "Областной реестр относит здание на Ленинской, 63 к школе-интернату. Осматривайте фасад с Ленинской улицы. Вход в здание и на территорию учреждения предварительно согласуйте.",
       "source": "nav123-kaverin-property",
       "label": "Министерство имущественных отношений · реестр областной собственности, Ленинская, 63",
-      "url": "https://www.mizovo.ru/register/22725884?PAGEN_1=117",
-      "checked": "2026-12-01"
+      "url": "https://www.mizovo.ru/register/28675259/",
+      "checked": "2026-12-02"
     }
   ],
   "bsk-krutopark": [

@@ -917,7 +917,7 @@ async function openReadiness(){
   if(!readinessDialog.open)readinessDialog.showModal();
   readinessFailed=false;renderReadiness();
   if(readinessData)return;
-  if(!readinessRequest)readinessRequest=import('./data/visit-readiness.js?v=2').then(module=>{readinessData=module.default;}).catch(()=>{readinessFailed=true;}).finally(()=>{readinessRequest=null;});
+  if(!readinessRequest)readinessRequest=import('./data/visit-readiness.js?v=3').then(module=>{readinessData=module.default;}).catch(()=>{readinessFailed=true;}).finally(()=>{readinessRequest=null;});
   await readinessRequest;renderReadiness();
 }
 $('trip-readiness-open').addEventListener('click',openReadiness);
