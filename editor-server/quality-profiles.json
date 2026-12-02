@@ -1,0 +1,290 @@
+{
+  "museum": {
+    "label": "Музей",
+    "priorities": [
+      "hours",
+      "tickets",
+      "booking",
+      "duration",
+      "accessibility",
+      "exhibition"
+    ]
+  },
+  "outdoorExhibition": {
+    "label": "Уличная экспозиция",
+    "priorities": [
+      "exhibition",
+      "tickets",
+      "booking",
+      "hours",
+      "accessibility"
+    ]
+  },
+  "schoolMuseum": {
+    "label": "Школьный музей",
+    "priorities": [
+      "booking",
+      "hours",
+      "exhibition",
+      "audience",
+      "accessibility"
+    ]
+  },
+  "gallery": {
+    "label": "Галерея",
+    "priorities": [
+      "hours",
+      "tickets",
+      "exhibition",
+      "booking",
+      "accessibility"
+    ]
+  },
+  "estateMuseum": {
+    "label": "Музей-усадьба",
+    "priorities": [
+      "hours",
+      "tickets",
+      "booking",
+      "duration",
+      "accessibility",
+      "exhibition"
+    ]
+  },
+  "nature": {
+    "label": "Природное место",
+    "priorities": [
+      "restrictions",
+      "start",
+      "terrain",
+      "season",
+      "duration",
+      "equipment",
+      "arrival",
+      "facilities"
+    ]
+  },
+  "reserve": {
+    "label": "Охраняемая территория",
+    "priorities": [
+      "permit",
+      "restrictions",
+      "season",
+      "start",
+      "hours",
+      "booking",
+      "price",
+      "protectedArea"
+    ]
+  },
+  "trail": {
+    "label": "Маршрут на природе",
+    "priorities": [
+      "distance",
+      "duration",
+      "start",
+      "hours",
+      "terrain",
+      "permit",
+      "season",
+      "restrictions",
+      "equipment",
+      "age",
+      "booking",
+      "price"
+    ]
+  },
+  "station": {
+    "label": "Железнодорожный вокзал",
+    "priorities": [
+      "hours",
+      "facilities",
+      "accessibility",
+      "arrival",
+      "period"
+    ]
+  },
+  "church": {
+    "label": "Храм или монастырь",
+    "priorities": [
+      "services",
+      "interior",
+      "hours",
+      "period",
+      "accessibility",
+      "heritage",
+      "interiorDetails"
+    ]
+  },
+  "architecture": {
+    "label": "Историческое место",
+    "priorities": [
+      "interior",
+      "viewpoint",
+      "period",
+      "heritage",
+      "location",
+      "restrictions"
+    ]
+  },
+  "memorial": {
+    "label": "Памятное место",
+    "priorities": [
+      "viewpoint",
+      "period",
+      "location",
+      "accessibility"
+    ]
+  },
+  "stage": {
+    "label": "Театр",
+    "priorities": [
+      "program",
+      "tickets",
+      "age",
+      "duration",
+      "accessibility",
+      "hours"
+    ]
+  },
+  "culture": {
+    "label": "Культурная площадка",
+    "priorities": [
+      "program",
+      "hours",
+      "booking",
+      "age",
+      "audience",
+      "tickets",
+      "accessibility"
+    ]
+  },
+  "library": {
+    "label": "Библиотека",
+    "priorities": [
+      "hours",
+      "program",
+      "booking",
+      "exhibition",
+      "accessibility"
+    ]
+  },
+  "workshop": {
+    "label": "Мастерская или студия",
+    "priorities": [
+      "program",
+      "age",
+      "booking",
+      "duration",
+      "price",
+      "equipment",
+      "accessibility"
+    ]
+  },
+  "art": {
+    "label": "Городское искусство",
+    "priorities": [
+      "location",
+      "viewpoint",
+      "period"
+    ]
+  },
+  "park": {
+    "label": "Прогулка и отдых",
+    "priorities": [
+      "location",
+      "facilities",
+      "hours",
+      "accessibility",
+      "parking",
+      "season"
+    ]
+  },
+  "attraction": {
+    "label": "Аттракцион",
+    "priorities": [
+      "location",
+      "hours",
+      "price",
+      "age",
+      "facilities",
+      "accessibility"
+    ]
+  },
+  "beach": {
+    "label": "Пляж",
+    "priorities": [
+      "swimming",
+      "season",
+      "location",
+      "facilities",
+      "restrictions",
+      "arrival"
+    ]
+  },
+  "cinema": {
+    "label": "Кинотеатр",
+    "priorities": [
+      "program",
+      "tickets",
+      "age",
+      "location",
+      "accessibility"
+    ]
+  },
+  "activity": {
+    "label": "Спорт и активный отдых",
+    "priorities": [
+      "program",
+      "booking",
+      "age",
+      "price",
+      "equipment",
+      "hours",
+      "accessibility"
+    ]
+  },
+  "leisure": {
+    "label": "Отдых и услуги",
+    "priorities": [
+      "booking",
+      "price",
+      "program",
+      "facilities",
+      "hours",
+      "age",
+      "parking"
+    ]
+  },
+  "stay": {
+    "label": "Ночлег",
+    "priorities": [
+      "rooms",
+      "checkin",
+      "booking",
+      "price",
+      "facilities",
+      "food",
+      "pets",
+      "parking",
+      "accessibility",
+      "arrival",
+      "permit",
+      "restrictions"
+    ]
+  },
+  "campsite": {
+    "label": "Кемпинг",
+    "priorities": [
+      "permit",
+      "booking",
+      "season",
+      "facilities",
+      "equipment",
+      "food",
+      "arrival",
+      "price",
+      "restrictions"
+    ]
+  }
+}
