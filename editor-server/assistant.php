@@ -73,5 +73,8 @@ function assist_apply(PDO $db,int $editor,string $id,int $dv,int $rv,?array $cat
  if((int)$r['version']!==$rv||$r['base_sha']!==$catalog['sha']||!isset($r['body'][$index]))throw new InvalidArgumentException('Предложение изменилось.');
  $f=$r['body'][$index];if(isset($draft['body']['facts'][$f['field']]))throw new InvalidArgumentException('Поле уже есть в черновике. Сравните вручную, оно не будет перезаписано.');
  // Existing writer validates draft version and records audit. Never set confirmed or source.
- place_mutate($db,$editor,$id,$dv,'place-fact',['field'=>$f['field'],'text'=>$f['text'],'label'=>'','url'=>'','checked'=>'','confirmed'=>'0'],$catalog);
+ place_mutate($db,$editor,$id,$dv,'place-fact',['field'=>$f['field'],'text'=>$f['text'],'label'=>'','url'=>'','checked'=>'','confirmed'=>'0'],$catalog,function(array $current)use($db,$id,$rv,$catalog,$index,$f){
+  $review=assist_get($db,$id);
+  if((int)$review['version']!==$rv||$review['base_sha']!==$catalog['sha']||($review['body'][$index]??null)!==$f||isset($current['body']['facts'][$f['field']]))throw new InvalidArgumentException('Предложение или поле изменилось.');
+ });
 }
