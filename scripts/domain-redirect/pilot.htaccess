@@ -1,0 +1,11 @@
+RewriteEngine On
+RewriteCond %{HTTP_HOST} !^prikhoperye\.tosborisoglebsk\.ru(?::(?:80|443))?$ [NC]
+RewriteRule ^ - [R=404,L]
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)$
+RewriteRule ^ - [R=405,L]
+RewriteCond %{THE_REQUEST} "^[A-Z]+[[:space:]]+(/[^[:space:]?#]*)(?:\?[^[:space:]#]*)?[[:space:]]+HTTP/"
+RewriteRule ^ https://xn--e1aahydcee5b9d.xn--p1ai%1 [R=302,L,NE]
+RewriteRule ^ - [R=400,L]
+<IfModule mod_headers.c>
+Header always set Cache-Control "no-store"
+</IfModule>
