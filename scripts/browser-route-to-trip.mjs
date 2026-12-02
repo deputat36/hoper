@@ -35,13 +35,37 @@ export async function checkRouteToTrip(browser, base, width){
   await page.locator('#trip-time-close').click();
   await page.locator('.trip-stop-name').first().click();
   assert.equal(new URL(page.url()).pathname,stops[0]);
-  await page.goBack();
+  const museumToggle=page.locator('[data-guide-trip="bsk-museum"]');
+  await museumToggle.waitFor();
+  assert.match(await museumToggle.innerText(),/В маршруте — убрать/);
+  const museumPlanner=page.locator('[data-guide-planner-link]');
+  await museumPlanner.waitFor();
+  assert.equal(await museumPlanner.getAttribute('href'),'/#planner');
+  await overflow();
+  // A non-selected ordinary card gets a contextual link only after adding.
+  await go('/mesta/bsk-city-park/');
+  const parkToggle=page.locator('[data-guide-trip="bsk-city-park"]');
+  await parkToggle.waitFor();
+  const parkPlanner=page.locator('[data-guide-planner-link]');
+  assert(await parkPlanner.isHidden());
+  await parkToggle.click();
+  await parkPlanner.waitFor();
+  assert.match(await parkToggle.innerText(),/В маршруте — убрать/);
+  await overflow();
+  await page.reload();
+  await parkPlanner.waitFor();
+  await parkToggle.click();
+  assert(await parkPlanner.isHidden());
+  assert.equal(await parkToggle.getAttribute('aria-pressed'),'false');
+  await go('/mesta/bsk-museum/');
+  await page.locator('[data-guide-planner-link]').click();
   assert.deepEqual(await ordered(),stops);
   await mode.selectOption('auto');
 
   await go('/marshruty/#route-trails-h');
   await page.locator('.trail-card a[href="'+trail+'"]').click();
   await page.locator('[data-guide-trip="hoper-legends-trail"]').click();
+  assert.equal(await page.getByRole('link',{name:'Открыть мой маршрут',exact:true}).count(),1);
   await page.getByRole('link',{name:'Открыть мой маршрут',exact:true}).click();
   assert.deepEqual(await ordered(),[...stops,trail]);
   await importCity();
