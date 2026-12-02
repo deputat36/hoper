@@ -38,12 +38,12 @@ export function selectedAppointments(selection,rows){
 function stamp(day,clock,offset){return Date.parse(day+'T'+clock+':00'+offset);}
 export function appointmentWarnings(row,appointments,days,visit,now=Date.now()){
  if(row.missing)return ['Запись больше не найдена в афише. Проверьте её или удалите из плана.'];
+ if(row.status!=='scheduled')return [row.status==='cancelled'?'Сеанс отменён.':'Сеанс перенесён. Уточните новую дату.'];
  const issues=[],start=Date.parse(row.start),end=row.minutes===null?null:start+row.minutes*60000,date=row.start.slice(0,10),offset=row.start.slice(-6);
- if(row.status!=='scheduled')issues.push(row.status==='cancelled'?'Мероприятие отменено.':'Мероприятие перенесено; уточните новую дату.');
- else if(start<=now)issues.push('Дата начала уже наступила; уточните актуальность.');
+ if(start<=now)issues.push('Дата начала уже наступила; уточните актуальность.');
  if(row.minutes===null)issues.push('Продолжительность неизвестна; задайте свою оценку при необходимости.');
  for(const other of appointments){
-  if(other.id===row.id||other.missing||other.status!=='scheduled'||row.status!=='scheduled')continue;
+  if(other.id===row.id||other.missing||other.status!=='scheduled')continue;
   const a=Date.parse(other.start),b=other.minutes===null?null:a+other.minutes*60000;
   if(start===a||(a>start&&end!==null&&a<end)||(a<start&&b!==null&&start<b))issues.push('Пересечение с событием «'+other.event.title+'».');
   else if(row.start.slice(0,10)===other.start.slice(0,10)&&(end===null&&a>start||b===null&&a<start))issues.push('Без продолжительности нельзя проверить интервал между событиями.');
