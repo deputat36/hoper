@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Build a clean server-only install ZIP from a committed revision; no private data."""
+import argparse
+import hashlib
+import json
+import subprocess
+import zipfile
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+FILES=('lib.php','media.php','catalog.php','links.php','handoff.php','release.php','media-view.php',
+       'setup.php','preflight.php','maintenance.py','release-worker.py','public/index.php',
+       'public/style.css','public/catalog.js')
+def git(*args):
+    return subprocess.check_output(['git',*args],cwd=ROOT)
+def build(output,revision='HEAD'):
+    sha=git('rev-parse','--verify',revision+'^{commit}').decode().strip()
+    if output.exists():raise ValueError('Refusing to overwrite an existing archive')
+    entries={p:git('show',sha+':editor-server/'+p) for p in FILES}
+    manifest={'schema':'prikhoperye-editor-install-v1','revision':sha,'files':{p:hashlib.sha256(b).hexdigest() for p,b in entries.items()}}
+    with zipfile.ZipFile(output,'x',compression=zipfile.ZIP_DEFLATED) as z:
+        for name,data in entries.items():z.writestr('editor-server/'+name,data)
+        z.writestr('editor-server/install-manifest.json',json.dumps(manifest,indent=2))
+    return manifest
+if __name__=='__main__':
+    a=argparse.ArgumentParser(description=__doc__);a.add_argument('output',type=Path);a.add_argument('--revision',default='HEAD')
+    args=a.parse_args();print(json.dumps(build(args.output,args.revision),indent=2))
