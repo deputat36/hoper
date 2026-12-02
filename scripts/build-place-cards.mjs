@@ -208,7 +208,7 @@ function withSchema(html, profile, place) {
       node['@type'] = profile.schema;
       if (node.address?.streetAddress && place.address) node.address.streetAddress = place.address;
       if (!hasMapPoint(place)) delete node.geo;
-      if (place.cover) node.image = new URL(place.cover.src, node.url).href;
+      if (place.cover || place.gallery?.length) node.image = new URL((place.cover || place.gallery[0]).src, node.url).href;
       else delete node.image;
       return start + JSON.stringify(data).replaceAll('<', '\\u003c') + end;
     });
@@ -218,12 +218,13 @@ function withCover(html, cover, place) {
   const original = /<figure class="guide-figure">[\s\S]*?<\/figure>/;
   const request = /<div class="place-photo-request">[\s\S]*?<\/div>/;
   if (!cover) {
-    const prompt = `<div class="place-photo-request"><span>Фото места пока нет.</span><a href="/pomoch/?place=${escape(place.id)}&amp;topic=photo#contribution-form">Поделиться фотографией</a></div>`;
+    const prompt = `<div class="place-photo-request"><span>${place.gallery?.length ? '<a href="#gallery-h">Смотреть фотографии места</a>' : 'Фото места пока нет.'}</span><a href="/pomoch/?place=${escape(place.id)}&amp;topic=photo#contribution-form">Поделиться фотографией</a></div>`;
     const content = '<div class="guide-main place-content">';
     if (original.test(html)) html = html.replace(original, () => prompt);
+    else if (request.test(html) && (place.gallery?.length || html.includes('href="#gallery-h">Смотреть фотографии места'))) html = html.replace(request, () => prompt);
     else if (!request.test(html)) html = html.replace(content, () => content + '\n' + prompt);
-    return html.replace(/(<meta property="og:image" content=")[^"]+("[^>]*>)/, (_, a, b) => a + escape(new URL('/media/brand-mark.png', html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]).href) + b)
-      .replace(/(<meta property="og:image:alt" content=")[^"]*("[^>]*>)/, '$1Логотип путеводителя «Прихопёрье»$2');
+    return html.replace(/(<meta property="og:image" content=")[^"]+("[^>]*>)/, (_, a, b) => a + escape(new URL(place.gallery?.[0]?.src || '/media/brand-mark.png', html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]).href) + b)
+      .replace(/(<meta property="og:image:alt" content=")[^"]*("[^>]*>)/, (_, a, b) => a + escape(place.gallery?.[0]?.alt || 'Логотип путеводителя «Прихопёрье»') + b);
   }
   if (html.includes('id="place-photo"')) return html;
   const content = '<div class="guide-main place-content">';
