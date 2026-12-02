@@ -1,9 +1,9 @@
 import catalog from './data/catalog.js?v=museum-source-1';
 import navigationIndex from './data/navigation-index.js?v=1';
 const navigationPlaces=new Set(navigationIndex);
-import { validLocation, distanceBetween } from './map-location.js?v=1';
+import { validLocation, distanceBetween } from './map-location.js?v=2';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
-import { createMap } from './map.js?v=performance-1';
+import { createMap } from './map.js?v=visit-hold-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=endpoints-1';
 import { proposeTripOrder } from './trip-optimize.js?v=2';
 import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=3';
@@ -11,7 +11,7 @@ import {tripEventKey} from './trip-events.js';
 import {createEventPlanner} from './trip-event-planner.js';
 import { createExpenses, expenseKey, expenseCategories, parseExpense, formatExpense } from './trip-expenses.js?v=1';
 import { buildPrintPlan } from './trip-print.js?v=1';
-import { visitReadiness } from './trip-readiness.js?v=1';
+import { recommendationHolds, safetyHoldWarning, visitReadiness } from './trip-readiness.js?v=2';
 import { assessVisit } from './trip-schedule.js?v=1';
 import { createDayPlan, dayPlanKey } from './trip-days.js?v=2';
 import { createTimeBudget, recommendations, durationSource, parseMinutes, formatMinutes, timeKey } from './trip-time.js?v=1';
@@ -216,7 +216,7 @@ function syncFilterUrl() {
 }
 
 function nearPlaces(place) {
-  return (localities.get(localityKey(place))?.places || []).filter(other => other.id !== place.id).sort((a, b) =>
+  return (localities.get(localityKey(place))?.places || []).filter(other => other.id !== place.id && !recommendationHolds.has(other.id)).sort((a, b) =>
     Number(a.category === 'stay') - Number(b.category === 'stay') ||
     (appearance.get(a.id) ?? 1000) - (appearance.get(b.id) ?? 1000) || collator.compare(a.name, b.name)).slice(0, 3);
 }
@@ -300,7 +300,7 @@ function sourcesList(sources) {
 function placeDetail(place) {
   const mapLabel = canNavigate(place) ? 'Точка в Яндекс Картах'
     : place.access === 'restricted' || place.nav === false ? 'Населённый пункт на карте' : 'Найти в Яндекс Картах';
-  const mapButton = external(placeMapUrl(place), mapLabel, 'button outline');
+  const mapButton = recommendationHolds.has(place.id) ? '' : external(placeMapUrl(place), mapLabel, 'button outline');
   const official = place.official ? external(place.official, 'Ресурс площадки', 'button outline') : '';
   const positionNote = !hasMapPoint(place) ? 'Точка на карте ещё не уточнена.' : place.precision === 'place'
     ? 'Метка объекта или точки с опубликованными координатами.'
@@ -317,6 +317,7 @@ function placeDetail(place) {
     '<h2 id="detail-title">' + html(place.name) + '</h2><div class="card-address">' + icon('pin') +
     '<span>' + html([place.locality, place.area, place.region].filter((val, i, vals) => vals.indexOf(val) === i).join(' · ')) +
     ' · ' + html(distance(place)) + '</span></div><p class="detail-intro">' + html(place.lead || place.intro) + '</p>' +
+    visitHoldNote(place) +
     '<div class="detail-actions">' + linkPlace(place, 'Полное описание ' + icon('arrow'), 'button primary') +
     tripButton(place) + mapButton + official + navigationPointLink(place) + bookmark(place, 'button outline') +
     '<button class="button outline" type="button" data-share>' + icon('share') + ' <span>Ссылка</span></button></div>' +
@@ -351,13 +352,16 @@ function routeDetail(route) {
 function navigationPointLink(place){
   return navigationPlaces.has(place.id)?'<a href="'+html(place.path+'#navigation-points-h')+'" class="place-navigation-link">Ориентиры и подъезд</a>':'';
 }
+function visitHoldNote(place) {
+  return recommendationHolds.has(place.id) ? '<p class="trip-schedule-warning" data-visit-hold>' + html(safetyHoldWarning) + '</p>' : '';
+}
 function mapPlacePreview(place) {
   return '<div class="map-preview-content">'+
     (place.cover ? '<div class="map-preview-photo">'+placeImage(place)+photoCredit(place.cover,'map-preview-credit')+'</div>' : '')+
     tinyCategory(place)+'<h3>'+linkPlace(place,html(place.name))+'</h3>'+
     addressLine(place)+positionTag(place)+placeVideoLink(place)+
     '<p class="map-preview-copy">'+html(place.lead||place.intro)+'</p>'+
-    '<p class="map-preview-access">'+html(accessLabels[place.access])+'</p>'+
+    '<p class="map-preview-access">'+html(accessLabels[place.access])+'</p>'+visitHoldNote(place)+
     '<div class="map-preview-actions">'+bookmark(place,'button outline')+tripButton(place)+'</div>'+
     '<div class="map-preview-links">'+linkPlace(place,'Подробнее '+icon('arrow'))+navigationPointLink(place)+
     (canNavigate(place) ? '<a href="'+html(placeMapUrl(place))+'" target="_blank" rel="noopener noreferrer">Яндекс Карты '+icon('external')+'</a>' : '')+
@@ -913,7 +917,7 @@ async function openReadiness(){
   if(!readinessDialog.open)readinessDialog.showModal();
   readinessFailed=false;renderReadiness();
   if(readinessData)return;
-  if(!readinessRequest)readinessRequest=import('./data/visit-readiness.js?v=1').then(module=>{readinessData=module.default;}).catch(()=>{readinessFailed=true;}).finally(()=>{readinessRequest=null;});
+  if(!readinessRequest)readinessRequest=import('./data/visit-readiness.js?v=2').then(module=>{readinessData=module.default;}).catch(()=>{readinessFailed=true;}).finally(()=>{readinessRequest=null;});
   await readinessRequest;renderReadiness();
 }
 $('trip-readiness-open').addEventListener('click',openReadiness);
@@ -1530,7 +1534,7 @@ const incoming = readSharedTrip(new URLSearchParams(location.search), placeById)
 if (incoming.places.length) {
   $('planner-disclosure').open = true;
   $('incoming-trip-stops').innerHTML = incoming.places.map(place => '<li>' +
-    linkPlace(place, html(place.name)) + '</li>').join('');
+    linkPlace(place, html(place.name)) + visitHoldNote(place) + '</li>').join('');
   $('incoming-trip-round').hidden=!incoming.roundTrip;
   $('incoming-trip').hidden = false;
 }

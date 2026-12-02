@@ -1,6 +1,6 @@
 import { createTileLayer, earthRadiusKm, rangeRing, worldPosition } from './basemap.js?v=performance-1';
 
-import { nearbyPlaces, validLocation, distanceBetween } from './map-location.js?v=1';
+import { nearbyPlaces, validLocation, distanceBetween } from './map-location.js?v=2';
 import { hasMapPoint } from './trip.js?v=geo-2';
 
 export function createMap({ canvas, tiles, pins, out, preview, renderPreview, areaToggle, areaList, areaStatus, areaResults, areaClose, legendToggle, legend, legendOptions, legendClose, categories, nearbyToggle, nearbyList, nearbyResults, nearbyStatus, nearbyClose, nearbyRadius, nearbyMore, attribution, status, center, placeLink, escape, icon, onViewChange = () => {} }) {
