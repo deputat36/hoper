@@ -12,7 +12,7 @@ class TestGuard(unittest.TestCase):
  def test_settings(self):
     good={'build_type':'workflow','cname':OLD,'html_url':'https://'+OLD+'/'}
     g.verify_settings(good,OLD)
-    for change in [{'build_type':'legacy'},{'cname':NEW},{'html_url':'https://evil.invalid/'},{'html_url':'https://'+OLD+'/other/'}]:
+    for change in [{'build_type':'legacy'},{'cname':NEW},{'html_url':'https://evil.invalid/'},{'html_url':'https://'+OLD+'/other/'},{'html_url':'http://'+OLD+'/'},{'html_url':'https://user@'+OLD+'/'},{'html_url':'https://'+OLD+':443/'}]:
       with self.subTest(change=change),self.assertRaises(ValueError):g.verify_settings({**good,**change},OLD)
  def test_artifact(self):
     with tempfile.TemporaryDirectory() as t:
@@ -24,4 +24,16 @@ class TestGuard(unittest.TestCase):
       with self.assertRaises(ValueError):g.verify_record(site,report,A,OLD)
       (site/'index.html').write_text('original');(site/'extra.js').write_text('extra')
       with self.assertRaises(ValueError):g.verify_record(site,report,A,OLD)
+ def test_prior_preview_approval(self):
+    with tempfile.TemporaryDirectory() as t:
+      root=Path(t);site=root/'site';site.mkdir();(site/'CNAME').write_text(OLD);(site/'index.html').write_text('original')
+      first=root/'preview.json';second=root/'prepared.json'
+      g.record(site,first,A,OLD);digest=g.verify_approval('preview',first,'')
+      g.record(site,second,A,OLD)
+      self.assertEqual(g.verify_approval('publish',second,digest),digest)
+      self.assertEqual(g.verify_approval('rollback',second,digest),digest)
+      for mode,expected in [('publish',''),('rollback','x'*64),('publish','0'*64),('preview',digest)]:
+        with self.subTest(mode=mode),self.assertRaises(ValueError):g.verify_approval(mode,second,expected)
+      (site/'index.html').write_text('changed');second.unlink();g.record(site,second,A,OLD)
+      with self.assertRaises(ValueError):g.verify_approval('publish',second,digest)
 if __name__=='__main__':unittest.main()
