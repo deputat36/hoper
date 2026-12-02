@@ -151,6 +151,11 @@ try {
   await visible(page,'#incoming-trip');
   assert.deepEqual(await page.locator('#incoming-trip-stops a').evaluateAll(links=>links.map(a=>a.pathname)),['/mesta/bsk-museum/','/mesta/bsk-city-park/']);
   await page.locator('#incoming-trip-close').click();
+  for(const path of ['/goroda/borisoglebsk/','/podborki/']){
+    await go(page,path);
+    await page.getByRole('link',{name:/С детьми на 2–3 часа/}).click();
+    await visible(page,'#family-short-trip');
+  }
   await go(page,'/');
   await page.locator('#more-ideas summary').click();
   await visible(page,'#guide-directory-h');
@@ -482,6 +487,7 @@ try {
   await visible(page,'#afisha-upcoming [id="pletenie-iz-ekolozy-2026-12-04"]');
   assert.equal(await page.locator('#afisha-upcoming li').count(),6);
   assert.equal(await page.locator('#afisha-archive li').count(),3);
+  assert(await page.locator('#afisha-empty').isHidden());
   await go(page,'/afisha/#tsarevna-lyagushka-2026-11-28');
   await visible(page,'#afisha-archive #tsarevna-lyagushka-2026-11-28');
   await go(page,'/mesta/bsk-drama/');
@@ -500,12 +506,21 @@ try {
   assert.equal(await page.locator('#afisha-upcoming li:visible').count(),4);
   await page.locator('#event-filter-kind').selectOption('Мастер-класс');
   assert.equal(await page.locator('#afisha-upcoming li:visible').count(),0);
+  await visible(page,'#afisha-empty');
+  assert.match(await page.locator('#afisha-empty').textContent(),/По выбранным фильтрам/);
   await page.locator('#event-filters button[type="reset"]').click();
   assert.equal(await page.locator('#afisha-upcoming li:visible').count(),6);
+  assert(await page.locator('#afisha-empty').isHidden());
   await go(page,'/afisha/?venue=bsk-crafts#afisha-calendar');
   assert.equal(await page.locator('#afisha-upcoming li:visible').count(),1);
   await visible(page,'#pletenie-iz-ekolozy-2026-12-04');
   await overflow(page);
+  await page.clock.setFixedTime(new Date('2027-01-01T12:00:00Z'));
+  await go(page,'/afisha/');
+  await visible(page,'#afisha-empty');
+  assert.match(await page.locator('#afisha-empty').textContent(),/пока нет предстоящих событий/);
+  assert.equal(await page.locator('#afisha-upcoming li').count(),0);
+  assert.equal(await page.locator('#afisha-archive li').count(),9);
   await page.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
   await go(page,'/mesta/kalinino-solnechny/');
   await visible(page,'#insights-h');
