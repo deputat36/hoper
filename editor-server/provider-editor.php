@@ -47,7 +47,12 @@ function provider_save(PDO $db,int $editor,string $id,int $version,array $input)
    $record['factKeys']=array_values(array_unique($keys));
    $question=field($input,'question',3000);if($question!=='')$record['question']=$question;
   }
-  $body=['record'=>$record,'note'=>field($input,'note',40000),'confirmed'=>($input['confirmed']??'')==='1'];
+  $samePlace=($r['body']['record']['placeId']??'')===$record['placeId'];
+  if(!$samePlace){
+   if($r['kind']==='organizations')$record['source']='';
+   else{$record['factKeys']=[];unset($record['question']);}
+  }
+  $body=['record'=>$record,'note'=>field($input,'note',40000),'confirmed'=>$samePlace&&($input['confirmed']??'')==='1'];
   $now=now_utc();$q=$db->prepare('UPDATE provider_drafts SET body=?,version=version+1,updated_at=?,editor_id=? WHERE id=? AND version=?');$q->execute([json_encode($body,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR),$now,$editor,$id,$version]);
   if($q->rowCount()!==1)throw new InvalidArgumentException('Конфликт изменения.');
   $db->prepare('INSERT INTO provider_draft_audit(draft_id,editor_id,created_at,version,action) VALUES(?,?,?,?,?)')->execute([$id,$editor,$now,$version+1,'saved']);$db->commit();
