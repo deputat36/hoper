@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             check(form('/',{'action':'login','csrf':token,'login':'editor','password':password})[0]==303,'Login works')
             status,html,_=req('GET','/');check(status==200 and 'Принять материалы'.encode() in html,'Authenticated dashboard');token=csrf(html)
             # Visit each module on the real snapshot with and without authentication.
-            for path,label in [('places','Черновики'),('providers','Организации и услуги'),('plans','Маршруты и события'),('heritage','История, личности и статьи'),('videos','Авторы, видео и плейлисты'),('compare','Тогда и сейчас'),('quality','Центр качества каталога')]:
+            for path,label in [('places','Черновики'),('providers','Организации и услуги'),('plans','Маршруты и события'),('heritage','История, личности и статьи'),('videos','Авторы, видео и плейлисты'),('compare','Тогда и сейчас'),('quality','Центр качества каталога'),('health','Проверка рабочего сервера')]:
                 check(req('GET','/?'+path+'=1',send_cookie=False)[0]==403,'Anonymous module rejected: '+path)
                 status,html,_=req('GET','/?'+path+'=1')
                 check(status==200 and label.encode() in html,'Authenticated module: '+path)
@@ -125,6 +125,11 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             db=sqlite3.connect(data/'editor.sqlite')
             draft=json.loads(db.execute('SELECT body FROM place_drafts WHERE id=?',(did,)).fetchone()[0]);db.close()
             check(draft['facts']['hours']['confirmed'] is False,'Assistant does not approve facts')
+            subprocess.run(['php',str(ROOT/'setup.php'),'editor'],env=env,input=password+'-new\n',text=True,check=True)
+            check(req('GET','/?health=1')[0]==403,'Password change revokes old session')
+            status,html,_=req('GET','/');token=csrf(html)
+            check(form('/',{'action':'login','csrf':token,'login':'editor','password':password+'-new'})[0]==303,'Login with reset password')
+            status,html,_=req('GET','/');token=csrf(html)
             check(form('/',{'csrf':token,'action':'logout'})[0]==303,'Logout')
             check(req('GET','/?photo='+pid)[0]==403,'Logged-out access denied')
         finally:
