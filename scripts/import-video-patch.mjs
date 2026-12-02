@@ -23,7 +23,8 @@ const r=p.record,kind=p.kind;
 const old=kind==='contributors'?(Object.hasOwn(data.contributors,p.id)?data.contributors[p.id]:null):(data[kind]||[]).find(x=>x.id===p.id)??null;
 if(kind==='contributors'){
  require(exact(r,['name','publicProfile'],['projectName','projectDescription','profileUrl'])&&typeof r.name==='string'&&r.name.trim()&&typeof r.publicProfile==='boolean','Invalid contributor');
- require(!r.profileUrl||vkUrl(r.profileUrl),'Invalid profile URL');
+ const profile=r.profileUrl?vkUrl(r.profileUrl):null;
+ require(!r.profileUrl||profile&&!profile.search&&!profile.hash,'Invalid profile URL');
  require(!old?.publicProfile||r.publicProfile,'Profile removal needs separate cleanup');
  const norm=s=>s.trim().toLocaleLowerCase('ru').replaceAll('ё','е');
  require(!Object.entries(data.contributors).some(([id,a])=>id!==p.id&&norm(a.name)===norm(r.name)),'Possible duplicate author');
