@@ -34,3 +34,5 @@ jobs:
           package-manager-cache: false
       - run: python3 -m pip install Pillow
       - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/release-worker.test.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/maintenance.test.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/http.test.py
