@@ -33,10 +33,11 @@ function links_save(PDO $db,string $id,int $editor,int $version,?array $catalog,
 function links_picker(?array $catalog,array $links,array $p):void{
  if(!$catalog){echo '<p>Загрузите каталог для выбора связей.</p>';return;}
  $selected=$links['version']?$links['places']:($p['place_id']?[$p['place_id']]:[]);
- echo '<div class="catalog-picker"><label>Поиск<input class="catalog-search" type="search" placeholder="Название или село"></label><label>Связанные места<select class="catalog-options" name="places[]" multiple size="7">';
- foreach($selected as $id)if(!isset($catalog['places'][$id]))echo '<option selected value="'.h($id).'">'.h($id).' — отсутствует в актуальном каталоге</option>';
- foreach($catalog['places'] as $row){$id=$row['id'];echo '<option value="'.h($id).'" data-search="'.h(catalog_label($row).' '.$row['area'].' '.implode(' ',$row['aliases'])).'"'.(in_array($id,$selected,true)?' selected':'').'>'.h(catalog_label($row)).'</option>';}
- echo '</select></label><p class="muted">Можно выбрать несколько мест. Затем укажите, где снимок должен стать обложкой.</p></div><label>Предлагаемые обложки<select name="covers[]" multiple size="4">';
- foreach($catalog['places'] as $row){$id=$row['id'];echo '<option value="'.h($id).'"'.(in_array($id,$links['covers'],true)?' selected':'').'>'.h(catalog_label($row)).'</option>';}
- echo '</select></label>';
+ echo '<div class="link-picker"><label>Поиск по названию, селу или адресу<input class="link-search" type="search" placeholder="Например, музей"></label><p class="muted">Отметьте связанные места. Обложка — только предложение для будущего выпуска; действующая фотография не удаляется.</p><div class="link-list">';
+ foreach($selected as $id)if(!isset($catalog['places'][$id]))echo '<p class="notice">'.h($id).' — отсутствует в актуальном каталоге; при сохранении связь будет снята.</p>';
+ foreach($catalog['places'] as $row){
+  $id=$row['id'];$chosen=in_array($id,$selected,true);
+  echo '<div class="link-row" data-search="'.h(catalog_label($row).' '.$row['area'].' '.implode(' ',$row['aliases'])).'"><label><input type="checkbox" class="link-place" name="places[]" value="'.h($id).'"'.($chosen?' checked':'').'> '.h(catalog_label($row)).'</label><label class="cover-choice"><input type="checkbox" class="link-cover" name="covers[]" value="'.h($id).'"'.(in_array($id,$links['covers'],true)?' checked':'').'> Предложить как обложку'.($row['cover']?' (замена существующей)':'').'</label></div>';
+ }
+ echo '</div><p class="link-count" aria-live="polite"></p></div>';
 }
