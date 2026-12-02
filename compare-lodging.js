@@ -1,4 +1,4 @@
-import data from './data/public-place-context.js';
+import data from './data/public-place-context.js?v=lodging-1';
 import { featureDefinitions, recordedFeatures } from './features.js?v=insights-v1';
 import { guideDate, guideText } from './collection-content.js';
 import { readIds, writeIds } from './trip.js?v=geo-2';
@@ -31,11 +31,13 @@ function savedIds() {
 function placeSummary(place) {
   const location = [...new Set([place.locality, place.region])].join(' · ');
   const away = Number.isFinite(place.distanceKm)
-    ? (place.precision === 'locality' ? '≈ ' : '') + distance.format(place.distanceKm) + ' км от Борисоглебска по прямой'
+    ? distance.format(place.distanceKm) + ' км от Борисоглебска по прямой' +
+      (place.precision === 'locality' ? ' до населённого пункта' : '')
     : 'Расстояние уточняется';
+  const approach = place.navigable === false ? '<p class="comparison-distance">Точный вход или подъезд уточняйте.</p>' : '';
   return '<li class="comparison-place"><h2><a href="' + guideText(place.path) + '">' + guideText(place.name) +
     '</a></h2><p>' + guideText(data.lodgingTypes[place.lodgingType] || 'Ночлег') + '</p><p>' + guideText(location) +
-    '</p><p class="comparison-distance">' + guideText(away) + '</p><button class="text-button" type="button" data-remove="' +
+    '</p><p class="comparison-distance">' + guideText(away) + '</p>' + approach + '<button class="text-button" type="button" data-remove="' +
     guideText(place.id) + '" aria-label="' + guideText('Убрать из сравнения: ' + place.name) + '">Убрать</button></li>';
 }
 

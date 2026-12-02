@@ -10,6 +10,7 @@ import videoCatalog from '../data/videos.js';
 import {buildAuthorPages} from './build-author-pages.mjs';
 import {buildVideoLibrary} from './build-video-library.mjs';
 import { renderVideoSection, validateVideoCatalog, publishedPlaceVideoCounts, videosFor } from '../vk-videos.js';
+import { canNavigate } from '../trip.js';
 
 const root = new URL('../', import.meta.url);
 const fileUrl = path => new URL(path, root);
@@ -122,8 +123,12 @@ export async function buildPublicGuides(catalog, sources, eventData) {
   const videoCounts=publishedPlaceVideoCounts(videoCatalog);
   const places = catalog.places
     .filter(place => place.category === 'stay' || Object.hasOwn(features.records, place.id))
-    .map(({ id, name, path, category, region, locality, distanceKm, precision, lodgingType }) =>
-      ({ id, name, path, category, region, locality, distanceKm, precision, lodgingType, ...(videoCounts.has(id)?{videoCount:videoCounts.get(id)}:{}) }));
+    .map(place => {
+      const { id, name, path, category, region, locality, distanceKm, precision, lodgingType } = place;
+      return { id, name, path, category, region, locality, distanceKm, precision, lodgingType,
+        ...(category === 'stay' ? { navigable: canNavigate(place) } : {}),
+        ...(videoCounts.has(id) ? { videoCount: videoCounts.get(id) } : {}) };
+    });
   const context = JSON.stringify({ places, lodgingTypes: catalog.lodgingTypes });
   await writeFile(fileUrl('data/public-place-context.js'), '// Generated public catalogue context.\nexport default ' + context + ';\n');
 

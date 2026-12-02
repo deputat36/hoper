@@ -10,6 +10,7 @@ import { featureState } from '../features.js';
 import { queryTerms, prepareSearch, searchPlaces } from '../search.js';
 import { factDependencies } from '../editor-core.js';
 import { snapshotDate } from './place-insights-page.mjs';
+import { canNavigate } from '../trip.js';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 const asOf = snapshotDate(JSON.parse(await read('data/place-visits.json')).sources);
@@ -48,7 +49,16 @@ for (const route of catalog.routes) {
 assert.equal((await read('index.html')).match(/class="route-card"/g).length, 3);
 assert(!(await read('sitemap.xml')).includes('/sravnenie/'));
 assert((await read('sravnenie/index.html')).includes('content="noindex,follow"'));
+assert((await read('podborki/index.html')).includes('href="/temy/nochleg/"'));
+const lodgingGuide = await read('temy/nochleg/index.html');
+for (const type of Object.keys(catalog.lodgingTypes)) {
+  assert(lodgingGuide.includes('href="#stay-' + type + '"'));
+  assert(lodgingGuide.includes('id="stay-' + type + '"'));
+}
+const catalogueLodging = new Map(catalog.places.filter(place => place.category === 'stay').map(place => [place.id, place]));
 for (const place of data.places.filter(place => place.category === 'stay')) {
+  assert.equal(place.navigable, canNavigate(catalogueLodging.get(place.id)), place.id);
+  assert(!Object.hasOwn(place, 'lat') && !Object.hasOwn(place, 'lon'), place.id);
   assert((await read(place.path.slice(1) + 'index.html')).includes('href="/sravnenie/?add=' + place.id + '"'), place.id);
 }
 
