@@ -20,6 +20,7 @@ require dirname(__DIR__).'/tasks.php';
 require dirname(__DIR__).'/partners.php';
 require dirname(__DIR__).'/staff.php';
 require dirname(__DIR__).'/assignments.php';
+require dirname(__DIR__).'/publication.php';
 ini_set('display_errors','0');
 umask(0077);
 header('Cache-Control: no-store, private');
@@ -229,6 +230,7 @@ try{
                             release_enqueue($db,$dir,(int)$user['id'],$id,$catalog,field($_POST,'catalog_sha',40),$mv,$v,field($_POST,'generation',32),($_POST['gallery_only']??'')==='1');
                             $_SESSION['flash']='Выпуск добавлен в очередь проверки. На сайте ничего не изменилось.';
                         }else{
+                            if(($_POST['public_confirm']??'')!=='1')throw new InvalidArgumentException('Подтвердите проверку публичных сведений.');
                             $temp=media_handoff($db,$dir,$id,$catalog,field($_POST,'catalog_sha',40),$mv,$v,field($_POST,'generation',32));
                             session_write_close();
                             try{header('Content-Type: application/zip');header('Content-Disposition: attachment; filename=photo-release-'.$id.'.zip');header('Content-Length: '.filesize($temp));readfile($temp);}finally{@unlink($temp);}exit;
@@ -287,6 +289,10 @@ try{
         parse_str(substr($return,1),$target);$_GET=array_replace($_GET,$target);
     }
     if($method==='POST'&&$error!==''&&$return==='?staff=1')$_GET['staff']='1';
+    if(isset($_GET['publish'])){
+        if(!$user){http_response_code(403);exit;}
+        require dirname(__DIR__).'/publication-view.php';exit;
+    }
     if(isset($_GET['staff'])){
         if(!staff_manager($user)){http_response_code(403);exit;}
         require dirname(__DIR__).'/staff-view.php';exit;
@@ -383,7 +389,7 @@ try{
 <section><div class="top"><div><h2>Мои задания</h2><p class="muted">Персональные назначения и сроки</p></div><a href="?tasks=1&amp;owner=mine">Открыть →</a></div><?php $my=assignment_summary($db,(int)$user['id'],gmdate('Y-m-d')); ?><div class="quality-stats"><a href="?tasks=1&amp;owner=unread"><strong><?=h($my['unread'])?></strong><small>Новые назначения</small></a><a href="?tasks=1&amp;owner=mine&amp;state=due"><strong><?=h($my['due'])?></strong><small>Срок наступил</small></a><a href="?tasks=1&amp;owner=mine&amp;state=waiting"><strong><?=h($my['waiting'])?></strong><small>Ожидают ответа</small></a></div></section>
 <section><div class="top"><div><h2>Рабочий стол</h2><p class="muted">Новые материалы и незавершённые задачи.</p></div><a href="?work=1">Все черновики →</a></div><div class="quality-stats"><?php foreach(['new','needs-source','accepted'] as $s): ?><a href="?inbox=1&amp;state=<?=h($s)?>#inbox"><strong><?=h($counts[$s]??0)?></strong><small><?=h(STATES[$s])?></small></a><?php endforeach; ?></div></section>
 <section><details><summary>Все разделы и настройки</summary><div class="module-grid">
-<?php foreach(['places'=>'Места','providers'=>'Организации и услуги','plans'=>'Маршруты и афиша','heritage'=>'История и статьи','videos'=>'Авторы и видео','compare'=>'Тогда и сейчас','quality'=>'Качество каталога','tasks'=>'Редакционные задания','partners'=>'Партнёры и сотрудничество','health'=>'Диагностика сервера'] as $key=>$label): ?><a href="?<?=h($key)?>=1"><?=h($label)?> →</a><?php endforeach; ?><?php if(staff_manager($user)): ?><a href="?staff=1">Сотрудники →</a><?php endif; ?></div><p class="muted"><?php if($catalog): ?><?=h(count($catalog['places']))?> мест · версия <?=h(substr($catalog['sha'],0,8))?> · <?=h($catalog['fetched_at'])?><?php else: ?>Каталог не загружен. Приём материалов доступен.<?php endif; ?></p><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><button name="action" value="catalog-refresh">Обновить каталог</button></form></details></section>
+<?php foreach(['places'=>'Места','providers'=>'Организации и услуги','plans'=>'Маршруты и афиша','heritage'=>'История и статьи','videos'=>'Авторы и видео','compare'=>'Тогда и сейчас','quality'=>'Качество каталога','publish'=>'Центр публикаций','tasks'=>'Редакционные задания','partners'=>'Партнёры и сотрудничество','health'=>'Диагностика сервера'] as $key=>$label): ?><a href="?<?=h($key)?>=1"><?=h($label)?> →</a><?php endforeach; ?><?php if(staff_manager($user)): ?><a href="?staff=1">Сотрудники →</a><?php endif; ?></div><p class="muted"><?php if($catalog): ?><?=h(count($catalog['places']))?> мест · версия <?=h(substr($catalog['sha'],0,8))?> · <?=h($catalog['fetched_at'])?><?php else: ?>Каталог не загружен. Приём материалов доступен.<?php endif; ?></p><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><button name="action" value="catalog-refresh">Обновить каталог</button></form></details></section>
 <section id="intake"><h1>Принять материалы</h1><p>Фото и текст сохраняются в закрытом хранилище, без публикации на сайте.</p><form method="post" id="intake-form" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><?php catalog_select($catalog,is_string($_POST['place_id']??null)?$_POST['place_id']:''); ?><label>Название, если места пока нет в каталоге<input name="place_name" maxlength="250" value="<?=h(is_string($_POST['place_name']??null)?$_POST['place_name']:'')?>"></label><label>Что прислали<textarea name="note" rows="4" maxlength="10000"><?=h(is_string($_POST['note']??null)?$_POST['note']:'')?></textarea></label><div class="grid"><label>Автор / источник<input name="author" maxlength="250" value="<?=h(is_string($_POST['author']??null)?$_POST['author']:'')?>"></label><label>Права на размещение<select name="rights"><?php foreach(RIGHTS as $k=>$label): ?><option value="<?=h($k)?>" <?=($_POST['rights']??'unknown')===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label></div><label>Фотографии — до 10 за раз, JPEG / PNG / WebP<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple></label><p class="muted">До 15 МБ на файл, до 60 МБ суммарно. Оригиналы не изменяются.</p><p id="upload-summary" aria-live="polite"></p><button class="primary" name="action" value="add">Сохранить материалы</button></form></section>
 <section id="inbox"><h2>Входящие материалы</h2><form method="get" action="./#inbox" class="grid"><input type="hidden" name="inbox" value="1"><label>Поиск<input type="search" name="q" value="<?=h($search)?>" placeholder="Место, автор, текст"></label><label>Статус<select name="state"><option value="">Все записи</option><?php foreach(STATES as $k=>$label): ?><option value="<?=h($k)?>" <?=$filter===$k?'selected':''?>><?=h($label)?> (<?=h($counts[$k]??0)?>)</option><?php endforeach; ?></select></label><button>Найти</button></form>
 <?php if(!$rows): ?><p>Записей пока нет.</p><?php endif; ?>
