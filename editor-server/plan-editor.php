@@ -88,7 +88,12 @@ function plan_patch(array $r,?array $catalog):array{
   if(empty($e['title'])||empty($e['kind'])||!isset($c['places'][$s['venueId']??''])||!plan_time($s['start']??'')||(!empty($s['end'])&&(!plan_time($s['end'])||$s['end']<=$s['start']))||!in_array($s['status']??'',['scheduled','cancelled','postponed'],true)||!plan_source($s['source']??[]))throw new InvalidArgumentException('Проверьте название, площадку, время, статус и источник.');
   $offset=($c['places'][$s['venueId']]['region']??'')==='Саратовская область'?'+04:00':'+03:00';
   if(!str_ends_with($s['start'],$offset)||($s['end']!==null&&!str_ends_with($s['end'],$offset)))throw new InvalidArgumentException('Часовой пояс не соответствует площадке.');
+  if(!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$s['eventId']))throw new InvalidArgumentException('Некорректная серия.');
   $series=$c['events']['events'][$s['eventId']]??null;
+  if($series===null){
+   if($s['eventId']!=='series-editor-'.substr($r['id'],0,20))throw new InvalidArgumentException('Выбранная серия отсутствует.');
+   foreach($c['events']['events'] as $other)if(place_norm($other['title'])===place_norm($e['title'])&&place_norm($other['kind'])===place_norm($e['kind']))throw new InvalidArgumentException('Возможный дубль мероприятия. Выберите существующую серию.');
+  }
   if($series!==null&&$series!==$e)throw new InvalidArgumentException('Общие сведения серии нельзя менять из отдельного сеанса.');
   foreach($c['events']['occurrences'] as $o)if($o['id']!==$s['id']&&$o['eventId']===$s['eventId']&&$o['venueId']===$s['venueId']&&strtotime($o['start'])===strtotime($s['start']))throw new InvalidArgumentException('Такой сеанс уже существует.');
   return ['schema'=>'prikhoperye-event-patch-v1','base'=>$c['sha'],'previous'=>$r['previous'],'record'=>$v];
