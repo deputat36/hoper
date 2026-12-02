@@ -144,6 +144,16 @@ def main():
     a.add_argument('--reconcile',metavar='JOB')
     args=a.parse_args();root=args.data.resolve(strict=True)
     require((root/'editor.sqlite').is_file() and not (root/'editor.sqlite').is_symlink(),'Invalid private database')
+    # Use the same private advisory lock as PHP; keep it for the entire worker lifetime.
+    import fcntl
+    lock_path=root/'service.lock'
+    lock=os.fdopen(os.open(lock_path,os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600),'r+b')
+    try:
+        fcntl.flock(lock,fcntl.LOCK_SH|fcntl.LOCK_NB)
+    except BlockingIOError:
+        print('Maintenance lock active; worker skipped.');lock.close();return
+    if (root/'maintenance.flag').exists() or (root/'maintenance.flag').is_symlink():
+        print('Maintenance mode active; worker skipped.');lock.close();return
     db=sqlite3.connect(root/'editor.sqlite',timeout=10);db.row_factory=sqlite3.Row
     db.execute('PRAGMA foreign_keys=ON')
     if args.reconcile:
