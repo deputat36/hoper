@@ -1,7 +1,7 @@
 name: Domain migration inventory
 on:
   pull_request:
-    paths: ['scripts/domain-audit.py','scripts/domain-audit.test.py','scripts/site-origin*','scripts/article-pages.mjs','scripts/history-pages.mjs','.github/workflows/domain-migration-inventory.yml']
+    paths: ['scripts/domain-audit.py','scripts/domain-audit.test.py','scripts/site-origin*','scripts/article-pages.mjs','scripts/history-pages.mjs','scripts/rehearse-domain-cutover.py','.github/workflows/domain-migration-inventory.yml']
   push:
     branches: ['migration/domain-audit']
   workflow_dispatch:
@@ -32,4 +32,28 @@ jobs:
         with:
           name: domain-migration-inventory
           path: ${{ runner.temp }}/domain-inventory
+          retention-days: 14
+
+  rehearsal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rehearse cutover against latest fetched main
+        run: |
+          python scripts/rehearse-domain-cutover.py --main "$(git rev-parse refs/remotes/origin/main)" --head "$(git rev-parse HEAD)" --out "$RUNNER_TEMP/domain-rehearsal"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: domain-cutover-rehearsal
+          path: ${{ runner.temp }}/domain-rehearsal
           retention-days: 14
