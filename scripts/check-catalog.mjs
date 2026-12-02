@@ -72,7 +72,7 @@ for (const place of catalog.places) {
     assert(!card.includes('Менее 1 км'), place.id);
   }
   if(place.gallery?.length){
-    assert(card.includes('id="gallery-h"'),place.id+': gallery missing');
+    assert(card.includes('id="place-photo-gallery-h"'),place.id+': gallery missing');
     for(const photo of place.gallery){
       await access(siteFile(photo.src));await access(siteFile(photo.thumb));
       assert(card.includes(photo.thumb),place.id+': gallery image missing');
