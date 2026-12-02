@@ -14,6 +14,43 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('release_worker',ROOT/'editor-server/release-worker.py')
 w=importlib.util.module_from_spec(spec);spec.loader.exec_module(w)
+# Live reconciliation must not follow redirects or trust a user-supplied host.
+from unittest.mock import patch, MagicMock
+from urllib.error import HTTPError
+sha_fixture='c'*40
+with patch.object(w,'cmd',return_value=sha_fixture+'\trefs/heads/main') as git_mock:
+    for site in w.ALLOWED_SITES:
+        with patch.object(w,'read_exact_https',return_value=(site.removeprefix('https://')+'\n').encode()) as read_mock:
+            assert w.checked_site(site)==site
+            read_mock.assert_called_once_with('https://raw.githubusercontent.com/'+w.REPO+'/'+sha_fixture+'/CNAME',1024)
+    for site,raw in [(w.NEW_SITE,w.SITE.removeprefix('https://').encode()),(w.SITE,w.NEW_SITE.removeprefix('https://').encode()),(w.SITE,b'example.invalid')]:
+        with patch.object(w,'read_exact_https',return_value=raw):
+            try:w.checked_site(site)
+            except RuntimeError:pass
+            else:raise AssertionError('Mismatched canonical origin accepted')
+    with patch.object(w,'read_exact_https') as read_mock:
+        try:w.checked_site('https://evil.example')
+        except RuntimeError:pass
+        else:raise AssertionError('External origin accepted')
+        read_mock.assert_not_called()
+assert w.NoRedirect().redirect_request(None,None,301,'Moved',{},w.NEW_SITE) is None
+opener=MagicMock()
+opener.open.side_effect=HTTPError(w.SITE,301,'Moved',{},None)
+with patch.object(w,'build_opener',return_value=opener) as factory:
+    try:w.read_exact_https(w.SITE,1024)
+    except HTTPError:pass
+    else:raise AssertionError('Redirect accepted')
+    assert isinstance(factory.call_args.args[0],w.NoRedirect)
+    opener.open.assert_called_once_with(w.SITE,timeout=20)
+res=MagicMock();res.status=200;res.geturl.return_value=w.SITE;res.read.return_value=b'12345'
+opener.open.side_effect=None
+opener.open.return_value.__enter__.return_value=res
+with patch.object(w,'build_opener',return_value=opener):
+    try:w.read_exact_https(w.SITE,4)
+    except RuntimeError:pass
+    else:raise AssertionError('Oversized response accepted')
+    assert w.read_exact_https(w.SITE,5)==b'12345'
+print('Live origin and redirect guards: OK')
 def git(*args):
     return subprocess.check_output(['git',*args],cwd=ROOT,text=True).strip()
 def image(w,h):
