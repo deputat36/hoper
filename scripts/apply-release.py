@@ -321,7 +321,7 @@ def main():
         files = Path(tmp)
         for directory in ['data', 'scripts', 'mesta', 'pomoch', 'podborki', 'marshruty', 'goroda', 'territorii', 'avtory', 'video', 'afisha', 'temy', 'uslugi', 'media-library', 'lyudi', 'istoriya', 'stati']:
             shutil.copytree(ROOT / directory, files / directory)
-        for file in ['index.html', 'sitemap.xml', 'trip.js', 'features.js', 'collections.js',
+        for file in ['CNAME', 'index.html', 'sitemap.xml', 'trip.js', 'features.js', 'collections.js',
                      'collection-content.js', 'place-insights.js', 'relation-core.js', 'nearby.js', 'journey-recommendations.js', 'trip-readiness.js',
                      'app.js', 'style.css', 'guide.css', 'guide-actions.js', 'vk-videos.js', 'author-pages.js', 'video-library.js', 'event-core.js', 'events.js']:
             shutil.copyfile(ROOT / file, files / file)
