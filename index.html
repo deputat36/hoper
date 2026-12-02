@@ -15,8 +15,7 @@
   <link rel="stylesheet" href="./guide.css">
   <link rel="stylesheet" href="/trip-events.css?v=1">
   <link rel="modulepreload" href="./data/catalog.js?v=places-77">
-  <script type="module" src="./app.js?v=navigation-points-1"></script>
-  <script type="module" src="/search-entry.js?v=1"></script>
+  <script type="module" src="./app.js?v=home-search-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -75,18 +74,18 @@
       <div class="wrap hero-inner">
         <div class="hero-content">
           <p class="hero-kicker"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> В радиусе 100 км от Борисоглебска</p>
-          <h1 id="hero-title">Откройте Прихопёрье</h1>
-          <p class="hero-lead">Интересные места, путешествия и отдых рядом с Борисоглебском.</p>
-          <form id="hero-form" class="hero-search" role="search">
-            <label class="sr-only" for="hero-search">Найти место</label>
+          <h1 id="hero-title">Куда сходить и поехать</h1>
+          <p class="hero-lead">Места для прогулок, маршруты и события в Борисоглебске и окрестностях.</p>
+          <form id="hero-form" class="hero-search" role="search" aria-label="Поиск по путеводителю" action="/poisk/" method="get">
+            <label class="sr-only" for="hero-search">Поисковый запрос</label>
             <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-            <input id="hero-search" type="search" placeholder="Место, город или занятие" autocomplete="off" maxlength="120">
+            <input id="hero-search" name="q" type="search" placeholder="Место, маршрут или занятие" autocomplete="off" maxlength="120">
             <button type="submit">Найти</button>
           </form>
-          <p class="hero-global-search"><a id="portal-search-link" href="/poisk/">Поиск по всему путеводителю</a></p>
           <div class="hero-actions">
-            <button id="open-map" class="hero-action" type="button"><svg class="icon"><use href="#i-map"/></svg> Открыть карту</button>
-            <a href="/marshruty/" class="hero-action"><svg class="icon"><use href="#i-route"/></svg> Выбрать маршрут</a><a href="/uslugi/" class="hero-action">Услуги и активности</a>
+            <button id="open-map" class="hero-action" type="button"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg> Открыть карту</button>
+            <a href="/marshruty/" class="hero-action"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg> Выбрать маршрут</a>
+            <a href="/podborki/borisoglebsk-s-detmi/" class="hero-action"><svg class="icon" aria-hidden="true"><use href="#i-leisure"/></svg> Куда сходить с детьми</a>
           </div>
         </div>
         <figure class="hero-figure">
