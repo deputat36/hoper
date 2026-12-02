@@ -5,7 +5,7 @@ class TestStage(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.base=Path(self.tmp.name);self.root=self.base/'repo';self.root.mkdir()
         self.git('init','-q');self.git('config','user.name','Fixture');self.git('config','user.email','fixture@example.invalid')
-        self.write({'index.html':'home','CNAME':'example.ru','.nojekyll':'','robots.txt':'Sitemap: https://example.ru/sitemap.xml','sitemap.xml':'<urlset><url><loc>https://example.ru/</loc></url><url><loc>https://example.ru/mesta/a/</loc></url><url><loc>https://example.ru/media-library/</loc></url></urlset>','data/catalog.js':'export default {}','media-library/index.html':'media','mesta/a/index.html':'place','media/photos/a.webp':'fixture','app.js':'script','editor-server/lib.php':'private','editor-preview/index.html':'private','scripts/generate.py':'private','docs/notes.md':'private','README.md':'private','.github/workflows/test.yml':'private'})
+        self.write({'index.html':'home','CNAME':'example.ru','.nojekyll':'','robots.txt':'Sitemap: https://example.ru/sitemap.xml','sitemap.xml':'<urlset><url><loc>https://example.ru/</loc></url><url><loc>https://example.ru/mesta/a/</loc></url><url><loc>https://example.ru/media-library/</loc></url></urlset>','data/catalog.js':'export default {}','media-library/index.html':'media','mesta/a/index.html':'place','poisk/index.html':'<meta name="robots" content="noindex,follow">','media/photos/a.webp':'fixture','app.js':'script','editor-server/lib.php':'private','editor-preview/index.html':'private','scripts/generate.py':'private','docs/notes.md':'private','README.md':'private','.github/workflows/test.yml':'private'})
         self.commit()
     def git(self,*a):return subprocess.check_output(['git',*a],cwd=self.root)
     def write(self,files):
@@ -14,7 +14,7 @@ class TestStage(unittest.TestCase):
     def commit(self):self.git('add','-A');self.git('commit','-qm','fixture')
     def test_isolation(self):
         out=self.base/'out';stage.stage(out,'HEAD',self.root)
-        self.assertEqual({str(p.relative_to(out)) for p in out.rglob('*') if p.is_file()},set(stage.REQUIRED)|{'mesta/a/index.html','media/photos/a.webp','app.js'})
+        self.assertEqual({str(p.relative_to(out)) for p in out.rglob('*') if p.is_file()},set(stage.REQUIRED)|{'mesta/a/index.html','media/photos/a.webp','app.js','poisk/index.html'})
     def test_reject_unreviewed_paths(self):
         for name in ['data/editor.sqlite','media/secret.zip','data/.env','private/secret.json','leak.json','media/script.php']:
             with self.subTest(name=name):
