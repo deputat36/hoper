@@ -36,7 +36,7 @@ archive.addEventListener('change',()=>{limit=30;sync();render();});
 more.addEventListener('click',()=>{limit+=30;render();});
 window.addEventListener('popstate',()=>{read();limit=30;render();});
 try{
- const {default:rows}=await import('./data/search-index.js?v=portal-7');
+ const {default:rows}=await import('./data/search-index.js?v=portal-8');
  index=preparePortalIndex(rows);render();
 }catch{
  status.textContent='Поисковый индекс не загрузился. Воспользуйтесь ссылками на разделы ниже или обновите страницу.';
