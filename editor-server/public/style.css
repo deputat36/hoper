@@ -6,3 +6,5 @@ figure{margin:16px 0}.preview{display:block;max-width:100%;height:auto;border-ra
 .release-summary{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;background:#f3f6f6;padding:12px;border-radius:8px;font-size:13px}.release-check{display:flex;align-items:flex-start;gap:10px;font-weight:400}.release-check input[type=checkbox]{width:20px;min-height:20px;height:20px;margin:2px 0 0;flex-shrink:0}
 
 .draft-links{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:8px}.draft-links p{margin:6px 0}.material-photo{display:flex;align-items:center;gap:12px;margin:12px 0;overflow-wrap:anywhere}.material-photo img{width:88px;height:68px;object-fit:contain;background:#f3f6f6;border-radius:6px;flex-shrink:0}.material-photo p{margin:4px 0}
+
+.route-stop{border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}.route-stop .top{flex-wrap:wrap;gap:6px}
