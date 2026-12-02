@@ -35,6 +35,7 @@ jobs:
       - run: php editor-server/assistant-test.php
       - run: php editor-server/quality-test.php
       - run: php editor-server/tasks-test.php
+      - run: php editor-server/assignments-test.php
       - run: php editor-server/partners-test.php
       - run: node editor-server/quality-profile.test.mjs
       - run: node --check editor-server/public/plan.js
