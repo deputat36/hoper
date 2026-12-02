@@ -76,9 +76,9 @@ if (shareButton && (navigator.share || navigator.clipboard?.writeText)) {
     }
     try {
       await navigator.clipboard.writeText(link);
-      announce('Ссылка на место скопирована');
+      announce('Ссылка скопирована');
     } catch {
-      announce('Скопируйте адрес карточки из строки браузера');
+      announce('Скопируйте адрес страницы из строки браузера');
     }
   });
 }
