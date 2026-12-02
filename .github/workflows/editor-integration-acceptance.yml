@@ -1,0 +1,104 @@
+name: Editor integration acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['editor-server/**', 'scripts/**', 'data/**', '.github/workflows/editor-integration-acceptance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: editor-acceptance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  integration:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.ref == 'editor/admin-mvp'
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Combine current main in disposable checkout
+        run: |
+          git fetch origin main
+          main_sha=$(git rev-parse FETCH_HEAD)
+          editor_sha=$(git rev-parse HEAD)
+          echo "EDITOR_TEST_CATALOG_REV=$main_sha" >> "$GITHUB_ENV"
+          printf 'Main: %s\nEditor: %s\n' "$main_sha" "$editor_sha"
+          git config user.name "Integration fixture"
+          git config user.email "fixture@example.invalid"
+          git merge --no-ff --no-edit "$main_sha"
+          git merge-base --is-ancestor "$main_sha" HEAD
+          git merge-base --is-ancestor "$editor_sha" HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, fileinfo, gd, exif, curl, zip
+          coverage: none
+      - run: python -m pip install Pillow
+      - name: Rebuild combined public data and check repeatability
+        run: |
+          node scripts/build-place-cards.mjs
+          git add -A
+          git diff --cached --quiet || git commit -m "CI generated combined pages"
+          node scripts/build-place-cards.mjs
+          test -z "$(git status --porcelain)"
+          node scripts/check-catalog.mjs
+          python scripts/check-site.py
+          for script in scripts/check-*.mjs; do node "$script"; done
+      - name: Stage static Pages and verify isolation
+        run: |
+          python scripts/stage-public-pages.py "$RUNNER_TEMP/public-pages"
+          test ! -e "$RUNNER_TEMP/public-pages/editor-server"
+          test ! -e "$RUNNER_TEMP/public-pages/editor-preview"
+      - name: Build and verify actual installation package
+        run: |
+          python scripts/package-editor.py "$RUNNER_TEMP/editor.zip"
+          python - "$RUNNER_TEMP/editor.zip" "$RUNNER_TEMP/installed" <<'PY'
+          import hashlib,json,sys,zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              m=json.loads(z.read('editor-server/install-manifest.json'))
+              assert m['schema']=='prikhoperye-editor-install-v1'
+              assert len(z.namelist())==len(m['files'])+1
+              assert set(z.namelist())=={'editor-server/install-manifest.json',*('editor-server/'+p for p in m['files'])}
+              for p,h in m['files'].items():assert hashlib.sha256(z.read('editor-server/'+p)).hexdigest()==h
+              z.extractall(sys.argv[2])
+          PY
+      - name: Test installed package with pinned main catalog and export photo
+        run: |
+          EDITOR_TEST_INSTALL="$RUNNER_TEMP/installed/editor-server" EDITOR_TEST_PHOTO_PACKAGE="$RUNNER_TEMP/actual-photo.zip" python editor-server/http.test.py
+      - name: Import actual web export into combined public site
+        run: |
+          python scripts/import-photo-handoff.py "$RUNNER_TEMP/actual-photo.zip"
+          test -z "$(git status --porcelain)"
+          python scripts/import-photo-handoff.py "$RUNNER_TEMP/actual-photo.zip" --write
+          node scripts/build-place-cards.mjs
+          node scripts/check-catalog.mjs
+          python scripts/check-site.py
+          python - "$RUNNER_TEMP/actual-photo.zip" <<'PY'
+          import json,zipfile,pathlib
+          with zipfile.ZipFile(__import__('sys').argv[1]) as z:m=json.loads(z.read('photo-release.json'))
+          c=json.loads(pathlib.Path('data/catalog.js').read_text().strip()[15:-1])
+          for target in m['targets']:
+              p=next(x for x in c['places'] if x['id']==target['place_id'])
+              assert p.get('cover')==target['expected_cover']
+              assert any(x['asset']==m['asset'] for x in p['gallery'])
+              html=(pathlib.Path(p['path'].lstrip('/'))/'index.html').read_text()
+              assert m['asset'] in html and 'PRIVATE-' not in html
+          print('Actual HTTP photo package integrated successfully; fixture remains local.')
+          PY
+          git add -A
+          node scripts/build-place-cards.mjs
+          git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard)"
+      - name: Verify existing backup and restore checks
+        run: python editor-server/maintenance.test.py
