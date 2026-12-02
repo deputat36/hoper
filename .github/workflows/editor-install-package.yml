@@ -2,9 +2,9 @@ name: Editor installation package
 on:
   push:
     branches: [editor/admin-mvp]
-    paths: ['editor-server/**', 'scripts/package-editor.py', '.github/workflows/editor-install-package.yml']
+    paths: ['editor-server/**', 'scripts/package-editor.py', 'scripts/stage-public-pages.py', '.github/workflows/editor-install-package.yml']
   pull_request:
-    paths: ['editor-server/**', 'scripts/package-editor.py', '.github/workflows/editor-install-package.yml']
+    paths: ['editor-server/**', 'scripts/package-editor.py', 'scripts/stage-public-pages.py', '.github/workflows/editor-install-package.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,3 +33,8 @@ jobs:
           name: prikhoperye-editor-install
           path: ${{ runner.temp }}/prikhoperye-editor.zip
           retention-days: 14
+      - name: Check isolated static Pages build
+        run: |
+          python scripts/stage-public-pages.py "$RUNNER_TEMP/public-pages"
+          test ! -e "$RUNNER_TEMP/public-pages/editor-server"
+          test ! -e "$RUNNER_TEMP/public-pages/editor-preview"
