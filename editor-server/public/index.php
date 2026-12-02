@@ -18,6 +18,7 @@ require dirname(__DIR__).'/server-health.php';
 require dirname(__DIR__).'/workspace.php';
 require dirname(__DIR__).'/tasks.php';
 require dirname(__DIR__).'/partners.php';
+require dirname(__DIR__).'/staff.php';
 ini_set('display_errors','0');
 umask(0077);
 header('Cache-Control: no-store, private');
@@ -49,6 +50,7 @@ try{
     if($intakeOnly&&($_GET!==[]||!in_array($method,['GET','POST'],true)||($method==='POST'&&!in_array($_POST['action']??null,['add','logout'],true)))){
         http_response_code(403);exit('Недостаточно прав для этого действия.');
     }
+    if((isset($_GET['staff'])||($method==='POST'&&is_string($_POST['action']??null)&&str_starts_with($_POST['action'],'staff-')))&&!staff_manager($user)){http_response_code(403);exit('Недостаточно прав.');}
     if($method==='POST'){
         try{
             if(!$_POST&&!$_FILES&&(int)($_SERVER['CONTENT_LENGTH']??0)>0)throw new InvalidArgumentException('Не удалось принять форму: возможно, превышен допустимый объём загрузки. Сократите партию и повторите.');
@@ -61,7 +63,11 @@ try{
                 session_regenerate_id(true);$_SESSION=['editor_id'=>$id,'credential_stamp'=>$stamp,'login_at'=>time(),'last'=>time(),'csrf'=>bin2hex(random_bytes(32))];
             }elseif($user){
                 if($action==='logout'){$_SESSION=[];session_destroy();}
-                elseif($action==='partner-new'){
+                elseif(in_array($action,['staff-create','staff-role','staff-disable','staff-enable','staff-revoke','staff-reset'],true)){
+                    $return='?staff=1';
+                    staff_mutate($db,$user,$action,$_POST,$_SERVER['REMOTE_ADDR']??'unknown');
+                    $_SESSION['flash']='Доступ сотрудника обновлён.';
+                }elseif($action==='partner-new'){
                     $return='?partners=1';$pid=partner_new($db,(int)$user['id'],$_POST);$return='?partners=1&partner='.$pid;$_SESSION['flash']='Карточка создана.';
                 }elseif(in_array($action,['partner-save','partner-interaction','partner-link','partner-unlink','partner-task-new','partner-task-link','partner-task-unlink'],true)){
                     $pid=field($_POST,'partner',32);$return='?partners=1&partner='.$pid;
@@ -268,6 +274,11 @@ try{
     if($method==='POST'&&$error!==''&&str_starts_with($return,'?partners=1')){
         parse_str(substr($return,1),$target);$_GET=array_replace($_GET,$target);
     }
+    if($method==='POST'&&$error!==''&&$return==='?staff=1')$_GET['staff']='1';
+    if(isset($_GET['staff'])){
+        if(!staff_manager($user)){http_response_code(403);exit;}
+        require dirname(__DIR__).'/staff-view.php';exit;
+    }
     if(isset($_GET['partners'])){
         if(!$user){http_response_code(403);exit;}
         require dirname(__DIR__).'/partners-view.php';exit;
@@ -359,7 +370,7 @@ try{
 <?php work_nav(isset($_GET['inbox'])?'inbox':'home'); ?>
 <section><div class="top"><div><h2>Рабочий стол</h2><p class="muted">Новые материалы и незавершённые задачи.</p></div><a href="?work=1">Все черновики →</a></div><div class="quality-stats"><?php foreach(['new','needs-source','accepted'] as $s): ?><a href="?inbox=1&amp;state=<?=h($s)?>#inbox"><strong><?=h($counts[$s]??0)?></strong><small><?=h(STATES[$s])?></small></a><?php endforeach; ?></div></section>
 <section><details><summary>Все разделы и настройки</summary><div class="module-grid">
-<?php foreach(['places'=>'Места','providers'=>'Организации и услуги','plans'=>'Маршруты и афиша','heritage'=>'История и статьи','videos'=>'Авторы и видео','compare'=>'Тогда и сейчас','quality'=>'Качество каталога','tasks'=>'Редакционные задания','partners'=>'Партнёры и сотрудничество','health'=>'Диагностика сервера'] as $key=>$label): ?><a href="?<?=h($key)?>=1"><?=h($label)?> →</a><?php endforeach; ?></div><p class="muted"><?php if($catalog): ?><?=h(count($catalog['places']))?> мест · версия <?=h(substr($catalog['sha'],0,8))?> · <?=h($catalog['fetched_at'])?><?php else: ?>Каталог не загружен. Приём материалов доступен.<?php endif; ?></p><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><button name="action" value="catalog-refresh">Обновить каталог</button></form></details></section>
+<?php foreach(['places'=>'Места','providers'=>'Организации и услуги','plans'=>'Маршруты и афиша','heritage'=>'История и статьи','videos'=>'Авторы и видео','compare'=>'Тогда и сейчас','quality'=>'Качество каталога','tasks'=>'Редакционные задания','partners'=>'Партнёры и сотрудничество','health'=>'Диагностика сервера'] as $key=>$label): ?><a href="?<?=h($key)?>=1"><?=h($label)?> →</a><?php endforeach; ?><?php if(staff_manager($user)): ?><a href="?staff=1">Сотрудники →</a><?php endif; ?></div><p class="muted"><?php if($catalog): ?><?=h(count($catalog['places']))?> мест · версия <?=h(substr($catalog['sha'],0,8))?> · <?=h($catalog['fetched_at'])?><?php else: ?>Каталог не загружен. Приём материалов доступен.<?php endif; ?></p><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><button name="action" value="catalog-refresh">Обновить каталог</button></form></details></section>
 <section id="intake"><h1>Принять материалы</h1><p>Фото и текст сохраняются в закрытом хранилище, без публикации на сайте.</p><form method="post" id="intake-form" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><?php catalog_select($catalog,is_string($_POST['place_id']??null)?$_POST['place_id']:''); ?><label>Название, если места пока нет в каталоге<input name="place_name" maxlength="250" value="<?=h(is_string($_POST['place_name']??null)?$_POST['place_name']:'')?>"></label><label>Что прислали<textarea name="note" rows="4" maxlength="10000"><?=h(is_string($_POST['note']??null)?$_POST['note']:'')?></textarea></label><div class="grid"><label>Автор / источник<input name="author" maxlength="250" value="<?=h(is_string($_POST['author']??null)?$_POST['author']:'')?>"></label><label>Права на размещение<select name="rights"><?php foreach(RIGHTS as $k=>$label): ?><option value="<?=h($k)?>" <?=($_POST['rights']??'unknown')===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label></div><label>Фотографии — до 10 за раз, JPEG / PNG / WebP<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple></label><p class="muted">До 15 МБ на файл, до 60 МБ суммарно. Оригиналы не изменяются.</p><p id="upload-summary" aria-live="polite"></p><button class="primary" name="action" value="add">Сохранить материалы</button></form></section>
 <section id="inbox"><h2>Входящие материалы</h2><form method="get" action="./#inbox" class="grid"><input type="hidden" name="inbox" value="1"><label>Поиск<input type="search" name="q" value="<?=h($search)?>" placeholder="Место, автор, текст"></label><label>Статус<select name="state"><option value="">Все записи</option><?php foreach(STATES as $k=>$label): ?><option value="<?=h($k)?>" <?=$filter===$k?'selected':''?>><?=h($label)?> (<?=h($counts[$k]??0)?>)</option><?php endforeach; ?></select></label><button>Найти</button></form>
 <?php if(!$rows): ?><p>Записей пока нет.</p><?php endif; ?>
