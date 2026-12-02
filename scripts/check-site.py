@@ -131,12 +131,16 @@ for url in urls:
         not robots.can_fetch(bot, url) for bot in ('Googlebot', 'YandexBot')
     ):
         fail('Sitemap URL is blocked: ' + url)
+    websites = []
     for script in page.schema:
         try:
             schema = json.loads(''.join(script))
             if not isinstance(schema, dict) or not schema.get('@context'):
                 raise ValueError('Missing context')
             for item in schema.get('@graph', [schema]):
+                item_type = item.get('@type')
+                if item_type == 'WebSite' or (isinstance(item_type, list) and 'WebSite' in item_type):
+                    websites.append(item)
                 if item.get('@type') != 'BreadcrumbList':
                     continue
                 crumbs = item['itemListElement']
@@ -149,6 +153,18 @@ for url in urls:
                         raise ValueError('Invalid breadcrumb URL')
         except (ValueError, TypeError, KeyError, AttributeError) as error:
             fail(f'Invalid structured data: {url} ({error})')
+    if url == DOMAIN + '/':
+        if len(websites) != 1:
+            fail('Homepage must have exactly one WebSite node')
+        else:
+            website = websites[0]
+            if (
+                website.get('url') != url
+                or website.get('name') != 'Прихопёрье — народный путеводитель'
+                or website.get('name') != page.meta.get('og:site_name')
+                or website.get('alternateName') != 'Прихопёрье'
+            ):
+                fail('Homepage WebSite name or URL does not match the site identity')
 
 for label, groups in [('title', titles), ('description', descriptions)]:
     for group in groups.values():
