@@ -30,6 +30,7 @@ jobs:
       - run: php editor-server/provider-test.php
       - run: php editor-server/plan-test.php
       - run: php editor-server/heritage-test.php
+      - run: php editor-server/video-test.php
       - run: node --check editor-server/public/plan.js
       - uses: actions/setup-python@v7
         with:
@@ -49,3 +50,5 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/event.integration.py
       - uses: actions/checkout@v7
       - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/heritage.integration.py
+      - uses: actions/checkout@v7
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/video.integration.py
