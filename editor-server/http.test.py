@@ -4,6 +4,7 @@ This is not a TLS test. Never deploy the temporary router.
 """
 import http.client
 import io
+import json
 import os
 import re
 import socket
@@ -79,6 +80,22 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             check(status==200 and webp[:4]==b'RIFF' and webp[8:12]==b'WEBP','Authenticated WebP')
             for path in ('/lib.php','/setup.php','/private/editor.sqlite','/photos/'+pid):
                 check(req('GET',path,send_cookie=False)[0]==404,'Private path not exposed: '+path)
+            # Pin a public catalog fixture locally; no external network in CI.
+            cache={'sha':'a'*40,'fetched_at':'2026-01-01','places':{'museum':{'id':'museum','name':'Музей','locality':'Борисоглебск','area':'БГО','region':'Воронежская область','address':'','category':'museums','aliases':[],'cover':None}},'visits':{'places':{},'sources':{}}}
+            (data/'catalog.json').write_text(json.dumps(cache,ensure_ascii=False),encoding='utf-8')
+            db=sqlite3.connect(data/'editor.sqlite')
+            iid=db.execute('SELECT inbox_id FROM photos WHERE id=?',(pid,)).fetchone()[0];db.close()
+            check(req('GET','/?places=1',send_cookie=False)[0]==403,'Anonymous draft access denied')
+            status,_,headers=form('/',{'csrf':token,'action':'place-new','mode':'new','inbox_id':iid})
+            check(status==303,'Create draft from intake')
+            location=next(v for k,v in headers if k.lower()=='location')
+            status,html,_=req('GET','/'+location)
+            check(status==200 and 'Связанные материалы'.encode() in html and 'Тестовая запись'.encode() in html and b'fixture.jpg' in html,'Draft includes original material and linked photo')
+            did=location.split('draft=')[1]
+            check(form('/',{'csrf':token,'action':'place-archive','draft':did,'version':'1'})[0]==303,'Archive draft')
+            status,html,_=req('GET','/'+location)
+            check(status==200 and 'Вернуть в работу'.encode() in html and 'Сохранить черновик'.encode() not in html,'Archive is read-only')
+            check(form('/',{'csrf':token,'action':'place-restore','draft':did,'version':'2'})[0]==303,'Restore draft')
             check(form('/',{'csrf':token,'action':'logout'})[0]==303,'Logout')
             check(req('GET','/?photo='+pid)[0]==403,'Logged-out access denied')
         finally:
