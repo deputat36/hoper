@@ -35,7 +35,7 @@ function plan_new(PDO $db,int $editor,?array $catalog,array $input):string{
   $db->prepare('INSERT INTO plan_audit(draft_id,editor_id,created_at,version,action) VALUES(?,?,?,?,?)')->execute([$id,$editor,$now,1,'created']);$db->commit();return $id;
  }catch(Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
 }
-function plan_save(PDO $db,int $editor,string $id,int $version,array $input):void{
+function plan_save(PDO $db,int $editor,string $id,int $version,array $input,?array $catalog=null):void{
  $db->beginTransaction();
  try{
   $r=plan_get($db,$id);if((int)$r['version']!==$version)throw new InvalidArgumentException('Черновик изменился.');
@@ -45,8 +45,16 @@ function plan_save(PDO $db,int $editor,string $id,int $version,array $input):voi
    if($eventId==='')$eventId='series-editor-'.substr($id,0,20);
    $age=field($input,'age',3);
    if(!in_array($age,['','0','6','12','16','18'],true))throw new InvalidArgumentException('Некорректная возрастная категория.');
+   $venue=field($input,'venueId',160);
+   $offset=($catalog['places'][$venue]['region']??'')==='Саратовская область'?'+04:00':'+03:00';
+   $localTime=function(string $key)use($input,$offset):string{
+    $v=field($input,$key,16);
+    if($v==='')return '';
+    if(!preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/D',$v))throw new InvalidArgumentException('Проверьте время.');
+    return $v.':00'.$offset;
+   };
    $record=['event'=>['title'=>field($input,'title',1000),'kind'=>field($input,'event_kind',200),'minimumAge'=>$age===''?null:(int)$age],
-   'occurrence'=>['id'=>$r['entity_id'],'eventId'=>$eventId,'venueId'=>field($input,'venueId',160),'start'=>field($input,'start',40),'end'=>field($input,'end',40)?:null,'status'=>field($input,'status',20),'source'=>['url'=>field($input,'url',3000),'label'=>field($input,'label',1000),'checked'=>field($input,'checked',10)]]];
+   'occurrence'=>['id'=>$r['entity_id'],'eventId'=>$eventId,'venueId'=>$venue,'start'=>$localTime('start_local'),'end'=>$localTime('end_local')?:null,'status'=>field($input,'status',20),'source'=>['url'=>field($input,'url',3000),'label'=>field($input,'label',1000),'checked'=>field($input,'checked',10)]]];
   }else{
    foreach(['name','area','summary','visit'] as $k)$record[$k]=field($input,$k,12000);
    $stops=$input['stops']??[];$minutes=$input['minutes']??[];
@@ -68,7 +76,7 @@ function plan_save(PDO $db,int $editor,string $id,int $version,array $input):voi
 }
 function plan_date(string $s):bool{return preg_match('/^\d{4}-\d{2}-\d{2}$/D',$s)&&checkdate((int)substr($s,5,2),(int)substr($s,8,2),(int)substr($s,0,4));}
 function plan_time(string $s):bool{
- return preg_match('/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d\+03:00$/D',$s)&&plan_date(substr($s,0,10));
+ return preg_match('/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d\+0[34]:00$/D',$s)&&plan_date(substr($s,0,10));
 }
 function plan_source(array $s):bool{return !empty($s['label'])&&media_https($s['url']??'')&&plan_date($s['checked']??'')&&$s['checked']<=gmdate('Y-m-d');}
 function plan_patch(array $r,?array $catalog):array{
@@ -78,6 +86,8 @@ function plan_patch(array $r,?array $catalog):array{
  if($r['kind']==='event'){
   $s=$v['occurrence']??[];$e=$v['event']??[];
   if(empty($e['title'])||empty($e['kind'])||!isset($c['places'][$s['venueId']??''])||!plan_time($s['start']??'')||(!empty($s['end'])&&(!plan_time($s['end'])||$s['end']<=$s['start']))||!in_array($s['status']??'',['scheduled','cancelled','postponed'],true)||!plan_source($s['source']??[]))throw new InvalidArgumentException('Проверьте название, площадку, время, статус и источник.');
+  $offset=($c['places'][$s['venueId']]['region']??'')==='Саратовская область'?'+04:00':'+03:00';
+  if(!str_ends_with($s['start'],$offset)||($s['end']!==null&&!str_ends_with($s['end'],$offset)))throw new InvalidArgumentException('Часовой пояс не соответствует площадке.');
   $series=$c['events']['events'][$s['eventId']]??null;
   if($series!==null&&$series!==$e)throw new InvalidArgumentException('Общие сведения серии нельзя менять из отдельного сеанса.');
   foreach($c['events']['occurrences'] as $o)if($o['id']!==$s['id']&&$o['eventId']===$s['eventId']&&$o['venueId']===$s['venueId']&&strtotime($o['start'])===strtotime($s['start']))throw new InvalidArgumentException('Такой сеанс уже существует.');
