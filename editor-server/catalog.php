@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-// Only two fixed public GitHub endpoints; no editor-supplied network URLs.
+// Fixed public GitHub endpoints; no editor-supplied network URLs.
 function catalog_parse(string $raw,string $sha):array{
  if(!preg_match('/^[a-f0-9]{40}$/D',$sha))throw new RuntimeException('Invalid catalog revision');
  $raw=trim($raw);$prefix='export default ';
@@ -12,7 +12,7 @@ function catalog_parse(string $raw,string $sha):array{
   $id=$p['id']??null;
   if(!is_string($id)||!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$id)||isset($places[$id])||!is_string($p['name']??null)||trim($p['name'])==='')throw new RuntimeException('Invalid place identity');
   $row=['id'=>$id,'name'=>$p['name']];
-  foreach(['locality','area','region','address','category'] as $k)$row[$k]=is_string($p[$k]??null)?$p[$k]:'';
+  foreach(['locality','area','region','address','category','intro','see','visit','access','lodgingType','official'] as $k)$row[$k]=is_string($p[$k]??null)?$p[$k]:'';
   $row['aliases']=array_values(array_filter(is_array($p['aliases']??null)?$p['aliases']:[],'is_string'));
   $row['cover']=is_array($p['cover']??null)?$p['cover']:null;
   $places[$id]=$row;
@@ -30,6 +30,9 @@ function catalog_refresh(string $dir):array{
  $commit=json_decode(catalog_http('https://api.github.com/repos/deputat36/hoper/commits/main',2*1048576),true,512,JSON_THROW_ON_ERROR);
  $sha=$commit['sha']??'';if(!is_string($sha)||!preg_match('/^[a-f0-9]{40}$/D',$sha))throw new RuntimeException('Invalid commit SHA');
  $snapshot=catalog_parse(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/catalog.js',12*1048576),$sha);
+ $visits=json_decode(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/place-visits.json',12*1048576),true,512,JSON_THROW_ON_ERROR);
+ if(!is_array($visits['places']??null)||!is_array($visits['sources']??null))throw new RuntimeException('Invalid editorial snapshot');
+ $snapshot['visits']=$visits;
  $temp=tempnam($dir,'catalog-');if($temp===false)throw new RuntimeException('Cannot write catalog');
  try{
   if(file_put_contents($temp,json_encode($snapshot,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR))===false||!chmod($temp,0600)||!rename($temp,$dir.'/catalog.json'))throw new RuntimeException('Cannot install catalog');
