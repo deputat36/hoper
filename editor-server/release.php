@@ -20,6 +20,11 @@ function release_locked(PDO $db,string $inbox):bool{
 function release_assert_unlocked(PDO $db,string $inbox):void{
  if(release_locked($db,$inbox))throw new InvalidArgumentException('Материал участвует в выпуске. Сначала отмените выпуск или завершите проверку.');
 }
+function release_assert_photo_editable(PDO $db,array $p):void{
+ release_assert_unlocked($db,$p['inbox_id']);
+ $q=$db->prepare("SELECT 1 FROM release_jobs WHERE photo_id=? AND status='live'");$q->execute([$p['id']]);
+ if($q->fetchColumn())throw new InvalidArgumentException('Снимок опубликован. Для изменения нужен отдельный выпуск правок.');
+}
 function release_latest(PDO $db,string $photo):?array{
  $q=$db->prepare('SELECT * FROM release_jobs WHERE photo_id=? ORDER BY created_at DESC,rowid DESC LIMIT 1');$q->execute([$photo]);return $q->fetch()?:null;
 }
@@ -28,7 +33,7 @@ function release_dir(string $dir):string{
  if(is_link($p)||realpath($p)!==$p)throw new RuntimeException('Unsafe queue');return $p;
 }
 function release_enqueue(PDO $db,string $dir,int $editor,string $id,?array $catalog,string $sha,int $mv,int $lv,string $generation,bool $galleryOnly):string{
- $p=media_photo($db,$id);release_assert_unlocked($db,$p['inbox_id']);
+ $p=media_photo($db,$id);release_assert_photo_editable($db,$p);
  $last=release_latest($db,$id);if(($last['status']??'')==='live')throw new InvalidArgumentException('Фото уже опубликовано; повторное добавление запрещено.');
  $q=$db->prepare('SELECT version FROM inbox WHERE id=?');$q->execute([$p['inbox_id']]);$iv=(int)$q->fetchColumn();
  $links=photo_links($db,$id);if($links['covers']&&!$galleryOnly)throw new InvalidArgumentException('Подтвердите, что снимок добавляется только в галерею без изменения обложки.');
@@ -48,7 +53,7 @@ function release_enqueue(PDO $db,string $dir,int $editor,string $id,?array $cata
  finally{if(is_file($temp))unlink($temp);}
 }
 function release_decide(PDO $db,string $job,int $editor,string $action):void{
- if(!preg_match('/^[a-f0-9]{32}$/D',$job))throw new InvalidArgumentException('Некорректный выпуск.');
+ if(!in_array($action,['approve','cancel'],true)||!preg_match('/^[a-f0-9]{32}$/D',$job))throw new InvalidArgumentException('Некорректный выпуск.');
  $db->beginTransaction();
  try{
   $next=$action==='approve'?'approved':'cancelled';
