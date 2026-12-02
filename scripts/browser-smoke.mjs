@@ -134,7 +134,7 @@ try {
   assert.equal(new URL(page.url()).searchParams.get('q'),'Хопёрский заповедник');
   await go(page,'/');
   await page.locator('.hero-actions a[href="/podborki/borisoglebsk-s-detmi/"]').click();
-  await visible(page,'#collection-results li');
+  await visible(page,'main a[href="/mesta/bsk-city-park/"]');
   await go(page,'/');
   await page.locator('#more-ideas summary').click();
   await visible(page,'#guide-directory-h');
@@ -1043,6 +1043,10 @@ try {
   assert(await phone.locator('#hero-search').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight));
   assert.equal(await phone.locator('details.home-disclosure[open]').count(),0);
   await overflow(phone);
+  await phone.setViewportSize({width:320,height:844});
+  await overflow(phone);
+  await visible(phone,'.home-header .site-nav a[href="/pomoch/"]');
+  await phone.setViewportSize({width:390,height:844});
   await phone.locator('#open-filters').click();
   await visible(phone,'#filter-dialog');
   await overflow(phone);
