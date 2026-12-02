@@ -36,7 +36,13 @@ function catalog_refresh(string $dir):array{
  if(($providers['schemaVersion']??null)!==1||!is_array($providers['organizations']??null)||!is_array($providers['services']??null))throw new RuntimeException('Invalid provider snapshot');
  $events=json_decode(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/events.json',4*1048576),true,512,JSON_THROW_ON_ERROR);
  if(($events['schemaVersion']??null)!==1||!is_array($events['events']??null)||!is_array($events['occurrences']??null))throw new RuntimeException('Invalid event snapshot');
- $snapshot['visits']=$visits;$snapshot['providers']=$providers;$snapshot['events']=$events;
+ $history=[];
+ foreach(['people'=>'historical-people.json','timeline'=>'historical-timeline.json','articles'=>'articles.json'] as $key=>$file){
+  $data=json_decode(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/'.$file,4*1048576),true,512,JSON_THROW_ON_ERROR);
+  if(($data['schemaVersion']??null)!==1||!is_array($data[$key==='timeline'?'events':$key]??null))throw new RuntimeException('Invalid historical snapshot');
+  $history[$key]=$data;
+ }
+ $snapshot['visits']=$visits;$snapshot['providers']=$providers;$snapshot['events']=$events;$snapshot['history']=$history;
  $temp=tempnam($dir,'catalog-');if($temp===false)throw new RuntimeException('Cannot write catalog');
  try{
   if(file_put_contents($temp,json_encode($snapshot,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR))===false||!chmod($temp,0600)||!rename($temp,$dir.'/catalog.json'))throw new RuntimeException('Cannot install catalog');
