@@ -19,6 +19,7 @@ require dirname(__DIR__).'/workspace.php';
 require dirname(__DIR__).'/tasks.php';
 require dirname(__DIR__).'/partners.php';
 require dirname(__DIR__).'/staff.php';
+require dirname(__DIR__).'/assignments.php';
 ini_set('display_errors','0');
 umask(0077);
 header('Cache-Control: no-store, private');
@@ -36,7 +37,7 @@ if (!in_array(strtolower((string)($_SERVER['HTTPS']??'')),['on','1'],true)) {
 try{
     $dir=private_dir();$db=db($dir);
     if(!is_dir($dir.'/sessions')||!is_dir($dir.'/photos')||!is_file($dir.'/editor.sqlite'))throw new RuntimeException('Run CLI setup');
-    account_migrate($db);media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);provider_migrate($db);plan_migrate($db);heritage_migrate($db);video_migrate($db);comparison_migrate($db);assist_migrate($db);task_migrate($db);partner_migrate($db);
+    account_migrate($db);media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);provider_migrate($db);plan_migrate($db);heritage_migrate($db);video_migrate($db);comparison_migrate($db);assist_migrate($db);task_migrate($db);assignment_migrate($db);partner_migrate($db);
     ini_set('session.save_path',$dir.'/sessions');ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');
     session_name('PrikhoperyeEditor');
     session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
@@ -78,6 +79,17 @@ try{
                     $_SESSION['flash']='Изменения сохранены.';
                 }elseif($action==='task-new'){
                     $return='?tasks=1';$tid=task_new($db,(int)$user['id'],$catalog,$_POST);$return='?tasks=1&task='.$tid;$_SESSION['flash']='Задание открыто.';
+                }elseif(in_array($action,['task-assign','task-ack'],true)){
+                    $tid=field($_POST,'task',32);$return='?tasks=1&task='.$tid;
+                    $v=filter_var($_POST['version']??null,FILTER_VALIDATE_INT);
+                    if(!$v||$v<1)throw new InvalidArgumentException('Некорректная версия.');
+                    if($action==='task-assign'){
+                        if(!staff_manager($user)){http_response_code(403);exit;}
+                        $assignee=filter_var($_POST['assignee']??null,FILTER_VALIDATE_INT);
+                        if($assignee===false||$assignee===null||$assignee<0)throw new InvalidArgumentException('Выберите исполнителя.');
+                        assignment_set($db,$user,$tid,$v,$assignee);
+                    }else assignment_ack($db,(int)$user['id'],$tid,$v);
+                    $_SESSION['flash']='Назначение обновлено.';
                 }elseif($action==='task-save'){
                     $tid=field($_POST,'task',32);$return='?tasks=1&task='.$tid;
                     $v=filter_var($_POST['version']??null,FILTER_VALIDATE_INT);
@@ -368,6 +380,7 @@ try{
 <?php if(!$user): ?><section><h1>Вход в редакцию</h1><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><label>Логин<input name="login" required autocomplete="username"></label><label>Пароль<input name="password" type="password" required autocomplete="current-password"></label><button class="primary" name="action" value="login">Войти</button></form></section>
 <?php else: ?>
 <?php work_nav(isset($_GET['inbox'])?'inbox':'home'); ?>
+<section><div class="top"><div><h2>Мои задания</h2><p class="muted">Персональные назначения и сроки</p></div><a href="?tasks=1&amp;owner=mine">Открыть →</a></div><?php $my=assignment_summary($db,(int)$user['id'],gmdate('Y-m-d')); ?><div class="quality-stats"><a href="?tasks=1&amp;owner=unread"><strong><?=h($my['unread'])?></strong><small>Новые назначения</small></a><a href="?tasks=1&amp;owner=mine&amp;state=due"><strong><?=h($my['due'])?></strong><small>Срок наступил</small></a><a href="?tasks=1&amp;owner=mine&amp;state=waiting"><strong><?=h($my['waiting'])?></strong><small>Ожидают ответа</small></a></div></section>
 <section><div class="top"><div><h2>Рабочий стол</h2><p class="muted">Новые материалы и незавершённые задачи.</p></div><a href="?work=1">Все черновики →</a></div><div class="quality-stats"><?php foreach(['new','needs-source','accepted'] as $s): ?><a href="?inbox=1&amp;state=<?=h($s)?>#inbox"><strong><?=h($counts[$s]??0)?></strong><small><?=h(STATES[$s])?></small></a><?php endforeach; ?></div></section>
 <section><details><summary>Все разделы и настройки</summary><div class="module-grid">
 <?php foreach(['places'=>'Места','providers'=>'Организации и услуги','plans'=>'Маршруты и афиша','heritage'=>'История и статьи','videos'=>'Авторы и видео','compare'=>'Тогда и сейчас','quality'=>'Качество каталога','tasks'=>'Редакционные задания','partners'=>'Партнёры и сотрудничество','health'=>'Диагностика сервера'] as $key=>$label): ?><a href="?<?=h($key)?>=1"><?=h($label)?> →</a><?php endforeach; ?><?php if(staff_manager($user)): ?><a href="?staff=1">Сотрудники →</a><?php endif; ?></div><p class="muted"><?php if($catalog): ?><?=h(count($catalog['places']))?> мест · версия <?=h(substr($catalog['sha'],0,8))?> · <?=h($catalog['fetched_at'])?><?php else: ?>Каталог не загружен. Приём материалов доступен.<?php endif; ?></p><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><button name="action" value="catalog-refresh">Обновить каталог</button></form></details></section>
