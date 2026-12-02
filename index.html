@@ -20,11 +20,11 @@
   }
   </script>
   <link rel="icon" type="image/png" sizes="64x64" href="./media/mark.png?v=3">
-  <link rel="stylesheet" href="./style.css?v=home-search-1">
+  <link rel="stylesheet" href="./style.css?v=mobile-trip-1">
   <link rel="stylesheet" href="./guide.css">
   <link rel="stylesheet" href="/trip-events.css?v=1">
   <link rel="modulepreload" href="./data/catalog.js?v=mural-date-1">
-  <script type="module" src="./app.js?v=mural-date-1"></script>
+  <script type="module" src="./app.js?v=mobile-trip-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -252,7 +252,7 @@
       <div class="section-heading">
         <div><h2 id="planner-title" tabindex="-1">Мой маршрут</h2><p>Добавьте места из каталога или готовой подборки и расставьте их в порядке поездки.</p></div>
       </div>
-      <div class="trip-library-bar"><button id="trip-library-open" class="button outline" type="button">Мои путешествия <span id="trip-library-count"></span></button><span class="trip-note">Текущий маршрут — рабочий черновик.</span></div>
+      <div class="trip-library-bar"><button id="trip-save-open" class="button primary" type="button" hidden>Сохранить маршрут</button><button id="trip-library-open" class="button outline" type="button">Мои путешествия <span id="trip-library-count"></span></button><span class="trip-note">Текущий маршрут — рабочий черновик.</span></div>
       <section id="trip-events" class="guide-section" aria-labelledby="trip-events-h"><h3 id="trip-events-h">События в путешествии</h3><p>События имеют собственную дату и время. Добавляйте их в афише, а площадки — в остановки маршрута.</p><p id="trip-event-status" role="status">Выберите событие в афише.</p><ul id="trip-event-list" class="trip-event-list"></ul><div class="guide-actions"><a class="button outline" href="/afisha/">Выбрать событие</a></div><p class="trip-note">Сохранённые путешествия включают события. Печатный план и копирование текста с остановками включают расписание; ссылка на маршрут пока передаёт только остановки.</p></section>
       <section id="incoming-trip" class="incoming-trip" aria-labelledby="incoming-trip-title" hidden>
         <h3 id="incoming-trip-title">Маршрут по ссылке</h3>
@@ -351,8 +351,10 @@
     <div class="map-area-header"><h2 id="trip-library-title">Мои путешествия</h2><button id="trip-library-close" class="icon-button" type="button" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div class="trip-optimize-content">
       <p>Сохраняйте отдельные копии маршрутов вместе со временем и планом по дням. Открытие копии не меняет сохранённый оригинал. Несохранённый черновик будет сохранён перед переключением.</p>
-      <label for="trip-library-name">Название путешествия</label><input id="trip-library-name" maxlength="100" placeholder="Например, выходные на Хопре">
-      <div class="trip-library-actions"><button id="trip-library-save" class="button primary" type="button">Сохранить копию</button><button id="trip-library-new" class="button outline" type="button">Новый черновик</button></div>
+      <form id="trip-library-form">
+        <label for="trip-library-name">Название путешествия</label><input id="trip-library-name" maxlength="100" placeholder="Например, выходные на Хопре">
+        <div class="trip-library-actions"><button id="trip-library-save" class="button primary" type="submit">Сохранить копию</button><button id="trip-library-new" class="button outline" type="button">Новый черновик</button></div>
+      </form>
       <p id="trip-library-status" role="status"></p><ul id="trip-library-list" aria-label="Сохранённые путешествия"></ul>
       <p class="trip-note">До 40 копий в этом браузере. Избранное остаётся общим. Очистка данных браузера удалит сохранённые планы.</p>
     </div>
