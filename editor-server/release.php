@@ -3,6 +3,7 @@ declare(strict_types=1);
 // A private release queue. The PHP web process never receives GitHub write credentials.
 const RELEASE_STATES=['queued'=>'Ожидает проверки','checking'=>'Проверяется','review'=>'Готово к подтверждению','approved'=>'Подтверждено','submitting'=>'Создаётся черновик выпуска','draft'=>'Черновик PR создан','merged'=>'Объединено, проверяется сайт','live'=>'Фото доступно на сайте','failed'=>'Проверка не пройдена','attention'=>'Нужна проверка оператором','cancelled'=>'Отменено'];
 const RELEASE_ACTIVE="'queued','checking','review','approved','submitting','draft','merged','attention'";
+function release_enabled():bool{return getenv('PRIKHOPERYE_RELEASE_ENABLED')==='1';}
 function release_migrate(PDO $db):void{
  $db->exec("CREATE TABLE IF NOT EXISTS release_jobs(id TEXT PRIMARY KEY,photo_id TEXT NOT NULL REFERENCES photos(id),inbox_id TEXT NOT NULL REFERENCES inbox(id),editor_id INTEGER NOT NULL REFERENCES editors(id),status TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,package_sha TEXT NOT NULL,base_sha TEXT NOT NULL,metadata_version INTEGER NOT NULL,links_version INTEGER NOT NULL,inbox_version INTEGER NOT NULL,generation TEXT NOT NULL,gallery_only INTEGER NOT NULL,checked_sha TEXT,tree_sha TEXT,summary TEXT NOT NULL DEFAULT '',pr_number INTEGER);
  CREATE UNIQUE INDEX IF NOT EXISTS release_one_active_inbox ON release_jobs(inbox_id) WHERE status IN (".RELEASE_ACTIVE.");
