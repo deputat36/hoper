@@ -72,6 +72,7 @@ try{
                         $mv=filter_var($_POST['metadata_version']??null,FILTER_VALIDATE_INT);
                         if($mv===false||$mv===null||$mv<1)throw new InvalidArgumentException('Некорректная версия сведений.');
                         if($action==='release-enqueue'){
+                            if(!release_enabled())throw new InvalidArgumentException('Автоматический выпуск пока не подключён. Скачайте пакет вручную.');
                             if(($_POST['public_confirm']??'')!=='1')throw new InvalidArgumentException('Подтвердите проверку публичных сведений.');
                             release_enqueue($db,$dir,(int)$user['id'],$id,$catalog,field($_POST,'catalog_sha',40),$mv,$v,field($_POST,'generation',32),($_POST['gallery_only']??'')==='1');
                             $_SESSION['flash']='Выпуск добавлен в очередь проверки. На сайте ничего не изменилось.';
