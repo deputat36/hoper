@@ -35,11 +35,16 @@ function media_save(PDO $db,string $id,int $editor,int $version,array $input):vo
  if(!in_array($new['rights'],['permission','unknown'],true)&&$new['source_url']==='')throw new InvalidArgumentException('Для открытой лицензии укажите публичный первоисточник.');
  $db->beginTransaction();
  try{
+  $p=media_photo($db,$id);if($p['state']==='published')throw new InvalidArgumentException('Снимок опубликован.');
   $old=media_get($db,$id);if((int)$old['version']!==$version)throw new InvalidArgumentException('Карточка фото изменилась. Обновите страницу.');
   $now=now_utc();$q=$db->prepare('INSERT INTO photo_editorial(photo_id,title,alt,author,taken,rights,source_url,evidence,version,updated_at,editor_id) VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(photo_id) DO UPDATE SET title=excluded.title,alt=excluded.alt,author=excluded.author,taken=excluded.taken,rights=excluded.rights,source_url=excluded.source_url,evidence=excluded.evidence,version=excluded.version,updated_at=excluded.updated_at,editor_id=excluded.editor_id WHERE photo_editorial.version=?');
   $q->execute([$id,...array_values($new),$version+1,$now,$editor,$version]);
   if($q->rowCount()!==1)throw new InvalidArgumentException('Конфликт изменения.');
   $db->prepare('INSERT INTO photo_audit(photo_id,editor_id,created_at,action,previous_json,next_json) VALUES(?,?,?,?,?,?)')->execute([$id,$editor,$now,'metadata',json_encode($old,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE),json_encode($new,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)]);
+  if($p['state']==='accepted'){
+   $db->prepare("UPDATE inbox SET state='needs-source',updated_at=?,version=version+1 WHERE id=? AND state='accepted'")->execute([$now,$p['inbox_id']]);
+   $db->prepare('INSERT INTO audit(inbox_id,editor_id,created_at,previous_state,new_state,note) VALUES(?,?,?,?,?,?)')->execute([$p['inbox_id'],$editor,$now,'accepted','needs-source','Изменены сведения о фотографии; требуется повторная проверка']);
+  }
   $db->commit();
  }catch(Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
 }
@@ -68,6 +73,7 @@ function media_memory_limit():int{
 }
 function media_prepare(PDO $db,string $dir,string $id,int $editor):array{
  $p=media_photo($db,$id);
+ if($p['state']==='published')throw new InvalidArgumentException('Снимок опубликован.');
  if(!extension_loaded('gd')||!function_exists('imagewebp')||!function_exists('exif_read_data'))throw new InvalidArgumentException('На сервере нужны GD с WebP и EXIF.');
  $path=$dir.'/photos/'.$id;$meta=photo_meta($path);
  if(!hash_equals($p['sha256'],$meta['sha256']))throw new RuntimeException('Original checksum mismatch');
@@ -82,6 +88,7 @@ function media_prepare(PDO $db,string $dir,string $id,int $editor):array{
   if($meta['mime']==='image/jpeg'){$ex=@exif_read_data($path,'IFD0');$im=media_orient($im,(int)($ex['Orientation']??1));}
   [$w,$h]=media_resize($im,1600,$large,84);[$tw,$th]=media_resize($im,520,$small,78);
   $db->beginTransaction();
+  if(media_photo($db,$id)['state']==='published')throw new InvalidArgumentException('Снимок опубликован.');
   $old=media_derivative($db,$id);
   $db->prepare('INSERT INTO photo_derivatives(photo_id,width,height,thumb_width,thumb_height,prepared_at,generation) VALUES(?,?,?,?,?,?,?) ON CONFLICT(photo_id) DO UPDATE SET width=excluded.width,height=excluded.height,thumb_width=excluded.thumb_width,thumb_height=excluded.thumb_height,prepared_at=excluded.prepared_at,generation=excluded.generation')->execute([$id,$w,$h,$tw,$th,now_utc(),$generation]);
   $db->prepare('INSERT INTO photo_audit(photo_id,editor_id,created_at,action,previous_json,next_json) VALUES(?,?,?,?,?,?)')->execute([$id,$editor,now_utc(),'prepare',json_encode($old,JSON_THROW_ON_ERROR),json_encode(['generation'=>$generation,'width'=>$w,'height'=>$h],JSON_THROW_ON_ERROR)]);
