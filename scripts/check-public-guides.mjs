@@ -50,6 +50,17 @@ assert.equal((await read('index.html')).match(/class="route-card"/g).length, 3);
 assert(!(await read('sitemap.xml')).includes('/sravnenie/'));
 assert((await read('sravnenie/index.html')).includes('content="noindex,follow"'));
 assert((await read('podborki/index.html')).includes('href="/temy/nochleg/"'));
+// The curated transit guide must offer practical decisions as well as a list of sights.
+const transitGuide = await read('podborki/borisoglebsk-po-puti/index.html');
+for(const id of ['transit-time-h','transit-places-h','transit-practical-h']){
+  assert(transitGuide.includes('aria-labelledby="'+id+'"'));
+  assert(transitGuide.includes('id="'+id+'"'));
+}
+for(const path of ['/podborki/parking/','/podborki/food/','/temy/nochleg/','/afisha/','/podborki/borisoglebsk-s-detmi/','/marshruty/borisoglebsk-center/','/goroda/borisoglebsk/']){
+  assert(transitGuide.includes('href="'+path+'"'), 'Transit guide missing '+path);
+  assert((await read(path.slice(1)+'index.html')).includes('<h1'),path);
+}
+assert.equal((transitGuide.match(/<h1>/g)??[]).length,1);
 const lodgingGuide = await read('temy/nochleg/index.html');
 for (const type of Object.keys(catalog.lodgingTypes)) {
   assert(lodgingGuide.includes('href="#stay-' + type + '"'));
