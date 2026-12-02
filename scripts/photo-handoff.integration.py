@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert actual.get('cover')==p.get('cover'),'Cover changed'
         assert any(photo['asset']==asset for photo in actual['gallery'])
         page=(ROOT/p['path'].lstrip('/')/'index.html').read_text(encoding='utf-8')
-        assert asset in page and 'id="gallery-h"' in page and 'С разрешения автора' in page
+        assert asset in page and 'id="place-photo-gallery-h"' in page and 'С разрешения автора' in page
     assert asset in (ROOT/'media-library/index.html').read_text(encoding='utf-8')
     before=output('git','diff')
     run('node','scripts/build-place-cards.mjs')
