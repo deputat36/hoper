@@ -12,11 +12,24 @@ import sqlite3
 import subprocess
 import tempfile
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import build_opener, HTTPRedirectHandler
 
 REPO='deputat36/hoper'
 REMOTE='https://github.com/'+REPO+'.git'
 SITE='https://prikhoperye.tosborisoglebsk.ru'
+NEW_SITE='https://xn--e1aahydcee5b9d.xn--p1ai'
+ALLOWED_SITES=(SITE,NEW_SITE)
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        return None
+
+def read_exact_https(url,limit):
+    # No redirect is followed, even if it eventually returns to the original URL.
+    with build_opener(NoRedirect()).open(url,timeout=20) as res:
+        require(res.status==200 and res.geturl()==url,'Unexpected HTTP response')
+        data=res.read(limit+1)
+        require(len(data)<=limit,'Response exceeds limit')
+        return data
 SAFE_ENV={k:v for k,v in os.environ.items() if k in ('PATH','HOME','LANG','LC_ALL','TMPDIR','SYSTEMROOT','SSL_CERT_FILE','SSL_CERT_DIR')}
 SAFE_ENV.update({'GIT_TERMINAL_PROMPT':'0','PYTHONDONTWRITEBYTECODE':'1'})
 # Git credentials are configured only for the CLI worker account.
@@ -110,7 +123,16 @@ def process(root,db,row,submit):
     except Exception as e:
         # Do not place subprocess logs, credentials or private content in the database.
         transition(db,row['id'],old,'attention' if external else 'failed',summary=str(e)[:1000] if isinstance(e,RuntimeError) else 'Не удалось подготовить выпуск; требуется проверка оператора.')
-def reconcile(root,db,job):
+def checked_site(site):
+    require(site in ALLOWED_SITES,'Unsupported public origin')
+    remote=cmd(['git','ls-remote',REMOTE,'refs/heads/main']).split()
+    require(len(remote)==2 and re.fullmatch('[a-f0-9]{40}',remote[0]) and remote[1]=='refs/heads/main','Cannot verify main revision')
+    raw=read_exact_https('https://raw.githubusercontent.com/'+REPO+'/'+remote[0]+'/CNAME',1024)
+    host=raw.decode('utf-8').strip().lower()
+    require('https://'+host==site,'Configured origin differs from main CNAME; pause reconciliation')
+    return site
+
+def reconcile(root,db,job,site=SITE):
     row=db.execute('SELECT * FROM release_jobs WHERE id=?',(job,)).fetchone()
     require(row and row['status'] in ('draft','merged','attention'),'No reconcilable job')
     branch='editor/photo-'+job
@@ -123,25 +145,25 @@ def reconcile(root,db,job):
         if old=='attention':transition(db,job,old,'draft',pr_number=pr['number'])
         return
     require(pr['state']=='MERGED','Unknown PR state')
+    site=checked_site(site)
     if old!='merged':transition(db,job,old,'merged',pr_number=pr['number'])
     # Do not mark the whole intake as published: it can contain other photos/text.
     import zipfile
     with zipfile.ZipFile(package_path(root,row)) as z:m=json.loads(z.read('photo-release.json'))
     for f in m['files']:
         require(re.fullmatch(r'media/photos/editor-[a-f0-9]{32}(?:-thumb)?\.webp',f['path']),'Invalid live path')
-        with urlopen(SITE+'/'+f['path'],timeout=20) as res:
-            require(res.geturl()==SITE+'/'+f['path'],'Unexpected redirect')
-            require(hashlib.sha256(res.read(8*1024*1024+1)).hexdigest()==f['sha256'],'Live file not deployed yet')
+        data=read_exact_https(site+'/'+f['path'],8*1024*1024)
+        require(hashlib.sha256(data).hexdigest()==f['sha256'],'Live file not deployed yet')
     for t in m['targets']:
         require(re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*',t['place_id']),'Invalid live place')
-        url=SITE+'/mesta/'+t['place_id']+'/'
-        with urlopen(url,timeout=20) as res:
-            require(res.geturl()==url and m['asset'].encode() in res.read(4*1024*1024),'Live gallery not deployed yet')
+        url=site+'/mesta/'+t['place_id']+'/'
+        require(m['asset'].encode() in read_exact_https(url,4*1024*1024),'Live gallery not deployed yet')
     transition(db,job,'merged','live')
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument('--data',required=True,type=Path);a.add_argument('--submit',action='store_true',help='Allow explicitly approved jobs to create draft PRs')
     a.add_argument('--reconcile',metavar='JOB')
+    a.add_argument('--site-origin',choices=ALLOWED_SITES,default=SITE,help='Public canonical origin for live reconciliation; must match main CNAME')
     args=a.parse_args();root=args.data.resolve(strict=True)
     require((root/'editor.sqlite').is_file() and not (root/'editor.sqlite').is_symlink(),'Invalid private database')
     # Use the same private advisory lock as PHP; keep it for the entire worker lifetime.
@@ -158,7 +180,7 @@ def main():
     db.execute('PRAGMA foreign_keys=ON')
     if args.reconcile:
         require(re.fullmatch('[a-f0-9]{32}',args.reconcile),'Invalid job ID')
-        reconcile(root,db,args.reconcile);return
+        reconcile(root,db,args.reconcile,args.site_origin);return
     row=claim(db,args.submit)
     if row:process(root,db,row,args.submit)
 if __name__=='__main__':main()
