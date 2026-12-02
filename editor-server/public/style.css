@@ -8,3 +8,5 @@ figure{margin:16px 0}.preview{display:block;max-width:100%;height:auto;border-ra
 .draft-links{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:8px}.draft-links p{margin:6px 0}.material-photo{display:flex;align-items:center;gap:12px;margin:12px 0;overflow-wrap:anywhere}.material-photo img{width:88px;height:68px;object-fit:contain;background:#f3f6f6;border-radius:6px;flex-shrink:0}.material-photo p{margin:4px 0}
 
 .route-stop{border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}.route-stop .top{flex-wrap:wrap;gap:6px}
+
+.comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.comparison-grid .route-stop{min-width:0}.comparison-grid img{max-width:100%;height:auto}@media(max-width:560px){.comparison-grid{grid-template-columns:1fr}}
