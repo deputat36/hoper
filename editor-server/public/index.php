@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require dirname(__DIR__).'/lib.php';
 require dirname(__DIR__).'/media.php';
+require dirname(__DIR__).'/catalog.php';
 ini_set('display_errors','0');
 umask(0077);
 header('Cache-Control: no-store, private');
@@ -9,7 +10,7 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('X-Robots-Tag: noindex, nofollow');
 header('Referrer-Policy: no-referrer');
-header("Content-Security-Policy: default-src 'self'; style-src 'self'; script-src 'none'; img-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+header("Content-Security-Policy: default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
 if (!in_array(strtolower((string)($_SERVER['HTTPS']??'')),['on','1'],true)) {
     http_response_code(403);exit('Для работы редакции требуется HTTPS.');
 }
@@ -22,6 +23,7 @@ try{
     session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
     session_start();
     $user=actor($db);$error='';$flash=$_SESSION['flash']??'';unset($_SESSION['flash']);
+    $catalog=$user?catalog_read($dir):null;
     $method=$_SERVER['REQUEST_METHOD']??'GET';
     $return='./';
     if($method==='POST'){
@@ -35,9 +37,11 @@ try{
                 session_regenerate_id(true);$_SESSION=['editor_id'=>$id,'login_at'=>time(),'last'=>time(),'csrf'=>bin2hex(random_bytes(32))];
             }elseif($user){
                 if($action==='logout'){$_SESSION=[];session_destroy();}
-                elseif($action==='add'){
+                elseif($action==='catalog-refresh'){
+                    try{catalog_refresh($dir);$_SESSION['flash']='Каталог обновлён.';}catch(Throwable $e){error_log('Catalog refresh: '.$e->getMessage());throw new InvalidArgumentException('Не удалось обновить каталог. Прежняя версия сохранена.');}
+                }elseif($action==='add'){
                     $photos=collect_uploads($_FILES['photos']??[]);
-                    add_inbox($db,$dir,(int)$user['id'],$_POST,$photos);$_SESSION['flash']='Материалы сохранены на сервере.';
+                    add_inbox($db,$dir,(int)$user['id'],catalog_input($catalog,$_POST),$photos);$_SESSION['flash']='Материалы сохранены на сервере.';
                 }elseif($action==='state'){
                     $id=field($_POST,'id',32);$version=filter_var($_POST['version']??null,FILTER_VALIDATE_INT);
                     if(!preg_match('/^[a-f0-9]{32}$/D',$id)||!$version)throw new InvalidArgumentException('Некорректная запись.');
@@ -46,7 +50,8 @@ try{
                 }elseif($action==='edit-intake'){
                     $id=field($_POST,'id',32);$version=filter_var($_POST['version']??null,FILTER_VALIDATE_INT);
                     if(!preg_match('/^[a-f0-9]{32}$/D',$id)||!$version)throw new InvalidArgumentException('Некорректная запись.');
-                    edit_inbox($db,(int)$user['id'],$id,$version,$_POST);$_SESSION['flash']='Сведения изменены; запись возвращена на проверку.';
+                    $q=$db->prepare('SELECT place_id FROM inbox WHERE id=?');$q->execute([$id]);$previous=$q->fetchColumn();
+                    edit_inbox($db,(int)$user['id'],$id,$version,catalog_input($catalog,$_POST,is_string($previous)?$previous:''));$_SESSION['flash']='Сведения изменены; запись возвращена на проверку.';
                 }elseif(in_array($action,['media-save','media-prepare'],true)){
                     $id=field($_POST,'id',32);$p=media_photo($db,$id);
                     $return='?media='.$id;
@@ -100,16 +105,17 @@ try{
     }
 }catch(Throwable $e){error_log('Editor failure: '.$e->getMessage());http_response_code(503);exit('Редакция временно недоступна. Требуется проверка настроек сервера.');}
 ?><!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Редакция · Прихопёрье</title><link rel="stylesheet" href="style.css"></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Редакция · Прихопёрье</title><link rel="stylesheet" href="style.css"><script src="catalog.js" defer></script></head>
 <body><header><div><strong>Прихопёрье</strong><small>Редакционный кабинет</small></div><?php if($user): ?><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><button name="action" value="logout">Выйти</button></form><?php endif; ?></header>
 <main><?php if($error): ?><p role="alert" class="error"><?=h($error)?></p><?php endif; ?><?php if($flash): ?><p role="status" class="notice"><?=h($flash)?></p><?php endif; ?>
 <?php if(!$user): ?><section><h1>Вход в редакцию</h1><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><label>Логин<input name="login" required autocomplete="username"></label><label>Пароль<input name="password" type="password" required autocomplete="current-password"></label><button class="primary" name="action" value="login">Войти</button></form></section>
 <?php else: ?>
-<section><h1>Принять материалы</h1><p>Фото и текст сохраняются в закрытом хранилище, без публикации на сайте.</p><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><div class="grid"><label>Название места (можно позже)<input name="place_name" maxlength="250" value="<?=h(is_string($_POST['place_name']??null)?$_POST['place_name']:'')?>"></label><label>ID существующей карточки (необязательно)<input name="place_id" maxlength="160" placeholder="bsk-museum" value="<?=h(is_string($_POST['place_id']??null)?$_POST['place_id']:'')?>"></label></div><label>Что прислали<textarea name="note" rows="4" maxlength="10000"><?=h(is_string($_POST['note']??null)?$_POST['note']:'')?></textarea></label><div class="grid"><label>Автор / источник<input name="author" maxlength="250" value="<?=h(is_string($_POST['author']??null)?$_POST['author']:'')?>"></label><label>Права на размещение<select name="rights"><?php foreach(RIGHTS as $k=>$label): ?><option value="<?=h($k)?>" <?=($_POST['rights']??'unknown')===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label></div><label>Фотографии — до 10 за раз, JPEG / PNG / WebP<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple></label><p class="muted">До 15 МБ на файл, до 60 МБ суммарно. Оригиналы не изменяются.</p><button class="primary" name="action" value="add">Сохранить материалы</button></form></section>
+<section><div class="top"><div><h2>Каталог портала</h2><p class="muted"><?php if($catalog): ?><?=h(count($catalog['places']))?> мест · версия <?=h(substr($catalog['sha'],0,8))?> · <?=h($catalog['fetched_at'])?><?php else: ?>Каталог ещё не загружен. Приём материалов без привязки доступен.<?php endif; ?></p></div><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><button name="action" value="catalog-refresh">Обновить каталог</button></form></div></section>
+<section><h1>Принять материалы</h1><p>Фото и текст сохраняются в закрытом хранилище, без публикации на сайте.</p><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><?php catalog_select($catalog,is_string($_POST['place_id']??null)?$_POST['place_id']:''); ?><label>Название, если места пока нет в каталоге<input name="place_name" maxlength="250" value="<?=h(is_string($_POST['place_name']??null)?$_POST['place_name']:'')?>"></label><label>Что прислали<textarea name="note" rows="4" maxlength="10000"><?=h(is_string($_POST['note']??null)?$_POST['note']:'')?></textarea></label><div class="grid"><label>Автор / источник<input name="author" maxlength="250" value="<?=h(is_string($_POST['author']??null)?$_POST['author']:'')?>"></label><label>Права на размещение<select name="rights"><?php foreach(RIGHTS as $k=>$label): ?><option value="<?=h($k)?>" <?=($_POST['rights']??'unknown')===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label></div><label>Фотографии — до 10 за раз, JPEG / PNG / WebP<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple></label><p class="muted">До 15 МБ на файл, до 60 МБ суммарно. Оригиналы не изменяются.</p><button class="primary" name="action" value="add">Сохранить материалы</button></form></section>
 <section><h2>Входящие материалы</h2><form method="get" class="grid"><label>Поиск<input type="search" name="q" value="<?=h($search)?>" placeholder="Место, автор, текст"></label><label>Статус<select name="state"><option value="">Все записи</option><?php foreach(STATES as $k=>$label): ?><option value="<?=h($k)?>" <?=$filter===$k?'selected':''?>><?=h($label)?> (<?=h($counts[$k]??0)?>)</option><?php endforeach; ?></select></label><button>Найти</button></form>
 <?php if(!$rows): ?><p>Записей пока нет.</p><?php endif; ?>
-<?php foreach($rows as $r): ?><article class="item"><div class="top"><h3><?=h($r['place_name']?:($r['place_id']?:'Место не определено'))?></h3><span class="status"><?=h(STATES[$r['state']]??$r['state'])?></span></div><p class="muted"><?=h($r['created_at'])?> · <?=h($r['place_id'])?></p><p class="note"><?=h($r['note'])?></p><p>Автор: <?=h($r['author']?:'не указан')?> · <?=h(RIGHTS[$r['rights']]??$r['rights'])?></p>
+<?php foreach($rows as $r): ?><article class="item"><div class="top"><h3><?=h($r['place_name']?:($r['place_id']?:'Место не определено'))?></h3><span class="status"><?=h(STATES[$r['state']]??$r['state'])?></span></div><p class="muted"><?=h($r['created_at'])?><?php if(isset($catalog['places'][$r['place_id']])): ?> · <a target="_blank" rel="noopener noreferrer" href="https://prikhoperye.tosborisoglebsk.ru/mesta/<?=h($r['place_id'])?>/">Открыть место на портале</a><?php endif; ?></p><p class="note"><?=h($r['note'])?></p><p>Автор: <?=h($r['author']?:'не указан')?> · <?=h(RIGHTS[$r['rights']]??$r['rights'])?></p>
 <?php foreach($photosBy[$r['id']]??[] as $p): ?><p><a href="?photo=<?=h($p['id'])?>">Скачать <?=h($p['filename'])?></a> · <a href="?media=<?=h($p['id'])?>">Редактировать фото</a> <span class="muted"><?=h($p['width'])?> × <?=h($p['height'])?> · <?=h(round($p['bytes']/1048576,2))?> МБ</span></p><?php endforeach; ?>
-<?php if($r['state']!=='published'): ?><details><summary>Исправить поступившие сведения</summary><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><input type="hidden" name="id" value="<?=h($r['id'])?>"><input type="hidden" name="version" value="<?=h($r['version'])?>"><div class="grid"><label>Название места<input name="place_name" value="<?=h($r['place_name'])?>"></label><label>ID места<input name="place_id" value="<?=h($r['place_id'])?>"></label></div><label>Описание<textarea name="note" rows="3"><?=h($r['note'])?></textarea></label><div class="grid"><label>Автор / источник<input name="author" value="<?=h($r['author'])?>"></label><label>Права<select name="rights"><?php foreach(RIGHTS as $k=>$label): ?><option value="<?=h($k)?>" <?=$r['rights']===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label></div><button name="action" value="edit-intake">Сохранить исправления</button></form></details><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><input type="hidden" name="id" value="<?=h($r['id'])?>"><input type="hidden" name="version" value="<?=h($r['version'])?>"><div class="grid"><label>Статус<select name="state"><?php foreach(STATES as $k=>$label): if($k==='published')continue; ?><option value="<?=h($k)?>" <?=$r['state']===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label><label>Комментарий к решению<input name="decision" maxlength="2000"></label></div><button name="action" value="state">Записать решение</button></form><?php endif; ?>
+<?php if($r['state']!=='published'): ?><details><summary>Исправить поступившие сведения</summary><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><input type="hidden" name="id" value="<?=h($r['id'])?>"><input type="hidden" name="version" value="<?=h($r['version'])?>"><?php catalog_select($catalog,$r['place_id']); ?><label>Название, если места нет в каталоге<input name="place_name" value="<?=h($r['place_name'])?>"></label><label>Описание<textarea name="note" rows="3"><?=h($r['note'])?></textarea></label><div class="grid"><label>Автор / источник<input name="author" value="<?=h($r['author'])?>"></label><label>Права<select name="rights"><?php foreach(RIGHTS as $k=>$label): ?><option value="<?=h($k)?>" <?=$r['rights']===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label></div><button name="action" value="edit-intake">Сохранить исправления</button></form></details><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><input type="hidden" name="id" value="<?=h($r['id'])?>"><input type="hidden" name="version" value="<?=h($r['version'])?>"><div class="grid"><label>Статус<select name="state"><?php foreach(STATES as $k=>$label): if($k==='published')continue; ?><option value="<?=h($k)?>" <?=$r['state']===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label><label>Комментарий к решению<input name="decision" maxlength="2000"></label></div><button name="action" value="state">Записать решение</button></form><?php endif; ?>
 <details><summary>История решений</summary><?php foreach($historyBy[$r['id']]??[] as $a): ?><p><?=h($a['created_at'])?> · <?=h($a['login'])?> · <?=h(STATES[$a['new_state']]??$a['new_state'])?> · <?=h($a['note'])?></p><?php endforeach; ?></details></article><?php endforeach; ?>
 <nav class="top"><?php if($page>1): ?><a href="?<?=h(http_build_query(['q'=>$search,'state'=>$filter,'page'=>$page-1]))?>">← Назад</a><?php endif; ?><?php if($hasNext): ?><a href="?<?=h(http_build_query(['q'=>$search,'state'=>$filter,'page'=>$page+1]))?>">Следующая →</a><?php endif; ?></nav></section><?php endif; ?></main></body></html>
