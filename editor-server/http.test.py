@@ -75,10 +75,24 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             check(form('/',{'action':'login','csrf':token,'login':'editor','password':password})[0]==303,'Login works')
             status,html,_=req('GET','/');check(status==200 and 'Принять материалы'.encode() in html,'Authenticated dashboard');token=csrf(html)
             # Visit each module on the real snapshot with and without authentication.
-            for path,label in [('places','Черновики'),('providers','Организации и услуги'),('plans','Маршруты и события'),('heritage','История, личности и статьи'),('videos','Авторы, видео и плейлисты'),('compare','Тогда и сейчас'),('quality','Центр качества каталога'),('health','Проверка рабочего сервера'),('work','Продолжить работу')]:
+            for path,label in [('places','Черновики'),('providers','Организации и услуги'),('plans','Маршруты и события'),('heritage','История, личности и статьи'),('videos','Авторы, видео и плейлисты'),('compare','Тогда и сейчас'),('quality','Центр качества каталога'),('health','Проверка рабочего сервера'),('work','Продолжить работу'),('tasks','Редакционные задания')]:
                 check(req('GET','/?'+path+'=1',send_cookie=False)[0]==403,'Anonymous module rejected: '+path)
                 status,html,_=req('GET','/?'+path+'=1')
                 check(status==200 and label.encode() in html,'Authenticated module: '+path)
+            pid_quality=next(iter(actual['places']))
+            # Manual tasks can be created even without a verified public place.
+            status,_,headers=form('/',{'csrf':token,'action':'task-new','kind':'manual','title':'Проверить сведения','place_id':pid_quality})
+            check(status==303,'Create research task')
+            task_location=next(v for k,v in headers if k.lower()=='location')
+            tid=task_location.split('task=')[1]
+            status,html,_=req('GET','/'+task_location)
+            check(status==200 and 'История работы'.encode() in html,'Task detail')
+            check(req('GET','/'+task_location,send_cookie=False)[0]==403,'Anonymous task detail rejected')
+            status,_,_=form('/',{'csrf':token,'action':'task-save','task':tid,'version':'1','state':'waiting','priority':'high','due':'2027-01-15','result':'Запрос отправлен','checked':'','source_url':''})
+            check(status==303,'Schedule follow-up')
+            status,html,_=req('GET','/?tasks=1&state=waiting')
+            check(status==200 and tid.encode() in html and 'Ожидает ответа'.encode() in html,'Waiting task filter')
+            check(form('/',{'csrf':token,'action':'task-save','task':tid,'version':'1','state':'working','priority':'normal','result':'stale'})[0]==400,'Reject stale task save')
             b=io.BytesIO();Image.new('RGB',(800,400),(23,90,120)).save(b,format='JPEG');raw=b.getvalue()
             boundary='fixtureBoundary987654'
             parts=[]
