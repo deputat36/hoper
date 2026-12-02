@@ -5,6 +5,7 @@ require dirname(__DIR__).'/media.php';
 require dirname(__DIR__).'/catalog.php';
 require dirname(__DIR__).'/links.php';
 require dirname(__DIR__).'/handoff.php';
+require dirname(__DIR__).'/release.php';
 ini_set('display_errors','0');
 umask(0077);
 header('Cache-Control: no-store, private');
@@ -19,7 +20,7 @@ if (!in_array(strtolower((string)($_SERVER['HTTPS']??'')),['on','1'],true)) {
 try{
     $dir=private_dir();$db=db($dir);
     if(!is_dir($dir.'/sessions')||!is_dir($dir.'/photos')||!is_file($dir.'/editor.sqlite'))throw new RuntimeException('Run CLI setup');
-    media_migrate($db);links_migrate($db);
+    media_migrate($db);links_migrate($db);release_migrate($db);
     ini_set('session.save_path',$dir.'/sessions');ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');
     session_name('PrikhoperyeEditor');
     session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
@@ -47,29 +48,43 @@ try{
                 }elseif($action==='state'){
                     $id=field($_POST,'id',32);$version=filter_var($_POST['version']??null,FILTER_VALIDATE_INT);
                     if(!preg_match('/^[a-f0-9]{32}$/D',$id)||!$version)throw new InvalidArgumentException('Некорректная запись.');
+                    release_assert_unlocked($db,$id);
                     change_state($db,(int)$user['id'],$id,$version,field($_POST,'state',30),field($_POST,'decision',8000));
                     $_SESSION['flash']='Решение записано в историю.';
                 }elseif($action==='edit-intake'){
                     $id=field($_POST,'id',32);$version=filter_var($_POST['version']??null,FILTER_VALIDATE_INT);
                     if(!preg_match('/^[a-f0-9]{32}$/D',$id)||!$version)throw new InvalidArgumentException('Некорректная запись.');
                     $q=$db->prepare('SELECT place_id FROM inbox WHERE id=?');$q->execute([$id]);$previous=$q->fetchColumn();
+                    release_assert_unlocked($db,$id);
                     edit_inbox($db,(int)$user['id'],$id,$version,catalog_input($catalog,$_POST,is_string($previous)?$previous:''));$_SESSION['flash']='Сведения изменены; запись возвращена на проверку.';
-                }elseif(in_array($action,['links-save','media-handoff'],true)){
+                }elseif(in_array($action,['release-approve','release-cancel'],true)){
                     $id=field($_POST,'id',32);media_photo($db,$id);$return='?media='.$id;
+                    $job=release_latest($db,$id);if(!$job||$job['id']!==field($_POST,'job',32))throw new InvalidArgumentException('Выпуск изменился.');
+                    release_decide($db,$job['id'],(int)$user['id'],$action==='release-approve'?'approve':'cancel');$_SESSION['flash']='Решение по выпуску сохранено.';
+                }elseif(in_array($action,['links-save','media-handoff','release-enqueue'],true)){
+                    $id=field($_POST,'id',32);$photo=media_photo($db,$id);$return='?media='.$id;
                     $v=filter_var($_POST['links_version']??null,FILTER_VALIDATE_INT);
                     if($v===false||$v===null||$v<0)throw new InvalidArgumentException('Некорректная версия связей.');
                     if($action==='links-save'){
+                        release_assert_unlocked($db,$photo['inbox_id']);
                         links_save($db,$id,(int)$user['id'],$v,$catalog,$_POST);$_SESSION['flash']='Связи сохранены. Проверьте материал перед выпуском.';
                     }else{
                         $mv=filter_var($_POST['metadata_version']??null,FILTER_VALIDATE_INT);
                         if($mv===false||$mv===null||$mv<1)throw new InvalidArgumentException('Некорректная версия сведений.');
-                        $temp=media_handoff($db,$dir,$id,$catalog,field($_POST,'catalog_sha',40),$mv,$v,field($_POST,'generation',32));
-                        session_write_close();
-                        try{header('Content-Type: application/zip');header('Content-Disposition: attachment; filename=photo-release-'.$id.'.zip');header('Content-Length: '.filesize($temp));readfile($temp);}finally{@unlink($temp);}exit;
+                        if($action==='release-enqueue'){
+                            if(($_POST['public_confirm']??'')!=='1')throw new InvalidArgumentException('Подтвердите проверку публичных сведений.');
+                            release_enqueue($db,$dir,(int)$user['id'],$id,$catalog,field($_POST,'catalog_sha',40),$mv,$v,field($_POST,'generation',32),($_POST['gallery_only']??'')==='1');
+                            $_SESSION['flash']='Выпуск добавлен в очередь проверки. На сайте ничего не изменилось.';
+                        }else{
+                            $temp=media_handoff($db,$dir,$id,$catalog,field($_POST,'catalog_sha',40),$mv,$v,field($_POST,'generation',32));
+                            session_write_close();
+                            try{header('Content-Type: application/zip');header('Content-Disposition: attachment; filename=photo-release-'.$id.'.zip');header('Content-Length: '.filesize($temp));readfile($temp);}finally{@unlink($temp);}exit;
+                        }
                     }
                 }elseif(in_array($action,['media-save','media-prepare'],true)){
                     $id=field($_POST,'id',32);$p=media_photo($db,$id);
                     $return='?media='.$id;
+                    release_assert_unlocked($db,$p['inbox_id']);
                     if($p['state']==='published')throw new InvalidArgumentException('Снимок опубликован.');
                     if($action==='media-save'){
                         $v=filter_var($_POST['version']??null,FILTER_VALIDATE_INT);if($v===false||$v===null||$v<0)throw new InvalidArgumentException('Некорректная версия.');
@@ -132,6 +147,6 @@ try{
 <?php if(!$rows): ?><p>Записей пока нет.</p><?php endif; ?>
 <?php foreach($rows as $r): ?><article class="item"><div class="top"><h3><?=h($r['place_name']?:($r['place_id']?:'Место не определено'))?></h3><span class="status"><?=h(STATES[$r['state']]??$r['state'])?></span></div><p class="muted"><?=h($r['created_at'])?><?php if(isset($catalog['places'][$r['place_id']])): ?> · <a target="_blank" rel="noopener noreferrer" href="https://prikhoperye.tosborisoglebsk.ru/mesta/<?=h($r['place_id'])?>/">Открыть место на портале</a><?php endif; ?></p><p class="note"><?=h($r['note'])?></p><p>Автор: <?=h($r['author']?:'не указан')?> · <?=h(RIGHTS[$r['rights']]??$r['rights'])?></p>
 <?php foreach($photosBy[$r['id']]??[] as $p): ?><p><a href="?photo=<?=h($p['id'])?>">Скачать <?=h($p['filename'])?></a> · <a href="?media=<?=h($p['id'])?>">Редактировать фото</a> <span class="muted"><?=h($p['width'])?> × <?=h($p['height'])?> · <?=h(round($p['bytes']/1048576,2))?> МБ</span></p><?php endforeach; ?>
-<?php if($r['state']!=='published'): ?><details><summary>Исправить поступившие сведения</summary><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><input type="hidden" name="id" value="<?=h($r['id'])?>"><input type="hidden" name="version" value="<?=h($r['version'])?>"><?php catalog_select($catalog,$r['place_id']); ?><label>Название, если места нет в каталоге<input name="place_name" value="<?=h($r['place_name'])?>"></label><label>Описание<textarea name="note" rows="3"><?=h($r['note'])?></textarea></label><div class="grid"><label>Автор / источник<input name="author" value="<?=h($r['author'])?>"></label><label>Права<select name="rights"><?php foreach(RIGHTS as $k=>$label): ?><option value="<?=h($k)?>" <?=$r['rights']===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label></div><button name="action" value="edit-intake">Сохранить исправления</button></form></details><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><input type="hidden" name="id" value="<?=h($r['id'])?>"><input type="hidden" name="version" value="<?=h($r['version'])?>"><div class="grid"><label>Статус<select name="state"><?php foreach(STATES as $k=>$label): if($k==='published')continue; ?><option value="<?=h($k)?>" <?=$r['state']===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label><label>Комментарий к решению<input name="decision" maxlength="2000"></label></div><button name="action" value="state">Записать решение</button></form><?php endif; ?>
+<?php if(release_locked($db,$r['id'])): ?><p class="notice">Материал участвует в выпуске. Изменения временно заблокированы; откройте карточку снимка для управления выпуском.</p><?php elseif($r['state']!=='published'): ?><details><summary>Исправить поступившие сведения</summary><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><input type="hidden" name="id" value="<?=h($r['id'])?>"><input type="hidden" name="version" value="<?=h($r['version'])?>"><?php catalog_select($catalog,$r['place_id']); ?><label>Название, если места нет в каталоге<input name="place_name" value="<?=h($r['place_name'])?>"></label><label>Описание<textarea name="note" rows="3"><?=h($r['note'])?></textarea></label><div class="grid"><label>Автор / источник<input name="author" value="<?=h($r['author'])?>"></label><label>Права<select name="rights"><?php foreach(RIGHTS as $k=>$label): ?><option value="<?=h($k)?>" <?=$r['rights']===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label></div><button name="action" value="edit-intake">Сохранить исправления</button></form></details><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><input type="hidden" name="id" value="<?=h($r['id'])?>"><input type="hidden" name="version" value="<?=h($r['version'])?>"><div class="grid"><label>Статус<select name="state"><?php foreach(STATES as $k=>$label): if($k==='published')continue; ?><option value="<?=h($k)?>" <?=$r['state']===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label><label>Комментарий к решению<input name="decision" maxlength="2000"></label></div><button name="action" value="state">Записать решение</button></form><?php endif; ?>
 <details><summary>История решений</summary><?php foreach($historyBy[$r['id']]??[] as $a): ?><p><?=h($a['created_at'])?> · <?=h($a['login'])?> · <?=h(STATES[$a['new_state']]??$a['new_state'])?> · <?=h($a['note'])?></p><?php endforeach; ?></details></article><?php endforeach; ?>
 <nav class="top"><?php if($page>1): ?><a href="?<?=h(http_build_query(['q'=>$search,'state'=>$filter,'page'=>$page-1]))?>">← Назад</a><?php endif; ?><?php if($hasNext): ?><a href="?<?=h(http_build_query(['q'=>$search,'state'=>$filter,'page'=>$page+1]))?>">Следующая →</a><?php endif; ?></nav></section><?php endif; ?></main></body></html>
