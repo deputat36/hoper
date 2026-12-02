@@ -25,6 +25,7 @@ jobs:
       - run: php -d memory_limit=256M editor-server/catalog-test.php
       - run: node --check editor-server/public/catalog.js
       - run: php -d memory_limit=256M editor-server/release-test.php
+      - run: php editor-server/place-test.php
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
