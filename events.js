@@ -43,7 +43,12 @@ function updateCalendar(){
     archive.hidden=!archiveCount;
     empty.hidden=Boolean(upcomingCount);
     if(count){count.hidden=false;count.textContent='Предстоящих дат: '+upcomingCount+' · В архиве: '+archiveCount;}
-    if(empty&&!upcomingCount)empty.textContent='По выбранным условиям новых дат пока нет. Измените фильтры или уточните афишу площадки.';
+    if(!upcomingCount){
+      const hasUpcoming=upcomingList.children.length>0;
+      empty.textContent=hasUpcoming
+        ?'По выбранным фильтрам событий нет. Измените условия или сбросьте фильтры.'
+        :'В путеводителе пока нет предстоящих событий. Проверьте афиши площадок.';
+    }
     openArchiveTarget();
   }
   for(const block of document.querySelectorAll('[data-event-preview]')){

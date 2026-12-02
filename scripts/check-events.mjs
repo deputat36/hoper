@@ -9,6 +9,8 @@ assert.equal(validateEvents(data,catalog),data.occurrences.length);
 const rows=eventRows(data,catalog);
 const calendar=await read('afisha/index.html');
 assert.equal(patchCalendar(calendar,rows),calendar);
+assert(calendar.includes('<p id="afisha-empty" hidden></p>'));
+assert.match(calendar,/<noscript><p>Здесь собраны опубликованные даты, в том числе прошедшие\./);
 const schema=JSON.parse(calendar.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 assert.equal(schema['@graph'].length,rows.length);
 for(const row of rows){
