@@ -1,0 +1,108 @@
+name: Controlled public Pages release
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Preview only, publish current main, or restore a known-good earlier revision
+        type: choice
+        options: [preview, publish, rollback]
+        default: preview
+      revision:
+        description: Full 40-character commit SHA on main
+        required: true
+        type: string
+      host:
+        description: Public hostname (must match CNAME and production Pages settings)
+        type: choice
+        options: [prikhoperye.tosborisoglebsk.ru, xn--e1aahydcee5b9d.xn--p1ai]
+        default: prikhoperye.tosborisoglebsk.ru
+      confirmation:
+        description: Empty for preview; PUBLISH SHA or ROLLBACK SHA for actual release
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: controlled-public-pages
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      OP: ${{ inputs.operation }}
+      REV: ${{ inputs.revision }}
+      HOST: ${{ inputs.host }}
+      CONFIRM: ${{ inputs.confirmation }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/public-release-guard.test.py
+      - run: python scripts/stage-public-pages.test.py
+      - name: Validate requested main revision and stage exact committed files
+        run: |
+          git fetch origin main
+          main_sha=$(git rev-parse FETCH_HEAD)
+          python scripts/public-release-guard.py revision "$OP" "$REV" "$main_sha" "$HOST" "$CONFIRM"
+          test "$(git show "$main_sha:CNAME")" = "$HOST"
+          site="$RUNNER_TEMP/public-pages"
+          python scripts/stage-public-pages.py "$site" --revision "$REV"
+          test "$(cat "$site/CNAME")" = "$HOST"
+          mkdir "$site/scripts"
+          cp scripts/check-site.py "$site/scripts/check-site.py"
+          python "$site/scripts/check-site.py"
+          rm -r "$site/scripts"
+          python scripts/public-release-guard.py record "$site" "$RUNNER_TEMP/release.json" "$REV" "$HOST"
+          python scripts/public-release-guard.py verify "$site" "$RUNNER_TEMP/release.json" "$REV" "$HOST"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-release-record
+          path: ${{ runner.temp }}/release.json
+          retention-days: 30
+      - name: Upload only verified static files
+        if: inputs.operation != 'preview'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/public-pages
+  deploy:
+    if: github.ref == 'refs/heads/main' && inputs.operation != 'preview'
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      OP: ${{ inputs.operation }}
+      REV: ${{ inputs.revision }}
+      HOST: ${{ inputs.host }}
+      CONFIRM: ${{ inputs.confirmation }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recheck main and actual Pages configuration before deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main
+          main_sha=$(git rev-parse FETCH_HEAD)
+          python scripts/public-release-guard.py revision "$OP" "$REV" "$main_sha" "$HOST" "$CONFIRM"
+          test "$(git show "$main_sha:CNAME")" = "$HOST"
+          gh api "repos/$GITHUB_REPOSITORY/pages" > "$RUNNER_TEMP/pages-settings.json"
+          python scripts/public-release-guard.py settings "$RUNNER_TEMP/pages-settings.json" "$HOST"
+      - name: Deploy reviewed static artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
