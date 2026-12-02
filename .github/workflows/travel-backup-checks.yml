@@ -1,7 +1,7 @@
 name: Travel backup checks
 on:
   pull_request:
-    paths: ['travel-backup*','travel-backup/**','scripts/travel-backup.test.mjs','trip*.js','.github/workflows/travel-backup-checks.yml']
+    paths: ['travel-backup*','travel-backup/**','scripts/travel-backup*.mjs','trip*.js','.github/workflows/travel-backup-checks.yml']
 permissions:
   contents: read
 jobs:
@@ -13,3 +13,6 @@ jobs:
         with:
           node-version: '22'
       - run: node --test scripts/travel-backup.test.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/travel-backup.browser.mjs
