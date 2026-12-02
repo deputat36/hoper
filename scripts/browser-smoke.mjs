@@ -1114,6 +1114,7 @@ try {
   const noStorage=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'ru-RU'});
   await localOnly(noStorage);
   await noStorage.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Storage denied','SecurityError');}}));
+  await noStorage.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw new Error('Clipboard denied');}}}));
   const limited=await noStorage.newPage();watch(limited);
   await limited.clock.setFixedTime(new Date('2026-12-01T12:00:00Z'));
   await go(limited,'/?place=bsk-museum');
@@ -1125,6 +1126,9 @@ try {
   await limited.locator('#trip-nav').click();
   await visible(limited,'#trip-storage-warning');
   assert.equal(await limited.locator('#trip-stops li').count(),1);
+  await limited.locator('#trip-copy').click();
+  await visible(limited,'#trip-text');
+  assert.match(await limited.locator('#trip-text').inputValue(),/музей/i);
   await limited.locator('#trip-save-open').click();
   await limited.locator('#trip-library-name').fill('Временная поездка');
   await limited.locator('#trip-library-save').click();

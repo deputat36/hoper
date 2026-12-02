@@ -35,8 +35,14 @@ const fromElement=el=>({start:el.dataset.eventStart,end:el.dataset.eventEnd??nul
 function updateCalendar(){
   const now=Date.now();
   if(upcomingList&&archiveList&&empty){
-    const all=[...upcomingList.children,...archiveList.children].sort((a,b)=>Date.parse(a.dataset.eventStart)-Date.parse(b.dataset.eventStart)||a.id.localeCompare(b.id));
-    for(const item of all)(isUpcoming(fromElement(item),now)?upcomingList:archiveList).append(item);
+    const all=[...upcomingList.children,...archiveList.children];
+    for(const item of all){
+      const list=isUpcoming(fromElement(item),now)?upcomingList:archiveList;
+      if(item.parentElement===list)continue;
+      const next=[...list.children].find(other=>Date.parse(other.dataset.eventStart)>Date.parse(item.dataset.eventStart)||
+        (Date.parse(other.dataset.eventStart)===Date.parse(item.dataset.eventStart)&&other.id.localeCompare(item.id)>0));
+      list.insertBefore(item,next??null);
+    }
     for(const item of all)item.hidden=!filterMatches(item);
     const upcomingCount=[...upcomingList.children].filter(item=>!item.hidden).length;
     const archiveCount=[...archiveList.children].filter(item=>!item.hidden).length;
@@ -101,7 +107,6 @@ function openArchiveTarget(focus=false){
   }
 }
 updateCalendar();
-window.addEventListener('pageshow',updateCalendar);
-window.addEventListener('load',()=>openArchiveTarget(true),{once:true});
+window.addEventListener('pageshow',()=>{updateCalendar();openArchiveTarget(true);});
 window.addEventListener('hashchange',()=>openArchiveTarget(true));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCalendar();});
