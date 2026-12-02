@@ -32,6 +32,7 @@ jobs:
       - run: php editor-server/heritage-test.php
       - run: php editor-server/video-test.php
       - run: php editor-server/comparison-test.php
+      - run: php editor-server/assistant-test.php
       - run: node --check editor-server/public/plan.js
       - uses: actions/setup-python@v7
         with:
