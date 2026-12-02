@@ -48,11 +48,12 @@ function place_draft_new(PDO $db,int $editor,?array $catalog,array $input):strin
   $db->commit();return $id;
  }catch(Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
 }
-function place_mutate(PDO $db,int $editor,string $id,int $version,string $action,array $input,?array $catalog):void{
+function place_mutate(PDO $db,int $editor,string $id,int $version,string $action,array $input,?array $catalog,?callable $guard=null):void{
  $db->beginTransaction();
  try{
   $r=place_draft($db,$id);if((int)$r['version']!==$version)throw new InvalidArgumentException('Черновик изменился. Обновите страницу.');
   if($r['archived']&&$action!=='place-restore')throw new InvalidArgumentException('Восстановите черновик из архива.');
+  if($guard!==null)$guard($r);
   $b=$r['body'];$base=$r['base_sha'];
   if($action==='place-archive'){
    $db->prepare('INSERT INTO place_draft_archive VALUES(?,?,?)')->execute([$id,now_utc(),$editor]);
