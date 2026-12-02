@@ -80,14 +80,15 @@ function video_patch(array $r,?array $catalog):array{
  if($r['base_sha']!==$c['sha']||video_existing($c,$kind,$r['entity_id'])!==$r['previous'])throw new InvalidArgumentException('Каталог изменился. Нужна сверка и новый черновик.');
  if(!$b['confirmed']||trim($b['evidence'])===''||!plan_date($b['checked'])||$b['checked']>gmdate('Y-m-d'))throw new InvalidArgumentException('Сохраните подтверждение прав, доступности и дату проверки.');
  if($kind==='contributors'){
-  if(empty($v['name'])||isset($v['profileUrl'])&&!video_vk_url($v['profileUrl'])||!empty($v['publicProfile'])&&(empty($v['projectName'])||empty($v['projectDescription'])))throw new InvalidArgumentException('Проверьте имя, профиль и описание проекта.');
+  $profile=isset($v['profileUrl'])?video_vk_url($v['profileUrl']):null;
+  if(empty($v['name'])||isset($v['profileUrl'])&&(!$profile||isset($profile['query'])||isset($profile['fragment']))||!empty($v['publicProfile'])&&(empty($v['projectName'])||empty($v['projectDescription'])))throw new InvalidArgumentException('Проверьте имя, профиль и описание проекта.');
   if(!empty($r['previous']['publicProfile'])&&empty($v['publicProfile']))throw new InvalidArgumentException('Снятие опубликованного профиля требует отдельного выпуска удаления страниц.');
   foreach($c['video']['contributors'] as $key=>$a)if($key!==$r['entity_id']&&place_norm($a['name'])===place_norm($v['name']))throw new InvalidArgumentException('Возможный дубль автора.');
  }else{
   if(empty($v['title'])||!isset($c['video']['contributors'][$v['contributorId']??'']))throw new InvalidArgumentException('Заполните название и выберите существующего автора.');
   if($kind==='playlists'){
-   $identity=video_identity($v['url']??'',true);
-   if(!$identity||!plan_date($v['receivedAt']??'')||$v['receivedAt']>gmdate('Y-m-d')||!in_array($v['accessStatus']??'',['pending-review','reviewed','unavailable'],true))throw new InvalidArgumentException('Проверьте ссылку, дату и статус плейлиста.');
+   $u=video_vk_url($v['url']??'');$identity=video_identity($v['url']??'',true);
+   if(!$identity||!$u||isset($u['query'])||isset($u['fragment'])||!plan_date($v['receivedAt']??'')||$v['receivedAt']>gmdate('Y-m-d')||!in_array($v['accessStatus']??'',['pending-review','reviewed','unavailable'],true))throw new InvalidArgumentException('Проверьте ссылку, дату и статус плейлиста.');
    foreach($c['video']['playlists'] as $p)if($p['id']!==$v['id']&&video_identity($p['url'],true)===$identity)throw new InvalidArgumentException('Плейлист уже существует.');
   }else{
    $u=video_vk_url($v['source']??'');$identity=video_identity($v['source']??'');
