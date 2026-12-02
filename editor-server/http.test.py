@@ -79,6 +79,42 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
                 check(req('GET','/?'+path+'=1',send_cookie=False)[0]==403,'Anonymous module rejected: '+path)
                 status,html,_=req('GET','/?'+path+'=1')
                 check(status==200 and label.encode() in html,'Authenticated module: '+path)
+            # The first account on a fresh install has explicit staff management.
+            status,html,_=req('GET','/?staff=1')
+            check(status==200 and 'Сотрудники'.encode() in html,'Manager staff screen')
+            check(req('GET','/?staff=1',send_cookie=False)[0]==403,'Anonymous staff screen denied')
+            staffpw='fixture-staff-12345'
+            create={'csrf':token,'action':'staff-create','login':'staff-fixture','role':'editor','password':staffpw,'current_password':password}
+            check(form('/',{**create,'current_password':'incorrect'})[0]==400,'Manager password confirmation required')
+            check(form('/',create)[0]==303,'Create ordinary editor via web')
+            check(form('/',create)[0]==400,'Duplicate account rejected')
+            status,html,_=req('GET','/?staff=1')
+            check(status==200 and b'staff-fixture' in html and staffpw.encode() not in html,'No credential disclosure')
+            match=re.search(rb'name="target" value="(\d+)"><input type="hidden" name="version" value="([a-f0-9]{64})"',html)
+            target,version=[x.decode() for x in match.groups()]
+            manager_cookie=cookie;cookie=''
+            status,html,_=req('GET','/');stafftoken=csrf(html)
+            check(form('/',{'csrf':stafftoken,'action':'login','login':'staff-fixture','password':staffpw})[0]==303,'Ordinary editor login')
+            status,html,_=req('GET','/');stafftoken=csrf(html)
+            check(status==200 and 'Принять материалы'.encode() in html,'Ordinary editor retains editorial access')
+            check(req('GET','/?staff=1')[0]==403,'Ordinary editor cannot manage accounts')
+            check(form('/',{**create,'csrf':stafftoken,'login':'forbidden','current_password':staffpw})[0]==403,'Forged account creation denied')
+            ordinary_cookie=cookie;cookie=manager_cookie
+            change={'csrf':token,'target':target,'version':version,'current_password':password}
+            check(form('/',{**change,'action':'staff-role','role':'manager'})[0]==400,'Web cannot grant manager')
+            check(form('/',{**change,'action':'staff-role','role':'intake'})[0]==303,'Manager changes employee role')
+            check(form('/',{**change,'action':'staff-disable'})[0]==400,'Stale account change rejected')
+            cookie=ordinary_cookie
+            check('Вход в редакцию'.encode() in req('GET','/')[1],'Role change revokes old session')
+            status,html,_=req('GET','/');stafftoken=csrf(html)
+            check(form('/',{'csrf':stafftoken,'action':'login','login':'staff-fixture','password':staffpw})[0]==303,'New role login')
+            check('Передать материалы'.encode() in req('GET','/')[1],'Changed role restricted')
+            check(req('GET','/?staff=1')[0]==403,'Intake cannot manage accounts')
+            cookie=manager_cookie
+            status,html,_=req('GET','/?staff=1')
+            match=re.search(rb'name="target" value="(\d+)"><input type="hidden" name="version" value="([a-f0-9]{64})"',html)
+            target,version=[x.decode() for x in match.groups()]
+            check(form('/',{'csrf':token,'action':'staff-disable','target':target,'version':version,'current_password':password})[0]==303,'Manager disables employee')
             pid_quality=next(iter(actual['places']))
             # Manual tasks can be created even without a verified public place.
             status,_,headers=form('/',{'csrf':token,'action':'task-new','kind':'manual','title':'Проверить сведения','place_id':pid_quality})
