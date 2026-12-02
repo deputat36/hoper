@@ -49,11 +49,12 @@ function csrf_check(): void {
 }
 function actor(PDO $db): ?array {
     if (empty($_SESSION['editor_id']) || time()-(int)($_SESSION['last']??0)>3600 || time()-(int)($_SESSION['login_at']??0)>43200) return null;
-    $q=$db->prepare('SELECT id,login FROM editors WHERE id=? AND enabled=1');$q->execute([$_SESSION['editor_id']]);
-    $u=$q->fetch();if (!$u)return null;$_SESSION['last']=time();return $u;
+    $q=$db->prepare('SELECT id,login,password_hash FROM editors WHERE id=? AND enabled=1');$q->execute([$_SESSION['editor_id']]);
+    $u=$q->fetch();if (!$u||!is_string($_SESSION['credential_stamp']??null)||!hash_equals(hash('sha256',$u['password_hash']),$_SESSION['credential_stamp']))return null;unset($u['password_hash']);$_SESSION['last']=time();return $u;
 }
 // Rate limit per server-observed address and globally, never trust X-Forwarded-For.
-function login_attempt(PDO $db,string $login,string $password,string $ip): ?int {
+function login_attempt(PDO $db,string $login,string $password,string $ip,?string &$stamp=null): ?int {
+    $stamp=null;
     $now=time();$buckets=['ip:'.hash('sha256',$ip),'global'];
     $db->exec('BEGIN IMMEDIATE');
     try {
@@ -76,7 +77,7 @@ function login_attempt(PDO $db,string $login,string $password,string $ip): ?int 
     $valid=password_verify($password,$hash);
     if(!$u||!$valid)return null;
     $db->prepare('DELETE FROM login_attempts WHERE bucket=?')->execute([$buckets[0]]);
-    return (int)$u['id'];
+    $stamp=hash('sha256',$hash);return (int)$u['id'];
 }
 function photo_meta(string $path): array {
     $bytes=filesize($path);
@@ -89,6 +90,8 @@ function photo_meta(string $path): array {
 }
 function collect_uploads(array $files): array {
     if(!isset($files['error']))return [];
+    // PHP may silently truncate arrays at max_file_uploads; reserve one sentinel slot.
+    if((int)ini_get('max_file_uploads')<11)throw new InvalidArgumentException('Для надёжной загрузки фото настройте max_file_uploads не менее 11.');
     foreach(['error','tmp_name','name'] as $k)if(!isset($files[$k])||!is_array($files[$k]))throw new InvalidArgumentException('Некорректная загрузка.');
     $rows=[];$total=0;
     foreach($files['error'] as $i=>$err){
