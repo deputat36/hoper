@@ -182,11 +182,22 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             b=io.BytesIO();Image.new('RGB',(800,400),(23,90,120)).save(b,format='JPEG');raw=b.getvalue()
             boundary='fixtureBoundary987654'
             parts=[]
-            for name,value in {'csrf':token,'action':'add','place_name':'Тестовое место','note':'Тестовая запись','rights':'unknown','place_id':'','author':'Тестовый автор'}.items():
+            status,html,_=req('GET','/')
+            receipt_token=re.search(rb'name="submission_token" value="([a-f0-9]{32})"',html)[1].decode()
+            for name,value in {'csrf':token,'action':'add','submission_token':receipt_token,'place_name':'Тестовое место','note':'Тестовая запись','rights':'unknown','place_id':'','author':'Тестовый автор'}.items():
                 parts.append(('--'+boundary+'\r\nContent-Disposition: form-data; name="'+name+'"\r\n\r\n'+value+'\r\n').encode())
             parts.append(('--'+boundary+'\r\nContent-Disposition: form-data; name="photos[]"; filename="fixture.jpg"\r\nContent-Type: image/jpeg\r\n\r\n').encode()+raw+b'\r\n')
             body=b''.join(parts)+('--'+boundary+'--\r\n').encode()
             check(req('POST','/',body,'multipart/form-data; boundary='+boundary)[0]==303,'Photo upload')
+            check(req('POST','/',body,'multipart/form-data; boundary='+boundary)[0]==303,'Identical multipart retry accepted')
+            db=sqlite3.connect(data/'editor.sqlite')
+            check(db.execute('SELECT count(*) FROM intake_receipts WHERE token=?',(receipt_token,)).fetchone()[0]==1,'One receipt per retry')
+            check(db.execute('SELECT count(*) FROM photos').fetchone()[0]==1,'Retry did not duplicate photo')
+            check(db.execute('SELECT count(*) FROM inbox').fetchone()[0]==1,'Retry did not duplicate material')
+            receipt_id=db.execute('SELECT inbox_id FROM intake_receipts WHERE token=?',(receipt_token,)).fetchone()[0];db.close()
+            check(receipt_id.encode() in req('GET','/')[1],'Acceptance number visible')
+            check(req('POST','/',body.replace('Тестовая запись'.encode(),'Изменённая запись'.encode(),1),'multipart/form-data; boundary='+boundary)[0]==400,'Changed content cannot reuse receipt token')
+            check(form('/',{'csrf':token,'action':'add','note':'Missing submission token','rights':'unknown'})[0]==400,'Submission token required')
             db=sqlite3.connect(data/'editor.sqlite')
             pid=db.execute('SELECT id FROM photos').fetchone()[0];db.close()
             check((data/'photos'/pid).read_bytes()==raw,'Original preserved')
@@ -287,7 +298,9 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
                 check(req('GET',path)[0]==403,'Restricted GET: '+path)
             for action in ['state','edit-intake','catalog-refresh','partner-new','task-new','place-new','video-export','media-handoff','release-enqueue','quality-export']:
                 check(form('/',{'csrf':token,'action':action,'id':pid})[0]==403,'Restricted POST: '+action)
-            check(form('/',{'csrf':token,'action':'add','place_name':'Материал сборщика','note':'Тест ограниченного доступа','rights':'unknown'})[0]==303,'Collector intake')
+            status,html,_=req('GET','/')
+            collector_token=re.search(rb'name="submission_token" value="([a-f0-9]{32})"',html)[1].decode()
+            check(form('/',{'csrf':token,'action':'add','submission_token':collector_token,'place_name':'Материал сборщика','note':'Тест ограниченного доступа','rights':'unknown'})[0]==303,'Collector intake')
             db=sqlite3.connect(data/'editor.sqlite')
             check(db.execute("SELECT COUNT(*) FROM inbox i JOIN editors e ON e.id=i.editor_id WHERE e.login='collector' AND i.place_name='Материал сборщика'").fetchone()[0]==1,'Collector intake attributed')
             db.close()
