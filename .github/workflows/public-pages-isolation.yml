@@ -1,7 +1,7 @@
 name: Public Pages isolation rehearsal
 on:
   pull_request:
-    paths: ['scripts/stage-public-pages*','.github/workflows/public-pages-isolation.yml']
+    paths: ['scripts/stage-public-pages*','scripts/public-release-guard*','.github/workflows/controlled-public-release.yml','.github/workflows/public-pages-isolation.yml']
   push:
     branches: ['migration/public-pages-isolation']
   workflow_dispatch:
@@ -18,6 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/stage-public-pages.test.py
+      - run: python scripts/public-release-guard.test.py
       - name: Stage committed static files and audit staged site
         run: |
           site="$RUNNER_TEMP/public-pages"
@@ -28,7 +29,12 @@ jobs:
           cp scripts/check-site.py "$site/scripts/check-site.py"
           python "$site/scripts/check-site.py"
           rm -r "$site/scripts"
-          git rev-parse HEAD > "$RUNNER_TEMP/public-revision.txt"
+          revision=$(git rev-parse HEAD)
+          host=$(cat "$site/CNAME")
+          python scripts/public-release-guard.py record "$site" "$RUNNER_TEMP/release.json" "$revision" "$host"
+          python scripts/public-release-guard.py verify "$site" "$RUNNER_TEMP/release.json" "$revision" "$host"
+          python scripts/public-release-guard.py approval preview "$RUNNER_TEMP/release.json" "" 
+          printf '%s\n' "$revision" > "$RUNNER_TEMP/public-revision.txt"
           cd "$site"
           find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/public-inventory.sha256"
       - uses: actions/upload-artifact@v4
@@ -37,4 +43,5 @@ jobs:
           path: |
             ${{ runner.temp }}/public-revision.txt
             ${{ runner.temp }}/public-inventory.sha256
+            ${{ runner.temp }}/release.json
           retention-days: 14
