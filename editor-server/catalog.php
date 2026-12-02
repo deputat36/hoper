@@ -32,7 +32,9 @@ function catalog_refresh(string $dir):array{
  $snapshot=catalog_parse(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/catalog.js',12*1048576),$sha);
  $visits=json_decode(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/place-visits.json',12*1048576),true,512,JSON_THROW_ON_ERROR);
  if(!is_array($visits['places']??null)||!is_array($visits['sources']??null))throw new RuntimeException('Invalid editorial snapshot');
- $snapshot['visits']=$visits;
+ $providers=json_decode(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/providers.json',4*1048576),true,512,JSON_THROW_ON_ERROR);
+ if(($providers['schemaVersion']??null)!==1||!is_array($providers['organizations']??null)||!is_array($providers['services']??null))throw new RuntimeException('Invalid provider snapshot');
+ $snapshot['visits']=$visits;$snapshot['providers']=$providers;
  $temp=tempnam($dir,'catalog-');if($temp===false)throw new RuntimeException('Cannot write catalog');
  try{
   if(file_put_contents($temp,json_encode($snapshot,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR))===false||!chmod($temp,0600)||!rename($temp,$dir.'/catalog.json'))throw new RuntimeException('Cannot install catalog');
