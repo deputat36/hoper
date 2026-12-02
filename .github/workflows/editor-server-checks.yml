@@ -28,6 +28,8 @@ jobs:
       - run: php editor-server/place-test.php
       - run: php editor-server/workspace-test.php
       - run: php editor-server/provider-test.php
+      - run: php editor-server/plan-test.php
+      - run: node --check editor-server/public/plan.js
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -42,3 +44,5 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/place.integration.py
       - uses: actions/checkout@v7
       - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/provider.integration.py
+      - uses: actions/checkout@v7
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/event.integration.py
