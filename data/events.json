@@ -40,6 +40,36 @@
       "title": "«Голос эпохи»",
       "kind": "Спектакль",
       "minimumAge": 12
+    },
+    "vot-takaya-ona-lyubov": {
+      "title": "«Вот такая она, любовь»",
+      "kind": "Спектакль",
+      "minimumAge": 12
+    },
+    "vesy": {
+      "title": "«Весы»",
+      "kind": "Спектакль",
+      "minimumAge": 12
+    },
+    "zaytsy-umnitsy": {
+      "title": "«Зайцы-умницы»",
+      "kind": "Детский спектакль",
+      "minimumAge": 0
+    },
+    "tayna-severnogo-siyaniya": {
+      "title": "«Тайна северного сияния»",
+      "kind": "Детский спектакль",
+      "minimumAge": 6
+    },
+    "liki-luny": {
+      "title": "«Лики Луны»",
+      "kind": "Спектакль",
+      "minimumAge": 12
+    },
+    "polnoch-magiya-novyy-god": {
+      "title": "«Полночь. Магия. Новый год.»",
+      "kind": "Спектакль",
+      "minimumAge": 16
     }
   },
   "occurrences": [
@@ -105,7 +135,7 @@
       "source": {
         "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1219",
         "label": "Билеты и время показа",
-        "checked": null
+        "checked": "2026-12-02"
       }
     },
     {
@@ -122,6 +152,58 @@
       }
     },
     {
+      "id": "vot-takaya-ona-lyubov-2026-12-05",
+      "eventId": "vot-takaya-ona-lyubov",
+      "venueId": "bsk-drama",
+      "start": "2026-12-05T18:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1224",
+        "label": "Билеты и время показа",
+        "checked": "2026-12-02"
+      }
+    },
+    {
+      "id": "vesy-2026-12-11",
+      "eventId": "vesy",
+      "venueId": "bsk-drama",
+      "start": "2026-12-11T18:00:00+03:00",
+      "end": "2026-12-11T19:45:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1221",
+        "label": "Билеты и время показа",
+        "checked": "2026-12-02"
+      }
+    },
+    {
+      "id": "zaytsy-umnitsy-2026-12-12",
+      "eventId": "zaytsy-umnitsy",
+      "venueId": "bsk-drama",
+      "start": "2026-12-12T11:00:00+03:00",
+      "end": "2026-12-12T11:55:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1222",
+        "label": "Билеты и время показа",
+        "checked": "2026-12-02"
+      }
+    },
+    {
+      "id": "tayna-severnogo-siyaniya-2026-12-13",
+      "eventId": "tayna-severnogo-siyaniya",
+      "venueId": "bsk-drama",
+      "start": "2026-12-13T11:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1223",
+        "label": "Билеты и время показа",
+        "checked": "2026-12-02"
+      }
+    },
+    {
       "id": "staromodnaya-komediya-2026-12-13",
       "eventId": "staromodnaya-komediya",
       "venueId": "bsk-drama",
@@ -131,7 +213,7 @@
       "source": {
         "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1225",
         "label": "Билеты и время показа",
-        "checked": null
+        "checked": "2026-12-02"
       }
     },
     {
@@ -144,7 +226,33 @@
       "source": {
         "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1226",
         "label": "Билеты и время показа",
-        "checked": null
+        "checked": "2026-12-02"
+      }
+    },
+    {
+      "id": "zaytsy-umnitsy-2026-12-19",
+      "eventId": "zaytsy-umnitsy",
+      "venueId": "bsk-drama",
+      "start": "2026-12-19T11:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1227",
+        "label": "Билеты и время показа",
+        "checked": "2026-12-02"
+      }
+    },
+    {
+      "id": "liki-luny-2026-12-19",
+      "eventId": "liki-luny",
+      "venueId": "bsk-drama",
+      "start": "2026-12-19T18:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1228",
+        "label": "Билеты и время показа",
+        "checked": "2026-12-02"
       }
     },
     {
@@ -157,7 +265,46 @@
       "source": {
         "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1230",
         "label": "Билеты и время показа",
-        "checked": null
+        "checked": "2026-12-02"
+      }
+    },
+    {
+      "id": "liki-luny-2026-12-20",
+      "eventId": "liki-luny",
+      "venueId": "bsk-drama",
+      "start": "2026-12-20T17:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1229",
+        "label": "Билеты и время показа",
+        "checked": "2026-12-02"
+      }
+    },
+    {
+      "id": "polnoch-magiya-novyy-god-2026-12-26",
+      "eventId": "polnoch-magiya-novyy-god",
+      "venueId": "bsk-drama",
+      "start": "2026-12-26T18:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1239",
+        "label": "Билеты и время показа",
+        "checked": "2026-12-02"
+      }
+    },
+    {
+      "id": "polnoch-magiya-novyy-god-2026-12-27",
+      "eventId": "polnoch-magiya-novyy-god",
+      "venueId": "bsk-drama",
+      "start": "2026-12-27T17:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1240",
+        "label": "Билеты и время показа",
+        "checked": "2026-12-02"
       }
     }
   ]
