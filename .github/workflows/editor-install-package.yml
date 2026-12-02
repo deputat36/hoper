@@ -1,0 +1,35 @@
+name: Editor installation package
+on:
+  push:
+    branches: [editor/admin-mvp]
+    paths: ['editor-server/**', 'scripts/package-editor.py', '.github/workflows/editor-install-package.yml']
+  pull_request:
+    paths: ['editor-server/**', 'scripts/package-editor.py', '.github/workflows/editor-install-package.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python scripts/package-editor.py "$RUNNER_TEMP/prikhoperye-editor.zip"
+      - name: Verify the installation archive
+        run: |
+          python - "$RUNNER_TEMP/prikhoperye-editor.zip" <<'PY'
+          import hashlib,json,sys,zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              m=json.loads(z.read('editor-server/install-manifest.json'))
+              assert m['schema']=='prikhoperye-editor-install-v1'
+              assert set(z.namelist())=={'editor-server/install-manifest.json',*('editor-server/'+p for p in m['files'])}
+              for p,h in m['files'].items():assert hashlib.sha256(z.read('editor-server/'+p)).hexdigest()==h
+              assert not any('private/' in p or p.endswith('.sqlite') or 'test.' in p for p in z.namelist())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prikhoperye-editor-install
+          path: ${{ runner.temp }}/prikhoperye-editor.zip
+          retention-days: 14
