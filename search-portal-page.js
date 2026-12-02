@@ -27,7 +27,7 @@ function render(){
   if(row.mapPlace){
    const mapLink=node('a','На карте','button outline portal-map-link');
    const params=new URLSearchParams({view:'map','map-place':row.mapPlace});
-   mapLink.href='/?'+params+'#catalog';
+   mapLink.href='/?'+params;
    mapLink.setAttribute('aria-label','Показать на карте — '+row.name);
    content.append(mapLink);
   }
