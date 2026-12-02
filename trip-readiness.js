@@ -12,9 +12,10 @@ export function evidenceAge(checked,asOf){
 }
 export function visitReadiness(place,dataset,{asOf=new Date().toISOString().slice(0,10)}={}){
   const facts=(Object.hasOwn(dataset,place.id)&&Array.isArray(dataset[place.id])?dataset[place.id]:[])
-    .filter(f=>Object.hasOwn(conditionLabels,f.key)&&typeof f.text==='string'&&f.text.trim())
-    .map(f=>({...f,title:conditionLabels[f.key],age:evidenceAge(f.checked,asOf)}));
+    .filter(f=>(Object.hasOwn(conditionLabels,f.key)||f.safetyHold===true)&&typeof f.text==='string'&&f.text.trim())
+    .map(f=>({...f,title:f.safetyHold===true?'Безопасность посещения':conditionLabels[f.key],age:evidenceAge(f.checked,asOf)}));
   const reasons=[];
+  if(facts.some(f=>f.safetyHold===true))reasons.push('Не планируйте посещение до подтверждения безопасности.');
   if(place.access==='restricted')reasons.push('Особый режим: заранее уточните разрешённый порядок посещения.');
   if(place.access==='booking')reasons.push('Уточните запись или бронирование на выбранную дату.');
   if(place.access==='verify')reasons.push('Доступ необходимо подтвердить до поездки.');

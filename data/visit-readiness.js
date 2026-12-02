@@ -1679,5 +1679,16 @@ export default {
       "url": "https://www.voshodrus.ru/news/turisty-otkryvayut-dlya-sebya-romanovskiy-kray/",
       "checked": "2026-12-01"
     }
+  ],
+  "novohopersk-krymskaya-gorka": [
+    {
+      "key": "facilities",
+      "text": "В апреле 2024 года сообщалось об опасном состоянии парка. Безопасное открытие не подтверждено; не планируйте посещение до проверки.",
+      "source": "nav123-gorka-warning",
+      "label": "АиФ Воронеж · состояние парка на 16 апреля 2024",
+      "url": "https://vrn.aif.ru/society/details/pod-voronezhem-priznali-opasnym-park-za-54-milliona-rubley",
+      "checked": "2026-12-01",
+      "safetyHold": true
+    }
   ]
 };

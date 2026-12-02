@@ -19,7 +19,7 @@ validateEvents(eventData,catalog);
 import { canNavigate, hasMapPoint, placeMapUrl } from '../trip.js';
 import { fields, placeType, resolvePlaceProfileKey } from './place-types.mjs';
 import { buildPublicGuides } from './public-guides.mjs';
-import {journeyRecommendations,journeyDistanceLabel} from '../journey-recommendations.js';
+import {journeyRecommendations,journeyDistanceLabel,validateRecommendationHolds} from '../journey-recommendations.js';
 import {localityDirectoryUrl} from './geographic-guides.mjs';
 import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
 import featureData from '../data/place-features.js';
@@ -28,6 +28,7 @@ import { renderVideoSection, validateVideoCatalog,parseVkVideoSource } from '../
 import {buildPhotoQueue,photoCategoryLabels} from './photo-queue.mjs';
 
 const { sources: sourceIndex, places: editorial, relations = [] } = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
+const recommendationHolds=validateRecommendationHolds(catalog,{sources:sourceIndex,places:editorial},JSON.parse(await readFile(new URL('../data/recommendation-holds.json',import.meta.url),'utf8')));
 const snapshotAsOf = snapshotDate(sourceIndex);
 const formatDistance = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const formatDate = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeZone: 'UTC' });
@@ -135,6 +136,7 @@ function visitCard(place, profile, edit, quickFacts) {
   const exact = canNavigate(place);
   const externalMap = action?.kind === 'map';
   const restricted = place.access === 'restricted';
+  const hold=recommendationHolds.get(place.id);
   const approximate = place.precision === 'locality';
   const address = place.address || place.locality;
   const location = [...new Set([place.locality, place.area, place.region])].join(' · ');
@@ -161,6 +163,7 @@ function visitCard(place, profile, edit, quickFacts) {
   return `<aside class="guide-aside place-visit" aria-labelledby="visit-h">
 <h2 id="visit-h">${escape(profile.visit)}</h2>
 <p class="place-access${restricted || place.access === 'verify' ? ' caution' : ''}">${escape(access)}</p>
+${hold ? `<p class="place-access caution" data-visit-hold="${escape(place.id)}"><strong>Не планируйте посещение до проверки безопасности.</strong> ${escape(hold.text)} ${evidenceLink(hold.source)}</p>` : ''}
 <dl class="place-key-details">
 ${row(addressLabel, escape(address))}
 </dl>
@@ -245,7 +248,7 @@ function withCover(html, cover, place) {
 }
 
 function journeySuggestions(place){
-  const {sights,lodging,routes}=journeyRecommendations(place,catalog,{relations});
+  const {sights,lodging,conditional,routes}=journeyRecommendations(place,catalog,{relations,holds:recommendationHolds});
   const cards=(entries,attribute)=>entries.map(entry=>{
     const p=entry.place,c=p.cover;
     const photo=c?'<div class="nearby-photo"><img src="'+escape(c.thumb)+'" alt="'+escape(c.alt)+'" loading="lazy" decoding="async"><small>Фото '+escape(c.author)+' · '+escape(c.year)+' · <a href="'+escape(c.source)+'" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="'+escape(c.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+escape(c.license)+'</a></small></div>':'';
@@ -254,7 +257,8 @@ function journeySuggestions(place){
   const nearby=sights.length?'<section class="guide-section guide-nearby" aria-labelledby="nearby-h"><div class="section-heading"><div><h2 id="nearby-h">Что посмотреть рядом</h2><p>До 10 км по прямой, не по дороге. Если расстояние неизвестно, показаны места в том же населённом пункте.</p></div><a class="button outline" href="/?view=map&amp;near='+escape(place.id)+'#catalog">Места на карте</a></div><ul class="nearby-grid">'+cards(sights,'nearby')+'</ul></section>':'';
   const stay=lodging.length?'<section class="guide-section guide-nearby" aria-labelledby="lodging-h"><div class="section-heading"><div><h2 id="lodging-h">Где остановиться</h2><p>Варианты в пределах 20 км по прямой или в том же населённом пункте, если расстояние неизвестно. Наличие мест, цены и условия уточняйте у владельцев.</p></div></div><ul class="nearby-grid">'+cards(lodging,'lodging')+'</ul></section>':'';
   const plans=routes.length?'<section class="guide-section" aria-labelledby="plans-h"><h2 id="plans-h">Входит в готовые маршруты</h2><ul>'+routes.map(r=>'<li><a href="'+escape(r.path)+'">'+escape(r.name)+'</a></li>').join('')+'</ul></section>':'';
-  return nearby+stay+plans;
+  const check=conditional.length?'<section class="guide-section guide-nearby" aria-labelledby="nearby-check-h"><div class="section-heading"><div><h2 id="nearby-check-h">Сначала уточните доступ</h2><p>Другие места поблизости, доступ к которым не подтверждён. Не включайте их в поездку без предварительной проверки. Расстояния по прямой, либо указан только населённый пункт.</p></div></div><ul class="nearby-grid">'+cards(conditional,'conditional')+'</ul></section>':'';
+  return nearby+stay+check+plans;
 }
 
 function renderCard(source, place, edit, profile) {
@@ -275,10 +279,11 @@ function renderCard(source, place, edit, profile) {
   const suggestions = journeySuggestions(place);
   const nearbyNav = suggestions.includes('id="nearby-h"') ? '<a href="#nearby-h">Рядом</a>' : '';
   const lodgingNav = suggestions.includes('id="lodging-h"') ? '<a href="#lodging-h">Ночлег</a>' : '';
+  const conditionalNav = suggestions.includes('id="nearby-check-h"') ? '<a href="#nearby-check-h">Уточнить доступ</a>' : '';
   const routeNav = suggestions.includes('id="plans-h"') ? '<a href="#plans-h">Маршруты</a>' : '';
   const videoSection = renderVideoSection('place',place.id,videoCatalog);
   const videoNav = videoSection ? '<a href="#videos-h">Видео</a>' : '';
-  const navigation = `<nav class="place-sections" aria-label="Разделы карточки"><a href="#highlights-h">${escape(profile.highlights)}</a><a href="#planning-h">Перед поездкой</a>${photo}${related}${nearbyNav}${lodgingNav}${routeNav}${videoNav}<a href="#sources-h">Источники</a></nav>`;
+  const navigation = `<nav class="place-sections" aria-label="Разделы карточки"><a href="#highlights-h">${escape(profile.highlights)}</a><a href="#planning-h">Перед поездкой</a>${photo}${related}${nearbyNav}${lodgingNav}${conditionalNav}${routeNav}${videoNav}<a href="#sources-h">Источники</a></nav>`;
   html = marked(html, 'place-sections', navigation, /<section class="guide-section" aria-labelledby="story-h">/);
   if(videoSection || html.includes('<!-- place-videos:start -->')){
     if(!html.includes('<!-- place-videos:start -->')){
