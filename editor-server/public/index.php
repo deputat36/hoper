@@ -11,6 +11,7 @@ require dirname(__DIR__).'/provider-editor.php';
 require dirname(__DIR__).'/plan-editor.php';
 require dirname(__DIR__).'/heritage-editor.php';
 require dirname(__DIR__).'/video-editor.php';
+require dirname(__DIR__).'/comparison-editor.php';
 ini_set('display_errors','0');
 umask(0077);
 header('Cache-Control: no-store, private');
@@ -28,7 +29,7 @@ if (!in_array(strtolower((string)($_SERVER['HTTPS']??'')),['on','1'],true)) {
 try{
     $dir=private_dir();$db=db($dir);
     if(!is_dir($dir.'/sessions')||!is_dir($dir.'/photos')||!is_file($dir.'/editor.sqlite'))throw new RuntimeException('Run CLI setup');
-    media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);provider_migrate($db);plan_migrate($db);heritage_migrate($db);video_migrate($db);
+    media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);provider_migrate($db);plan_migrate($db);heritage_migrate($db);video_migrate($db);comparison_migrate($db);
     ini_set('session.save_path',$dir.'/sessions');ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');
     session_name('PrikhoperyeEditor');
     session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
@@ -48,7 +49,19 @@ try{
                 session_regenerate_id(true);$_SESSION=['editor_id'=>$id,'login_at'=>time(),'last'=>time(),'csrf'=>bin2hex(random_bytes(32))];
             }elseif($user){
                 if($action==='logout'){$_SESSION=[];session_destroy();}
-                elseif($action==='video-new'){
+                elseif($action==='comparison-new'){
+                    $return='?compare=1';$id=comparison_new($db,(int)$user['id'],$catalog,$_POST);$return='?compare=1&draft='.$id;$_SESSION['flash']='Черновик создан.';
+                }elseif(in_array($action,['comparison-save','comparison-export'],true)){
+                    $id=field($_POST,'draft',32);$draft=comparison_get($db,$id);$return='?compare=1&draft='.$id;
+                    $v=filter_var($_POST['version']??null,FILTER_VALIDATE_INT);
+                    if(!$v||(int)$draft['version']!==$v)throw new InvalidArgumentException('Черновик изменился.');
+                    if($action==='comparison-export'){
+                        if(($_POST['public_confirm']??'')!=='1')throw new InvalidArgumentException('Подтвердите публичность сведений.');
+                        $patch=comparison_patch($db,$draft,$catalog);$json=json_encode($patch,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT);
+                        session_write_close();header('Content-Type: application/json; charset=utf-8');header('Content-Disposition: attachment; filename=comparison-review-'.$id.'.json');echo $json;exit;
+                    }
+                    comparison_save($db,(int)$user['id'],$id,$v,$catalog,$_POST);$_SESSION['flash']='Черновик сохранён.';
+                }elseif($action==='video-new'){
                     $return='?videos=1';$id=video_new($db,(int)$user['id'],$catalog,$_POST);$return='?videos=1&draft='.$id;$_SESSION['flash']='Черновик создан.';
                 }elseif(in_array($action,['video-save','video-export'],true)){
                     $id=field($_POST,'draft',32);$draft=video_get($db,$id);$return='?videos=1&draft='.$id;
@@ -189,6 +202,13 @@ try{
     if($method==='POST'&&$error!==''&&str_starts_with($return,'?videos=1')){
         parse_str(substr($return,1),$target);$_GET=array_replace($_GET,$target);
     }
+    if($method==='POST'&&$error!==''&&str_starts_with($return,'?compare=1')){
+        parse_str(substr($return,1),$target);$_GET=array_replace($_GET,$target);
+    }
+    if(isset($_GET['compare'])){
+        if(!$user){http_response_code(403);exit;}
+        require dirname(__DIR__).'/comparison-view.php';exit;
+    }
     if(isset($_GET['videos'])){
         if(!$user){http_response_code(403);exit;}
         require dirname(__DIR__).'/video-view.php';exit;
@@ -254,6 +274,7 @@ try{
 <section><div class="top"><div><h2>Маршруты и афиша</h2><p class="muted">Последовательность остановок, даты и условия посещения.</p></div><a href="?plans=1">Открыть редактор →</a></div></section>
 <section><div class="top"><div><h2>История, личности и статьи</h2><p class="muted">Биографии, хронология и краеведческие материалы.</p></div><a href="?heritage=1">Открыть редактор →</a></div></section>
 <section><div class="top"><div><h2>Авторы и видео</h2><p class="muted">Профили авторов, подборки VK, отдельные ролики и права.</p></div><a href="?videos=1">Открыть редактор →</a></div></section>
+<section><div class="top"><div><h2>Тогда и сейчас</h2><p class="muted">Архивные и современные фотографии одного места.</p></div><a href="?compare=1">Открыть редактор →</a></div></section>
 <section><h1>Принять материалы</h1><p>Фото и текст сохраняются в закрытом хранилище, без публикации на сайте.</p><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><?php catalog_select($catalog,is_string($_POST['place_id']??null)?$_POST['place_id']:''); ?><label>Название, если места пока нет в каталоге<input name="place_name" maxlength="250" value="<?=h(is_string($_POST['place_name']??null)?$_POST['place_name']:'')?>"></label><label>Что прислали<textarea name="note" rows="4" maxlength="10000"><?=h(is_string($_POST['note']??null)?$_POST['note']:'')?></textarea></label><div class="grid"><label>Автор / источник<input name="author" maxlength="250" value="<?=h(is_string($_POST['author']??null)?$_POST['author']:'')?>"></label><label>Права на размещение<select name="rights"><?php foreach(RIGHTS as $k=>$label): ?><option value="<?=h($k)?>" <?=($_POST['rights']??'unknown')===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label></div><label>Фотографии — до 10 за раз, JPEG / PNG / WebP<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple></label><p class="muted">До 15 МБ на файл, до 60 МБ суммарно. Оригиналы не изменяются.</p><button class="primary" name="action" value="add">Сохранить материалы</button></form></section>
 <section><h2>Входящие материалы</h2><form method="get" class="grid"><label>Поиск<input type="search" name="q" value="<?=h($search)?>" placeholder="Место, автор, текст"></label><label>Статус<select name="state"><option value="">Все записи</option><?php foreach(STATES as $k=>$label): ?><option value="<?=h($k)?>" <?=$filter===$k?'selected':''?>><?=h($label)?> (<?=h($counts[$k]??0)?>)</option><?php endforeach; ?></select></label><button>Найти</button></form>
 <?php if(!$rows): ?><p>Записей пока нет.</p><?php endif; ?>
