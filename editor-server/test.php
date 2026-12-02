@@ -28,5 +28,15 @@ try{
  $p=photo_meta($dir.'/test.png');check($p['mime']==='image/png'&&$p['width']===1,'PNG metadata');
  file_put_contents($dir.'/fake.png','<?php echo 1;');rejects(fn()=>photo_meta($dir.'/fake.png'),'Invalid file accepted');
  check(h('<script>')==='&lt;script&gt;','HTML escaping');
+ $token=ident();
+ $receipt=add_inbox($db,$dir,1,$data,[],$token);
+ check(add_inbox($db,$dir,1,$data,[],$token)===$receipt,'Same account and payload reuse receipt');
+ rejects(fn()=>add_inbox($db,$dir,1,array_replace($data,['note'=>'Different']),[],$token),'Changed retry accepted');
+ $db->prepare('INSERT INTO editors(login,password_hash) VALUES(?,?)')->execute(['tester2','fixture']);
+ $other=add_inbox($db,$dir,2,$data,[],$token);
+ check($other!==$receipt,'Receipt token scoped to account');
+ $new=add_inbox($db,$dir,1,$data,[],ident());
+ check($new!==$receipt,'Intentional new submission allowed');
+ check((int)$db->query('SELECT COUNT(*) FROM intake_receipts')->fetchColumn()===3,'Receipts saved once');
  echo "editor-server: OK\n";
 }finally{unset($db);foreach(glob($dir.'/*')?:[] as $p)unlink($p);rmdir($dir);}
