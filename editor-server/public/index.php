@@ -12,6 +12,7 @@ require dirname(__DIR__).'/plan-editor.php';
 require dirname(__DIR__).'/heritage-editor.php';
 require dirname(__DIR__).'/video-editor.php';
 require dirname(__DIR__).'/comparison-editor.php';
+require dirname(__DIR__).'/assistant.php';
 ini_set('display_errors','0');
 umask(0077);
 header('Cache-Control: no-store, private');
@@ -29,7 +30,7 @@ if (!in_array(strtolower((string)($_SERVER['HTTPS']??'')),['on','1'],true)) {
 try{
     $dir=private_dir();$db=db($dir);
     if(!is_dir($dir.'/sessions')||!is_dir($dir.'/photos')||!is_file($dir.'/editor.sqlite'))throw new RuntimeException('Run CLI setup');
-    media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);provider_migrate($db);plan_migrate($db);heritage_migrate($db);video_migrate($db);comparison_migrate($db);
+    media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);provider_migrate($db);plan_migrate($db);heritage_migrate($db);video_migrate($db);comparison_migrate($db);assist_migrate($db);
     ini_set('session.save_path',$dir.'/sessions');ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');
     session_name('PrikhoperyeEditor');
     session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
@@ -49,7 +50,19 @@ try{
                 session_regenerate_id(true);$_SESSION=['editor_id'=>$id,'login_at'=>time(),'last'=>time(),'csrf'=>bin2hex(random_bytes(32))];
             }elseif($user){
                 if($action==='logout'){$_SESSION=[];session_destroy();}
-                elseif($action==='comparison-new'){
+                elseif(in_array($action,['assist-store','assist-import','assist-apply'],true)){
+                    $id=field($_POST,'draft',32);$draft=place_draft($db,$id);$return='?assistant=1&draft='.$id;
+                    $dv=filter_var($_POST['draft_version']??null,FILTER_VALIDATE_INT);$rv=filter_var($_POST['review_version']??null,FILTER_VALIDATE_INT);
+                    if(!$dv||$rv===false||$rv===null||$rv<0)throw new InvalidArgumentException('Некорректная версия.');
+                    if($action==='assist-store')assist_store($db,(int)$user['id'],$id,$dv,$rv,$catalog,field($_POST,'excerpt',64000));
+                    elseif($action==='assist-import')assist_import($db,(int)$user['id'],$id,$dv,$rv,$catalog,field($_POST,'response',131072));
+                    else{
+                        $i=filter_var($_POST['index']??null,FILTER_VALIDATE_INT);
+                        if($i===false||$i===null||$i<0)throw new InvalidArgumentException('Выберите предложение.');
+                        assist_apply($db,(int)$user['id'],$id,$dv,$rv,$catalog,$i);
+                    }
+                    $_SESSION['flash']='Предложения сохранены. Факты требуют проверки.';
+                }elseif($action==='comparison-new'){
                     $return='?compare=1';$id=comparison_new($db,(int)$user['id'],$catalog,$_POST);$return='?compare=1&draft='.$id;$_SESSION['flash']='Черновик создан.';
                 }elseif(in_array($action,['comparison-save','comparison-export'],true)){
                     $id=field($_POST,'draft',32);$draft=comparison_get($db,$id);$return='?compare=1&draft='.$id;
@@ -204,6 +217,13 @@ try{
     }
     if($method==='POST'&&$error!==''&&str_starts_with($return,'?compare=1')){
         parse_str(substr($return,1),$target);$_GET=array_replace($_GET,$target);
+    }
+    if($method==='POST'&&$error!==''&&str_starts_with($return,'?assistant=1')){
+        parse_str(substr($return,1),$target);$_GET=array_replace($_GET,$target);
+    }
+    if(isset($_GET['assistant'])){
+        if(!$user){http_response_code(403);exit;}
+        require dirname(__DIR__).'/assistant-view.php';exit;
     }
     if(isset($_GET['compare'])){
         if(!$user){http_response_code(403);exit;}
