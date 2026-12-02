@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             check(form('/',{'action':'login','csrf':token,'login':'editor','password':password})[0]==303,'Login works')
             status,html,_=req('GET','/');check(status==200 and 'Принять материалы'.encode() in html,'Authenticated dashboard');token=csrf(html)
             # Visit each module on the real snapshot with and without authentication.
-            for path,label in [('places','Черновики'),('providers','Организации и услуги'),('plans','Маршруты и события'),('heritage','История, личности и статьи'),('videos','Авторы, видео и плейлисты'),('compare','Тогда и сейчас'),('quality','Центр качества каталога'),('health','Проверка рабочего сервера'),('work','Продолжить работу'),('tasks','Редакционные задания')]:
+            for path,label in [('places','Черновики'),('providers','Организации и услуги'),('plans','Маршруты и события'),('heritage','История, личности и статьи'),('videos','Авторы, видео и плейлисты'),('compare','Тогда и сейчас'),('quality','Центр качества каталога'),('health','Проверка рабочего сервера'),('work','Продолжить работу'),('tasks','Редакционные задания'),('partners','Партнёры и сотрудничество')]:
                 check(req('GET','/?'+path+'=1',send_cookie=False)[0]==403,'Anonymous module rejected: '+path)
                 status,html,_=req('GET','/?'+path+'=1')
                 check(status==200 and label.encode() in html,'Authenticated module: '+path)
@@ -93,6 +93,21 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             status,html,_=req('GET','/?tasks=1&state=waiting')
             check(status==200 and tid.encode() in html and 'Ожидает ответа'.encode() in html,'Waiting task filter')
             check(form('/',{'csrf':token,'action':'task-save','task':tid,'version':'1','state':'working','priority':'normal','result':'stale'})[0]==400,'Reject stale task save')
+            status,_,headers=form('/',{'csrf':token,'action':'partner-new','name':'Тестовый музей','type':'museum','locality':'Тестовый город'})
+            check(status==303,'Create partner')
+            partner_location=next(v for k,v in headers if k.lower()=='location')
+            partner_id=partner_location.split('partner=')[1]
+            status,html,_=req('GET','/'+partner_location)
+            check(status==200 and 'История общения'.encode() in html,'Partner detail')
+            check(req('GET','/'+partner_location,send_cookie=False)[0]==403,'Anonymous partner denied')
+            status,_,_=form('/',{'csrf':token,'action':'partner-save','partner':partner_id,'version':'1','name':'Тестовый музей','type':'museum','locality':'Тестовый город','state':'discussion','contact_details':'PRIVATE-CONTACT-FIXTURE','contact_basis':'Test fixture'})
+            check(status==303,'Save private contact')
+            check(b'PRIVATE-CONTACT-FIXTURE' not in req('GET','/?partners=1')[1],'Private contact not in partner list')
+            check(b'PRIVATE-CONTACT-FIXTURE' in req('GET','/'+partner_location)[1],'Authenticated contact detail')
+            check(form('/',{'csrf':token,'action':'partner-interaction','partner':partner_id,'version':'2','channel':'meeting','occurred':'2026-01-01','summary':'Тестовая встреча'})[0]==303,'Interaction saved')
+            check(form('/',{'csrf':token,'action':'partner-task-link','partner':partner_id,'version':'3','task_id':tid})[0]==303,'Existing task linked')
+            status,html,_=req('GET','/'+task_location)
+            check(status==200 and partner_id.encode() in html,'Reciprocal task link')
             b=io.BytesIO();Image.new('RGB',(800,400),(23,90,120)).save(b,format='JPEG');raw=b.getvalue()
             boundary='fixtureBoundary987654'
             parts=[]
