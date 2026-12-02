@@ -100,6 +100,9 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
                 check(req('GET','/?'+path+'=1',send_cookie=False)[0]==403,'Anonymous module rejected: '+path)
                 status,html,_=req('GET','/?'+path+'=1')
                 check(status==200 and label.encode() in html,'Authenticated module: '+path)
+            status,html,_=req('GET','/?health=1')
+            check(status==200 and 'Хранилище материалов'.encode() in html and 'Оригиналы'.encode() in html and 'Настроенный бюджет кабинета'.encode() in html,'Storage diagnostics')
+            check('Не установлен'.encode() in html,'Default storage budget not invented')
             # The first account on a fresh install has explicit staff management.
             status,html,_=req('GET','/?staff=1')
             check(status==200 and 'Сотрудники'.encode() in html,'Manager staff screen')
