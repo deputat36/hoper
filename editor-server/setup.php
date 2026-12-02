@@ -13,6 +13,7 @@ require __DIR__.'/comparison-editor.php';
 require __DIR__.'/assistant.php';
 require __DIR__.'/tasks.php';
 require __DIR__.'/partners.php';
+require __DIR__.'/assignments.php';
 if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
 umask(0077);
 try{
@@ -30,7 +31,7 @@ try{
     $dir=private_dir();
     }
     foreach(['photos','sessions'] as $name){$p=$dir.'/'.$name;if(!is_dir($p)&&!mkdir($p,0700))throw new RuntimeException('Cannot create '.$name);}
-    $db=db($dir);migrate($db);media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);provider_migrate($db);plan_migrate($db);heritage_migrate($db);video_migrate($db);comparison_migrate($db);assist_migrate($db);task_migrate($db);partner_migrate($db);media_dir($dir);release_dir($dir);
+    $db=db($dir);migrate($db);media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);provider_migrate($db);plan_migrate($db);heritage_migrate($db);video_migrate($db);comparison_migrate($db);assist_migrate($db);task_migrate($db);assignment_migrate($db);partner_migrate($db);media_dir($dir);release_dir($dir);
     if($migrateOnly){fwrite(STDOUT,"Schema updated without changing accounts.\n");exit;}
     $hash=password_hash($password,PASSWORD_DEFAULT);
     $db->exec('BEGIN IMMEDIATE');
