@@ -34,31 +34,37 @@ function catalog_http(string $url,int $max):string{
 function catalog_refresh(string $dir):array{
  $commit=json_decode(catalog_http('https://api.github.com/repos/deputat36/hoper/commits/main',2*1048576),true,512,JSON_THROW_ON_ERROR);
  $sha=$commit['sha']??'';if(!is_string($sha)||!preg_match('/^[a-f0-9]{40}$/D',$sha))throw new RuntimeException('Invalid commit SHA');
- $snapshot=catalog_parse(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/catalog.js',12*1048576),$sha);
- $visits=json_decode(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/place-visits.json',12*1048576),true,512,JSON_THROW_ON_ERROR);
+ $snapshot=catalog_snapshot($sha,fn(string $file,int $max)=>catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/'.$file,$max));
+ catalog_install_snapshot($dir,$snapshot);return $snapshot;
+}
+function catalog_snapshot(string $sha,callable $read):array{
+ $snapshot=catalog_parse($read('catalog.js',12*1048576),$sha);
+ $visits=json_decode($read('place-visits.json',12*1048576),true,512,JSON_THROW_ON_ERROR);
  if(!is_array($visits['places']??null)||!is_array($visits['sources']??null))throw new RuntimeException('Invalid editorial snapshot');
- $providers=json_decode(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/providers.json',4*1048576),true,512,JSON_THROW_ON_ERROR);
+ $providers=json_decode($read('providers.json',4*1048576),true,512,JSON_THROW_ON_ERROR);
  if(($providers['schemaVersion']??null)!==1||!is_array($providers['organizations']??null)||!is_array($providers['services']??null))throw new RuntimeException('Invalid provider snapshot');
- $events=json_decode(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/events.json',4*1048576),true,512,JSON_THROW_ON_ERROR);
+ $events=json_decode($read('events.json',4*1048576),true,512,JSON_THROW_ON_ERROR);
  if(($events['schemaVersion']??null)!==1||!is_array($events['events']??null)||!is_array($events['occurrences']??null))throw new RuntimeException('Invalid event snapshot');
  $history=[];
  foreach(['people'=>'historical-people.json','timeline'=>'historical-timeline.json','articles'=>'articles.json'] as $key=>$file){
-  $data=json_decode(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/'.$file,4*1048576),true,512,JSON_THROW_ON_ERROR);
+  $data=json_decode($read($file,4*1048576),true,512,JSON_THROW_ON_ERROR);
   if(($data['schemaVersion']??null)!==1||!is_array($data[$key==='timeline'?'events':$key]??null))throw new RuntimeException('Invalid historical snapshot');
   $history[$key]=$data;
  }
- $registry=trim(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/entity-registry.js',4*1048576));
+ $registry=trim($read('entity-registry.js',4*1048576));
  if(!str_starts_with($registry,'export default ')||!str_ends_with($registry,';'))throw new RuntimeException('Invalid profile registry');
  $registry=json_decode(substr($registry,15,-1),true,512,JSON_THROW_ON_ERROR);
  if(!is_array($registry['placeProfiles']??null))throw new RuntimeException('Invalid profile registry');
  $snapshot['profiles']=$registry['placeProfiles'];
- $snapshot['video']=video_catalog_parse(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/videos.js',4*1048576));
+ $snapshot['video']=video_catalog_parse($read('videos.js',4*1048576));
  $snapshot['visits']=$visits;$snapshot['providers']=$providers;$snapshot['events']=$events;$snapshot['history']=$history;
+ return $snapshot;
+}
+function catalog_install_snapshot(string $dir,array $snapshot):void{
  $temp=tempnam($dir,'catalog-');if($temp===false)throw new RuntimeException('Cannot write catalog');
  try{
   if(file_put_contents($temp,json_encode($snapshot,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR))===false||!chmod($temp,0600)||!rename($temp,$dir.'/catalog.json'))throw new RuntimeException('Cannot install catalog');
  }finally{if(is_file($temp))unlink($temp);}
- return $snapshot;
 }
 function catalog_read(string $dir):?array{
  $path=$dir.'/catalog.json';if(!is_file($path))return null;
