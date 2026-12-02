@@ -15,21 +15,44 @@ function readFilters(){
   field.value=[...field.options].some(o=>o.value===value)?value:'';
  }
 }
-function filterMatches(item){return !filters||keys.every(key=>!filters.elements.namedItem(key).value||filters.elements.namedItem(key).value===item.dataset['event'+key[0].toUpperCase()+key.slice(1)]);}
-function saveFilters(){
+const eventFilterValue=(item,key)=>item.dataset['event'+key[0].toUpperCase()+key.slice(1)];
+function filterMatches(item){return !filters||keys.every(key=>!filters.elements.namedItem(key).value||filters.elements.namedItem(key).value===eventFilterValue(item,key));}
+function eventHashTarget(){
+ if(!upcomingList||!archiveList||!location.hash)return null;
+ let id;
+ try{id=decodeURIComponent(location.hash.slice(1));}catch{return null;}
+ const target=document.getElementById(id);
+ return target?.matches('[data-event-start]')&&(target.parentElement===upcomingList||target.parentElement===archiveList)?target:null;
+}
+function saveFilters(clearHiddenTarget=false){
  const url=new URL(location.href);
  for(const key of keys){
   const value=filters.elements.namedItem(key).value;
   if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
  }
+ // An intentional filter change takes precedence over an old session anchor.
+ const target=clearHiddenTarget?eventHashTarget():null;
+ if(target&&!filterMatches(target))url.hash='afisha-calendar';
  history.replaceState(null,'',url);
+}
+// Opening a specific session is an explicit navigation action. Keep compatible
+// filters, but remove any that would hide the requested session.
+function revealEventTarget(){
+ const target=eventHashTarget();
+ if(!filters||!target||filterMatches(target))return;
+ for(const key of keys){
+  const field=filters.elements.namedItem(key);
+  if(field.value&&field.value!==eventFilterValue(target,key))field.value='';
+ }
+ saveFilters();
 }
 if(filters){
  readFilters();
+ revealEventTarget();
  filters.hidden=false;
- filters.addEventListener('change',()=>{saveFilters();updateCalendar();});
- filters.addEventListener('reset',e=>{e.preventDefault();for(const key of keys)filters.elements.namedItem(key).value='';saveFilters();updateCalendar();});
- window.addEventListener('popstate',()=>{readFilters();updateCalendar();});
+ filters.addEventListener('change',()=>{saveFilters(true);updateCalendar();});
+ filters.addEventListener('reset',e=>{e.preventDefault();for(const key of keys)filters.elements.namedItem(key).value='';saveFilters(true);updateCalendar();});
+ window.addEventListener('popstate',()=>{readFilters();revealEventTarget();updateCalendar();openArchiveTarget(true);});
 }
 const fromElement=el=>({start:el.dataset.eventStart,end:el.dataset.eventEnd??null,status:el.dataset.eventStatus});
 function updateCalendar(){
@@ -94,11 +117,8 @@ function syncEventActions(now){
 }
 window.addEventListener('storage',e=>{if(e.key===tripEventKey)syncEventActions(Date.now());});
 function openArchiveTarget(focus=false){
-  if(!archiveList||!location.hash)return;
-  let id;
-  try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
-  const target=document.getElementById(id);
-  if(!target?.matches('[data-event-start]')||target.hidden)return;
+  const target=eventHashTarget();
+  if(!target||target.hidden)return;
   if(archiveList.contains(target))archive.open=true;
   if(focus){
     target.tabIndex=-1;
@@ -107,6 +127,6 @@ function openArchiveTarget(focus=false){
   }
 }
 updateCalendar();
-window.addEventListener('pageshow',()=>{updateCalendar();openArchiveTarget(true);});
-window.addEventListener('hashchange',()=>openArchiveTarget(true));
+window.addEventListener('pageshow',()=>{readFilters();revealEventTarget();updateCalendar();openArchiveTarget(true);});
+window.addEventListener('hashchange',()=>{revealEventTarget();updateCalendar();openArchiveTarget(true);});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCalendar();});
