@@ -15,6 +15,7 @@ function catalog_parse(string $raw,string $sha):array{
   foreach(['locality','area','region','address','category','intro','see','visit','access','lodgingType','official'] as $k)$row[$k]=is_string($p[$k]??null)?$p[$k]:'';
   $row['aliases']=array_values(array_filter(is_array($p['aliases']??null)?$p['aliases']:[],'is_string'));
   $row['cover']=is_array($p['cover']??null)?$p['cover']:null;
+  $row['gallery']=is_array($p['gallery']??null)?$p['gallery']:[];
   $places[$id]=$row;
  }
  uasort($places,fn($a,$b)=>strcmp($a['name'],$b['name']));
