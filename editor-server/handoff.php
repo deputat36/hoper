@@ -4,6 +4,7 @@ declare(strict_types=1);
 function media_handoff(PDO $db,string $dir,string $id,?array $catalog,string $expectedSha,int $metadataVersion,int $linkVersion,string $generation):string{
  if(!$catalog||$catalog['sha']!==$expectedSha)throw new InvalidArgumentException('Обновите каталог и повторите проверку.');
  if(!extension_loaded('zip'))throw new InvalidArgumentException('Для пакета требуется расширение PHP Zip.');
+ storage_guard($dir,20*1048576);
  $temp=tempnam($dir,'handoff-');if($temp===false)throw new RuntimeException('Cannot create package');
  $zip=new ZipArchive();$opened=false;
  try{
