@@ -3,6 +3,7 @@
 This is not a TLS test. Never deploy the temporary router.
 """
 import http.client
+import fcntl
 import io
 import json
 import os
@@ -75,6 +76,25 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             check(form('/',{'action':'login','csrf':'bad','login':'editor','password':password})[0]==400,'CSRF rejected')
             check(form('/',{'action':'login','csrf':token,'login':'editor','password':password})[0]==303,'Login works')
             status,html,_=req('GET','/');check(status==200 and 'Принять материалы'.encode() in html,'Authenticated dashboard');token=csrf(html)
+            # Maintenance is global, not an ordinary editor setting. No database or session mutation while paused.
+            def service(action,ok=True):
+                result=subprocess.run(['php',str(ROOT/'service.php'),action],env=env,capture_output=True,text=True)
+                check((result.returncode==0)==ok,'Maintenance command: '+action)
+                return result.stdout.strip()
+            with (data/'service.lock').open('rb') as guard:
+                fcntl.flock(guard,fcntl.LOCK_SH)
+                service('on',ok=False)
+                check(service('status')=='open','Busy request prevents maintenance switch')
+            check(service('on')=='paused','Pause editor')
+            before=(data/'editor.sqlite').read_bytes()
+            for path in ['/','/?tasks=1','/?staff=1','/?photo='+'a'*32]:
+                check(req('GET',path)[0]==503,'Maintenance GET blocked')
+            check(form('/',{'csrf':token,'action':'add','note':'Must not be accepted','rights':'unknown'})[0]==503,'Maintenance write blocked')
+            check((data/'editor.sqlite').read_bytes()==before,'Paused database unchanged')
+            worker=subprocess.run(['python3',str(ROOT/'release-worker.py'),'--data',str(data)],env=env,capture_output=True,text=True)
+            check(worker.returncode==0 and 'Maintenance mode active' in worker.stdout,'Paused release worker skipped')
+            check(service('off')=='open','Resume editor')
+            check(req('GET','/')[0]==200,'Session resumes after maintenance')
             # Visit each module on the real snapshot with and without authentication.
             for path,label in [('places','Черновики'),('providers','Организации и услуги'),('plans','Маршруты и события'),('heritage','История, личности и статьи'),('videos','Авторы, видео и плейлисты'),('compare','Тогда и сейчас'),('quality','Центр качества каталога'),('health','Проверка рабочего сервера'),('work','Продолжить работу'),('tasks','Редакционные задания'),('partners','Партнёры и сотрудничество'),('publish','Центр публикаций')]:
                 check(req('GET','/?'+path+'=1',send_cookie=False)[0]==403,'Anonymous module rejected: '+path)
