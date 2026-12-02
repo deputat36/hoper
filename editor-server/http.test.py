@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             check(form('/',{'action':'login','csrf':token,'login':'editor','password':password})[0]==303,'Login works')
             status,html,_=req('GET','/');check(status==200 and 'Принять материалы'.encode() in html,'Authenticated dashboard');token=csrf(html)
             # Visit each module on the real snapshot with and without authentication.
-            for path,label in [('places','Черновики'),('providers','Организации и услуги'),('plans','Маршруты и события'),('heritage','История, личности и статьи'),('videos','Авторы, видео и плейлисты'),('compare','Тогда и сейчас'),('quality','Центр качества каталога'),('health','Проверка рабочего сервера'),('work','Продолжить работу'),('tasks','Редакционные задания'),('partners','Партнёры и сотрудничество')]:
+            for path,label in [('places','Черновики'),('providers','Организации и услуги'),('plans','Маршруты и события'),('heritage','История, личности и статьи'),('videos','Авторы, видео и плейлисты'),('compare','Тогда и сейчас'),('quality','Центр качества каталога'),('health','Проверка рабочего сервера'),('work','Продолжить работу'),('tasks','Редакционные задания'),('partners','Партнёры и сотрудничество'),('publish','Центр публикаций')]:
                 check(req('GET','/?'+path+'=1',send_cookie=False)[0]==403,'Anonymous module rejected: '+path)
                 status,html,_=req('GET','/?'+path+'=1')
                 check(status==200 and label.encode() in html,'Authenticated module: '+path)
@@ -212,6 +212,13 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             db=sqlite3.connect(data/'editor.sqlite')
             draft=json.loads(db.execute('SELECT body FROM place_drafts WHERE id=?',(did,)).fetchone()[0]);db.close()
             check(draft['facts']['hours']['confirmed'] is False,'Assistant does not approve facts')
+            status,html,_=req('GET','/?publish=1&state=all')
+            check(status==200 and did.encode() in html and pid.encode() in html,'Publication center includes saved draft and photo')
+            status,html,_=req('GET','/?publish=1&kind=place&state=blocked')
+            check(status==200 and did.encode() in html and 'Проверьте факт'.encode() in html,'Unconfirmed fact blocks publication readiness')
+            status,html,_=req('GET','/?publish=1&kind=place&state=ready')
+            check(status==200 and did.encode() not in html,'Unconfirmed draft not ready')
+            check(form('/',{'csrf':token,'action':'media-handoff','id':pid,'metadata_version':'1','links_version':'0','generation':'a'*32,'catalog_sha':'a'*40})[0]==400,'Manual photo export requires explicit confirmation')
             subprocess.run(['php',str(ROOT/'setup.php'),'editor'],env=env,input=password+'-new\n',text=True,check=True)
             check(req('GET','/?health=1')[0]==403,'Password change revokes old session')
             status,html,_=req('GET','/');token=csrf(html)
@@ -233,7 +240,7 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             check(form('/',{'csrf':token,'action':'login','login':'collector','password':contributor_password})[0]==303,'Collector login')
             status,html,_=req('GET','/');token=csrf(html)
             check(status==200 and 'Передать материалы'.encode() in html and 'Входящие материалы'.encode() not in html and 'Тестовая запись'.encode() not in html,'Restricted screen')
-            for path in ['/?'+k+'=1' for k in ('partners','tasks','work','places','health','quality','providers','plans','heritage','videos','compare','assistant','inbox')]+['/?photo='+pid,'/?derivative='+pid,'/?media='+pid,'/'+partner_location,'/'+task_location]:
+            for path in ['/?'+k+'=1' for k in ('partners','tasks','work','places','health','quality','providers','plans','heritage','videos','compare','assistant','inbox','publish')]+['/?photo='+pid,'/?derivative='+pid,'/?media='+pid,'/'+partner_location,'/'+task_location]:
                 check(req('GET',path)[0]==403,'Restricted GET: '+path)
             for action in ['state','edit-intake','catalog-refresh','partner-new','task-new','place-new','video-export','media-handoff','release-enqueue','quality-export']:
                 check(form('/',{'csrf':token,'action':action,'id':pid})[0]==403,'Restricted POST: '+action)
