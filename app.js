@@ -917,7 +917,7 @@ async function openReadiness(){
   if(!readinessDialog.open)readinessDialog.showModal();
   readinessFailed=false;renderReadiness();
   if(readinessData)return;
-  if(!readinessRequest)readinessRequest=import('./data/visit-readiness.js?v=3').then(module=>{readinessData=module.default;}).catch(()=>{readinessFailed=true;}).finally(()=>{readinessRequest=null;});
+  if(!readinessRequest)readinessRequest=import('./data/visit-readiness.js?v=4').then(module=>{readinessData=module.default;}).catch(()=>{readinessFailed=true;}).finally(()=>{readinessRequest=null;});
   await readinessRequest;renderReadiness();
 }
 $('trip-readiness-open').addEventListener('click',openReadiness);
@@ -1257,7 +1257,7 @@ function renderDetailFromUrl() {
   $('detail-content').innerHTML = place ? placeDetail(place) : routeDetail(route);
   if (place) {
     const container = $('legacy-place-sources');
-    placeSources ||= import('./data/place-sources.js').then(module => module.default);
+    placeSources ||= import('./data/place-sources.js?v=route-facts-1').then(module => module.default);
     placeSources.then(sources => {
       if (container.isConnected && sources[place.id]?.length) container.innerHTML = sourcesList(sources[place.id]);
     }).catch(() => {});
