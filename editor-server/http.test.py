@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Exercise the actual front controller and uploads on loopback with a test-only HTTPS marker.
+This is not a TLS test. Never deploy the temporary router.
+"""
+import http.client
+import io
+import os
+import re
+import socket
+import sqlite3
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+from urllib.parse import urlencode
+from PIL import Image
+
+ROOT=Path(__file__).resolve().parent
+def check(ok,msg):
+    if not ok:raise AssertionError(msg)
+with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
+    root=Path(tmp);data=root/'private';data.mkdir(mode=0o700)
+    env={**os.environ,'PRIKHOPERYE_EDITOR_DATA':str(data)}
+    password='fixture-password-12345'
+    subprocess.run(['php',str(ROOT/'setup.php'),'editor'],env=env,input=password+'\n',text=True,check=True)
+    router=root/'router.php'
+    router.write_text("<?php $_SERVER['HTTPS']='on'; if (parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH)==='/') {require "+repr(str(ROOT/'public/index.php'))+"; return true;} return false;")
+    with socket.socket() as sock:
+        sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
+    log=root/'server.log'
+    with log.open('wb') as stream:
+        process=subprocess.Popen(['php','-d','upload_max_filesize=15M','-d','post_max_size=70M','-d','memory_limit=384M','-S','127.0.0.1:'+str(port),'-t',str(ROOT/'public'),str(router)],env=env,stdout=stream,stderr=stream)
+        cookie=''
+        def req(method,path,body=None,content_type=None,send_cookie=True):
+            global cookie
+            headers={}
+            if content_type:headers['Content-Type']=content_type
+            if cookie and send_cookie:headers['Cookie']=cookie
+            c=http.client.HTTPConnection('127.0.0.1',port,timeout=10)
+            try:
+                c.request(method,path,body=body,headers=headers)
+                r=c.getresponse();payload=r.read();new=r.getheader('Set-Cookie')
+                if new and send_cookie:cookie=new.split(';',1)[0]
+                return r.status,payload,r.getheaders()
+            finally:c.close()
+        def form(path,fields):
+            return req('POST',path,urlencode(fields),'application/x-www-form-urlencoded')
+        def csrf(html):
+            return re.search(rb'name="csrf" value="([a-f0-9]{64})"',html)[1].decode()
+        try:
+            for i in range(50):
+                try:
+                    status,html,headers=req('GET','/');break
+                except OSError:time.sleep(.1)
+            else:raise AssertionError('PHP did not start')
+            check(status==200 and 'Вход в редакцию'.encode() in html,'Login page')
+            check(any(k.lower()=='set-cookie' and 'secure' in v.lower() and 'httponly' in v.lower() for k,v in headers),'Secure session cookie')
+            token=csrf(html)
+            check(form('/',{'action':'login','csrf':'bad','login':'editor','password':password})[0]==400,'CSRF rejected')
+            check(form('/',{'action':'login','csrf':token,'login':'editor','password':password})[0]==303,'Login works')
+            status,html,_=req('GET','/');check(status==200 and 'Принять материалы'.encode() in html,'Authenticated dashboard');token=csrf(html)
+            b=io.BytesIO();Image.new('RGB',(800,400),(23,90,120)).save(b,format='JPEG');raw=b.getvalue()
+            boundary='fixtureBoundary987654'
+            parts=[]
+            for name,value in {'csrf':token,'action':'add','place_name':'Тестовое место','note':'Тестовая запись','rights':'unknown','place_id':'','author':'Тестовый автор'}.items():
+                parts.append(('--'+boundary+'\r\nContent-Disposition: form-data; name="'+name+'"\r\n\r\n'+value+'\r\n').encode())
+            parts.append(('--'+boundary+'\r\nContent-Disposition: form-data; name="photos[]"; filename="fixture.jpg"\r\nContent-Type: image/jpeg\r\n\r\n').encode()+raw+b'\r\n')
+            body=b''.join(parts)+('--'+boundary+'--\r\n').encode()
+            check(req('POST','/',body,'multipart/form-data; boundary='+boundary)[0]==303,'Photo upload')
+            db=sqlite3.connect(data/'editor.sqlite')
+            pid=db.execute('SELECT id FROM photos').fetchone()[0];db.close()
+            check((data/'photos'/pid).read_bytes()==raw,'Original preserved')
+            check(req('GET','/?photo='+pid,send_cookie=False)[0]==403,'Anonymous original rejected')
+            check(req('GET','/?photo='+pid)[1]==raw,'Authenticated download')
+            status,html,_=req('GET','/?media='+pid);check(status==200,'Photo editor');token=csrf(html)
+            check(form('/?media='+pid,{'action':'media-prepare','csrf':token,'id':pid})[0]==303,'Prepare derivatives')
+            check(req('GET','/?derivative='+pid,send_cookie=False)[0]==403,'Anonymous preview rejected')
+            status,webp,_=req('GET','/?derivative='+pid)
+            check(status==200 and webp[:4]==b'RIFF' and webp[8:12]==b'WEBP','Authenticated WebP')
+            for path in ('/lib.php','/setup.php','/private/editor.sqlite','/photos/'+pid):
+                check(req('GET',path,send_cookie=False)[0]==404,'Private path not exposed: '+path)
+            check(form('/',{'csrf':token,'action':'logout'})[0]==303,'Logout')
+            check(req('GET','/?photo='+pid)[0]==403,'Logged-out access denied')
+        finally:
+            process.terminate();process.wait(timeout=10)
+print('Editor HTTP intake and private media: OK (loopback only, TLS not tested)')
