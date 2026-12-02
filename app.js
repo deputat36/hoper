@@ -1570,13 +1570,16 @@ function closeIncoming() {
 }
 
 $('incoming-trip-add').addEventListener('click', () => {
-  const wasEmpty=!trip.places().length;
+  const before = trip.places().length;
   trip.add(incoming.places.map(place => place.id));
-  if(wasEmpty) trip.setRoundTrip(incoming.roundTrip);
-  $('trip-mode').value = incoming.mode;
+  if (!before) {
+    trip.setRoundTrip(incoming.roundTrip);
+    $('trip-mode').value = incoming.mode;
+  }
   closeIncoming();
   updateTrip();
-  notify('Остановки добавлены в ваш маршрут');
+  if (!trip.draftIsStored()) notify('Изменение маршрута действует до обновления страницы. План можно скопировать.');
+  else notify(trip.places().length > before ? 'Остановки добавлены в ваш маршрут' : 'Все остановки уже есть в вашем маршруте');
 });
 $('incoming-trip-close').addEventListener('click', closeIncoming);
 $('saved-nav').addEventListener('click', () => {

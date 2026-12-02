@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="./guide.css">
   <link rel="stylesheet" href="/trip-events.css?v=1">
   <link rel="modulepreload" href="./data/catalog.js?v=mural-date-1">
-  <script type="module" src="./app.js?v=session-status-1"></script>
+  <script type="module" src="./app.js?v=route-trip-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -257,6 +257,7 @@
       <section id="trip-events" class="guide-section" aria-labelledby="trip-events-h"><h3 id="trip-events-h">События в путешествии</h3><p>События имеют собственную дату и время. Добавляйте их в афише, а площадки — в остановки маршрута.</p><p id="trip-event-status" role="status">Выберите событие в афише.</p><ul id="trip-event-list" class="trip-event-list"></ul><div class="guide-actions"><a class="button outline" href="/afisha/">Выбрать событие</a></div><p class="trip-note">Сохранённые путешествия включают события. Печатный план и копирование текста с остановками включают расписание; ссылка на маршрут пока передаёт только остановки.</p></section>
       <section id="incoming-trip" class="incoming-trip" aria-labelledby="incoming-trip-title" hidden>
         <h3 id="incoming-trip-title">Маршрут по ссылке</h3>
+        <p>Если у вас уже есть план, новые остановки добавятся в конец, а способ передвижения останется прежним.</p>
         <p id="incoming-trip-round" hidden>Круговой маршрут с возвращением к старту. Настройка применяется при добавлении в пустой план.</p><ol id="incoming-trip-stops"></ol>
         <div class="guide-actions">
           <button id="incoming-trip-add" class="button primary" type="button">Добавить в мой маршрут</button>
