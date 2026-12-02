@@ -851,7 +851,8 @@ try {
   assert((await libraryPage.locator('#trip-print-content').innerText()).includes('650,25'));
   assert(!(await libraryPage.locator('[data-print-stop="hoper-ecosystems-tour"]').innerText()).includes('Учтённые расходы:'));
   await libraryPage.locator('#trip-print-close').click();
-  await libraryPage.locator('#trip-library-open').click();
+  await libraryPage.getByRole('button',{name:'Сохранить маршрут',exact:true}).click();
+  assert(await libraryPage.locator('#trip-library-name').evaluate(input=>document.activeElement===input));
   await libraryPage.locator('#trip-library-name').fill('Первый план');
   await libraryPage.locator('#trip-library-save').click();
   assert.equal(await libraryPage.locator('#trip-library-list [data-library-action="open"]').count(),1);
@@ -860,6 +861,7 @@ try {
   assert.equal(await libraryPage.evaluate(()=>localStorage.getItem('prikhoperye100.trip.time.v1')),null);
   assert.equal(await libraryPage.evaluate(()=>localStorage.getItem('prikhoperye100.trip.expenses.v1')),null);
   await libraryPage.locator('#trip-library-close').click();
+  assert(await libraryPage.locator('#trip-save-open').isHidden());
   await libraryPage.locator('#query').fill('Солнечный');
   await libraryPage.locator('#card-grid [data-plan-toggle="kalinino-solnechny"]').first().click();
   await libraryPage.locator('#trip-library-open').click();

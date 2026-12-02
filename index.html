@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="./guide.css">
   <link rel="stylesheet" href="/trip-events.css?v=1">
   <link rel="modulepreload" href="./data/catalog.js?v=places-77">
-  <script type="module" src="./app.js?v=home-search-1"></script>
+  <script type="module" src="./app.js?v=trip-save-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -271,6 +271,7 @@
         <ol id="trip-stops" class="trip-stops" aria-label="Порядок остановок"></ol>
         <aside class="trip-actions">
           <p id="trip-summary" aria-live="polite"></p>
+          <button id="trip-save-open" class="button outline" type="button" aria-haspopup="dialog" aria-controls="trip-library-dialog">Сохранить маршрут</button>
           <label class="trip-mode" for="trip-mode">Способ передвижения</label>
           <div class="filter"><select id="trip-mode"><option value="auto">На машине</option><option value="pd">Пешком</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div>
           <div class="trip-endpoint-fields"><label for="trip-endpoint-start">Начальная остановка</label><select id="trip-endpoint-start"></select><label class="trip-round-label"><input id="trip-endpoint-round" type="checkbox"> Вернуться к начальной остановке</label><label for="trip-endpoint-end">Конечная остановка</label><select id="trip-endpoint-end"></select></div>

@@ -838,6 +838,10 @@ function openTripLibrary(){
   renderTripLibrary();
 }
 $('trip-library-open').addEventListener('click',openTripLibrary);
+$('trip-save-open').addEventListener('click',()=>{
+  openTripLibrary();
+  $('trip-library-name').focus();
+});
 $('map-trip-library-open').addEventListener('click',openTripLibrary);
 $('trip-library-close').addEventListener('click',()=>libraryDialog.close());
 function libraryFeedback(result,success){
