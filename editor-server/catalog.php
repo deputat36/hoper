@@ -18,7 +18,7 @@ function catalog_parse(string $raw,string $sha):array{
   $places[$id]=$row;
  }
  uasort($places,fn($a,$b)=>strcmp($a['name'],$b['name']));
- return ['sha'=>$sha,'fetched_at'=>now_utc(),'places'=>$places];
+ return ['sha'=>$sha,'fetched_at'=>now_utc(),'places'=>$places,'routes'=>$data['routes']??[]];
 }
 function catalog_http(string $url,int $max):string{
  if(!extension_loaded('curl'))throw new RuntimeException('cURL required');
@@ -34,7 +34,9 @@ function catalog_refresh(string $dir):array{
  if(!is_array($visits['places']??null)||!is_array($visits['sources']??null))throw new RuntimeException('Invalid editorial snapshot');
  $providers=json_decode(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/providers.json',4*1048576),true,512,JSON_THROW_ON_ERROR);
  if(($providers['schemaVersion']??null)!==1||!is_array($providers['organizations']??null)||!is_array($providers['services']??null))throw new RuntimeException('Invalid provider snapshot');
- $snapshot['visits']=$visits;$snapshot['providers']=$providers;
+ $events=json_decode(catalog_http('https://raw.githubusercontent.com/deputat36/hoper/'.$sha.'/data/events.json',4*1048576),true,512,JSON_THROW_ON_ERROR);
+ if(($events['schemaVersion']??null)!==1||!is_array($events['events']??null)||!is_array($events['occurrences']??null))throw new RuntimeException('Invalid event snapshot');
+ $snapshot['visits']=$visits;$snapshot['providers']=$providers;$snapshot['events']=$events;
  $temp=tempnam($dir,'catalog-');if($temp===false)throw new RuntimeException('Cannot write catalog');
  try{
   if(file_put_contents($temp,json_encode($snapshot,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR))===false||!chmod($temp,0600)||!rename($temp,$dir.'/catalog.json'))throw new RuntimeException('Cannot install catalog');
