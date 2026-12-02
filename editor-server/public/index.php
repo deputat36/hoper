@@ -1,0 +1,89 @@
+<?php
+declare(strict_types=1);
+require dirname(__DIR__).'/lib.php';
+ini_set('display_errors','0');
+umask(0077);
+header('Cache-Control: no-store, private');
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
+header('X-Robots-Tag: noindex, nofollow');
+header('Referrer-Policy: no-referrer');
+header("Content-Security-Policy: default-src 'self'; style-src 'self'; script-src 'none'; img-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+if (!in_array(strtolower((string)($_SERVER['HTTPS']??'')),['on','1'],true)) {
+    http_response_code(403);exit('Для работы редакции требуется HTTPS.');
+}
+try{
+    $dir=private_dir();$db=db($dir);
+    if(!is_dir($dir.'/sessions')||!is_dir($dir.'/photos')||!is_file($dir.'/editor.sqlite'))throw new RuntimeException('Run CLI setup');
+    ini_set('session.save_path',$dir.'/sessions');ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');
+    session_name('PrikhoperyeEditor');
+    session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
+    session_start();
+    $user=actor($db);$error='';$flash=$_SESSION['flash']??'';unset($_SESSION['flash']);
+    $method=$_SERVER['REQUEST_METHOD']??'GET';
+    if($method==='POST'){
+        try{
+            csrf_check();$action=field($_POST,'action',40);
+            if($action==='login'&&!$user){
+                $login=field($_POST,'login',120);$password=$_POST['password']??'';
+                if(!is_string($password)||strlen($password)>1024)throw new InvalidArgumentException('Вход не выполнен.');
+                $id=login_attempt($db,$login,$password,$_SERVER['REMOTE_ADDR']??'unknown');
+                if(!$id)throw new InvalidArgumentException('Вход не выполнен. Проверьте данные или повторите позже.');
+                session_regenerate_id(true);$_SESSION=['editor_id'=>$id,'login_at'=>time(),'last'=>time(),'csrf'=>bin2hex(random_bytes(32))];
+            }elseif($user){
+                if($action==='logout'){$_SESSION=[];session_destroy();}
+                elseif($action==='add'){
+                    $photos=collect_uploads($_FILES['photos']??[]);
+                    add_inbox($db,$dir,(int)$user['id'],$_POST,$photos);$_SESSION['flash']='Материалы сохранены на сервере.';
+                }elseif($action==='state'){
+                    $id=field($_POST,'id',32);$version=filter_var($_POST['version']??null,FILTER_VALIDATE_INT);
+                    if(!preg_match('/^[a-f0-9]{32}$/D',$id)||!$version)throw new InvalidArgumentException('Некорректная запись.');
+                    change_state($db,(int)$user['id'],$id,$version,field($_POST,'state',30),field($_POST,'decision',8000));
+                    $_SESSION['flash']='Решение записано в историю.';
+                }else{throw new InvalidArgumentException('Неизвестное действие.');}
+            }else{throw new InvalidArgumentException('Необходимо войти.');}
+            header('Location: ./',true,303);exit;
+        }catch(InvalidArgumentException $e){http_response_code(400);$error=$e->getMessage();}
+    }elseif($method!=='GET'){http_response_code(405);exit;}
+    if(isset($_GET['photo'])){
+        if(!$user){http_response_code(403);exit;}
+        $id=field($_GET,'photo',32);
+        if(!preg_match('/^[a-f0-9]{32}$/D',$id)){http_response_code(404);exit;}
+        $q=$db->prepare('SELECT * FROM photos WHERE id=?');$q->execute([$id]);$p=$q->fetch();$path=$dir.'/photos/'.$id;
+        if(!$p||!is_file($path)||filesize($path)!==(int)$p['bytes']){http_response_code(404);exit;}
+        session_write_close();
+        header('Content-Type: application/octet-stream');
+        header("Content-Disposition: attachment; filename=photo-".$id."; filename*=UTF-8''".rawurlencode($p['filename']));
+        header('Content-Length: '.$p['bytes']);readfile($path);exit;
+    }
+    $rows=[];$photosBy=[];$historyBy=[];$counts=[];$filter='';$search='';$page=1;$hasNext=false;
+    if($user){
+        $filter=field($_GET,'state',30);if(!isset(STATES[$filter]))$filter='';
+        $search=field($_GET,'q',400);$page=max(1,min(1000,(int)($_GET['page']??1)));
+        $sql='SELECT * FROM inbox WHERE 1=1';$args=[];
+        if($filter!==''){$sql.=' AND state=?';$args[]=$filter;}
+        if($search!==''){$sql.=' AND (instr(place_name,?)>0 OR instr(place_id,?)>0 OR instr(note,?)>0 OR instr(author,?)>0)';array_push($args,$search,$search,$search,$search);}
+        $sql.=' ORDER BY created_at DESC,id DESC LIMIT 31 OFFSET '.(($page-1)*30);
+        $q=$db->prepare($sql);$q->execute($args);$rows=$q->fetchAll();$hasNext=count($rows)>30;$rows=array_slice($rows,0,30);
+        $counts=$db->query('SELECT state,COUNT(*) n FROM inbox GROUP BY state')->fetchAll(PDO::FETCH_KEY_PAIR);
+        if($rows){
+            $ids=array_column($rows,'id');$in=implode(',',array_fill(0,count($ids),'?'));
+            $q=$db->prepare('SELECT * FROM photos WHERE inbox_id IN ('.$in.') ORDER BY id');$q->execute($ids);foreach($q as $r)$photosBy[$r['inbox_id']][]=$r;
+            $q=$db->prepare('SELECT audit.*,editors.login FROM audit JOIN editors ON editors.id=audit.editor_id WHERE inbox_id IN ('.$in.') ORDER BY audit.id DESC');$q->execute($ids);foreach($q as $r)$historyBy[$r['inbox_id']][]=$r;
+        }
+    }
+}catch(Throwable $e){error_log('Editor failure: '.$e->getMessage());http_response_code(503);exit('Редакция временно недоступна. Требуется проверка настроек сервера.');}
+?><!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Редакция · Прихопёрье</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div><strong>Прихопёрье</strong><small>Редакционный кабинет</small></div><?php if($user): ?><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><button name="action" value="logout">Выйти</button></form><?php endif; ?></header>
+<main><?php if($error): ?><p role="alert" class="error"><?=h($error)?></p><?php endif; ?><?php if($flash): ?><p role="status" class="notice"><?=h($flash)?></p><?php endif; ?>
+<?php if(!$user): ?><section><h1>Вход в редакцию</h1><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><label>Логин<input name="login" required autocomplete="username"></label><label>Пароль<input name="password" type="password" required autocomplete="current-password"></label><button class="primary" name="action" value="login">Войти</button></form></section>
+<?php else: ?>
+<section><h1>Принять материалы</h1><p>Фото и текст сохраняются в закрытом хранилище, без публикации на сайте.</p><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><div class="grid"><label>Название места (можно позже)<input name="place_name" maxlength="250" value="<?=h(is_string($_POST['place_name']??null)?$_POST['place_name']:'')?>"></label><label>ID существующей карточки (необязательно)<input name="place_id" maxlength="160" placeholder="bsk-museum" value="<?=h(is_string($_POST['place_id']??null)?$_POST['place_id']:'')?>"></label></div><label>Что прислали<textarea name="note" rows="4" maxlength="10000"><?=h(is_string($_POST['note']??null)?$_POST['note']:'')?></textarea></label><div class="grid"><label>Автор / источник<input name="author" maxlength="250" value="<?=h(is_string($_POST['author']??null)?$_POST['author']:'')?>"></label><label>Права на размещение<select name="rights"><?php foreach(RIGHTS as $k=>$label): ?><option value="<?=h($k)?>" <?=($_POST['rights']??'unknown')===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label></div><label>Фотографии — до 10 за раз, JPEG / PNG / WebP<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple></label><p class="muted">До 15 МБ на файл, до 60 МБ суммарно. Оригиналы не изменяются.</p><button class="primary" name="action" value="add">Сохранить материалы</button></form></section>
+<section><h2>Входящие материалы</h2><form method="get" class="grid"><label>Поиск<input type="search" name="q" value="<?=h($search)?>" placeholder="Место, автор, текст"></label><label>Статус<select name="state"><option value="">Все записи</option><?php foreach(STATES as $k=>$label): ?><option value="<?=h($k)?>" <?=$filter===$k?'selected':''?>><?=h($label)?> (<?=h($counts[$k]??0)?>)</option><?php endforeach; ?></select></label><button>Найти</button></form>
+<?php if(!$rows): ?><p>Записей пока нет.</p><?php endif; ?>
+<?php foreach($rows as $r): ?><article class="item"><div class="top"><h3><?=h($r['place_name']?:($r['place_id']?:'Место не определено'))?></h3><span class="status"><?=h(STATES[$r['state']]??$r['state'])?></span></div><p class="muted"><?=h($r['created_at'])?> · <?=h($r['place_id'])?></p><p class="note"><?=h($r['note'])?></p><p>Автор: <?=h($r['author']?:'не указан')?> · <?=h(RIGHTS[$r['rights']]??$r['rights'])?></p>
+<?php foreach($photosBy[$r['id']]??[] as $p): ?><p><a href="?photo=<?=h($p['id'])?>">Скачать <?=h($p['filename'])?></a> <span class="muted"><?=h($p['width'])?> × <?=h($p['height'])?> · <?=h(round($p['bytes']/1048576,2))?> МБ</span></p><?php endforeach; ?>
+<?php if($r['state']!=='published'): ?><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><input type="hidden" name="id" value="<?=h($r['id'])?>"><input type="hidden" name="version" value="<?=h($r['version'])?>"><div class="grid"><label>Статус<select name="state"><?php foreach(STATES as $k=>$label): if($k==='published')continue; ?><option value="<?=h($k)?>" <?=$r['state']===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label><label>Комментарий к решению<input name="decision" maxlength="2000"></label></div><button name="action" value="state">Записать решение</button></form><?php endif; ?>
+<details><summary>История решений</summary><?php foreach($historyBy[$r['id']]??[] as $a): ?><p><?=h($a['created_at'])?> · <?=h($a['login'])?> · <?=h(STATES[$a['new_state']]??$a['new_state'])?> · <?=h($a['note'])?></p><?php endforeach; ?></details></article><?php endforeach; ?>
+<nav class="top"><?php if($page>1): ?><a href="?<?=h(http_build_query(['q'=>$search,'state'=>$filter,'page'=>$page-1]))?>">← Назад</a><?php endif; ?><?php if($hasNext): ?><a href="?<?=h(http_build_query(['q'=>$search,'state'=>$filter,'page'=>$page+1]))?>">Следующая →</a><?php endif; ?></nav></section><?php endif; ?></main></body></html>
