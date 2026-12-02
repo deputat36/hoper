@@ -24,6 +24,13 @@ function render(){
   content.append(label,h);
   if(row.context)content.append(node('p',row.context,'portal-context'));
   if(row.summary)content.append(node('p',row.summary));
+  if(row.mapPlace){
+   const mapLink=node('a','На карте','button outline portal-map-link');
+   const params=new URLSearchParams({view:'map','map-place':row.mapPlace});
+   mapLink.href='/?'+params+'#catalog';
+   mapLink.setAttribute('aria-label','Показать на карте — '+row.name);
+   content.append(mapLink);
+  }
   li.append(content);fragment.append(li);
  }
  results.append(fragment);
@@ -36,7 +43,7 @@ archive.addEventListener('change',()=>{limit=30;sync();render();});
 more.addEventListener('click',()=>{limit+=30;render();});
 window.addEventListener('popstate',()=>{read();limit=30;render();});
 try{
- const {default:rows}=await import('./data/search-index.js?v=portal-8');
+ const {default:rows}=await import('./data/search-index.js?v=mobile-trip-1');
  index=preparePortalIndex(rows);render();
 }catch{
  status.textContent='Поисковый индекс не загрузился. Воспользуйтесь ссылками на разделы ниже или обновите страницу.';

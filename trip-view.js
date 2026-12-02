@@ -16,6 +16,9 @@ export function createTripView({ trip, icon, escape, linkPlace, onChange, onMap,
 
   function updateButtons() {
     const count = trip.places().length;
+    $('trip-save-open').hidden = !count;
+    const mapPlanLink = $('map-preview').querySelector('[data-map-plan-link]');
+    if(mapPlanLink) mapPlanLink.hidden = !count;
     $('trip-count').hidden = !count;
     $('trip-count').textContent = count;
     $('trip-nav').setAttribute('aria-label', count ? 'Мой маршрут · остановок ' + count : 'Мой маршрут');

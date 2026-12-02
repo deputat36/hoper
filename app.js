@@ -15,7 +15,7 @@ import { recommendationHolds, safetyHoldWarning, visitReadiness } from './trip-r
 import { assessVisit } from './trip-schedule.js?v=1';
 import { createDayPlan, dayPlanKey } from './trip-days.js?v=2';
 import { createTimeBudget, recommendations, durationSource, parseMinutes, formatMinutes, timeKey } from './trip-time.js?v=1';
-import { createTripView } from './trip-view.js?v=events-1';
+import { createTripView } from './trip-view.js?v=mobile-trip-1';
 import { requestRoadPath, routeRequest } from './routing.js?v=endpoints-1';
 import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js?v=guide-31';
 import { availableFeatures, featureDefinitions, featureKeys, featureRequirements, matchesFeatures } from './features.js?v=insights-v1';
@@ -193,6 +193,7 @@ function filterUrl() {
   const url = new URL(location.href);
   url.searchParams.delete('mapview');
   url.searchParams.delete('near');
+  url.searchParams.delete('map-place');
   for (const [key, value] of [
     ...Object.entries(filterParams).map(([id, param]) => [param, appliedFilters[id] === filterDefaults[id] ? '' : appliedFilters[id]]),
     ...Object.entries(checkboxFilters).map(([id, param]) => [param, appliedFilters[id] ? '1' : '']),
@@ -363,7 +364,7 @@ function mapPlacePreview(place) {
     '<p class="map-preview-copy">'+html(place.lead||place.intro)+'</p>'+
     '<p class="map-preview-access">'+html(accessLabels[place.access])+'</p>'+visitHoldNote(place)+
     '<div class="map-preview-actions">'+bookmark(place,'button outline')+tripButton(place)+'</div>'+
-    '<div class="map-preview-links">'+linkPlace(place,'Подробнее '+icon('arrow'))+navigationPointLink(place)+
+    '<div class="map-preview-links"><button class="text-button" type="button" data-open-planner data-map-plan-link'+(trip.places().length?'':' hidden')+'>Открыть маршрут</button>'+linkPlace(place,'Подробнее '+icon('arrow'))+navigationPointLink(place)+
     (canNavigate(place) ? '<a href="'+html(placeMapUrl(place))+'" target="_blank" rel="noopener noreferrer">Яндекс Карты '+icon('external')+'</a>' : '')+
     '</div></div>';
 }
@@ -371,7 +372,9 @@ function mapPlacePreview(place) {
 // Map state is local to this navigation entry, not part of a shareable search URL.
 let locationSession=false, locationRequest=0;
 const mapHistoryKey = () => location.pathname + location.search;
-const incomingMapView = decodeMapView(new URLSearchParams(location.search).get('mapview'));
+const initialMapParams = new URLSearchParams(location.search);
+const incomingMapView = decodeMapView(initialMapParams.get('mapview'));
+const incomingMapPlace = initialMapParams.get('map-place');
 function rememberMap(snapshot) {
   if (locationSession || state.view !== 'map' || state.tripOnly || state.savedOnly) return;
   try { history.replaceState({...history.state,prikhoperyeMap:{key:mapHistoryKey(),snapshot}},'',location.href); } catch {}
@@ -842,6 +845,10 @@ function openTripLibrary(){
   renderTripLibrary();
 }
 $('trip-library-open').addEventListener('click',openTripLibrary);
+$('trip-save-open').addEventListener('click',()=>{
+  openTripLibrary();
+  $('trip-library-name').focus();
+});
 $('map-trip-library-open').addEventListener('click',openTripLibrary);
 $('trip-library-close').addEventListener('click',()=>libraryDialog.close());
 function libraryFeedback(result,success){
@@ -860,11 +867,12 @@ function loadLibraryDraft(id){
   if(timeDialog.open)renderTimeStops();
   libraryFeedback(result,(id===null?'Новый черновик готов.':'Копия открыта для редактирования.')+(result.backup?' Предыдущий черновик сохранён автоматически.':''));
 }
-$('trip-library-save').addEventListener('click',()=>{
+$('trip-library-form').addEventListener('submit',event=>{
+  event.preventDefault();
   if(!persistTripMode()){libraryFeedback({ok:false,issue:'storage'},'');return;}
   const result=tripLibrary.save($('trip-library-name').value);
   if(result.ok)$('trip-library-name').value='';
-  libraryFeedback(result,'Копия сохранена.');
+  libraryFeedback(result,'Копия сохранена в этом браузере.');
 });
 $('trip-library-new').addEventListener('click',()=>loadLibraryDraft(null));
 $('trip-library-list').addEventListener('click',event=>{
@@ -1154,11 +1162,14 @@ function updateTrip() {
 }
 
 function jumpToPlanner() {
+  setMapFullscreen(false,false);
   const url = new URL(location.href);
   url.searchParams.delete('place');
   url.searchParams.delete('route');
   url.hash = 'planner';
-  history.replaceState(null, '', url);
+  const pageState = {...history.state};
+  delete pageState.portalDetail;
+  history.replaceState(pageState, '', url);
   renderDetailFromUrl();
   $('planner-disclosure').open = true;
   $('planner').scrollIntoView({ block: 'start' });
@@ -1650,6 +1661,10 @@ render();
 if(incomingMapView && state.view==='map' && !state.tripOnly && !state.savedOnly && map.restore(incomingMapView)){
   syncMapLayerButtons(incomingMapView);
   rememberMap(map.snapshot());
+} else if(state.view==='map' && incomingMapPlace && map.focusPlace(incomingMapPlace)){
+  const title = $('map-preview').querySelector('h3 a');
+  title.focus({preventScroll:true});
+  title.scrollIntoView({block:'center'});
 } else restoreMapHistory();
 revealHomeSection();
 renderDetailFromUrl();
