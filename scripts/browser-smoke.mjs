@@ -146,7 +146,11 @@ try {
   assert.equal(await page.locator('#portal-results a').count(),0);
   await go(page,'/');
   await page.locator('.hero-actions a[href="/podborki/borisoglebsk-s-detmi/"]').click();
-  await visible(page,'main a[href="/mesta/bsk-city-park/"]');
+  await visible(page,'#family-short-trip');
+  await page.getByRole('link',{name:'Открыть план из двух остановок'}).click();
+  await visible(page,'#incoming-trip');
+  assert.deepEqual(await page.locator('#incoming-trip-stops a').evaluateAll(links=>links.map(a=>a.pathname)),['/mesta/bsk-museum/','/mesta/bsk-city-park/']);
+  await page.locator('#incoming-trip-close').click();
   await go(page,'/');
   await page.locator('#more-ideas summary').click();
   await visible(page,'#guide-directory-h');
