@@ -20,6 +20,10 @@ on:
         description: Empty for preview; PUBLISH SHA or ROLLBACK SHA for actual release
         type: string
         required: false
+      preview_digest:
+        description: SHA-256 from the approved Preview release.json (empty for preview)
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -34,6 +38,7 @@ jobs:
       REV: ${{ inputs.revision }}
       HOST: ${{ inputs.host }}
       CONFIRM: ${{ inputs.confirmation }}
+      EXPECTED_DIGEST: ${{ inputs.preview_digest }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,6 +64,8 @@ jobs:
           rm -r "$site/scripts"
           python scripts/public-release-guard.py record "$site" "$RUNNER_TEMP/release.json" "$REV" "$HOST"
           python scripts/public-release-guard.py verify "$site" "$RUNNER_TEMP/release.json" "$REV" "$HOST"
+          digest=$(python scripts/public-release-guard.py approval "$OP" "$RUNNER_TEMP/release.json" "$EXPECTED_DIGEST")
+          printf 'Revision: %s\n\nHost: %s\n\nRelease manifest SHA-256: `%s`\n' "$REV" "$HOST" "$digest" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: public-release-record
@@ -85,6 +92,7 @@ jobs:
       REV: ${{ inputs.revision }}
       HOST: ${{ inputs.host }}
       CONFIRM: ${{ inputs.confirmation }}
+      EXPECTED_DIGEST: ${{ inputs.preview_digest }}
     steps:
       - uses: actions/checkout@v4
         with:
