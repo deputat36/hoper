@@ -132,6 +132,18 @@ try {
   await visible(page,'#portal-results a[href="/mesta/hoper-reserve/"]');
   assert.equal(new URL(page.url()).pathname,'/poisk/');
   assert.equal(new URL(page.url()).searchParams.get('q'),'Хопёрский заповедник');
+  for(const [query,path,guidance] of [
+    ['Где погулять зимой','/podborki/parki-i-skvery/','сезонный доступ'],
+    ['Что посмотреть за два часа','/podborki/borisoglebsk-po-puti/','заложите время на дорогу'],
+    ['Где поесть по дороге','/podborki/food/','Сверьте адрес со своим маршрутом'],
+  ]){
+    await page.locator('#portal-query').fill(query);
+    await page.locator('#portal-query').press('Enter');
+    await visible(page,'#portal-results a[href="'+path+'"]');
+    assert((await page.locator('#portal-status').textContent()).includes(guidance),query);
+  }
+  await page.locator('#portal-kind').selectOption('event');
+  assert.equal(await page.locator('#portal-results a').count(),0);
   await go(page,'/');
   await page.locator('.hero-actions a[href="/podborki/borisoglebsk-s-detmi/"]').click();
   await visible(page,'main a[href="/mesta/bsk-city-park/"]');

@@ -1,4 +1,4 @@
-import {labels,singular,preparePortalIndex,searchPortal,archived} from './search-portal-core.js?v=6';
+import {labels,singular,preparePortalIndex,searchPortal,archived} from './search-portal-core.js?v=7';
 const form=document.getElementById('portal-search-form'),input=document.getElementById('portal-query'),kind=document.getElementById('portal-kind'),archive=document.getElementById('portal-archive'),results=document.getElementById('portal-results'),status=document.getElementById('portal-status'),more=document.getElementById('portal-more');
 let index,limit=30;
 function read(){
@@ -16,7 +16,7 @@ function render(){
  const q=input.value.trim(),r=searchPortal(index,{q,kind:kind.value,includeArchive:archive.checked});
  results.replaceChildren();
  if(!q){status.textContent='Введите название места, города, события или маршрута.';more.hidden=true;return;}
- status.textContent=r.rows.length?(r.approximate?'Возможно, вы имели в виду: ':'Найдено: ')+r.rows.length:'Ничего не найдено. Попробуйте другое название, уберите фильтр или включите архив событий.';
+ status.textContent=r.guidance||(r.rows.length?(r.approximate?'Возможно, вы имели в виду: ':'Найдено: ')+r.rows.length:'Ничего не найдено. Попробуйте другое название, уберите фильтр или включите архив событий.');
  const fragment=document.createDocumentFragment();
  for(const row of r.rows.slice(0,limit)){
   const li=node('li',null,'guide-list-item portal-result'),content=node('div'),label=node('p',singular[row.kind]+(archived(row)?' · Архив':''),'guide-list-location');
