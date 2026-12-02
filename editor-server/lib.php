@@ -54,7 +54,7 @@ function csrf_check(): void {
 }
 function actor(PDO $db): ?array {
     if (empty($_SESSION['editor_id']) || time()-(int)($_SESSION['last']??0)>3600 || time()-(int)($_SESSION['login_at']??0)>43200) return null;
-    $q=$db->prepare('SELECT e.id,e.login,e.password_hash,COALESCE(a.role,'editor') role,COALESCE(a.nonce,'') nonce FROM editors e LEFT JOIN editor_access a ON a.editor_id=e.id WHERE e.id=? AND e.enabled=1');$q->execute([$_SESSION['editor_id']]);
+    $q=$db->prepare("SELECT e.id,e.login,e.password_hash,COALESCE(a.role,'editor') role,COALESCE(a.nonce,'') nonce FROM editors e LEFT JOIN editor_access a ON a.editor_id=e.id WHERE e.id=? AND e.enabled=1");$q->execute([$_SESSION['editor_id']]);
     $u=$q->fetch();if (!$u||!is_string($_SESSION['credential_stamp']??null)||!hash_equals(account_stamp($u),$_SESSION['credential_stamp']))return null;unset($u['password_hash'],$u['nonce']);$_SESSION['last']=time();return $u;
 }
 // Rate limit per server-observed address and globally, never trust X-Forwarded-For.
@@ -77,7 +77,7 @@ function login_attempt(PDO $db,string $login,string $password,string $ip,?string
         $db->prepare('DELETE FROM login_attempts WHERE window_start<?')->execute([$now-86400]);
         $db->exec('COMMIT');
     }catch(Throwable $e){$db->exec('ROLLBACK');throw $e;}
-    $q=$db->prepare('SELECT e.id,e.password_hash,COALESCE(a.role,'editor') role,COALESCE(a.nonce,'') nonce FROM editors e LEFT JOIN editor_access a ON a.editor_id=e.id WHERE e.login=? AND e.enabled=1');$q->execute([$login]);$u=$q->fetch();
+    $q=$db->prepare("SELECT e.id,e.password_hash,COALESCE(a.role,'editor') role,COALESCE(a.nonce,'') nonce FROM editors e LEFT JOIN editor_access a ON a.editor_id=e.id WHERE e.login=? AND e.enabled=1");$q->execute([$login]);$u=$q->fetch();
     $hash=$u['password_hash']??'$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.';
     $valid=password_verify($password,$hash);
     if(!$u||!$valid)return null;
