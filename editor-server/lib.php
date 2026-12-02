@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/storage.php';
 // Server-only editor. The web server document root must be editor-server/public.
 const MAX_FILE = 15 * 1024 * 1024;
 const MAX_BATCH = 60 * 1024 * 1024;
@@ -138,6 +139,7 @@ function add_inbox(PDO $db,string $dir,int $editor,array $data,array $photos,str
                 $db->exec('COMMIT');return $receipt['inbox_id'];
             }
         }
+        storage_guard($dir,array_sum(array_column($photos,'bytes')));
         $q=$db->prepare('INSERT INTO inbox(id,created_at,updated_at,place_id,place_name,note,author,rights,editor_id) VALUES(?,?,?,?,?,?,?,?,?)');$q->execute([$id,$now,$now,$place,$name,$note,$author,$rights,$editor]);
         $q=$db->prepare('INSERT INTO photos(id,inbox_id,filename,mime,bytes,sha256,width,height) VALUES(?,?,?,?,?,?,?,?)');
         foreach($photos as $p){
