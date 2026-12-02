@@ -151,6 +151,19 @@ try {
   await visible(page,'#incoming-trip');
   assert.deepEqual(await page.locator('#incoming-trip-stops a').evaluateAll(links=>links.map(a=>a.pathname)),['/mesta/bsk-museum/','/mesta/bsk-city-park/']);
   await page.locator('#incoming-trip-close').click();
+  const sharePage = await desktop.newPage();
+  watch(sharePage);
+  await sharePage.addInitScript(()=>{
+    Object.defineProperty(navigator,'share',{value:undefined});
+    Object.defineProperty(navigator,'clipboard',{value:{writeText:async url=>{window.copiedGuideUrl=url;}}});
+  });
+  for(const path of ['/podborki/borisoglebsk-s-detmi/','/marshruty/borisoglebsk-center/']){
+    await go(sharePage,path+'?utm_source=vk');
+    await sharePage.getByRole('button',{name:'Поделиться',exact:true}).click();
+    assert.equal(await sharePage.evaluate(()=>window.copiedGuideUrl),'https://prikhoperye.tosborisoglebsk.ru'+path);
+    await visible(sharePage,'#guide-toast');
+  }
+  await sharePage.close();
   for(const path of ['/goroda/borisoglebsk/','/podborki/']){
     await go(page,path);
     await page.getByRole('link',{name:/С детьми на 2–3 часа/}).click();
