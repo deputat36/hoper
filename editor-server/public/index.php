@@ -14,6 +14,9 @@ header('X-Frame-Options: DENY');
 header('X-Robots-Tag: noindex, nofollow');
 header('Referrer-Policy: no-referrer');
 header("Content-Security-Policy: default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+// Reject implicit PHP-server fallback routing; only the declared entry point is public.
+$requestPath=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH);
+if(!in_array($requestPath,['/','/index.php'],true)){http_response_code(404);exit;}
 if (!in_array(strtolower((string)($_SERVER['HTTPS']??'')),['on','1'],true)) {
     http_response_code(403);exit('Для работы редакции требуется HTTPS.');
 }
