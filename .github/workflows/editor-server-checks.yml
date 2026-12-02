@@ -19,6 +19,7 @@ jobs:
           coverage: none
       - run: find editor-server -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php editor-server/test.php
+      - run: php editor-server/storage-test.php
 
       - run: php -d memory_limit=256M editor-server/media-test.php
 
