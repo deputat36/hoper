@@ -8,7 +8,11 @@ try{
  check(private_dir()===$dir,'Private storage resolution');$db=db($dir);migrate($db);migrate($db);
  $db->prepare('INSERT INTO editors(login,password_hash) VALUES(?,?)')->execute(['tester',password_hash('test-password-123456',PASSWORD_DEFAULT)]);
  check(login_attempt($db,'tester','incorrect','127.0.0.1')===null,'Bad password');
- check(login_attempt($db,'tester','test-password-123456','127.0.0.1')===1,'Valid login');
+ $stamp=null;check(login_attempt($db,'tester','test-password-123456','127.0.0.1',$stamp)===1,'Valid login');
+ $_SESSION=['editor_id'=>1,'credential_stamp'=>$stamp,'login_at'=>time(),'last'=>time()];
+ check(actor($db)['id']===1&&!isset(actor($db)['password_hash']),'Authenticated session excludes hash');
+ $db->prepare('UPDATE editors SET password_hash=? WHERE id=1')->execute([password_hash('test-password-123456',PASSWORD_DEFAULT)]);
+ check(actor($db)===null,'Credential reset revokes session');$_SESSION=[];
  for($i=0;$i<8;$i++)check(login_attempt($db,'tester','incorrect','127.0.0.2')===null,'Bad password');
  check(login_attempt($db,'tester','test-password-123456','127.0.0.2')===null,'Rate limit');
  $data=['place_id'=>'bsk-museum','place_name'=>'Музей','note'=>'Прислали сведения','author'=>'Автор','rights'=>'unknown'];
