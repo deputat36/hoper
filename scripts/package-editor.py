@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 FILES=('lib.php','media.php','catalog.php','links.php','handoff.php','release.php','media-view.php',
-       'setup.php','preflight.php','maintenance.py','release-worker.py','public/index.php',
+       'place-editor.php','place-view.php','setup.php','preflight.php','maintenance.py','release-worker.py','public/index.php',
        'public/style.css','public/catalog.js')
 def git(*args):
     return subprocess.check_output(['git',*args],cwd=ROOT)
