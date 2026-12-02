@@ -35,11 +35,13 @@ CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, inbox_id TEXT NOT NULL 
 CREATE INDEX IF NOT EXISTS inbox_state ON inbox(state, created_at);
 CREATE INDEX IF NOT EXISTS photos_inbox ON photos(inbox_id);
 CREATE INDEX IF NOT EXISTS photos_hash ON photos(sha256);");
+    account_migrate($db);
 }
 function account_migrate(PDO $db):void{
     $db->exec("CREATE TABLE IF NOT EXISTS editor_access(editor_id INTEGER PRIMARY KEY REFERENCES editors(id),role TEXT NOT NULL CHECK(role IN ('editor','intake')),nonce TEXT NOT NULL)");
+    $db->exec("CREATE TABLE IF NOT EXISTS editor_managers(editor_id INTEGER PRIMARY KEY REFERENCES editors(id)); CREATE TABLE IF NOT EXISTS account_audit(id INTEGER PRIMARY KEY,actor_id INTEGER REFERENCES editors(id),target_id INTEGER NOT NULL REFERENCES editors(id),action TEXT NOT NULL,created_at TEXT NOT NULL)");
 }
-function account_stamp(array $u):string{return hash('sha256',$u['password_hash']."\0".$u['role']."\0".$u['nonce']);}
+function account_stamp(array $u):string{return hash('sha256',$u['password_hash']."\0".$u['role']."\0".$u['nonce']."\0".(int)($u['manager']??0));}
 function now_utc(): string {return gmdate('c');}
 function ident(): string {return bin2hex(random_bytes(16));}
 function h(mixed $v): string {return htmlspecialchars((string)$v, ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
@@ -54,7 +56,7 @@ function csrf_check(): void {
 }
 function actor(PDO $db): ?array {
     if (empty($_SESSION['editor_id']) || time()-(int)($_SESSION['last']??0)>3600 || time()-(int)($_SESSION['login_at']??0)>43200) return null;
-    $q=$db->prepare("SELECT e.id,e.login,e.password_hash,COALESCE(a.role,'editor') role,COALESCE(a.nonce,'') nonce FROM editors e LEFT JOIN editor_access a ON a.editor_id=e.id WHERE e.id=? AND e.enabled=1");$q->execute([$_SESSION['editor_id']]);
+    $q=$db->prepare("SELECT e.id,e.login,e.password_hash,COALESCE(a.role,'editor') role,COALESCE(a.nonce,'') nonce,CASE WHEN m.editor_id IS NOT NULL AND COALESCE(a.role,'editor')='editor' THEN 1 ELSE 0 END manager FROM editors e LEFT JOIN editor_access a ON a.editor_id=e.id LEFT JOIN editor_managers m ON m.editor_id=e.id WHERE e.id=? AND e.enabled=1");$q->execute([$_SESSION['editor_id']]);
     $u=$q->fetch();if (!$u||!is_string($_SESSION['credential_stamp']??null)||!hash_equals(account_stamp($u),$_SESSION['credential_stamp']))return null;unset($u['password_hash'],$u['nonce']);$_SESSION['last']=time();return $u;
 }
 // Rate limit per server-observed address and globally, never trust X-Forwarded-For.
@@ -77,7 +79,7 @@ function login_attempt(PDO $db,string $login,string $password,string $ip,?string
         $db->prepare('DELETE FROM login_attempts WHERE window_start<?')->execute([$now-86400]);
         $db->exec('COMMIT');
     }catch(Throwable $e){$db->exec('ROLLBACK');throw $e;}
-    $q=$db->prepare("SELECT e.id,e.password_hash,COALESCE(a.role,'editor') role,COALESCE(a.nonce,'') nonce FROM editors e LEFT JOIN editor_access a ON a.editor_id=e.id WHERE e.login=? AND e.enabled=1");$q->execute([$login]);$u=$q->fetch();
+    $q=$db->prepare("SELECT e.id,e.password_hash,COALESCE(a.role,'editor') role,COALESCE(a.nonce,'') nonce,CASE WHEN m.editor_id IS NOT NULL AND COALESCE(a.role,'editor')='editor' THEN 1 ELSE 0 END manager FROM editors e LEFT JOIN editor_access a ON a.editor_id=e.id LEFT JOIN editor_managers m ON m.editor_id=e.id WHERE e.login=? AND e.enabled=1");$q->execute([$login]);$u=$q->fetch();
     $hash=$u['password_hash']??'$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.';
     $valid=password_verify($password,$hash);
     if(!$u||!$valid)return null;
