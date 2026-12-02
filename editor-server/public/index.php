@@ -13,6 +13,7 @@ require dirname(__DIR__).'/heritage-editor.php';
 require dirname(__DIR__).'/video-editor.php';
 require dirname(__DIR__).'/comparison-editor.php';
 require dirname(__DIR__).'/assistant.php';
+require dirname(__DIR__).'/quality.php';
 ini_set('display_errors','0');
 umask(0077);
 header('Cache-Control: no-store, private');
@@ -50,7 +51,17 @@ try{
                 session_regenerate_id(true);$_SESSION=['editor_id'=>$id,'login_at'=>time(),'last'=>time(),'csrf'=>bin2hex(random_bytes(32))];
             }elseif($user){
                 if($action==='logout'){$_SESSION=[];session_destroy();}
-                elseif(in_array($action,['assist-store','assist-import','assist-apply'],true)){
+                elseif($action==='quality-export'){
+                    $return='?quality=1';
+                    if(!$catalog||field($_POST,'catalog_sha',40)!==$catalog['sha'])throw new InvalidArgumentException('Каталог изменился. Обновите список заданий.');
+                    $limit=filter_var($_POST['limit']??null,FILTER_VALIDATE_INT);
+                    if(!in_array($limit,[10,30,50],true))throw new InvalidArgumentException('Выберите размер пакета.');
+                    $today=gmdate('Y-m-d');$rows=quality_filter(quality_rows($catalog,$today),field($_POST,'q',400),field($_POST,'category',30),field($_POST,'kind',30),field($_POST,'region',100));
+                    $kind=field($_POST,'kind',30);
+                    if($kind!=='')foreach($rows as &$row)$row['issues']=array_values(array_filter($row['issues'],fn($i)=>$i['kind']===$kind));unset($row);
+                    $json=json_encode(quality_export($catalog,array_slice($rows,0,$limit),$today),JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT);
+                    session_write_close();header('Content-Type: application/json; charset=utf-8');header('Content-Disposition: attachment; filename=quality-research-'.$today.'.json');echo $json;exit;
+                }elseif(in_array($action,['assist-store','assist-import','assist-apply'],true)){
                     $id=field($_POST,'draft',32);$draft=place_draft($db,$id);$return='?assistant=1&draft='.$id;
                     $dv=filter_var($_POST['draft_version']??null,FILTER_VALIDATE_INT);$rv=filter_var($_POST['review_version']??null,FILTER_VALIDATE_INT);
                     if(!$dv||$rv===false||$rv===null||$rv<0)throw new InvalidArgumentException('Некорректная версия.');
@@ -221,6 +232,11 @@ try{
     if($method==='POST'&&$error!==''&&str_starts_with($return,'?assistant=1')){
         parse_str(substr($return,1),$target);$_GET=array_replace($_GET,$target);
     }
+    if($method==='POST'&&$error!==''&&$return==='?quality=1')$_GET['quality']='1';
+    if(isset($_GET['quality'])){
+        if(!$user){http_response_code(403);exit;}
+        require dirname(__DIR__).'/quality-view.php';exit;
+    }
     if(isset($_GET['assistant'])){
         if(!$user){http_response_code(403);exit;}
         require dirname(__DIR__).'/assistant-view.php';exit;
@@ -295,6 +311,7 @@ try{
 <section><div class="top"><div><h2>История, личности и статьи</h2><p class="muted">Биографии, хронология и краеведческие материалы.</p></div><a href="?heritage=1">Открыть редактор →</a></div></section>
 <section><div class="top"><div><h2>Авторы и видео</h2><p class="muted">Профили авторов, подборки VK, отдельные ролики и права.</p></div><a href="?videos=1">Открыть редактор →</a></div></section>
 <section><div class="top"><div><h2>Тогда и сейчас</h2><p class="muted">Архивные и современные фотографии одного места.</p></div><a href="?compare=1">Открыть редактор →</a></div></section>
+<section><div class="top"><div><h2>Качество каталога</h2><p class="muted">Недостающие сведения, актуализация, фотографии и координаты.</p></div><a href="?quality=1">Открыть центр качества →</a></div></section>
 <section><h1>Принять материалы</h1><p>Фото и текст сохраняются в закрытом хранилище, без публикации на сайте.</p><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><?php catalog_select($catalog,is_string($_POST['place_id']??null)?$_POST['place_id']:''); ?><label>Название, если места пока нет в каталоге<input name="place_name" maxlength="250" value="<?=h(is_string($_POST['place_name']??null)?$_POST['place_name']:'')?>"></label><label>Что прислали<textarea name="note" rows="4" maxlength="10000"><?=h(is_string($_POST['note']??null)?$_POST['note']:'')?></textarea></label><div class="grid"><label>Автор / источник<input name="author" maxlength="250" value="<?=h(is_string($_POST['author']??null)?$_POST['author']:'')?>"></label><label>Права на размещение<select name="rights"><?php foreach(RIGHTS as $k=>$label): ?><option value="<?=h($k)?>" <?=($_POST['rights']??'unknown')===$k?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label></div><label>Фотографии — до 10 за раз, JPEG / PNG / WebP<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple></label><p class="muted">До 15 МБ на файл, до 60 МБ суммарно. Оригиналы не изменяются.</p><button class="primary" name="action" value="add">Сохранить материалы</button></form></section>
 <section><h2>Входящие материалы</h2><form method="get" class="grid"><label>Поиск<input type="search" name="q" value="<?=h($search)?>" placeholder="Место, автор, текст"></label><label>Статус<select name="state"><option value="">Все записи</option><?php foreach(STATES as $k=>$label): ?><option value="<?=h($k)?>" <?=$filter===$k?'selected':''?>><?=h($label)?> (<?=h($counts[$k]??0)?>)</option><?php endforeach; ?></select></label><button>Найти</button></form>
 <?php if(!$rows): ?><p>Записей пока нет.</p><?php endif; ?>
