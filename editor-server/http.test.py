@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             check(form('/',{'action':'login','csrf':token,'login':'editor','password':password})[0]==303,'Login works')
             status,html,_=req('GET','/');check(status==200 and 'Принять материалы'.encode() in html,'Authenticated dashboard');token=csrf(html)
             # Visit each module on the real snapshot with and without authentication.
-            for path,label in [('places','Черновики'),('providers','Организации и услуги'),('plans','Маршруты и события'),('heritage','История, личности и статьи'),('videos','Авторы, видео и плейлисты'),('compare','Тогда и сейчас'),('quality','Центр качества каталога'),('health','Проверка рабочего сервера')]:
+            for path,label in [('places','Черновики'),('providers','Организации и услуги'),('plans','Маршруты и события'),('heritage','История, личности и статьи'),('videos','Авторы, видео и плейлисты'),('compare','Тогда и сейчас'),('quality','Центр качества каталога'),('health','Проверка рабочего сервера'),('work','Продолжить работу')]:
                 check(req('GET','/?'+path+'=1',send_cookie=False)[0]==403,'Anonymous module rejected: '+path)
                 status,html,_=req('GET','/?'+path+'=1')
                 check(status==200 and label.encode() in html,'Authenticated module: '+path)
@@ -111,10 +111,18 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             status,html,_=req('GET','/'+location)
             check(status==200 and 'Связанные материалы'.encode() in html and 'Тестовая запись'.encode() in html and b'fixture.jpg' in html,'Draft includes original material and linked photo')
             did=location.split('draft=')[1]
+            status,html,_=req('GET','/?work=1')
+            check(status==200 and did.encode() in html and 'Тестовое место'.encode() in html,'Unified queue includes new draft')
+            status,html,_=req('GET','/?q='+urlencode({'q':'ТЕСТОВОЕ МЕСТО'}).split('=',1)[1])
+            check(status==200 and b'fixture.jpg' in html,'Inbox Russian case-insensitive search')
             check(form('/',{'csrf':token,'action':'place-archive','draft':did,'version':'1'})[0]==303,'Archive draft')
             status,html,_=req('GET','/'+location)
             check(status==200 and 'Вернуть в работу'.encode() in html and 'Сохранить черновик'.encode() not in html,'Archive is read-only')
+            status,html,_=req('GET','/?work=1&group=archived')
+            check(status==200 and did.encode() in html and 'В архиве'.encode() in html,'Archived draft is visible in unified queue')
             check(form('/',{'csrf':token,'action':'place-restore','draft':did,'version':'2'})[0]==303,'Restore draft')
+            status,html,_=req('GET','/?work=1&group=archived')
+            check(status==200 and did.encode() not in html,'Restored draft leaves archive filter')
             check(req('GET','/?assistant=1&draft='+did,send_cookie=False)[0]==403,'Anonymous assistant rejected')
             status,html,_=req('GET','/?assistant=1&draft='+did)
             check(status==200 and 'Разбор материала'.encode() in html,'Authenticated assistant')
