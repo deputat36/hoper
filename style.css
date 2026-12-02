@@ -574,6 +574,11 @@ main > .route-section { background:var(--section-bg); border-block:1px solid var
 .map-preview-group button { display:flex; align-items:center; gap:8px; width:100%; min-height:48px; padding:9px 12px; text-align:left; border:0; background:#fff; color:var(--ink); cursor:pointer; }
 .map-preview-group button:hover { background:var(--leaf); }
 .map-preview-group button span { flex:1; min-width:0; overflow-wrap:anywhere; font-size:.88rem; }
+.map-preview-access-points { margin-top:4px; border-top:1px solid var(--border); }
+.map-preview-access-points summary { display:list-item; padding:12px 0; min-height:44px; cursor:pointer; font-size:.84rem; font-weight:650; color:var(--green); }
+.map-preview-access-points ul { list-style:none; padding:0; margin:0; }
+.map-preview-access-points a { display:grid; align-content:center; min-height:44px; padding:6px 0; font-size:.84rem; }
+.map-preview-access-points small { color:var(--muted); }
 .map-preview-group small { display:block; color:var(--muted); font-size:.75rem; }
 .map-preview-group .icon { flex:none; color:var(--green); }
 .map-attribution { z-index:5; }

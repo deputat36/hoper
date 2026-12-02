@@ -535,19 +535,25 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     if (restoreFocus) (pins.querySelector('[data-pin="'+index+'"]') || pins).focus({preventScroll:true});
   }
 
-  function showPreview(focus = false) {
+  function showPreview(focus = false, returnPlace = null) {
     const chosen = selectionIds.map(id => places.find(p => p.id === id)).filter(Boolean);
     const place = chosen.find(p => p.id === activePlace);
     if (!chosen.length) { closePreview(); return; }
     const header = '<div class="map-preview-header">'+
-      (place && chosen.length>1 ? '<button type="button" data-preview-back>← Все места ('+chosen.length+')</button>' :
-        '<span>'+(place ? 'Место на карте' : 'Места на одной метке · '+chosen.length)+'</span>')+
+      (place && chosen.length>1 ? '<button type="button" data-preview-back>← К списку мест ('+chosen.length+')</button>' :
+        '<span>'+(place ? 'Место на карте' : 'Места в группе · '+chosen.length)+'</span>')+
       '<button class="map-preview-close" type="button" data-preview-close aria-label="Закрыть карточку">'+icon('close')+'</button></div>';
     preview.innerHTML = header+(place ? renderPreview(place) :
       '<ul class="map-preview-group">'+chosen.map(p=>'<li><button type="button" data-preview-place="'+escape(p.id)+'">'+
       icon(p.category)+'<span>'+escape(p.name)+'<small>'+escape(p.locality)+(p.precision==='locality'?' · ориентир':'')+'</small></span>'+icon('chevron')+'</button></li>').join('')+'</ul>');
+    preview.scrollTop=0;
     positionPreview();
-    if (focus && !preview.hidden) (preview.querySelector('[data-preview-place], h3 a') || preview.querySelector('[data-preview-close]')).focus({preventScroll:true});
+    if (focus && !preview.hidden) {
+      const row = returnPlace && preview.querySelector('[data-preview-place="'+CSS.escape(returnPlace)+'"]');
+      const target = row || preview.querySelector('[data-preview-place], h3 a') || preview.querySelector('[data-preview-close]');
+      target?.focus({preventScroll:true});
+      if (row) preview.scrollTop=Math.max(0,row.offsetTop+row.offsetHeight-preview.clientHeight);
+    }
   }
 
   pins.addEventListener('click', event => {
@@ -572,7 +578,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
   });
   preview.addEventListener('click',event=>{
     if(event.target.closest('[data-preview-close]')) { closePreview(true); changedView(); return; }
-    if(event.target.closest('[data-preview-back]')) { activePlace=null; showPreview(true); changedView(); return; }
+    if(event.target.closest('[data-preview-back]')) { const previous=activePlace; activePlace=null; showPreview(true,previous); changedView(); return; }
     const button=event.target.closest('[data-preview-place]');
     if(button) { activePlace=button.dataset.previewPlace; selected=activePlace; showPreview(true); changedView(); }
   });

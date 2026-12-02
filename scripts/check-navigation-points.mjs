@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import catalog from '../data/catalog.js';
-import index from '../data/navigation-index.js';
-import {navigationRows} from './navigation-core.mjs';
+import index,{navigationReferences} from '../data/navigation-index.js';
+import {navigationRows,pointKinds} from './navigation-core.mjs';
 import {patchNavigationPoints,serializeNavigationIndex} from './navigation-pages.mjs';
 import {canNavigate,routePoints} from '../trip.js';
 const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
@@ -22,6 +22,7 @@ for(const p of rows){
   assert.equal(patchNavigationPoints(page,id,rows),page);
   assert(page.includes(p.source.url));
   assert(index.includes(id));
+  assert.deepEqual(navigationReferences[id].find(ref=>ref.id===p.id),{id:p.id,name:p.name,kind:pointKinds[p.kind]});
  }
 }
 const bike=catalog.places.find(p=>p.id==='tour-de-hoper');

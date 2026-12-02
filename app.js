@@ -1,9 +1,9 @@
 import catalog from './data/catalog.js?v=mural-date-1';
-import navigationIndex from './data/navigation-index.js?v=1';
-const navigationPlaces=new Set(navigationIndex);
+import { navigationReferences } from './data/navigation-index.js?v=2';
+
 import { validLocation, distanceBetween } from './map-location.js?v=2';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
-import { createMap } from './map.js?v=visit-hold-1';
+import { createMap } from './map.js?v=group-access-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=endpoints-1';
 import { proposeTripOrder } from './trip-optimize.js?v=2';
 import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=3';
@@ -351,12 +351,16 @@ function routeDetail(route) {
 }
 
 function navigationPointLink(place){
-  return navigationPlaces.has(place.id)?'<a href="'+html(place.path+'#navigation-points-h')+'" class="place-navigation-link">Ориентиры и подъезд</a>':'';
+  return Object.hasOwn(navigationReferences,place.id)?'<a href="'+html(place.path+'#navigation-points-h')+'" class="place-navigation-link">Ориентиры и подъезд</a>':'';
 }
 function visitHoldNote(place) {
   return recommendationHolds.has(place.id) ? '<p class="trip-schedule-warning" data-visit-hold>' + html(safetyHoldWarning) + '</p>' : '';
 }
 function mapPlacePreview(place) {
+  const points = navigationReferences[place.id] ?? [];
+  const accessDetails = points.length > 1 ? '<details class="map-preview-access-points"><summary>Ориентиры и подъезд ('+points.length+')</summary><ul>'+
+    points.map(point=>'<li><a href="'+html(place.path+'#'+point.id)+'"><small>'+html(point.kind)+'</small>'+html(point.name)+'</a></li>').join('')+
+    '</ul></details>' : '';
   return '<div class="map-preview-content">'+
     (place.cover ? '<div class="map-preview-photo">'+placeImage(place)+photoCredit(place.cover,'map-preview-credit')+'</div>' : '')+
     tinyCategory(place)+'<h3>'+linkPlace(place,html(place.name))+'</h3>'+
@@ -364,9 +368,9 @@ function mapPlacePreview(place) {
     '<p class="map-preview-copy">'+html(place.lead||place.intro)+'</p>'+
     '<p class="map-preview-access">'+html(accessLabels[place.access])+'</p>'+visitHoldNote(place)+
     '<div class="map-preview-actions">'+bookmark(place,'button outline')+tripButton(place)+'</div>'+
-    '<div class="map-preview-links"><button class="text-button" type="button" data-open-planner data-map-plan-link'+(trip.places().length?'':' hidden')+'>Открыть маршрут</button>'+linkPlace(place,'Подробнее '+icon('arrow'))+navigationPointLink(place)+
+    '<div class="map-preview-links"><button class="text-button" type="button" data-open-planner data-map-plan-link'+(trip.places().length?'':' hidden')+'>Открыть маршрут</button>'+linkPlace(place,'Подробнее '+icon('arrow'))+(accessDetails?'':navigationPointLink(place))+
     (canNavigate(place) ? '<a href="'+html(placeMapUrl(place))+'" target="_blank" rel="noopener noreferrer">Яндекс Карты '+icon('external')+'</a>' : '')+
-    '</div></div>';
+    '</div>'+accessDetails+'</div>';
 }
 
 // Map state is local to this navigation entry, not part of a shareable search URL.

@@ -16,4 +16,14 @@ export function patchNavigationPoints(page,id,rows){
  return page.replace(nav,s=>s.replace("</nav>",()=>link+"</nav>"));
 }
 
-export function serializeNavigationIndex(rows){return "// Generated from data/navigation-points.json; only places with explicit navigation information.\nexport default "+JSON.stringify([...new Set(rows.flatMap(p=>p.placeIds))].sort())+";\n";}
+export function serializeNavigationIndex(rows){
+ const index=new Map();
+ for(const point of rows){
+  for(const id of point.placeIds){
+   if(!index.has(id))index.set(id,[]);
+   index.get(id).push({id:point.id,name:point.name,kind:pointKinds[point.kind]});
+  }
+ }
+ const ordered=Object.fromEntries([...index.entries()].sort(([a],[b])=>a.localeCompare(b)));
+ return "// Generated public navigation references. No routing coordinates.\nexport default "+JSON.stringify(Object.keys(ordered))+";\nexport const navigationReferences = "+JSON.stringify(ordered)+";\n";
+}
