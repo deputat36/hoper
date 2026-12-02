@@ -7,6 +7,25 @@ export function preparePortalIndex(rows){
 export function archived(row,now=Date.now()){return row.kind==='event'&&(row.status!=='scheduled'||Date.parse(row.end??row.start)<=now);}
 function portalTerms(q){return queryTerms(q).map(t=>t.replace(/^(маршрут|событи|мероприяти|спектакл|афиш|подборк|путеводител|автор|видео|район|город|сплав|мастер-класс).*/u,'$1'));}
 function matchGeneric(entry,terms){return terms.every(t=>entry.words.some(w=>w.startsWith(t)&&(t!=='дет'||!w.startsWith('детал'))));}
+
+const tripSuggestions = [
+ {
+  query: /^(?:(?:где|куда) (?:погулять|прогуляться|сходить) зимой|зимняя прогулка|прогулка зимой)$/u,
+  paths: ['/podborki/parki-i-skvery/', '/temy/muzei/'],
+  guidance: 'Подборки для прогулки и для отдыха в помещении. Перед выходом проверьте сезонный доступ и часы работы.',
+ },
+ {
+  query: /^(?:(?:что посмотреть|куда сходить) (?:в борисоглебске )?|прогулка (?:в борисоглебске )?)(?:за|на) (?:два|2|два три|2 3) часа(?: в борисоглебске)?$/u,
+  paths: ['/podborki/borisoglebsk-po-puti/', '/marshruty/borisoglebsk-center/'],
+  guidance: 'Идеи для короткой остановки в Борисоглебске. Выберите часть маршрута и заложите время на дорогу и посещение.',
+ },
+ {
+  query: /^(?:где (?:поесть|перекусить)|кафе|питание) (?:по дороге|по пути)$/u,
+  paths: ['/podborki/food/'],
+  guidance: 'Места с описанными условиями питания. Сверьте адрес со своим маршрутом и уточните, принимают ли гостей без проживания.',
+ },
+];
+
 export function searchPortal(index,{q='',kind='',includeArchive=false,now=Date.now()}={}){
  const term=normalize(q),terms=portalTerms(q);
  if(!term||!terms.length)return {rows:[],approximate:false};
@@ -17,6 +36,13 @@ export function searchPortal(index,{q='',kind='',includeArchive=false,now=Date.n
  const matched=new Set(p.approximate?[]:p.matches);
  let hits=[...places.filter(x=>matched.has(x.entry)),...other.filter(x=>matchGeneric(x.entry,terms))];
  let approximate=false;
+ if(!hits.length&&!kind){
+  const suggestion=tripSuggestions.find(({query})=>query.test(term));
+  if(suggestion){
+   const rows=suggestion.paths.map(path=>allowed.find(({row})=>row.path===path)?.row).filter(Boolean);
+   if(rows.length)return {rows,approximate:false,guidance:suggestion.guidance};
+  }
+ }
  if(!hits.length){
   const fallback=searchPlaces(allowed.map(x=>x.entry),terms);
   if(fallback.approximate){const found=new Set(fallback.matches);hits=allowed.filter(x=>found.has(x.entry));approximate=hits.length>0;}

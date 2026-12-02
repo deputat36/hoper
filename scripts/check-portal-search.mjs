@@ -23,6 +23,18 @@ assert(find('плетение из эколозы','event').some(r=>r.path.inclu
 assert(!find('Царевна-лягушка','event').length);
 assert(find('Царевна-лягушка','event',true).length===1);
 assert(!find('','').length);
+for(const [q,paths] of [
+ ['Где погулять зимой?', ['/podborki/parki-i-skvery/', '/temy/muzei/']],
+ ['Что посмотреть за два часа', ['/podborki/borisoglebsk-po-puti/', '/marshruty/borisoglebsk-center/']],
+ ['Куда сходить в Борисоглебске на 2–3 часа', ['/podborki/borisoglebsk-po-puti/', '/marshruty/borisoglebsk-center/']],
+ ['Где поесть по дороге', ['/podborki/food/']],
+]){
+ const result=searchPortal(index,{q,now});
+ assert(result.guidance,q);
+ assert.deepEqual(result.rows.map(row=>row.path),paths,q);
+}
+assert(!searchPortal(index,{q:'Где поесть по дороге в Саратов',now}).guidance);
+assert(!find('Где погулять зимой','event').length);
 assert(!rows.some(r=>r.id.includes('playlist')));
 assert(rows.filter(r=>r.kind==='video').every(r=>videoData.videos.some(v=>v.published&&r.id==='video-'+v.id)));
 const geo=await read('territorii/index.html');
