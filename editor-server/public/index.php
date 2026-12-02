@@ -42,13 +42,14 @@ try{
     $return='./';
     if($method==='POST'){
         try{
+            if(!$_POST&&!$_FILES&&(int)($_SERVER['CONTENT_LENGTH']??0)>0)throw new InvalidArgumentException('Не удалось принять форму: возможно, превышен допустимый объём загрузки. Сократите партию и повторите.');
             csrf_check();$action=field($_POST,'action',40);
             if($action==='login'&&!$user){
                 $login=field($_POST,'login',120);$password=$_POST['password']??'';
                 if(!is_string($password)||strlen($password)>1024)throw new InvalidArgumentException('Вход не выполнен.');
-                $id=login_attempt($db,$login,$password,$_SERVER['REMOTE_ADDR']??'unknown');
+                $stamp=null;$id=login_attempt($db,$login,$password,$_SERVER['REMOTE_ADDR']??'unknown',$stamp);
                 if(!$id)throw new InvalidArgumentException('Вход не выполнен. Проверьте данные или повторите позже.');
-                session_regenerate_id(true);$_SESSION=['editor_id'=>$id,'login_at'=>time(),'last'=>time(),'csrf'=>bin2hex(random_bytes(32))];
+                session_regenerate_id(true);$_SESSION=['editor_id'=>$id,'credential_stamp'=>$stamp,'login_at'=>time(),'last'=>time(),'csrf'=>bin2hex(random_bytes(32))];
             }elseif($user){
                 if($action==='logout'){$_SESSION=[];session_destroy();}
                 elseif($action==='quality-export'){
@@ -275,7 +276,7 @@ try{
         $id=field($_GET,'photo',32);
         if(!preg_match('/^[a-f0-9]{32}$/D',$id)){http_response_code(404);exit;}
         $q=$db->prepare('SELECT * FROM photos WHERE id=?');$q->execute([$id]);$p=$q->fetch();$path=$dir.'/photos/'.$id;
-        if(!$p||!is_file($path)||filesize($path)!==(int)$p['bytes']){http_response_code(404);exit;}
+        if(!$p||!is_file($path)||is_link($path)||filesize($path)!==(int)$p['bytes']){http_response_code(404);exit;}
         session_write_close();
         header('Content-Type: application/octet-stream');
         header("Content-Disposition: attachment; filename=photo-".$id."; filename*=UTF-8''".rawurlencode($p['filename']));
