@@ -36,10 +36,10 @@ def transition(db,job,old,new,**values):
         cur=db.execute('UPDATE release_jobs SET '+','.join(k+'=?' for k in fields)+' WHERE id=? AND status=?',(*fields.values(),job,old))
         require(cur.rowcount==1,'Concurrent state change')
         db.execute('INSERT INTO release_audit(job_id,created_at,status,actor) VALUES(?,?,?,?)',(job,now(),new,'worker'))
-def claim(db):
+def claim(db,submit=False):
     with db:
         db.execute('BEGIN IMMEDIATE')
-        row=db.execute("SELECT * FROM release_jobs WHERE status IN ('queued','approved') ORDER BY CASE status WHEN 'approved' THEN 0 ELSE 1 END,created_at,id LIMIT 1").fetchone()
+        row=db.execute("SELECT * FROM release_jobs WHERE status IN ("+("'queued','approved'" if submit else "'queued'")+") ORDER BY CASE status WHEN 'approved' THEN 0 ELSE 1 END,created_at,id LIMIT 1").fetchone()
         if not row:return None
         new='checking' if row['status']=='queued' else 'submitting'
         db.execute('UPDATE release_jobs SET status=?,updated_at=? WHERE id=?',(new,now(),row['id']))
@@ -77,7 +77,7 @@ def build(root,db,row,work):
     asset='editor-'+row['photo_id']
     require(paths,'No changes to publish')
     validate_paths(paths,asset)
-    require('data/catalog.js' in paths and 'media/photos/'+asset+'.webp' in paths,'Incomplete release changes')
+    require('data/catalog.js' in paths and 'media/photos/'+asset+'.webp' in paths and 'media/photos/'+asset+'-thumb.webp' in paths,'Incomplete release changes')
     tree=cmd(['git','write-tree'],work)
     summary=cmd(['git','diff','--cached','--stat'],work)
     require(len(summary)<20000,'Too many changed files')
@@ -149,6 +149,6 @@ def main():
     if args.reconcile:
         require(re.fullmatch('[a-f0-9]{32}',args.reconcile),'Invalid job ID')
         reconcile(root,db,args.reconcile);return
-    row=claim(db)
+    row=claim(db,args.submit)
     if row:process(root,db,row,args.submit)
 if __name__=='__main__':main()
