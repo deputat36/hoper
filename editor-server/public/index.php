@@ -21,6 +21,7 @@ require dirname(__DIR__).'/partners.php';
 require dirname(__DIR__).'/staff.php';
 require dirname(__DIR__).'/assignments.php';
 require dirname(__DIR__).'/publication.php';
+require dirname(__DIR__).'/service-mode.php';
 ini_set('display_errors','0');
 umask(0077);
 header('Cache-Control: no-store, private');
@@ -36,7 +37,9 @@ if (!in_array(strtolower((string)($_SERVER['HTTPS']??'')),['on','1'],true)) {
     http_response_code(403);exit('Для работы редакции требуется HTTPS.');
 }
 try{
-    $dir=private_dir();$db=db($dir);
+    $dir=private_dir();$serviceGuard=service_guard($dir);
+    if(!$serviceGuard){http_response_code(503);header('Retry-After: 120');exit('Редакционный кабинет временно закрыт на обслуживание. Не отправляйте материалы повторно до открытия.');}
+    $db=db($dir);
     if(!is_dir($dir.'/sessions')||!is_dir($dir.'/photos')||!is_file($dir.'/editor.sqlite'))throw new RuntimeException('Run CLI setup');
     account_migrate($db);media_migrate($db);links_migrate($db);release_migrate($db);place_migrate($db);provider_migrate($db);plan_migrate($db);heritage_migrate($db);video_migrate($db);comparison_migrate($db);assist_migrate($db);task_migrate($db);assignment_migrate($db);partner_migrate($db);
     ini_set('session.save_path',$dir.'/sessions');ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');
