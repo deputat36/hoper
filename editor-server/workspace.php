@@ -45,7 +45,7 @@ function work_rows(PDO $db,?array $catalog,string $kind='',string $state='',stri
  return ['counts'=>$counts,'total'=>count($rows),'rows'=>array_slice($rows,(max(1,$page)-1)*25,25)];
 }
 function work_nav(string $active=''):void{
- $links=['home'=>['./','Приём'],'inbox'=>['?inbox=1#inbox','Входящие'],'work'=>['?work=1','Черновики'],'quality'=>['?quality=1','Качество'],'tasks'=>['?tasks=1','Задания']];
+ $links=['home'=>['./','Приём'],'inbox'=>['?inbox=1#inbox','Входящие'],'work'=>['?work=1','Черновики'],'quality'=>['?quality=1','Качество'],'tasks'=>['?tasks=1','Задания'],'partners'=>['?partners=1','Партнёры']];
  echo '<nav class="work-nav" aria-label="Разделы редакции">';
  foreach($links as $key=>[$href,$label])echo '<a href="'.h($href).'"'.($active===$key?' aria-current="page"':'').'>'.h($label).'</a>';
  echo '</nav>';
