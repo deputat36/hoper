@@ -24,3 +24,6 @@ jobs:
 
       - run: php -d memory_limit=256M editor-server/catalog-test.php
       - run: node --check editor-server/public/catalog.js
+      - run: php -d memory_limit=256M editor-server/release-test.php
+      - run: python3 -m pip install Pillow
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/release-worker.test.py
