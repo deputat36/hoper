@@ -34,7 +34,7 @@ export function patchPhotoGallery(page,placeId,media){
  const photos=media.photos.filter(m=>m.places.some(p=>p.id===placeId)&&!m.coverPlaces.includes(placeId));
  if(!photos.length)return page.replace(marker,"");
  const items=photos.map(m=>{const c=m.cover;return '<figure class="media-tile"><a href="'+esc(c.src)+'" aria-label="Открыть фотографию: '+esc(c.caption)+'"><img src="'+esc(c.thumb)+'" width="'+c.thumbWidth+'" height="'+Math.max(1,Math.round(c.height*c.thumbWidth/c.width))+'" alt="'+esc(c.alt)+'" loading="lazy" decoding="async"></a><figcaption><h3>'+esc(c.caption)+'</h3><p>'+esc(c.author)+' · '+esc(c.year)+'</p><p>'+photoRights(c)+'</p><p><a href="'+esc(m.path)+'">В медиатеке</a></p></figcaption></figure>';}).join("");
- const html='<!-- place-gallery:start --><section class="guide-section" aria-labelledby="gallery-h"><h2 id="gallery-h">Фотогалерея</h2><div class="media-grid">'+items+'</div></section><!-- place-gallery:end -->';
+ const html='<!-- place-gallery:start --><section class="guide-section" aria-labelledby="place-photo-gallery-h"><h2 id="place-photo-gallery-h">Фотогалерея</h2><div class="media-grid">'+items+'</div></section><!-- place-gallery:end -->';
  if(marker.test(page))return page.replace(marker,()=>html);
  const anchor=/<section class="guide-section" aria-labelledby="sources-h">/;
  if(!anchor.test(page))throw Error("Missing gallery anchor "+placeId);
