@@ -1,4 +1,4 @@
-const domain="https://prikhoperye.tosborisoglebsk.ru";
+import {domain,generatedSitemapPattern} from './site-origin.mjs';
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 export function renderArticleDirectory(page,rows){const marker=/<!-- articles:start -->[\s\S]*?<!-- articles:end -->/;if(!marker.test(page))throw Error('Missing articles marker');return page.replace(marker,()=> '<!-- articles:start -->\n<ul class="guide-list">'+rows.map(a=>'<li class="guide-list-item"><div><p class="guide-list-location">'+esc(a.category)+'</p><h2><a href="'+esc(a.path)+'">'+esc(a.title)+'</a></h2><p>'+esc(a.summary)+'</p><p>Связанных мест: '+a.places.length+'</p></div></li>').join('')+'</ul>\n<!-- articles:end -->');}
 export function renderArticlePage(directory,a){
@@ -19,4 +19,4 @@ export function patchPlaceArticles(page,id,rows){
  const block='<section class="guide-section" aria-labelledby="place-articles-h"><h2 id="place-articles-h">Почитать о месте</h2><ul class="guide-list">'+articles.map(a=>'<li class="guide-list-item"><div><h3><a href="'+esc(a.path)+'">'+esc(a.title)+'</a></h3><p>'+esc(a.summary)+'</p></div></li>').join('')+'</ul><p><a href="/stati/">Все краеведческие статьи</a></p></section>';
  return clean.replace(anchor,()=> '<!-- place-articles:start -->'+block+'<!-- place-articles:end -->'+anchor);
 }
-export function patchArticleSitemap(xml,rows){const clean=xml.replace(/<url><loc>https:\/\/prikhoperye\.tosborisoglebsk\.ru\/stati\/(?:[a-z0-9-]+\/)?<\/loc><\/url>/g,'');if(!clean.includes('</urlset>'))throw Error('Invalid sitemap');return clean.replace('</urlset>',()=>['/stati/',...rows.map(a=>a.path).sort()].map(p=>'<url><loc>'+domain+p+'</loc></url>').join('')+'</urlset>');}
+export function patchArticleSitemap(xml,rows){const clean=xml.replace(generatedSitemapPattern('/stati/(?:[a-z0-9-]+/)?'),'');if(!clean.includes('</urlset>'))throw Error('Invalid sitemap');return clean.replace('</urlset>',()=>['/stati/',...rows.map(a=>a.path).sort()].map(p=>'<url><loc>'+domain+p+'</loc></url>').join('')+'</urlset>');}
