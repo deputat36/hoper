@@ -1864,6 +1864,11 @@
       "url": "https://rusanovo.cerkov.ru/",
       "label": "Введенский приход Русанова · адрес и телефон",
       "checked": "2026-12-02"
+    },
+    "balashov-mural-unveiling-2020": {
+      "url": "https://balashovadmin.ru/news/1738-nakanune-dnya-goroda-balashovtsy-poluchili-dva-svyazannykh-mezhdu-soboj-podarka/",
+      "label": "Администрация Балашова · сообщение о появлении мурала, 8 сентября 2020",
+      "checked": "2026-12-02"
     }
   },
   "places": {
@@ -6970,6 +6975,14 @@
         "location": {
           "text": "На сайте Введенского прихода указан адрес: село Русаново, улица Проезжая, 2.",
           "source": "rusanovo-parish-contacts"
+        }
+      }
+    },
+    "balashov-pasternak-mural": {
+      "facts": {
+        "period": {
+          "source": "balashov-mural-unveiling-2020",
+          "text": "Администрация Балашова сообщила 8 сентября 2020 года о появлении портрета Бориса Пастернака работы Дмитрия Жумаева."
         }
       }
     }

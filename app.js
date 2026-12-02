@@ -1,4 +1,4 @@
-import catalog from './data/catalog.js?v=museum-source-1';
+import catalog from './data/catalog.js?v=mural-date-1';
 import navigationIndex from './data/navigation-index.js?v=1';
 const navigationPlaces=new Set(navigationIndex);
 import { validLocation, distanceBetween } from './map-location.js?v=2';
@@ -1257,7 +1257,7 @@ function renderDetailFromUrl() {
   $('detail-content').innerHTML = place ? placeDetail(place) : routeDetail(route);
   if (place) {
     const container = $('legacy-place-sources');
-    placeSources ||= import('./data/place-sources.js?v=route-facts-1').then(module => module.default);
+    placeSources ||= import('./data/place-sources.js?v=mural-date-1').then(module => module.default);
     placeSources.then(sources => {
       if (container.isConnected && sources[place.id]?.length) container.innerHTML = sourcesList(sources[place.id]);
     }).catch(() => {});
