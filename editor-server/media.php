@@ -80,6 +80,7 @@ function media_prepare(PDO $db,string $dir,string $id,int $editor):array{
  $pixels=$meta['width']*$meta['height'];
  // Conservative guard: decoder + rotation + resample + runtime headroom.
  if($pixels>MEDIA_MAX_PIXELS||$pixels*12+memory_get_usage(true)+32*1048576>media_memory_limit())throw new InvalidArgumentException('Снимок слишком большой для безопасной обработки на этом сервере. Оригинал сохранён.');
+ storage_guard($dir,16*1048576);
  $target=media_dir($dir);$generation=ident();$stem=$target.'/'.$id.'-'.$generation;
  $large=$stem.'.webp';$small=$stem.'-thumb.webp';$im=null;
  try{
