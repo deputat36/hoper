@@ -1,0 +1,27 @@
+name: Domain migration inventory
+on:
+  pull_request:
+    paths: ['scripts/domain-audit.py','scripts/domain-audit.test.py','.github/workflows/domain-migration-inventory.yml']
+  push:
+    branches: ['migration/domain-audit']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/domain-audit.test.py
+      - run: python scripts/domain-audit.py --out "$RUNNER_TEMP/domain-inventory"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: domain-migration-inventory
+          path: ${{ runner.temp }}/domain-inventory
+          retention-days: 14
