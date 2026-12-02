@@ -218,10 +218,10 @@ function withCover(html, cover, place) {
   const original = /<figure class="guide-figure">[\s\S]*?<\/figure>/;
   const request = /<div class="place-photo-request">[\s\S]*?<\/div>/;
   if (!cover) {
-    const prompt = `<div class="place-photo-request"><span>${place.gallery?.length ? '<a href="#gallery-h">Смотреть фотографии места</a>' : 'Фото места пока нет.'}</span><a href="/pomoch/?place=${escape(place.id)}&amp;topic=photo#contribution-form">Поделиться фотографией</a></div>`;
+    const prompt = `<div class="place-photo-request"><span>${place.gallery?.length ? '<a href="#place-photo-gallery-h">Смотреть фотографии места</a>' : 'Фото места пока нет.'}</span><a href="/pomoch/?place=${escape(place.id)}&amp;topic=photo#contribution-form">Поделиться фотографией</a></div>`;
     const content = '<div class="guide-main place-content">';
     if (original.test(html)) html = html.replace(original, () => prompt);
-    else if (request.test(html) && (place.gallery?.length || html.includes('href="#gallery-h">Смотреть фотографии места'))) html = html.replace(request, () => prompt);
+    else if (request.test(html) && (place.gallery?.length || html.includes('href="#place-photo-gallery-h">Смотреть фотографии места'))) html = html.replace(request, () => prompt);
     else if (!request.test(html)) html = html.replace(content, () => content + '\n' + prompt);
     return html.replace(/(<meta property="og:image" content=")[^"]+("[^>]*>)/, (_, a, b) => a + escape(new URL(place.gallery?.[0]?.src || '/media/brand-mark.png', html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]).href) + b)
       .replace(/(<meta property="og:image:alt" content=")[^"]*("[^>]*>)/, (_, a, b) => a + escape(place.gallery?.[0]?.alt || 'Логотип путеводителя «Прихопёрье»') + b);
@@ -271,7 +271,7 @@ function renderCard(source, place, edit, profile) {
   html = html.replace(/(<h2 id="highlights-h">).*?(<\/h2>)/, `$1${escape(profile.highlights)}$2`);
 
   html = marked(html, 'place-visit', visitCard(place, profile, edit, quickFacts));
-  const photo = place.gallery?.length ? '<a href="#gallery-h">Фотогалерея</a>' : html.includes('id="place-photo"') ? '<a href="#place-photo">Фото</a>' : '';
+  const photo = place.gallery?.length ? '<a href="#place-photo-gallery-h">Фотогалерея</a>' : html.includes('id="place-photo"') ? '<a href="#place-photo">Фото</a>' : '';
   const related = edit.relations.length ? '<a href="#relations-h">Связанные места</a>' : '';
   const suggestions = journeySuggestions(place);
   const nearbyNav = suggestions.includes('id="nearby-h"') ? '<a href="#nearby-h">Рядом</a>' : '';
