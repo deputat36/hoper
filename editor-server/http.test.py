@@ -285,4 +285,38 @@ with tempfile.TemporaryDirectory(prefix='hoper-web-test-') as tmp:
             check(any(x['login']=='collector' and x['role']=='intake' and not x['enabled'] for x in listed),'Reset preserves role and disabled state')
         finally:
             process.terminate();process.wait(timeout=10)
-print('Editor HTTP intake and private media: OK (loopback only, TLS not tested)')
+    # Rehearse a real cold backup and restoration, not just a synthetic schema.
+    backup=root/'backup';restored=root/'restored'
+    for action,src,dst in [('backup',data,backup),('restore',backup,restored)]:
+        subprocess.run(['python3',str(ROOT/'maintenance.py'),action,str(src),str(dst),'--offline-confirm'],check=True)
+    check(not list((restored/'sessions').iterdir()),'Restored sessions empty')
+    check((restored/'photos'/pid).read_bytes()==raw,'Restored original byte-identical')
+    check((restored/'editor.sqlite').read_bytes()==(data/'editor.sqlite').read_bytes(),'Database restored byte-identical')
+    check((restored/'catalog.json').read_bytes()==(data/'catalog.json').read_bytes(),'Catalog cache restored')
+    restored_env={**env,'PRIKHOPERYE_EDITOR_DATA':str(restored)}
+    subprocess.run(['php',str(ROOT/'setup.php'),'--migrate-only'],env=restored_env,check=True)
+    with (root/'restored-server.log').open('wb') as stream:
+        process=subprocess.Popen(['php','-d','upload_max_filesize=15M','-d','post_max_size=70M','-d','memory_limit=384M','-S','127.0.0.1:'+str(port),'-t',str(ROOT/'public'),str(router)],env=restored_env,stdout=stream,stderr=stream)
+        try:
+            cookie=''
+            for i in range(50):
+                try:
+                    status,html,_=req('GET','/');break
+                except OSError:time.sleep(.1)
+            else:raise AssertionError('Restored PHP did not start')
+            check(status==200 and 'Вход в редакцию'.encode() in html,'Restored login page')
+            token=csrf(html)
+            check(form('/',{'csrf':token,'action':'login','login':'editor','password':password+'-new'})[0]==303,'Restored manager login')
+            check(req('GET','/?photo='+pid)[1]==raw,'Restored original downloadable')
+            check(req('GET','/?derivative='+pid)[1]==webp,'Restored derivative byte-identical')
+            check(b'PRIVATE-CONTACT-FIXTURE' in req('GET','/'+partner_location)[1],'Restored partner data')
+            check(tid.encode() in req('GET','/?tasks=1&owner=mine')[1],'Restored task assignment')
+            check(did.encode() in req('GET','/?work=1')[1],'Restored draft')
+            check(req('GET','/?staff=1')[0]==200,'Restored manager rights')
+            db=sqlite3.connect(restored/'editor.sqlite')
+            check(db.execute('PRAGMA integrity_check').fetchall()==[('ok',)],'Restored database integrity')
+            check(not db.execute('PRAGMA foreign_key_check').fetchall(),'Restored relationships')
+            db.close()
+        finally:
+            process.terminate();process.wait(timeout=10)
+print('Editor HTTP intake, private media and restored real workspace: OK (loopback only, TLS not tested)')
