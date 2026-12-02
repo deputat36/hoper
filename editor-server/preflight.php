@@ -17,7 +17,7 @@ foreach(['pdo_sqlite','fileinfo','session','gd','exif','curl','zip'] as $ext)res
 result('WebP support',function_exists('imagewebp')&&function_exists('imagecreatefromwebp'));
 result('upload_max_filesize >= 15M',size_bytes(ini_get('upload_max_filesize'))>=MAX_FILE,ini_get('upload_max_filesize'));
 result('post_max_size >= 70M',ini_get('post_max_size')==='0'||size_bytes(ini_get('post_max_size'))>=70*1048576,ini_get('post_max_size'));
-result('max_file_uploads >= 10',(int)ini_get('max_file_uploads')>=10,ini_get('max_file_uploads'));
+result('max_file_uploads >= 11',(int)ini_get('max_file_uploads')>=11,ini_get('max_file_uploads'));
 result('memory_limit >= 384M',ini_get('memory_limit')==='-1'||size_bytes(ini_get('memory_limit'))>=384*1048576,ini_get('memory_limit'),false);
 result('file_uploads',filter_var(ini_get('file_uploads'),FILTER_VALIDATE_BOOLEAN));
 try{
