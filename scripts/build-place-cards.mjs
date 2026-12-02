@@ -7,7 +7,7 @@ import {patchPlaceServices,renderProviderDirectory} from './provider-pages.mjs';
 import {navigationRows} from './navigation-core.mjs';
 import {patchNavigationPoints,serializeNavigationIndex} from './navigation-pages.mjs';
 import {mediaRows} from './media-core.mjs';
-import {renderMediaLibrary,patchMediaLink} from './media-pages.mjs';
+import {renderMediaLibrary,patchMediaLink,patchPhotoGallery} from './media-pages.mjs';
 import {historicalRows} from './history-core.mjs';
 import {timelineRows} from './timeline-core.mjs';
 import {articleRows} from './article-core.mjs';
@@ -270,7 +270,7 @@ function renderCard(source, place, edit, profile) {
   html = html.replace(/(<h2 id="highlights-h">).*?(<\/h2>)/, `$1${escape(profile.highlights)}$2`);
 
   html = marked(html, 'place-visit', visitCard(place, profile, edit, quickFacts));
-  const photo = html.includes('id="place-photo"') ? '<a href="#place-photo">Фото</a>' : '';
+  const photo = place.gallery?.length ? '<a href="#gallery-h">Фотогалерея</a>' : html.includes('id="place-photo"') ? '<a href="#place-photo">Фото</a>' : '';
   const related = edit.relations.length ? '<a href="#relations-h">Связанные места</a>' : '';
   const suggestions = journeySuggestions(place);
   const nearbyNav = suggestions.includes('id="nearby-h"') ? '<a href="#nearby-h">Рядом</a>' : '';
@@ -360,7 +360,7 @@ for (const place of catalog.places) {
   const path = new URL(`../mesta/${place.id}/index.html`, import.meta.url);
   const before = await readFile(path, 'utf8');
   const after = patchMediaLink(patchNavigationPoints(patchPlaceServices(patchVenueEvents(renderCard(before, place, edit, profile),eventRows(eventData,catalog,place.id)),place.id,providerView),place.id,navigationView),place.id,mediaView);
-  const withPeople=patchPlaceArticles(patchPlaceTimeline(patchHistoricalPeople(after,place.id,historicalView),place.id,timelineView),place.id,articleView);
+  const withPeople=patchPlaceArticles(patchPlaceTimeline(patchHistoricalPeople(patchPhotoGallery(after,place.id,mediaView),place.id,historicalView),place.id,timelineView),place.id,articleView);
   if (before !== withPeople) changes.push([path, withPeople]);
 }
 for (const [path, html] of changes) await writeFile(path, html);
