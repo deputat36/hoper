@@ -59,9 +59,12 @@ function task_save(PDO $db,int $editor,string $id,int $version,array $input):voi
 function task_index(PDO $db):array{
  $out=[];foreach($db->query("SELECT id,place_id,kind,issue_key,state,due FROM editorial_tasks WHERE kind<>'manual'") as $r)$out[$r['place_id']][$r['kind']][$r['issue_key']]=$r;return $out;
 }
-function task_list(PDO $db,?array $catalog,string $state,string $search,string $today,int $page=1):array{
+function task_list(PDO $db,?array $catalog,string $state,string $search,string $today,int $page=1,string $owner='',int $editor=0):array{
  $rows=[];$counts=array_fill_keys(array_keys(TASK_STATES),0);$counts['due']=0;$q=place_norm($search);
- foreach($db->query("SELECT * FROM editorial_tasks ORDER BY CASE priority WHEN 'high' THEN 0 WHEN 'normal' THEN 1 ELSE 2 END,CASE WHEN due='' THEN '9999-12-31' ELSE due END,updated_at DESC,id DESC") as $r){
+ $hasAssignments=(bool)$db->query("SELECT 1 FROM sqlite_master WHERE type='table' AND name='task_assignments'")->fetchColumn();
+ $sql=$hasAssignments?"SELECT t.*,a.assignee_id,a.seen_at,e.login assignee_login,e.enabled assignee_enabled,COALESCE(x.role,'editor') assignee_role FROM editorial_tasks t LEFT JOIN task_assignments a ON a.task_id=t.id LEFT JOIN editors e ON e.id=a.assignee_id LEFT JOIN editor_access x ON x.editor_id=e.id":"SELECT *,NULL assignee_id,NULL seen_at,NULL assignee_login,NULL assignee_enabled,NULL assignee_role FROM editorial_tasks";
+ foreach($db->query($sql." ORDER BY CASE priority WHEN 'high' THEN 0 WHEN 'normal' THEN 1 ELSE 2 END,CASE WHEN due='' THEN '9999-12-31' ELSE due END,updated_at DESC,id DESC") as $r){
+  if($owner==='mine'&&(int)$r['assignee_id']!==$editor||$owner==='unread'&&((int)$r['assignee_id']!==$editor||$r['seen_at']!=='')||$owner==='unassigned'&&$r['assignee_id']!==null||$owner==='unavailable'&&($r['assignee_id']===null||$r['assignee_enabled']&&$r['assignee_role']==='editor'))continue;
   $r['place_name']=$catalog['places'][$r['place_id']]['name']??$r['place_id'];
   $r['is_due']=$r['due']!==''&&$r['due']<=$today&&(!in_array($r['state'],['done','not-applicable'],true)||$r['due']>$r['checked']);
   $counts[$r['state']]++;if($r['is_due'])$counts['due']++;
