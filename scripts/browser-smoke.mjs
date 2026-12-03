@@ -8,6 +8,7 @@ import { resolvePlaceProfileKey } from './place-types.mjs';
 import {buildPhotoQueue} from './photo-queue.mjs';
 import {checkSessionStatuses} from './browser-event-status.mjs';
 import {checkRouteToTrip} from './browser-route-to-trip.mjs';
+import {checkBalashovLibrary} from './browser-balashov-library.mjs';
 const expectedTrails=trailEntries(catalogSnapshot,resolvePlaceProfileKey).length;
 const expectedCityPlaces=catalogSnapshot.places.filter(p=>p.locality==='Борисоглебск'&&p.area==='Борисоглебский городской округ'&&p.region==='Воронежская область').length;
 
@@ -1158,6 +1159,7 @@ try {
   await sessions.close();
   await checkSessionStatuses(browser,base,390);
   await checkRouteToTrip(browser,base,390);
+  await checkBalashovLibrary(browser,base,390);
   await desktop.close();
   const mobile = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,locale:'ru-RU'});
   await localOnly(mobile);

@@ -45,7 +45,7 @@ archive.addEventListener('change',()=>{limit=30;sync();render();});
 more.addEventListener('click',()=>{limit+=30;render();});
 window.addEventListener('popstate',()=>{read();limit=30;render();});
 try{
- const {default:rows}=await import('./data/search-index.js?v=mobile-trip-1');
+ const {default:rows}=await import('./data/search-index.js?v=balashov-library-1');
  index=preparePortalIndex(rows);render();
 }catch{
  status.textContent='Поисковый индекс не загрузился. Воспользуйтесь ссылками на разделы ниже или обновите страницу.';
