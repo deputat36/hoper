@@ -192,6 +192,7 @@
   "park": {
     "label": "Прогулка и отдых",
     "priorities": [
+      "restrictions",
       "location",
       "facilities",
       "hours",
