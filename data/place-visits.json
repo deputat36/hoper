@@ -1984,6 +1984,11 @@
       "url": "https://borisoglebsk.blagochin.ru/kontakty/",
       "label": "Борисоглебское благочиние · перечень храмов",
       "checked": "2026-12-02"
+    },
+    "balashov-central-childrens-library-address": {
+      "url": "https://balbibl.ru/%D0%BE%D0%B1-%D1%83%D1%87%D1%80%D0%B5%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D1%86%D0%B1%D1%81/",
+      "label": "Городская ЦБС Балашова — адрес Центральной детской библиотеки",
+      "checked": "2026-12-03"
     }
   },
   "places": {
@@ -7455,6 +7460,14 @@
       "action": {
         "label": "Перечень приходов благочиния",
         "source": "c04-peski-blagochinie-contacts"
+      }
+    },
+    "balashov-koleso-vremeni": {
+      "facts": {
+        "location": {
+          "text": "По сведениям городской ЦБС, Центральная детская библиотека находится в переулке Гагарина, 2. Уточните вход перед визитом.",
+          "source": "balashov-central-childrens-library-address"
+        }
       }
     }
   },
