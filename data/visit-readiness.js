@@ -361,9 +361,9 @@ export default {
       "key": "contacts",
       "text": "Благочиние публикует телефон Казанского прихода. Уточните по нему время посещения и порядок входа.",
       "source": "nav121-kazan-contacts",
-      "label": "Борисоглебское благочиние · контакты храмов",
-      "url": "https://borisoglebsk.blagochin.ru/kontakty/",
-      "checked": "2026-12-01",
+      "label": "Борисоглебское благочиние · список храмов и контакты",
+      "url": "https://borisoglebsk.blagochin.ru/xramy/",
+      "checked": "2026-12-02",
       "phone": {
         "number": "+74735465236",
         "label": "+7 (47354) 6-52-36"
@@ -508,6 +508,16 @@ export default {
         "number": "+79521093777",
         "label": "+7 (952) 109-37-77"
       }
+    }
+  ],
+  "bsk-volkonsky-plaque": [
+    {
+      "key": "restrictions",
+      "text": "Видимость доски с общедоступного тротуара не подтверждена. Если с улицы её не видно, согласуйте осмотр с администрацией школы.",
+      "source": "nav121-volkonsky-facade",
+      "label": "Глас-Медиа · открытие памятной доски",
+      "url": "https://ria-glas.ru/2026/novosti/v-borisoglebske-ustanovili-pamyatnyj-znak-knyazyu-sergeyu-volkonskomu/",
+      "checked": "2026-12-01"
     }
   ],
   "balashov-film-pobeda": [
@@ -674,6 +684,16 @@ export default {
       "label": "РЖД · вокзал Поворино",
       "url": "https://povorino.dzvr.ru/",
       "checked": "2026-11-28"
+    }
+  ],
+  "povorino-yubileyny-square": [
+    {
+      "key": "restrictions",
+      "text": "Проверка выявила нарушения в игровом комплексе. Устранение нарушений не подтверждено. Пока не пользуйтесь оборудованием.",
+      "source": "povorino-playgrounds-inspection-2026",
+      "label": "Материалы проверки в публикации по делу Поворинского районного суда № 2а-194/2026 от 22 июля 2026 года",
+      "url": "https://reputation.su/sudrf/400281815",
+      "checked": "2026-12-03"
     }
   ],
   "vg-uryupinsk-gallery": [
@@ -905,11 +925,11 @@ export default {
   "bsk-kaverin-estate": [
     {
       "key": "restrictions",
-      "text": "В областном реестре по адресу Ленинская, 63 числится здание школы-интерната. Осматривайте архитектуру с общественной улицы, не заходя на территорию учреждения без согласования.",
+      "text": "Областной реестр относит здание на Ленинской, 63 к школе-интернату. Осматривайте фасад с Ленинской улицы. Вход в здание и на территорию учреждения предварительно согласуйте.",
       "source": "nav123-kaverin-property",
       "label": "Министерство имущественных отношений · реестр областной собственности, Ленинская, 63",
-      "url": "https://www.mizovo.ru/register/22725884?PAGEN_1=117",
-      "checked": "2026-12-01"
+      "url": "https://www.mizovo.ru/register/28675259/",
+      "checked": "2026-12-02"
     }
   ],
   "bsk-krutopark": [
@@ -1678,6 +1698,333 @@ export default {
       "label": "Восход · организованный туристический маршрут по Романовскому краю, 14.10.2026",
       "url": "https://www.voshodrus.ru/news/turisty-otkryvayut-dlya-sebya-romanovskiy-kray/",
       "checked": "2026-12-01"
+    }
+  ],
+  "novohopersk-krymskaya-gorka": [
+    {
+      "key": "facilities",
+      "text": "В апреле 2024 года сообщалось об опасном состоянии парка. Безопасное открытие не подтверждено; не планируйте посещение до проверки.",
+      "source": "nav123-gorka-warning",
+      "label": "АиФ Воронеж · состояние парка на 16 апреля 2024",
+      "url": "https://vrn.aif.ru/society/details/pod-voronezhem-priznali-opasnym-park-za-54-milliona-rubley",
+      "checked": "2026-12-01",
+      "safetyHold": true
+    }
+  ],
+  "rusanovo-vvedensky-church": [
+    {
+      "key": "contacts",
+      "text": "Уточните в приходе время богослужений и возможность посещения по телефону, опубликованному на его сайте.",
+      "source": "rusanovo-parish-contacts",
+      "label": "Введенский приход Русанова · адрес и телефон",
+      "url": "https://rusanovo.cerkov.ru/",
+      "checked": "2026-12-02",
+      "phone": {
+        "number": "+74734830414",
+        "label": "+7 (47348) 3-04-14"
+      }
+    }
+  ],
+  "ternovka-district-culture": [
+    {
+      "key": "contacts",
+      "text": "На сайте указан адрес для обращений otdel_kultury@mail.ru.",
+      "source": "c04-ternovka-main",
+      "label": "Терновский центр досуга · сведения и контакты",
+      "url": "https://terncentrdosuga.ru/",
+      "checked": "2026-12-02"
+    },
+    {
+      "key": "accessibility",
+      "text": "Учреждение сообщает о пандусах, специальных местах в зале и расширенных дверных проёмах санузла. Необходимые условия посещения уточняйте заранее.",
+      "source": "c04-ternovka-access",
+      "label": "Терновский центр досуга · доступная среда",
+      "url": "https://terncentrdosuga.ru/dostupnaya-sreda-135145.html",
+      "checked": "2026-12-02"
+    }
+  ],
+  "karachan-culture": [
+    {
+      "key": "contacts",
+      "text": "Телефон центра +7 (47348) 4-12-92, почта verhkar.cdi@govvrn.ru.",
+      "source": "c04-karachan-common",
+      "label": "Верхнекарачанский центр досуга · основные сведения",
+      "url": "https://verhkar-dk.ru/index.php/sveden/common",
+      "checked": "2026-12-02"
+    }
+  ],
+  "elan-koleno-cultural-center": [
+    {
+      "key": "contacts",
+      "text": "Телефон учреждения +7 (47353) 6-20-41.",
+      "source": "c04-koleno-contact",
+      "label": "Коленовский КДЦ · контакты",
+      "url": "https://koleno-dk.ru/index.php/ct-menu-item-8",
+      "checked": "2026-12-02"
+    }
+  ],
+  "ternovka-iskusstvenny-les": [
+    {
+      "key": "contacts",
+      "text": "Общий контакт дирекции ООПТ для уточнения режима: +7 (473) 212-53-75, doopt@govvrn.ru.",
+      "source": "c04-ternovka-forest",
+      "label": "Дирекция ООПТ Воронежской области · Искусственный лес",
+      "url": "https://ooptvrn.ru/oopt/iskusstvennyj-les/",
+      "checked": "2026-12-02"
+    }
+  ],
+  "repnoe-slyudyanochka": [
+    {
+      "key": "hours",
+      "text": "Открытый бассейн заявлен на летний сезон.",
+      "source": "c04-slyudyanochka-facilities",
+      "label": "Слюдяночка · услуги базы",
+      "url": "https://www.slydanochka.ru/glavnaya/",
+      "checked": "2026-12-02"
+    },
+    {
+      "key": "contacts",
+      "text": "Телефон бронирования на сайте +7 (903) 328-44-44, slyudyanochka@mail.ru.",
+      "source": "c04-slyudyanochka-contact",
+      "label": "Слюдяночка · контакты",
+      "url": "https://www.slydanochka.ru/contact/",
+      "checked": "2026-12-02"
+    }
+  ],
+  "romanovka-library-local-history": [
+    {
+      "key": "contacts",
+      "text": "В справке областной детской библиотеки от 2022 года указан телефон +7 (84544) 4-13-79. Актуальность уточняйте.",
+      "source": "c04-romanovka-library",
+      "label": "Областная детская библиотека · справка от 26.08.2022",
+      "url": "https://new.pushkinlib.ru/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0/",
+      "checked": "2026-12-02"
+    }
+  ],
+  "vg-kulikovsky-school-museum": [
+    {
+      "key": "contacts",
+      "text": "Контакты школы для согласования визита: +7 (84444) 6-43-71, xutkuliki2007@yandex.ru.",
+      "source": "c04-kulikovo-school",
+      "label": "Куликовская школа · музей",
+      "url": "https://kulikovo.nubex.ru/muzey/",
+      "checked": "2026-12-02"
+    }
+  ],
+  "listopadovka-school-museum": [
+    {
+      "key": "contacts",
+      "text": "Контакты школы в каталоге Музея Победы: +7 (47348) 3-11-74, list-school.grib@govvrn.ru.",
+      "source": "c04-listopadovka-victory",
+      "label": "Музей Победы · школьный музей История села",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-listopadovskaya-sosh-gribanovskogo-munitsipalnogo-rayona-voronezhskoy-oblasti-s-listopadovka/",
+      "checked": "2026-12-02"
+    }
+  ],
+  "peski-istoki-school-museum": [
+    {
+      "key": "contacts",
+      "text": "Контакты школы для согласования визита: +7 (47376) 3-13-47, peskov-school@govvrn.ru.",
+      "source": "c04-peski-victory",
+      "label": "Музей Победы · школьный музей Истоки",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-peskovskaya-sosh-povorinskiy-rayon/",
+      "checked": "2026-12-02"
+    }
+  ],
+  "vg-kulikovsky-culture-house": [
+    {
+      "key": "contacts",
+      "text": "Телефон +7 (84444) 6-43-35, nnk_sdk.kulikov@volganet.ru.",
+      "source": "c04-kulikovsky-dk",
+      "label": "Куликовский СДК · официальный сайт",
+      "url": "https://dk-kulikovsky.ru/",
+      "checked": "2026-12-02"
+    }
+  ],
+  "vg-komsomolsky-culture-house": [
+    {
+      "key": "contacts",
+      "text": "Телефон +7 (84444) 6-61-90, nnk_sdk.koms@volganet.ru.",
+      "source": "c04-komsomolsky-dk",
+      "label": "Комсомольский СДК · официальный сайт",
+      "url": "https://dk-komsomolsky.ru/",
+      "checked": "2026-12-02"
+    }
+  ],
+  "elan-kolenovsky-kristall": [
+    {
+      "key": "contacts",
+      "text": "На сайте комплекса опубликован общий телефон +7 (47353) 6-11-56. Уточните адрес входа и условия разового посещения.",
+      "source": "c04-kristall-contact",
+      "label": "КСК Кристалл · официальные сведения",
+      "url": "https://kskkristall.ru/index.php?Itemid=128&id=7&option=com_content&view=article",
+      "checked": "2026-12-02"
+    }
+  ],
+  "balashov-pokrov-monastery": [
+    {
+      "key": "hours",
+      "text": "По опубликованному расписанию литургия в будни и субботу в 8:00, в воскресенье и праздники в 7:00 и 9:00. Вечерняя служба зимой в 16:00, в другое время в 17:00. Сверьте расписание перед визитом.",
+      "source": "c04-monastery-bala",
+      "label": "Монастырский вестник · контакты и богослужения",
+      "url": "https://www.monasterium.ru/monastyri/monastery/balashovskiy-pokrovskiy-zhenskiy-monastyr/",
+      "checked": "2026-12-02"
+    },
+    {
+      "key": "contacts",
+      "text": "Телефон +7 (84545) 4-33-89, pokrov.skit@mail.ru.",
+      "source": "c04-monastery-bala",
+      "label": "Монастырский вестник · контакты и богослужения",
+      "url": "https://www.monasterium.ru/monastyri/monastery/balashovskiy-pokrovskiy-zhenskiy-monastyr/",
+      "checked": "2026-12-02"
+    }
+  ],
+  "tambov-shapkino-hippodrome": [
+    {
+      "key": "hours",
+      "text": "Дату следующего праздника уточняйте по анонсам Мучкапского округа; ежедневный режим и прокат не подтверждены.",
+      "source": "c04-shapkino-june-2026",
+      "label": "Мучкапские новости · репортаж 12.06.2026",
+      "url": "https://gazetamuchkap.ru/articles/sport/2026-06-12/den-rossii-v-muchkapskom-shapkino-vstretili-traditsionnym-konno-sportivnym-prazdnikom-331734",
+      "checked": "2026-12-02"
+    }
+  ],
+  "tambov-zherdevka-mir": [
+    {
+      "key": "tickets",
+      "text": "На сайте предусмотрена онлайн-покупка билетов. Сеансы могут меняться.",
+      "source": "c04-zherdevka-mir-site",
+      "label": "Кинотеатр Мир · официальный сайт",
+      "url": "https://kinomir68.ru/",
+      "checked": "2026-12-02"
+    },
+    {
+      "key": "contacts",
+      "text": "Телефон на сайте кинотеатра +7 (47535) 5-12-66.",
+      "source": "c04-zherdevka-mir-site",
+      "label": "Кинотеатр Мир · официальный сайт",
+      "url": "https://kinomir68.ru/",
+      "checked": "2026-12-02"
+    }
+  ],
+  "tambov-uvarovo-sokol-ice": [
+    {
+      "key": "contacts",
+      "text": "В справке опубликован телефон +7 (47558) 4-19-58. Актуальность уточняйте.",
+      "source": "c04-uvarovo-sokol-ledokat",
+      "label": "Ledokat · карточка ледового дворца Сокол",
+      "url": "https://uvarovosokol.ledokat.ru/",
+      "checked": "2026-12-02"
+    }
+  ],
+  "vg-kotovsky-nativity-church": [
+    {
+      "key": "contacts",
+      "text": "В перечне приходов опубликованы телефон +7 (961) 690-92-37 и почта hram2001@mail.ru.",
+      "source": "c04-urupinsk-parishes",
+      "label": "Урюпинское благочиние · перечень храмов",
+      "url": "https://urupinskoe.blagochin.ru/xramy/",
+      "checked": "2026-12-02"
+    }
+  ],
+  "vg-petrovsky-archangel": [
+    {
+      "key": "contacts",
+      "text": "В перечне приходов опубликованы телефон +7 (937) 560-90-33 и почта cthubq71@mail.ru.",
+      "source": "c04-urupinsk-parishes",
+      "label": "Урюпинское благочиние · перечень храмов",
+      "url": "https://urupinskoe.blagochin.ru/xramy/",
+      "checked": "2026-12-02"
+    }
+  ],
+  "tambov-rzhaksa-culture-centre": [
+    {
+      "key": "hours",
+      "text": "17 ноября 2026 года районная газета сообщала о ремонте второго этажа. Перед визитом уточните, какие помещения и программы доступны.",
+      "source": "c04-b-rzhaksa-renovation",
+      "label": "Знамя труда · ремонт второго этажа, 17.11.2026",
+      "url": "https://gazetarzhaksa.ru/news/society/2026-11-17/v-tsentre-dosugovoy-deyatelnosti-rzhaksy-sozdayotsya-novoe-prostranstvo-dlya-molodyozhi-351444",
+      "checked": "2026-12-03"
+    }
+  ],
+  "tambov-muchkap-kraeved-museum": [
+    {
+      "key": "contacts",
+      "text": "В справочнике областной библиотечной сети указан телефон +7 (47546) 3-19-38 и почта mbuk-cb@r46.tambov.gov.ru. Уточните возможность посещения музейной экспозиции.",
+      "source": "c04-c-muchkap-library",
+      "label": "Библиотеки Тамбовской области · контакты Мучкапской библиотеки",
+      "url": "https://regionlib.ru/%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D1%8B-%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA/",
+      "checked": "2026-12-03"
+    }
+  ],
+  "vg-novonikolaevsky-sport-creativity": [
+    {
+      "key": "contacts",
+      "text": "На сайте центра указан телефон +7 (84444) 6-14-41 и почта nnk_do.sport@volganet.ru.",
+      "source": "c04-c-novonik-sport",
+      "label": "Новониколаевский центр спорта и творчества · основные сведения",
+      "url": "https://csitnovonik.edusite.ru/sveden/common",
+      "checked": "2026-12-03"
+    }
+  ],
+  "vg-tepikinskaya-museum": [
+    {
+      "key": "booking",
+      "text": "Для действующих музейных программ обращайтесь в Урюпинский районный музей. Работа прежней площадки в Тепикинской не подтверждена.",
+      "source": "c04-c-tepikinskaya-museum",
+      "label": "Фонд Тимченко · история музейного проекта",
+      "url": "https://fondtimchenko.ru/baza-znaniy/practice/khopyerskie-bayki/",
+      "checked": "2026-12-03"
+    }
+  ],
+  "vg-lake-samodurovskoye": [
+    {
+      "key": "season",
+      "text": "В реестре указан период май–октябрь для учебного маршрута. Доступность самостоятельных подходов не подтверждена.",
+      "source": "c04-c-uryupinsk-lakes",
+      "label": "Региональный центр туризма · образовательные маршруты",
+      "url": "https://turizm34region.ru/%D1%80%D0%B5%D0%B5%D1%81%D1%82%D1%80-%D0%BF%D0%BE%D0%B7%D0%BD%D0%B0%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85-%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%BE%D0%B2-2/",
+      "checked": "2026-12-03"
+    }
+  ],
+  "povorino-victory-park": [
+    {
+      "key": "restrictions",
+      "text": "Проверка выявила нарушения на игровых площадках. Устранение нарушений не подтверждено. Пока не пользуйтесь оборудованием.",
+      "source": "povorino-playgrounds-inspection-2026",
+      "label": "Материалы проверки в публикации по делу Поворинского районного суда № 2а-194/2026 от 22 июля 2026 года",
+      "url": "https://reputation.su/sudrf/400281815",
+      "checked": "2026-12-03"
+    }
+  ],
+  "balashov-ivanov-house": [
+    {
+      "key": "restrictions",
+      "text": "Краеведческий музей в публикации прошлых лет сообщал о постепенном разрушении дома. Текущее состояние не проверено; не заходите внутрь или на частный участок, осмотр возможен только с безопасной общедоступной стороны.",
+      "source": "c04-d2-ivanov-museum",
+      "label": "Балашовский краеведческий музей · сохранение деревянного наследия",
+      "url": "https://ok.ru/mubalashov/topic/153225905730518",
+      "checked": "2026-12-03"
+    }
+  ],
+  "peski-cultural-center": [
+    {
+      "key": "contacts",
+      "text": "В справочнике Культура.РФ опубликована почта dkpeski@yandex.ru. Перед поездкой уточните программу и адрес входа.",
+      "source": "c04-e-peski-culture",
+      "label": "Культура.РФ · Песковский дом культуры № 1",
+      "url": "https://www.culture.ru/institutes/30214/peskovskii-dom-kultury-1",
+      "checked": "2026-12-03"
+    }
+  ],
+  "vg-shemyakinskaya-dacha": [
+    {
+      "key": "restrictions",
+      "text": "Опубликованная координата относится к научной площадке наблюдения внутри лесного массива. Разрешённый туристический подход и действующий режим охраны не подтверждены; не используйте её как точку входа.",
+      "source": "c04-e2-shemyaka-science",
+      "label": "Лесоведение, 2023 · Каганов, Замолодчиков, Мостовая",
+      "url": "https://www.sciencejournals.ru/view-article/?a=LesVed2305003Kaganov&j=lesved&n=5&v=0&y=2023",
+      "checked": "2026-12-03"
     }
   ]
 };

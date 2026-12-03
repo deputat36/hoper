@@ -1,26 +1,28 @@
-import catalog from './data/catalog.js?v=places-77';
-import navigationIndex from './data/navigation-index.js?v=1';
-const navigationPlaces=new Set(navigationIndex);
-import { validLocation, distanceBetween } from './map-location.js?v=1';
+import catalog from './data/catalog.js?v=balashov-library-1';
+import { navigationReferences } from './data/navigation-index.js?v=2';
+
+import { validLocation, distanceBetween } from './map-location.js?v=2';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
-import { createMap } from './map.js?v=performance-1';
-import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=endpoints-1';
+import { createMap } from './map.js?v=group-access-1';
+import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=storage-status-1';
 import { proposeTripOrder } from './trip-optimize.js?v=2';
 import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=3';
-import {tripEventKey} from './trip-events.js';
-import {createEventPlanner} from './trip-event-planner.js';
+import {tripEventKey} from './trip-events.js?v=session-status-1';
+import {createEventPlanner} from './trip-event-planner.js?v=session-status-1';
 import { createExpenses, expenseKey, expenseCategories, parseExpense, formatExpense } from './trip-expenses.js?v=1';
 import { buildPrintPlan } from './trip-print.js?v=1';
-import { visitReadiness } from './trip-readiness.js?v=1';
+import { recommendationHolds, safetyHoldWarning, visitReadiness } from './trip-readiness.js?v=2';
 import { assessVisit } from './trip-schedule.js?v=1';
 import { createDayPlan, dayPlanKey } from './trip-days.js?v=2';
 import { createTimeBudget, recommendations, durationSource, parseMinutes, formatMinutes, timeKey } from './trip-time.js?v=1';
-import { createTripView } from './trip-view.js?v=events-1';
+import { createTripView } from './trip-view.js?v=lodging-geo-1';
 import { requestRoadPath, routeRequest } from './routing.js?v=endpoints-1';
-import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js?v=guide-31';
+import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js?v=search-language-1';
 import { availableFeatures, featureDefinitions, featureKeys, featureRequirements, matchesFeatures } from './features.js?v=insights-v1';
 import { buildCollections } from './collections.js?v=insights-v1';
-import { renderPlaceInsights } from './place-insights.js?v=insights-v1';
+import journeyRelations from './data/journey-relations.js';
+import {journeyRecommendations,journeyDistanceLabel} from './journey-recommendations.js';
+import { renderPlaceInsights } from './place-insights.js?v=feature-condition-1';
 import videoCatalog from './data/videos.js?v=video-catalog-1';
 import { renderVideoSection, installVkVideoPlayers, publishedPlaceVideoCounts } from './vk-videos.js?v=video-catalog-1';
 const placeVideoCounts=publishedPlaceVideoCounts(videoCatalog);
@@ -193,6 +195,7 @@ function filterUrl() {
   const url = new URL(location.href);
   url.searchParams.delete('mapview');
   url.searchParams.delete('near');
+  url.searchParams.delete('map-place');
   for (const [key, value] of [
     ...Object.entries(filterParams).map(([id, param]) => [param, appliedFilters[id] === filterDefaults[id] ? '' : appliedFilters[id]]),
     ...Object.entries(checkboxFilters).map(([id, param]) => [param, appliedFilters[id] ? '1' : '']),
@@ -213,12 +216,6 @@ function syncFilterUrl() {
   if (url.href === location.href) return;
   history.replaceState(history.state, '', url);
   $('catalog-share-fallback').hidden = true;
-}
-
-function nearPlaces(place) {
-  return (localities.get(localityKey(place))?.places || []).filter(other => other.id !== place.id).sort((a, b) =>
-    Number(a.category === 'stay') - Number(b.category === 'stay') ||
-    (appearance.get(a.id) ?? 1000) - (appearance.get(b.id) ?? 1000) || collator.compare(a.name, b.name)).slice(0, 3);
 }
 
 function tripButton(place, compact = false) {
@@ -300,7 +297,7 @@ function sourcesList(sources) {
 function placeDetail(place) {
   const mapLabel = canNavigate(place) ? 'Точка в Яндекс Картах'
     : place.access === 'restricted' || place.nav === false ? 'Населённый пункт на карте' : 'Найти в Яндекс Картах';
-  const mapButton = external(placeMapUrl(place), mapLabel, 'button outline');
+  const mapButton = recommendationHolds.has(place.id) ? '' : external(placeMapUrl(place), mapLabel, 'button outline');
   const official = place.official ? external(place.official, 'Ресурс площадки', 'button outline') : '';
   const positionNote = !hasMapPoint(place) ? 'Точка на карте ещё не уточнена.' : place.precision === 'place'
     ? 'Метка объекта или точки с опубликованными координатами.'
@@ -308,15 +305,18 @@ function placeDetail(place) {
   const related = catalog.routes.filter(route => route.stops.includes(place.id)).slice(0, 4);
   const relatedRoutes = related.length ? '<h3>Идеи для поездки</h3><ul>' + related.map(route =>
     '<li><a href="' + html(route.path || detailUrl('route', route.id)) + '" data-route="' + route.id + '">' + html(route.name) + '</a></li>').join('') + '</ul>' : '';
-  const neighbors = nearPlaces(place);
-  const nearby = neighbors.length ? '<h3>Ещё в этом населённом пункте</h3><ul class="nearby-places">' + neighbors.map(other =>
-    '<li>' + icon(other.category) + linkPlace(other, html(other.name)) + '</li>').join('') + '</ul>' : '';
+  const {sights,lodging} = journeyRecommendations(place,catalog,{relations:journeyRelations});
+  const nearby = sights.length ? '<h3>Что посмотреть рядом</h3><ul class="nearby-places">' + sights.map(entry =>
+    '<li>' + icon(entry.place.category) + '<div>' + linkPlace(entry.place,html(entry.place.name)) +
+    '<p class="trip-note">' + html(journeyDistanceLabel(entry)) + '</p></div></li>').join('') + '</ul>' : '';
+  const lodgingBlock = lodging.length ? '<h3>Где остановиться</h3>' + lodgingList(lodging) : '';
   return '<div class="detail-img' + (place.cover ? '' : ' no-photo') + '">' + placeImage(place, 'eager') + '<span class="card-photo-caption">' +
     (place.cover ? 'Фото' : 'Без фото') + '</span></div>' + photoCredit(place.cover, 'detail-photo-credit') +
     '<article class="detail-main" style="--tone:var(--' + place.category + ')">' + tinyCategory(place) +
     '<h2 id="detail-title">' + html(place.name) + '</h2><div class="card-address">' + icon('pin') +
     '<span>' + html([place.locality, place.area, place.region].filter((val, i, vals) => vals.indexOf(val) === i).join(' · ')) +
     ' · ' + html(distance(place)) + '</span></div><p class="detail-intro">' + html(place.lead || place.intro) + '</p>' +
+    visitHoldNote(place) +
     '<div class="detail-actions">' + linkPlace(place, 'Полное описание ' + icon('arrow'), 'button primary') +
     tripButton(place) + mapButton + official + navigationPointLink(place) + bookmark(place, 'button outline') +
     '<button class="button outline" type="button" data-share>' + icon('share') + ' <span>Ссылка</span></button></div>' +
@@ -326,7 +326,7 @@ function placeDetail(place) {
     renderPlaceInsights(place, { mode: 'detail' }) +
     renderVideoSection('place',place.id,videoCatalog) +
     '<h3>Источники</h3><div id="legacy-place-sources"><a href="' + html(place.path + '#sources-h') + '">Источники на странице места</a></div>' +
-    nearby + relatedRoutes +
+    nearby + lodgingBlock + relatedRoutes +
     '<p class="detail-footnote">' + html([place.locationNote, positionNote].filter(Boolean).join(' ')) + ' Расстояние по прямой от Борисоглебска.</p></article>';
 }
 
@@ -349,25 +349,34 @@ function routeDetail(route) {
 }
 
 function navigationPointLink(place){
-  return navigationPlaces.has(place.id)?'<a href="'+html(place.path+'#navigation-points-h')+'" class="place-navigation-link">Ориентиры и подъезд</a>':'';
+  return Object.hasOwn(navigationReferences,place.id)?'<a href="'+html(place.path+'#navigation-points-h')+'" class="place-navigation-link">Ориентиры и подъезд</a>':'';
+}
+function visitHoldNote(place) {
+  return recommendationHolds.has(place.id) ? '<p class="trip-schedule-warning" data-visit-hold>' + html(safetyHoldWarning) + '</p>' : '';
 }
 function mapPlacePreview(place) {
+  const points = navigationReferences[place.id] ?? [];
+  const accessDetails = points.length > 1 ? '<details class="map-preview-access-points"><summary>Ориентиры и подъезд ('+points.length+')</summary><ul>'+
+    points.map(point=>'<li><a href="'+html(place.path+'#'+point.id)+'"><small>'+html(point.kind)+'</small>'+html(point.name)+'</a></li>').join('')+
+    '</ul></details>' : '';
   return '<div class="map-preview-content">'+
     (place.cover ? '<div class="map-preview-photo">'+placeImage(place)+photoCredit(place.cover,'map-preview-credit')+'</div>' : '')+
     tinyCategory(place)+'<h3>'+linkPlace(place,html(place.name))+'</h3>'+
     addressLine(place)+positionTag(place)+placeVideoLink(place)+
     '<p class="map-preview-copy">'+html(place.lead||place.intro)+'</p>'+
-    '<p class="map-preview-access">'+html(accessLabels[place.access])+'</p>'+
+    '<p class="map-preview-access">'+html(accessLabels[place.access])+'</p>'+visitHoldNote(place)+
     '<div class="map-preview-actions">'+bookmark(place,'button outline')+tripButton(place)+'</div>'+
-    '<div class="map-preview-links">'+linkPlace(place,'Подробнее '+icon('arrow'))+navigationPointLink(place)+
+    '<div class="map-preview-links"><button class="text-button" type="button" data-open-planner data-map-plan-link'+(trip.places().length?'':' hidden')+'>Открыть маршрут</button>'+linkPlace(place,'Подробнее '+icon('arrow'))+(accessDetails?'':navigationPointLink(place))+
     (canNavigate(place) ? '<a href="'+html(placeMapUrl(place))+'" target="_blank" rel="noopener noreferrer">Яндекс Карты '+icon('external')+'</a>' : '')+
-    '</div></div>';
+    '</div>'+accessDetails+'</div>';
 }
 
 // Map state is local to this navigation entry, not part of a shareable search URL.
 let locationSession=false, locationRequest=0;
 const mapHistoryKey = () => location.pathname + location.search;
-const incomingMapView = decodeMapView(new URLSearchParams(location.search).get('mapview'));
+const initialMapParams = new URLSearchParams(location.search);
+const incomingMapView = decodeMapView(initialMapParams.get('mapview'));
+const incomingMapPlace = initialMapParams.get('map-place');
 function rememberMap(snapshot) {
   if (locationSession || state.view !== 'map' || state.tripOnly || state.savedOnly) return;
   try { history.replaceState({...history.state,prikhoperyeMap:{key:mapHistoryKey(),snapshot}},'',location.href); } catch {}
@@ -395,12 +404,33 @@ const map = createMap({
   attribution: $('map-attribution'), status: $('map-layer-status'), center: catalog.center,
   placeLink: place => linkPlace(place, html(place.name)), escape: html, icon, onViewChange: rememberMap
 });
+function lodgingList(entries){
+  return '<ul class="nearby-places">' + entries.map(entry => '<li><div>' +
+    linkPlace(entry.place,html(entry.place.name)) +
+    '<p class="trip-note">' + html(journeyDistanceLabel(entry)) +
+    (entry.place.category==='stay'?'':' · Отдых с возможностью ночлега') + '</p></div></li>').join('') + '</ul>';
+}
+
+function renderTripLodging(stops){
+  const options=$('trip-lodging');
+  const last=stops.at(-1);
+  const entries=last?journeyRecommendations(last,catalog,{relations:journeyRelations,exclude:stops.map(place=>place.id)}).lodging:[];
+  options.hidden=!entries.length;
+  if(!entries.length)options.open=false;
+  $('trip-lodging-list').innerHTML=entries.length?lodgingList(entries):'';
+}
+window.addEventListener('pageshow',()=>renderTripLodging(trip.places()));
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)renderTripLodging(trip.places());
+});
+
 const tripView = createTripView({
   trip, icon, escape: html, linkPlace,
   onChange: refreshItinerary,
   onMap: openItinerary,
   onBuild: buildRoad,
   onMode: refreshItinerary,
+  onRender: renderTripLodging,
   eventText:()=>eventPlanner.copyText()
 });
 
@@ -613,7 +643,8 @@ function updateIdeaButton() {
 }
 
 function refreshItinerary() {
-  persistTripMode();
+  const modeStored = persistTripMode();
+  $('trip-storage-warning').hidden = modeStored && trip.draftIsStored();
   renderEndpointControls();
   resetRoad();
   renderTimeSummary();
@@ -838,6 +869,10 @@ function openTripLibrary(){
   renderTripLibrary();
 }
 $('trip-library-open').addEventListener('click',openTripLibrary);
+$('trip-save-open').addEventListener('click',()=>{
+  openTripLibrary();
+  $('trip-library-name').focus();
+});
 $('map-trip-library-open').addEventListener('click',openTripLibrary);
 $('trip-library-close').addEventListener('click',()=>libraryDialog.close());
 function libraryFeedback(result,success){
@@ -850,17 +885,19 @@ function loadLibraryDraft(id){
   if(!result.ok){libraryFeedback(result,'');return;}
   // Reload all independent plan stores together; never combine two trips.
   restoreTripMode();trip.reload();timeBudget.reload();dayPlan.reload();expenses.reload();eventPlanner.refresh();
+  $('trip-storage-warning').hidden = true;
   resetRoad();renderEndpointControls();tripView.render();updateIdeaButton();
   if(state.tripOnly&&!trip.places().length)clearFilters();
   render();
   if(timeDialog.open)renderTimeStops();
   libraryFeedback(result,(id===null?'Новый черновик готов.':'Копия открыта для редактирования.')+(result.backup?' Предыдущий черновик сохранён автоматически.':''));
 }
-$('trip-library-save').addEventListener('click',()=>{
+$('trip-library-form').addEventListener('submit',event=>{
+  event.preventDefault();
   if(!persistTripMode()){libraryFeedback({ok:false,issue:'storage'},'');return;}
   const result=tripLibrary.save($('trip-library-name').value);
   if(result.ok)$('trip-library-name').value='';
-  libraryFeedback(result,'Копия сохранена.');
+  libraryFeedback(result,'Копия сохранена в этом браузере.');
 });
 $('trip-library-new').addEventListener('click',()=>loadLibraryDraft(null));
 $('trip-library-list').addEventListener('click',event=>{
@@ -913,7 +950,7 @@ async function openReadiness(){
   if(!readinessDialog.open)readinessDialog.showModal();
   readinessFailed=false;renderReadiness();
   if(readinessData)return;
-  if(!readinessRequest)readinessRequest=import('./data/visit-readiness.js?v=1').then(module=>{readinessData=module.default;}).catch(()=>{readinessFailed=true;}).finally(()=>{readinessRequest=null;});
+  if(!readinessRequest)readinessRequest=import('./data/visit-readiness.js?v=4').then(module=>{readinessData=module.default;}).catch(()=>{readinessFailed=true;}).finally(()=>{readinessRequest=null;});
   await readinessRequest;renderReadiness();
 }
 $('trip-readiness-open').addEventListener('click',openReadiness);
@@ -1150,11 +1187,14 @@ function updateTrip() {
 }
 
 function jumpToPlanner() {
+  setMapFullscreen(false,false);
   const url = new URL(location.href);
   url.searchParams.delete('place');
   url.searchParams.delete('route');
   url.hash = 'planner';
-  history.replaceState(null, '', url);
+  const pageState = {...history.state};
+  delete pageState.portalDetail;
+  history.replaceState(pageState, '', url);
   renderDetailFromUrl();
   $('planner-disclosure').open = true;
   $('planner').scrollIntoView({ block: 'start' });
@@ -1168,7 +1208,7 @@ function flagFavorite(id) {
   try {
     localStorage.setItem(bookmarkKey, JSON.stringify([...saved]));
   } catch {
-    if (!$('detail').open) notify('Избранное сохранено до закрытия страницы');
+    notify('Изменение избранного действует до обновления страницы. Браузер не записал данные.');
   }
   if (state.savedOnly) render();
   else updateSaved();
@@ -1229,9 +1269,11 @@ function showView(view, scroll = false) {
   if (scroll) moveToCatalog();
 }
 
-let toastTimer;
+let toastTimer, activeToast;
 function notify(message) {
-  const toast = $('toast');
+  const toast = $(detail.open ? 'detail-toast' : fullscreenMap.open ? 'map-toast' : 'toast');
+  if (activeToast && activeToast !== toast) activeToast.hidden = true;
+  activeToast = toast;
   toast.hidden = false;
   toast.textContent = message;
   clearTimeout(toastTimer);
@@ -1253,7 +1295,7 @@ function renderDetailFromUrl() {
   $('detail-content').innerHTML = place ? placeDetail(place) : routeDetail(route);
   if (place) {
     const container = $('legacy-place-sources');
-    placeSources ||= import('./data/place-sources.js').then(module => module.default);
+    placeSources ||= import('./data/place-sources.js?v=mural-date-1').then(module => module.default);
     placeSources.then(sources => {
       if (container.isConnected && sources[place.id]?.length) container.innerHTML = sourcesList(sources[place.id]);
     }).catch(() => {});
@@ -1338,7 +1380,8 @@ document.addEventListener('click', event => {
     if (selected) trip.remove(id);
     else trip.add([id]);
     updateTrip();
-    if (!detail.open) notify(selected ? 'Остановка убрана' : 'Остановка в вашем маршруте');
+    if (!trip.draftIsStored()) notify('Изменение маршрута действует до обновления страницы. План можно скопировать.');
+    else if (!detail.open) notify(selected ? 'Остановка убрана' : 'Остановка в вашем маршруте');
     return;
   }
   const importIdea = event.target.closest('[data-add-idea]');
@@ -1530,7 +1573,7 @@ const incoming = readSharedTrip(new URLSearchParams(location.search), placeById)
 if (incoming.places.length) {
   $('planner-disclosure').open = true;
   $('incoming-trip-stops').innerHTML = incoming.places.map(place => '<li>' +
-    linkPlace(place, html(place.name)) + '</li>').join('');
+    linkPlace(place, html(place.name)) + visitHoldNote(place) + '</li>').join('');
   $('incoming-trip-round').hidden=!incoming.roundTrip;
   $('incoming-trip').hidden = false;
 }
@@ -1546,13 +1589,16 @@ function closeIncoming() {
 }
 
 $('incoming-trip-add').addEventListener('click', () => {
-  const wasEmpty=!trip.places().length;
+  const before = trip.places().length;
   trip.add(incoming.places.map(place => place.id));
-  if(wasEmpty) trip.setRoundTrip(incoming.roundTrip);
-  $('trip-mode').value = incoming.mode;
+  if (!before) {
+    trip.setRoundTrip(incoming.roundTrip);
+    $('trip-mode').value = incoming.mode;
+  }
   closeIncoming();
   updateTrip();
-  notify('Остановки добавлены в ваш маршрут');
+  if (!trip.draftIsStored()) notify('Изменение маршрута действует до обновления страницы. План можно скопировать.');
+  else notify(trip.places().length > before ? 'Остановки добавлены в ваш маршрут' : 'Все остановки уже есть в вашем маршруте');
 });
 $('incoming-trip-close').addEventListener('click', closeIncoming);
 $('saved-nav').addEventListener('click', () => {
@@ -1646,6 +1692,10 @@ render();
 if(incomingMapView && state.view==='map' && !state.tripOnly && !state.savedOnly && map.restore(incomingMapView)){
   syncMapLayerButtons(incomingMapView);
   rememberMap(map.snapshot());
+} else if(state.view==='map' && incomingMapPlace && map.focusPlace(incomingMapPlace)){
+  const title = $('map-preview').querySelector('h3 a');
+  title.focus({preventScroll:true});
+  title.scrollIntoView({block:'center'});
 } else restoreMapHistory();
 revealHomeSection();
 renderDetailFromUrl();

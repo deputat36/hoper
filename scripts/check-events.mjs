@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import catalog from '../data/catalog.js';
-import {validateEvents,eventRows,isUpcoming,eventDateLabel} from '../event-core.js';
+import {validateEvents,eventRows,isUpcoming,eventDateLabel,occursOnLocalDate} from '../event-core.js';
 import {patchCalendar,patchVenueEvents,localityEventRows,renderLocalityEvents,eventScope} from './event-pages.mjs';
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 const data=JSON.parse(await read('data/events.json'));
@@ -41,6 +41,7 @@ assert.equal(localityEventRows(rows,{...scope,area:'Другой район'}).l
 const cityPage=await read('goroda/borisoglebsk/index.html');
 assert(cityPage.includes(renderLocalityEvents(cityRows)));
 assert(cityPage.includes('href="#locality-events-h"'));
+assert(calendar.includes('id="event-filter-date" name="date" type="date"'));
 assert(calendar.includes('id="event-filter-venue"'));
 assert(calendar.includes('id="event-filter-scope"'));
 assert(calendar.includes('id="event-filter-kind"'));
@@ -55,4 +56,10 @@ assert(isUpcoming({...sample,end:'2026-12-01T13:00:00+03:00'},now));
 assert(!isUpcoming({...sample,status:'cancelled'},now-1));
 assert(!isUpcoming({...sample,status:'postponed'},now-1));
 assert.equal(eventDateLabel(sample.start),'1 декабря 2026, 12:00');
+const late={...sample,start:'2026-12-01T23:00:00+03:00',end:'2026-12-02T01:00:00+03:00'};
+assert(occursOnLocalDate(sample,'2026-12-01'));
+assert(!occursOnLocalDate(sample,'2026-11-30'));
+assert(!occursOnLocalDate(sample,'2026-02-30'));
+assert(occursOnLocalDate(late,'2026-12-02'));
+assert(!occursOnLocalDate({...late,end:'2026-12-02T00:00:00+03:00'},'2026-12-02'));
 console.log('Events: '+Object.keys(data.events).length+' series, '+rows.length+' occurrences, '+new Set(rows.map(r=>r.venueId)).size+' venues; source, status, date, archive, schema and backlink checks passed.');

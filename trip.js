@@ -26,17 +26,19 @@ export function createTrip(places, getStorage) {
   const byId = new Map(places.map(place => [place.id, place]));
   const storedIds = () => readIds(getStorage, stopKey).filter(id => byId.has(id));
   let ids = storedIds();
+  let draftStored = true;
   const storedRound=()=>{try{return getStorage().getItem(roundTripKey)==='1';}catch{return false;}};
   let roundTrip=ids.length>1&&storedRound();
   function setRoundTrip(value){roundTrip=Boolean(value)&&ids.length>1;try{getStorage().setItem(roundTripKey,roundTrip?'1':'0');}catch{}}
 
   function save() {
-    writeIds(getStorage, stopKey, ids);
+    draftStored = writeIds(getStorage, stopKey, ids);
   }
 
   return {
     has(id) { return ids.includes(id); },
-    reload() { ids = storedIds(); roundTrip=ids.length>1&&storedRound(); },
+    draftIsStored() { return draftStored; },
+    reload() { ids = storedIds(); roundTrip=ids.length>1&&storedRound(); draftStored=true; },
     isRoundTrip(){return roundTrip;},
     setRoundTrip,
     places() { return ids.map(id => byId.get(id)); },

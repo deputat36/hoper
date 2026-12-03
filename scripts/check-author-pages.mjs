@@ -7,6 +7,9 @@ validateVideoCatalog(data,catalog.places,catalog.routes);
 const pages=renderAuthorPages(data,catalog,renderVideoSection);
 assert(pages['/avtory/'].includes('/avtory/alisher-sharipov/'));
 assert(pages['/avtory/alisher-sharipov/'].includes('36 РЕГИОН'));
+// External playlists are editorial intake only until access is confirmed.
+assert(data.playlists.length>0);
+for(const page of Object.values(pages))assert.doesNotMatch(page,/playlists-h|\/video\/playlist\//);
 const video={id:'test-video',title:'Проверенный ролик',description:'<img src=x>',source:'https://vkvideo.ru/video-1_2',contributorId:'alisher-sharipov',placeIds:['bsk-museum'],routeIds:['borisoglebsk-center'],order:1,published:true};
 const sample={...data,videos:[video,{...video,id:'draft-video',title:'ЧЕРНОВИК',source:'https://vkvideo.ru/video-1_3',published:false}]};
 const profile=renderAuthorPages(sample,catalog,renderVideoSection)['/avtory/alisher-sharipov/'];

@@ -7,6 +7,7 @@ from urllib.parse import urljoin, urlsplit, unquote
 from urllib.robotparser import RobotFileParser
 import csv
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -15,13 +16,29 @@ DOMAIN = 'https://' + (ROOT / 'CNAME').read_text().strip()
 HOST = urlsplit(DOMAIN).netloc
 errors = []
 warnings = []
+RETIRED_MUSEUM_HOST = re.compile(r'https?://(?:www\.)?bormus\.ru(?=[:/?#\s"\x27<]|$)', re.IGNORECASE)
 
 def fail(message):
     errors.append(message)
 
+def check_retired_links(path, source):
+    if RETIRED_MUSEUM_HOST.search(source):
+        fail(f'Retired museum URL: {path.relative_to(ROOT)}')
+
 def module(path):
     text = (ROOT / path).read_text(encoding='utf-8').strip()
     return json.loads(text.removeprefix('export default ').removesuffix(';'))
+
+def srcset_urls(value):
+    # The URL token may contain commas, including the separator in a data URL.
+    while value := value.lstrip(' ,\t\n\f\r'):
+        tokens = value.split(maxsplit=1)
+        url = tokens[0]
+        if len(tokens) == 1:
+            yield url.rstrip(',')
+            break
+        yield url.rstrip(',')
+        value = tokens[1] if url.endswith(',') else tokens[1].partition(',')[2]
 
 class Page(HTMLParser):
     def __init__(self, path):
@@ -37,7 +54,9 @@ class Page(HTMLParser):
         self.meta = {}
         self.schema = []
         self.capture = None
-        self.feed(path.read_text(encoding='utf-8'))
+        source = path.read_text(encoding='utf-8')
+        check_retired_links(path, source)
+        self.feed(source)
         self.close()
 
     def handle_starttag(self, tag, attrs):
@@ -61,10 +80,8 @@ class Page(HTMLParser):
         for key in ('href', 'src', 'poster'):
             if a.get(key):
                 self.links.append((tag, a[key]))
-        for entry in a.get('srcset', '').split(','):
-            parts = entry.split()
-            if parts:
-                self.links.append((tag, parts[0]))
+        for url in srcset_urls(a.get('srcset', '')):
+            self.links.append((tag, url))
 
     def handle_data(self, data):
         if self.capture is not None:
@@ -95,6 +112,9 @@ for file in ROOT.rglob('*.html'):
     if any(part.startswith('.') or part == 'node_modules' for part in file.relative_to(ROOT).parts):
         continue
     pages[file.resolve()] = Page(file)
+for file in (ROOT / 'data').rglob('*'):
+    if file.is_file() and file.suffix in ('.js', '.json', '.csv'):
+        check_retired_links(file, file.read_text(encoding='utf-8'))
 
 robots = RobotFileParser()
 robots.parse((ROOT / 'robots.txt').read_text().splitlines())

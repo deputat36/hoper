@@ -18,4 +18,11 @@ export function validateEvents(data,catalog){
 }
 export function eventRows(data,catalog,venueId=null){const places=new Map(catalog.places.map(p=>[p.id,p]));return data.occurrences.filter(s=>venueId===null||s.venueId===venueId).map(s=>({...s,event:data.events[s.eventId],venue:places.get(s.venueId)})).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)||a.id.localeCompare(b.id));}
 export function isUpcoming(s,now=Date.now()){return s.status==="scheduled"&&Date.parse(s.end??s.start)>now;}
+export function occursOnLocalDate(session,date){
+ if(!validDate(date)||!validTime(session.start))return false;
+ const dayStart=Date.parse(date+'T00:00:00'+session.start.slice(-6));
+ const start=Date.parse(session.start);
+ const end=session.end===null?start+1:Date.parse(session.end);
+ return start<dayStart+86400000&&end>dayStart;
+}
 export function eventDateLabel(start){const months=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];return Number(start.slice(8,10))+" "+months[Number(start.slice(5,7))-1]+" "+start.slice(0,4)+", "+start.slice(11,16);}

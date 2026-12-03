@@ -1,3 +1,5 @@
+import {hasMapPoint} from '../trip.js';
+
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
 export function decode(v){return String(v??"").replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g,c=>({"&amp;":"&","&lt;":"<","&gt;":">","&quot;":'"',"&#39;":"'","&nbsp;":" "}[c]));}
@@ -23,7 +25,7 @@ export function buildSearchIndex(catalog,registry,eventData,videoData,geoHtml,gu
  const dateLabel=v=>{const months=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];return Number(v.slice(8,10))+" "+months[Number(v.slice(5,7))-1]+" "+v.slice(0,4)+", "+v.slice(11,16);};
  for(const p of catalog.places){
   const trail=registry.placeProfiles[p.id]==="trail"||p.profileKey==="trail";
-  add({id:"place-"+p.id,kind:trail?"route":"place",name:p.name,path:p.path,context:[p.locality,p.area,p.region].filter(Boolean).join(" · "),summary:brief(p.lead||p.intro),keywords:[category[p.category],p.address,p.visual,p.see,...(p.intents||[]),trail?"маршрут экотропа":""].filter(Boolean).join(" "),...(p.aliases?.length?{aliases:p.aliases}:{}),...(p.lodgingType?{lodgingType:p.lodgingType}:{}),...(trail?{alsoPlace:true}:{})});
+  add({id:"place-"+p.id,kind:trail?"route":"place",name:p.name,path:p.path,context:[p.locality,p.area,p.region].filter(Boolean).join(" · "),summary:brief(p.lead||p.intro),keywords:[category[p.category],p.address,p.visual,p.see,...(p.intents||[]),trail?"маршрут экотропа":""].filter(Boolean).join(" "),...(p.aliases?.length?{aliases:p.aliases}:{}),...(p.lodgingType?{lodgingType:p.lodgingType}:{}),...(trail?{alsoPlace:true}:{}),...(hasMapPoint(p)?{mapPlace:p.id}:{})});
  }
  for(const r of catalog.routes){
   const stops=r.stops.map(id=>byPlace.get(id)).filter(Boolean);

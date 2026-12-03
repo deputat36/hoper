@@ -25,6 +25,11 @@ assert(warnings.some(s=>s.includes('пределы')));
 assert(warnings.some(s=>s.includes('переездов')));
 assert(appointmentWarnings(a,[a,{...a,id:'test',start:'2026-12-04T15:00:00+03:00'}],[],()=>({minutes:null}),now).some(s=>s.includes('Пересечение')));
 assert(appointmentWarnings({...a,minutes:null},[a,{...a,id:'test',start:'2026-12-04T15:00:00+03:00'}],[],()=>({minutes:null}),now).some(s=>s.includes('нельзя проверить')));
+for(const [status,label] of [['cancelled','Сеанс отменён.'],['postponed','Сеанс перенесён. Уточните новую дату.']]){
+ const inactive={...a,id:'other',status};
+ assert.deepEqual(appointmentWarnings(inactive,[a,inactive],[day],()=>({minutes:60}),now),[label]);
+ assert.deepEqual(appointmentWarnings(a,[a,inactive],[day],()=>({minutes:60}),now),warnings);
+}
 const lib=createTripLibrary(storage),saved=lib.save('События');assert(saved.ok);assert(lib.open(null).ok);assert(!raw.has(tripEventKey));assert(lib.open(saved.id).ok);assert.equal(readTripEvents(storage)[id],90);
 assert(changeTripEvent(storage,id,'remove').ok);assert(!raw.has(tripEventKey));
 assert.equal(selectedAppointments({'missing-event':null},rows)[0].missing,true);

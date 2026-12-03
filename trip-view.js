@@ -1,6 +1,6 @@
 import { canNavigate, navigationLabel, routeIn2Gis, routeInYandex, sharedTripLimit, tripShareUrl, tripText } from './trip.js';
 
-export function createTripView({ trip, icon, escape, linkPlace, onChange, onMap, onBuild, onMode, eventText=()=>'' }) {
+export function createTripView({ trip, icon, escape, linkPlace, onChange, onMap, onBuild, onMode, onRender, eventText=()=>'' }) {
   const $ = id => document.getElementById(id);
   const stops = $('trip-stops');
   const summary = $('trip-summary');
@@ -16,6 +16,9 @@ export function createTripView({ trip, icon, escape, linkPlace, onChange, onMap,
 
   function updateButtons() {
     const count = trip.places().length;
+    $('trip-save-open').hidden = !count;
+    const mapPlanLink = $('map-preview').querySelector('[data-map-plan-link]');
+    if(mapPlanLink) mapPlanLink.hidden = !count;
     $('trip-count').hidden = !count;
     $('trip-count').textContent = count;
     $('trip-nav').setAttribute('aria-label', count ? 'Мой маршрут · остановок ' + count : 'Мой маршрут');
@@ -77,6 +80,7 @@ export function createTripView({ trip, icon, escape, linkPlace, onChange, onMap,
     shareButton.hidden = ordered.length > sharedTripLimit;
     if (ordered.length) updateDirections(ordered);
     updateButtons();
+    onRender?.(ordered);
   }
 
   stops.addEventListener('click', event => {

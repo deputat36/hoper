@@ -1,5 +1,6 @@
 import { earthRadiusKm } from './basemap.js';
 import { hasMapPoint } from './trip.js';
+import { recommendationHolds } from './trip-readiness.js?v=2';
 
 export function validLocation(p) {
   return Boolean(p && [p.lat,p.lon,p.accuracy].every(Number.isFinite) &&
@@ -15,6 +16,6 @@ export function distanceBetween(a,b) {
 
 export function nearbyPlaces(location,places,{radius=30,limit=12}={}) {
   if(!validLocation(location)) return [];
-  return places.filter(hasMapPoint).map(place=>({place,km:distanceBetween(location,place)}))
+  return places.filter(place=>!recommendationHolds.has(place.id)&&hasMapPoint(place)).map(place=>({place,km:distanceBetween(location,place)}))
     .filter(row=>row.km<=radius).sort((a,b)=>a.km-b.km||a.place.id.localeCompare(b.place.id)).slice(0,limit);
 }
