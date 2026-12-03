@@ -159,6 +159,9 @@ try {
   await visible(page,'a[href="/media-library/#media-photo-bsk-gallery-polyakov"]');
   await go(page,'/poisk/?q='+encodeURIComponent('Фасад Дома Полякова')+'&kind=photo');
   await visible(page,'#portal-results a[href="/media-library/#media-photo-bsk-gallery-polyakov"]');
+  // The new documentary photo must be discoverable through the generated index.
+  await go(page,'/poisk/?q='+encodeURIComponent('Фасад гостиницы Россия')+'&kind=photo');
+  await visible(page,'#portal-results a[href="/media-library/#media-photo-bsk-hotel-russia-2025"]');
   await overflow(page);
   await go(page,'/');
   await go(page,'/mesta/hoper-kayak-route/#navigation-points-h');
