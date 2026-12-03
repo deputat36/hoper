@@ -1,0 +1,40 @@
+name: DOMAIN-015 combined rehearsal (no deploy)
+on:
+  pull_request:
+    paths: ['.github/workflows/domain-combined-rehearsal.yml']
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    if: github.event.pull_request.head.ref == 'migration/rehearsal-domain-015'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python scripts/stage-public-pages.test.py
+      - run: python scripts/public-release-guard.test.py
+      - run: node --test scripts/travel-backup.test.mjs
+      - name: Stage and verify the combined static release
+        run: |
+          site="$RUNNER_TEMP/combined-public"
+          python scripts/stage-public-pages.py "$site"
+          for p in editor-server editor-preview scripts docs tools .github; do test ! -e "$site/$p"; done
+          for p in travel-backup/index.html travel-backup.js travel-backup-page.js travel-backup.css; do test -f "$site/$p"; done
+          mkdir "$site/scripts"
+          cp scripts/check-site.py "$site/scripts/check-site.py"
+          python "$site/scripts/check-site.py"
+          rm -r "$site/scripts"
+          python scripts/public-release-guard.py record "$site" "$RUNNER_TEMP/combined-release.json" "$(git rev-parse HEAD)" "$(cat "$site/CNAME")"
+          python scripts/public-release-guard.py verify "$site" "$RUNNER_TEMP/combined-release.json" "$(git rev-parse HEAD)" "$(cat "$site/CNAME")"
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Actual mobile UI and two-origin transfer from the staged release
+        run: PUBLIC_STAGE="$RUNNER_TEMP/combined-public" node scripts/travel-backup.browser.mjs
