@@ -1,7 +1,8 @@
 function escape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 
-export function renderAuthorPages(data,catalog,renderVideos){
-  const origin="https://prikhoperye.tosborisoglebsk.ru", dir="/avtory/";
+// Explicit origin supplied by the build; legacy pure-render callers retain the old default.
+export function renderAuthorPages(data,catalog,renderVideos,origin="https://prikhoperye.tosborisoglebsk.ru"){
+  const dir="/avtory/";
   const profiles=Object.entries(data.contributors).filter(([,a])=>a.publicProfile===true).sort((a,b)=>a[0].localeCompare(b[0]));
   const pages={};
   const page=(path,title,description,crumbs,body,person)=>{
