@@ -7,6 +7,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 import sys
+from hashlib import sha256
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,12 +51,15 @@ class Page(HTMLParser):
         if self._title:
             self.title.append(data)
 
-def fetch(path, expected=200, retries=3):
+def fetch(path, expected=200, retries=3, fresh=False):
     url = BASE + path
     last = None
     for attempt in range(retries):
         try:
-            request = Request(url, headers={"User-Agent": "Prikhoperye-Live-Smoke/1.0"})
+            headers = {"User-Agent": "Prikhoperye-Live-Smoke/1.0"}
+            if fresh:
+                headers.update({"Cache-Control": "no-cache", "Pragma": "no-cache"})
+            request = Request(url, headers=headers)
             with urlopen(request, timeout=TIMEOUT) as response:
                 status, body, final_url = response.status, response.read(), response.geturl()
                 content_type = response.headers.get("Content-Type", "")
@@ -75,6 +79,65 @@ def fetch(path, expected=200, retries=3):
             sleep(min(5 * (attempt + 1), 20))
     raise RuntimeError(f"Live request failed: {url}: {last}")
 
+def sitemap_urls(body):
+    root = ET.fromstring(body)
+    urls = [node.text for node in root.findall(".//{*}loc")]
+    if len(urls) < 100 or len(urls) != len(set(urls)):
+        raise RuntimeError(f"Unexpected sitemap size or duplicates: {len(urls)}")
+    if any(not url or not url.startswith(BASE + "/") for url in urls):
+        raise RuntimeError("Sitemap contains an off-domain URL")
+    return set(urls)
+
+
+def fetch_matching(path, matcher, attempts=4):
+    """Retry cache lag; a newer deployment may legitimately supersede this SHA."""
+    last = None
+    for attempt in range(attempts):
+        try:
+            body, content_type = fetch(path, retries=1, fresh=True)
+            matcher(body)
+            return body, content_type
+        except (RuntimeError, ET.ParseError) as error:
+            last = error
+        if attempt + 1 < attempts:
+            sleep(3 * (attempt + 1))
+    raise RuntimeError(f"Release verification failed for {path}: {last}. "
+                       "CDN lag or a superseding deployment is possible; "
+                       "this does not by itself prove the site is unavailable.")
+
+
+def match_sitemap(body, expected):
+    actual = sitemap_urls(body)
+    if actual != expected:
+        raise RuntimeError(f"Sitemap differs from checkout: "
+                           f"{len(expected - actual)} missing, "
+                           f"{len(actual - expected)} unexpected URLs")
+
+
+def match_digest(body, expected):
+    actual = sha256(body).hexdigest()
+    if actual != expected:
+        raise RuntimeError(f"SHA256 mismatch: expected {expected}, got {actual}")
+
+
+def verify_release_files():
+    # .nojekyll publishes these files unchanged. Verify representative public
+    # content and code rather than assuming that HTTP 200 proves the release.
+    files = {
+        "/afisha/": "afisha/index.html",
+        "/poisk/": "poisk/index.html",
+        "/data/catalog.js": "data/catalog.js",
+        "/data/events.json": "data/events.json",
+        "/data/search-index.js": "data/search-index.js",
+        "/search-portal-core.js": "search-portal-core.js",
+        "/search-portal-page.js": "search-portal-page.js",
+    }
+    for path, filename in files.items():
+        expected = sha256((ROOT / filename).read_bytes()).hexdigest()
+        fetch_matching(path, lambda body: match_digest(body, expected))
+    return len(files)
+
+
 def check_html(path):
     body, content_type = fetch(path)
     if "text/html" not in content_type.lower():
@@ -92,13 +155,10 @@ def main():
     if not "".join(home.title).strip() or home.h1 != 1 or home.canonical != [BASE + "/"]:
         raise RuntimeError("Homepage metadata or canonical mismatch")
 
-    sitemap_body, _ = fetch("/sitemap.xml", retries=8)
-    root = ET.fromstring(sitemap_body)
-    urls = [node.text for node in root.findall(".//{*}loc")]
-    if len(urls) < 100 or len(urls) != len(set(urls)):
-        raise RuntimeError(f"Unexpected sitemap size or duplicates: {len(urls)}")
-    if any(not url or not url.startswith(BASE + "/") for url in urls):
-        raise RuntimeError("Sitemap contains an off-domain URL")
+    expected_urls = sitemap_urls((ROOT / "sitemap.xml").read_bytes())
+    sitemap_body, _ = fetch_matching("/sitemap.xml",
+                                     lambda body: match_sitemap(body, expected_urls))
+    urls = sitemap_urls(sitemap_body)
 
     sample_paths = [
         "/pomoch/",
@@ -164,8 +224,10 @@ def main():
     if "Здесь пока нет тропы".encode() not in error_body:
         raise RuntimeError("Custom 404 content was not served")
 
+    fingerprint_count = verify_release_files()
     print(f"Live site: homepage + {len(sample_paths)} representative pages + comparison + search + {len(assets)} assets; "
-          f"{len(urls)} unique sitemap URLs; custom HTTP 404; canonical/SEO metadata passed.")
+          f"{len(urls)} unique sitemap URLs; custom HTTP 404; canonical/SEO metadata passed. "
+          f"Exact sitemap URL set and SHA256 of {fingerprint_count} representative files matched checkout.")
 
 if __name__ == "__main__":
     try:
