@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-EXCLUDE={'editor-server','editor-preview','.github','scripts','docs'}
+EXCLUDE={'editor-server','editor-preview','.github','scripts','docs','tools'}
 EXCLUDED_FILES={'README.md','LICENSE','LICENSE.md','CONTRIBUTING.md','CHANGELOG.md','package.json','package-lock.json','pyproject.toml','requirements.txt'}
 ROOT_NAMES={'CNAME','.nojekyll','robots.txt','sitemap.xml','manifest.json'}
 ASSET_DIRS={'data','media','assets','fonts','icons','images','img','vendor','css','js','travel-backup','poisk','sravnenie'}
