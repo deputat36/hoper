@@ -1,4 +1,5 @@
 """Prepare reviewed documentary covers in an isolated checkout. No deployment."""
+import argparse
 import hashlib
 import io
 import json
@@ -17,7 +18,13 @@ LICENSES = {'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
 LIMIT = 15_000_000
 
 def main():
-    items = json.loads(MANIFEST.read_text(encoding='utf-8'))
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--group', choices=['commons', 'domophoto'], required=True)
+    args = parser.parse_args()
+    host = 'upload.wikimedia.org' if args.group == 'commons' else 'xn--d1aqfbaa1ao.xn--p1ai'
+    items = [item for item in json.loads(MANIFEST.read_text(encoding='utf-8')) if urlsplit(item['url']).hostname == host]
+    if not items or any(not item.get('originalWidth') or not item.get('originalHeight') or not item.get('sha1') for item in items):
+        raise ValueError('Original dimensions and hash must be reviewed before importing this group')
     catalog = json.loads(CATALOG.read_text(encoding='utf-8').strip().removeprefix('export default ').removesuffix(';'))
     places = {p['id']: p for p in catalog['places']}
     covers = [p['cover'] for p in places.values() if p.get('cover')]
