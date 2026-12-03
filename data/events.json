@@ -115,6 +115,21 @@
       "title": "Ночь перед Рождеством",
       "kind": "Музыкальная сказка",
       "minimumAge": 16
+    },
+    "alexander-malinin-concert-2026": {
+      "title": "Концерт Александра Малинина",
+      "kind": "Концерт",
+      "minimumAge": 6
+    },
+    "balashov-shurochka-snegurochka": {
+      "title": "«Шурочка-Снегурочка»",
+      "kind": "Детский спектакль",
+      "minimumAge": 0
+    },
+    "balashov-snegopad-dlya-kiry": {
+      "title": "«Снегопад для Киры»",
+      "kind": "Спектакль",
+      "minimumAge": 12
     }
   },
   "occurrences": [
@@ -504,6 +519,110 @@
       "status": "scheduled",
       "source": {
         "url": "https://sar.afishagoroda.ru/events/noc-pered-rozdestvom-9",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "alexander-malinin-concert-2026-2026-12-08-1900",
+      "eventId": "alexander-malinin-concert-2026",
+      "venueId": "bsk-zvezdny",
+      "start": "2026-12-08T19:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://koncertkassa.ru/voronezhskaya-oblast/borisoglebsk/tsdk-zvezdnyj/kontsert-aleksandra-malinina-3/",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "alexander-malinin-concert-2026-2026-12-09-1900",
+      "eventId": "alexander-malinin-concert-2026",
+      "venueId": "balashov-culture-center",
+      "start": "2026-12-09T19:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://koncertkassa.ru/saratovskaya-oblast/balashov/tsentr-kultury/kontsert-aleksandra-malinina-2/",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-shurochka-snegurochka-2026-12-20-1100",
+      "eventId": "balashov-shurochka-snegurochka",
+      "venueId": "balashov-drama",
+      "start": "2026-12-20T11:00:00+03:00",
+      "end": "2026-12-20T12:20:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/surocka-snegurocka",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-shurochka-snegurochka-2026-12-23-1100",
+      "eventId": "balashov-shurochka-snegurochka",
+      "venueId": "balashov-drama",
+      "start": "2026-12-23T11:00:00+03:00",
+      "end": "2026-12-23T12:20:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/surocka-snegurocka",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-shurochka-snegurochka-2026-12-27-1100",
+      "eventId": "balashov-shurochka-snegurochka",
+      "venueId": "balashov-drama",
+      "start": "2026-12-27T11:00:00+03:00",
+      "end": "2026-12-27T12:20:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/surocka-snegurocka",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-snegopad-dlya-kiry-2026-12-25-1800",
+      "eventId": "balashov-snegopad-dlya-kiry",
+      "venueId": "balashov-drama",
+      "start": "2026-12-25T18:00:00+03:00",
+      "end": "2026-12-25T20:30:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/snegopad-dlia-kiry",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-snegopad-dlya-kiry-2026-12-26-1700",
+      "eventId": "balashov-snegopad-dlya-kiry",
+      "venueId": "balashov-drama",
+      "start": "2026-12-26T17:00:00+03:00",
+      "end": "2026-12-26T19:30:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/snegopad-dlia-kiry",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-snegopad-dlya-kiry-2026-12-27-1700",
+      "eventId": "balashov-snegopad-dlya-kiry",
+      "venueId": "balashov-drama",
+      "start": "2026-12-27T17:00:00+03:00",
+      "end": "2026-12-27T19:30:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/snegopad-dlia-kiry",
         "label": "Расписание и билеты",
         "checked": "2026-12-03"
       }
