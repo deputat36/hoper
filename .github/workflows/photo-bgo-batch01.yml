@@ -44,17 +44,40 @@ jobs:
           path: ${{ runner.temp }}/bgo-photo-commons.patch
           retention-days: 7
           if-no-files-found: error
-  probe-domophoto:
+  prepare-all:
     if: github.head_ref == 'content/bgo-photo-batch01'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==11.3.0
-      - name: Record actual original dimensions and hashes, no import
-        run: python scripts/probe-photo-bgo-domophoto.py
+      - name: Download and verify all nine pinned originals
+        run: |
+          python scripts/import-photo-bgo-batch01.py --group commons
+          python scripts/import-photo-bgo-batch01.py --group domophoto
+      - name: Generate and validate site
+        run: |
+          node scripts/build-place-cards.mjs
+          python scripts/check-site.py
+          for script in scripts/check-*.mjs; do node "$script" || exit 1; done
+      - name: Export reviewable binary patch (not publish)
+        run: |
+          git add -N media/photos
+          git diff --binary > "$RUNNER_TEMP/bgo-photo-all.patch"
+          git diff --stat
+          test -s "$RUNNER_TEMP/bgo-photo-all.patch"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bgo-photo-all-review
+          path: ${{ runner.temp }}/bgo-photo-all.patch
+          retention-days: 7
+          if-no-files-found: error
