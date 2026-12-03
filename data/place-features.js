@@ -262,6 +262,15 @@ export default {
       "categories": [
         "stay"
       ]
+    },
+    "lodging_available": {
+      "label": "Возможен ночлег",
+      "group": "comfort",
+      "type": "boolean",
+      "maxAgeDays": 90,
+      "categories": [
+        "leisure"
+      ]
     }
   },
   "records": {
@@ -332,6 +341,16 @@ export default {
         }
       },
       "food": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "format",
+          "source": "release18-lepota",
+          "text": "На сайте комплекса также указаны кафе и варианты ночлега. Условия размещения и отдельного банного визита уточняются у площадки.",
+          "checked": "2026-11-29"
+        }
+      },
+      "lodging_available": {
         "value": true,
         "status": "reported",
         "evidence": {
@@ -1031,6 +1050,68 @@ export default {
           "source": "nov29-luch-tutu",
           "text": "В разделе вопросов Туту указано, что мотель принимает гостей с питомцами. Условия и доплату согласуйте с администрацией.",
           "checked": "2026-11-29"
+        }
+      }
+    },
+    "repnoe-slyudyanochka": {
+      "sauna": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "c04-slyudyanochka-facilities",
+          "text": "На сайте описаны восемь домиков, беседки, баня и детская площадка. Уточняйте доступность услуг на дату поездки.",
+          "checked": "2026-12-02"
+        }
+      },
+      "gazebo": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "c04-slyudyanochka-facilities",
+          "text": "На сайте описаны восемь домиков, беседки, баня и детская площадка. Уточняйте доступность услуг на дату поездки.",
+          "checked": "2026-12-02"
+        }
+      },
+      "playground": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "c04-slyudyanochka-facilities",
+          "text": "На сайте описаны восемь домиков, беседки, баня и детская площадка. Уточняйте доступность услуг на дату поездки.",
+          "checked": "2026-12-02"
+        }
+      },
+      "parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "c04-slyudyanochka-facilities",
+          "text": "На сайте заявлена бесплатная парковка.",
+          "checked": "2026-12-02"
+        }
+      },
+      "free_parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "c04-slyudyanochka-facilities",
+          "text": "На сайте заявлена бесплатная парковка.",
+          "checked": "2026-12-02"
+        }
+      },
+      "lodging_available": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "c04-slyudyanochka-facilities",
+          "text": "На сайте описаны восемь домиков, беседки, баня и детская площадка. Уточняйте доступность услуг на дату поездки.",
+          "checked": "2026-12-02"
         }
       }
     }

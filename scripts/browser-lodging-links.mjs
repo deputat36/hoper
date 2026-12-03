@@ -11,7 +11,7 @@ export default async function(browser,base,width){
   assert.equal(new URL(page.url()).hash,'#stay-leisure');
   const section=page.getByRole('region',{name:'Отдых с возможностью ночлега'});
   const paths=['/mesta/chigorak-lepota/','/mesta/repnoe-slyudyanochka/'];
-  assert.deepEqual(await section.locator('a').evaluateAll(as=>as.map(a=>a.pathname)),paths);
+  assert.deepEqual(await section.locator('h3 a').evaluateAll(as=>as.map(a=>a.pathname)),paths);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
   for (const path of paths){
    await section.locator('a[href="'+path+'"]').click();
