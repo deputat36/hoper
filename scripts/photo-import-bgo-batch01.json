@@ -15,7 +15,8 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/%D0%91%D0%BE%D1%80%D0%B8%D1%81%D0%BE%D0%B3%D0%BB%D0%B5%D0%B1%D1%81%D0%BA_2025-11-08_4.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "title": "Фасад гостиницы «Россия», ноябрь 2025 года"
+    "title": "Фасад гостиницы «Россия», ноябрь 2025 года",
+    "sha1": "4cef0ed404e43b8d42ce544ea7ea7549dfc5dd04"
   },
   {
     "id": "bsk-memorial-glory",
@@ -33,7 +34,8 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/%D0%91%D0%BE%D1%80%D0%B8%D1%81%D0%BE%D0%B3%D0%BB%D0%B5%D0%B1%D1%81%D0%BA_2025-11-08_7.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "title": "Мемориал Памяти и Славы, ноябрь 2025 года"
+    "title": "Мемориал Памяти и Славы, ноябрь 2025 года",
+    "sha1": "a213b4695d73eb78702672eb57aa3e4ec8e834f0"
   },
   {
     "id": "chigorak-mikhail",
@@ -44,12 +46,12 @@
     "date": "2022-06-05",
     "caption": "Храм Архангела Михаила в Чигораке, 2022 год",
     "alt": "Краснокирпичный храм с высокой колокольней и серыми куполами",
-    "originalWidth": 1000,
-    "originalHeight": 726,
     "source": "https://xn--d1aqfbaa1ao.xn--p1ai/photo/237652/?vid=283168",
     "url": "https://xn--d1aqfbaa1ao.xn--p1ai/photo/02/37/65/237652.jpg",
     "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "previewWidth": 1000,
+    "previewHeight": 726
   },
   {
     "id": "tantsyrey-dimitri",
@@ -60,12 +62,12 @@
     "date": "2021-07-18",
     "caption": "Храм Димитрия Солунского в Танцырее, 2021 год",
     "alt": "Небольшой кирпичный храм с тёмной шатровой крышей и золотой главкой",
-    "originalWidth": 1000,
-    "originalHeight": 647,
     "source": "https://xn--d1aqfbaa1ao.xn--p1ai/photo/215395/?vid=259392",
     "url": "https://xn--d1aqfbaa1ao.xn--p1ai/photo/02/15/39/215395.jpg",
     "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "previewWidth": 1000,
+    "previewHeight": 647
   },
   {
     "id": "tretyaki-church",
@@ -76,12 +78,12 @@
     "date": "2021-07-18",
     "caption": "Храм Космы и Дамиана в Третьяках, 2021 год",
     "alt": "Жёлто-белый храм с зелёной кровлей и колокольней",
-    "originalWidth": 1000,
-    "originalHeight": 672,
     "source": "https://xn--d1aqfbaa1ao.xn--p1ai/photo/215138/?vid=259326",
     "url": "https://xn--d1aqfbaa1ao.xn--p1ai/photo/02/15/13/215138.jpg",
     "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "previewWidth": 1000,
+    "previewHeight": 672
   },
   {
     "id": "bsk-zabnina-gymnasium",
@@ -93,12 +95,12 @@
     "date": "2021-07-18",
     "caption": "Бывшая женская гимназия Забниной, 2021 год",
     "alt": "Двухэтажное здание с деревянным верхним этажом и резными наличниками",
-    "originalWidth": 1000,
-    "originalHeight": 654,
     "source": "https://xn--d1aqfbaa1ao.xn--p1ai/photo/216566/?vid=260687",
     "url": "https://xn--d1aqfbaa1ao.xn--p1ai/photo/02/16/56/216566.jpg",
     "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "previewWidth": 1000,
+    "previewHeight": 654
   },
   {
     "id": "bsk-boris-gleb",
@@ -110,12 +112,12 @@
     "date": "2022-06-05",
     "caption": "Храм Бориса и Глеба на Садовой улице, 2022 год",
     "alt": "Красный храм с белым декором, золотым куполом и колокольней",
-    "originalWidth": 1000,
-    "originalHeight": 673,
     "source": "https://xn--d1aqfbaa1ao.xn--p1ai/photo/237659/?vid=259389",
     "url": "https://xn--d1aqfbaa1ao.xn--p1ai/photo/02/37/65/237659.jpg",
     "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "previewWidth": 1000,
+    "previewHeight": 673
   },
   {
     "id": "bsk-nasledie",
@@ -127,12 +129,12 @@
     "date": "2021-07-18",
     "caption": "Здание гимназии № 1, в котором находится музей «Наследие», 2021 год",
     "alt": "Двухэтажное розовое здание с декоративными башенками и шпилями",
-    "originalWidth": 1000,
-    "originalHeight": 650,
     "source": "https://xn--d1aqfbaa1ao.xn--p1ai/photo/216137/?vid=260212",
     "url": "https://xn--d1aqfbaa1ao.xn--p1ai/photo/02/16/13/216137.jpg",
     "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "previewWidth": 1000,
+    "previewHeight": 650
   },
   {
     "id": "bsk-voronezh-commercial-bank",
@@ -144,11 +146,11 @@
     "date": "2021-07-18",
     "caption": "Бывшее отделение Воронежского коммерческого банка, 2021 год",
     "alt": "Двухэтажный светло-зелёный исторический фасад с арочными окнами и мемориальными табличками",
-    "originalWidth": 1000,
-    "originalHeight": 665,
     "source": "https://xn--d1aqfbaa1ao.xn--p1ai/photo/216207/?vid=260283",
     "url": "https://xn--d1aqfbaa1ao.xn--p1ai/photo/02/16/20/216207.jpg",
     "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "previewWidth": 1000,
+    "previewHeight": 665
   }
 ]
