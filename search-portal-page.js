@@ -54,7 +54,7 @@ archive.addEventListener('change',()=>{limit=30;sync();render();});
 more.addEventListener('click',()=>{limit+=30;history.replaceState({...history.state,portalLimit:limit},'');render();});
 window.addEventListener('popstate',()=>{read();limit=savedLimit();render();});
 try{
- const {default:rows}=await import('./data/search-index.js?v=events-a04-1');
+ const {default:rows}=await import('./data/search-index.js?v=events-a05-1');
  index=preparePortalIndex(rows);render();
 }catch{
  status.textContent='Поисковый индекс не загрузился. Воспользуйтесь ссылками на разделы ниже или обновите страницу.';
