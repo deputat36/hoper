@@ -29,6 +29,17 @@ def module(path):
     text = (ROOT / path).read_text(encoding='utf-8').strip()
     return json.loads(text.removeprefix('export default ').removesuffix(';'))
 
+def srcset_urls(value):
+    # The URL token may contain commas, including the separator in a data URL.
+    while value := value.lstrip(' ,\t\n\f\r'):
+        tokens = value.split(maxsplit=1)
+        url = tokens[0]
+        if len(tokens) == 1:
+            yield url.rstrip(',')
+            break
+        yield url.rstrip(',')
+        value = tokens[1] if url.endswith(',') else tokens[1].partition(',')[2]
+
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
@@ -69,10 +80,8 @@ class Page(HTMLParser):
         for key in ('href', 'src', 'poster'):
             if a.get(key):
                 self.links.append((tag, a[key]))
-        for entry in a.get('srcset', '').split(','):
-            parts = entry.split()
-            if parts:
-                self.links.append((tag, parts[0]))
+        for url in srcset_urls(a.get('srcset', '')):
+            self.links.append((tag, url))
 
     def handle_data(self, data):
         if self.capture is not None:
