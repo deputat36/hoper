@@ -97,8 +97,21 @@ with tempfile.TemporaryDirectory() as tmp:
     assert w.claim(db,False) is None,'Preview-only worker claimed approved job'
     row=w.claim(db,True)
     with tempfile.TemporaryDirectory() as tmp2:
-        new_sha,tree,summary=w.build(root,db,row,Path(tmp2)/'repo')
+        work=Path(tmp2)/'repo'
+        new_sha,tree,summary=w.build(root,db,row,work)
         assert new_sha==sha and tree==r['tree_sha'] and summary==r['summary'],'Preview is not deterministic'
+        paths=w.cmd(['git','diff','--cached','--name-only'],work).splitlines()
+        assert w.SEARCH_VERSION_FILES <= set(paths)
+        for incomplete in [set(paths)-{'poisk/index.html'}, w.SEARCH_VERSION_FILES]:
+            try:w.verify_search_outputs(work,incomplete)
+            except RuntimeError as err:assert str(err)=='Incomplete generated search update'
+            else:raise AssertionError('Incomplete search update accepted')
+        with (work/'poisk/index.html').open('a',encoding='utf-8') as page:
+            page.write('<!-- unrelated fixture edit -->')
+        w.cmd(['git','add','poisk/index.html'],work)
+        try:w.verify_search_outputs(work,paths)
+        except RuntimeError:pass
+        else:raise AssertionError('Unrelated search page edit accepted')
     w.transition(db,job,'submitting','approved')
     with db:db.execute("UPDATE inbox SET state='needs-source'")
     row=w.claim(db,True);w.process(root,db,row,True)

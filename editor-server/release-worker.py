@@ -70,8 +70,29 @@ def verify_source(db,row):
     JOIN photo_links_revision l ON l.photo_id=p.id JOIN photo_derivatives d ON d.photo_id=p.id
     WHERE p.id=? AND i.id=?""",(row['photo_id'],row['inbox_id'])).fetchone()
     require(q and tuple(q)==(row['inbox_version'],'accepted','confirmed',row['metadata_version'],row['links_version'],row['generation']),'Approved material changed')
+SEARCH_VERSION_FILES={'poisk/index.html','search-portal-page.js'}
+
+def verify_search_outputs(work,paths):
+    changed=SEARCH_VERSION_FILES.intersection(paths)
+    if not changed and 'data/search-index.js' not in paths:
+        return
+    require(changed==SEARCH_VERSION_FILES and 'data/search-index.js' in paths,
+            'Incomplete generated search update')
+    # Reuse the public generator on the baseline files and the staged index.
+    # A content edit in either versioned file is not part of a photo release.
+    cmd(['node','--input-type=module','-e',"""
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {versionSearchAssets} from './scripts/search-cache.mjs';
+const read = ref => execFileSync('git', ['show', ref], {encoding:'utf8'});
+const expected = versionSearchAssets(read(':data/search-index.js'),
+    read('HEAD:search-portal-page.js'), read('HEAD:poisk/index.html'));
+assert.equal(read(':search-portal-page.js'), expected.module);
+assert.equal(read(':poisk/index.html'), expected.html);
+"""],work)
+
 def validate_paths(paths,asset):
-    fixed={'data/catalog.js','media/photos/'+asset+'.webp','media/photos/'+asset+'-thumb.webp'}
+    fixed={'data/catalog.js','media/photos/'+asset+'.webp','media/photos/'+asset+'-thumb.webp'} | SEARCH_VERSION_FILES
     require(all(p in fixed or re.fullmatch(r'mesta/[a-z0-9-]+/index.html',p) or p in {'media-library/index.html','data/search-index.js','data/public-search.js','data/portal-search.js','data/entity-registry.js','data/place-insights-context.js','pomoch/index.html','data/public-search-index.js'} for p in paths),'Unexpected generated path; manual review required')
 def build(root,db,row,work):
     verify_source(db,row);package=package_path(root,row)
@@ -90,6 +111,7 @@ def build(root,db,row,work):
     asset='editor-'+row['photo_id']
     require(paths,'No changes to publish')
     validate_paths(paths,asset)
+    verify_search_outputs(work,paths)
     require('data/catalog.js' in paths and 'media/photos/'+asset+'.webp' in paths and 'media/photos/'+asset+'-thumb.webp' in paths,'Incomplete release changes')
     tree=cmd(['git','write-tree'],work)
     summary=cmd(['git','diff','--cached','--stat'],work)
