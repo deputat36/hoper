@@ -30,6 +30,10 @@ export function matchesFeatures(place, required, options) {
   });
 }
 
+export function eligibleLodging(place, options) {
+  return place.category === 'stay' || matchesFeatures(place, {lodging_available: true}, options);
+}
+
 export function availableFeatures(places, options) {
   const dataset = options?.dataset ?? data;
   return Object.entries(dataset.definitions)
