@@ -2244,6 +2244,16 @@
       "url": "https://gazetazherdevka.ru/news/society/2025-10-13/zheleznodorozhnaya-stantsiya-v-zherdevke-poluchila-nazvanie-301262",
       "label": "Жердевские новости · переименование остановочного пункта, 13.10.2025",
       "checked": "2026-12-03"
+    },
+    "c04-kulikovo-school-address": {
+      "label": "Куликовская школа · официальный адрес учреждения",
+      "url": "https://kulikovo.nubex.ru/sveden/common/",
+      "checked": "2026-12-03"
+    },
+    "c04-makhrovka-institute": {
+      "label": "Культура.РФ · карточка Махровского дома культуры",
+      "url": "https://www.culture.ru/institutes/29982/makhrovskii-selskii-dom-kultury",
+      "checked": "2026-12-03"
     }
   },
   "places": {
@@ -5984,8 +5994,8 @@
     "makhrovka-dk": {
       "facts": {
         "location": {
-          "text": "В афише учреждения на Культура.РФ указан адрес: село Махровка, улица Ленинская, здание 24.",
-          "source": "release78-makhrovka-afisha"
+          "text": "На Культура.РФ указаны два адреса: Советская, 10 и Ленинская, 24. Перед выездом уточните площадку выбранного мероприятия.",
+          "source": "c04-makhrovka-institute"
         },
         "program": {
           "text": "В афише 2026 года публиковались творческие мероприятия, в том числе конкурс детских рисунков. Даты новых событий и правила участия уточняются в афише учреждения.",
@@ -7504,8 +7514,8 @@
           "source": "c04-kulikovo-school"
         },
         "location": {
-          "text": "хутор Куликовский, Пролетарская, 34.",
-          "source": "c04-kulikovo-school"
+          "text": "Адрес школы: хутор Куликовский, ул. Пролетарская, 34. Вход в музей и время экскурсии согласуйте со школой.",
+          "source": "c04-kulikovo-school-address"
         }
       },
       "action": {
