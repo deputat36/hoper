@@ -27,6 +27,8 @@ class Page(HTMLParser):
   if tag=='link' and 'canonical' in a.get('rel','').lower().split():self.canonical.append(a.get('href',''))
   if tag=='meta' and a.get('property','').lower() in ('og:url','og:image'):self.og.append([a['property'],a.get('content','')])
   if tag=='script' and a.get('type')=='application/ld+json':self.reading=True;self.parts=[]
+  # Canonical is already counted separately; do not mix it with navigational links.
+  if tag=='link' and 'canonical' in a.get('rel','').lower().split():return
   for key in ('href','src','action'):
    val=a.get(key,'')
    if val and PATTERN.search(val):self.internal.append((tag,key,val))
