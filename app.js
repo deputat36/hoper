@@ -22,7 +22,7 @@ import { availableFeatures, featureDefinitions, featureKeys, featureRequirements
 import { buildCollections } from './collections.js?v=insights-v1';
 import journeyRelations from './data/journey-relations.js';
 import {journeyRecommendations,journeyDistanceLabel} from './journey-recommendations.js';
-import { renderPlaceInsights } from './place-insights.js?v=insights-v1';
+import { renderPlaceInsights } from './place-insights.js?v=feature-condition-1';
 import videoCatalog from './data/videos.js?v=video-catalog-1';
 import { renderVideoSection, installVkVideoPlayers, publishedPlaceVideoCounts } from './vk-videos.js?v=video-catalog-1';
 const placeVideoCounts=publishedPlaceVideoCounts(videoCatalog);

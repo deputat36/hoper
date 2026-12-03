@@ -40,8 +40,9 @@ export function renderPlaceInsights(place, { asOf, mode = 'page', dataset } = {}
     const old = item.state !== 'reported';
     const label = old ? (item.state==='historical'?'Историческое сведение':'Требует повторной проверки') : valueLabel(item);
     const previous = old ? '<span class="insight-previous">Ранее по источнику: '+esc(valueLabel(item))+(item.observedPeriod?' · '+esc(item.observedPeriod):'')+'</span>' : '';
+    const condition = !old && item.condition ? '<span class="insight-condition">'+esc(item.condition)+'</span>' : '';
     const href = (sourceBase ?? '')+'#evidence-'+item.evidence.source;
-    return '<div class="insight-fact"><dt>'+esc(item.label)+'</dt><dd><strong>'+esc(label)+'</strong>'+previous+
+    return '<div class="insight-fact"><dt>'+esc(item.label)+'</dt><dd><strong>'+esc(label)+'</strong>'+previous+condition+
       '<small>Источник сверен <time datetime="'+esc(item.evidence.checked)+'">'+esc(dateLabel(item.evidence.checked))+'</time> · <a href="'+esc(href)+'">Источник</a></small></dd></div>';
   }).join('')+'</dl>';
   const tips = model.tips.length ? '<ul class="insight-tips">'+model.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>' : '';

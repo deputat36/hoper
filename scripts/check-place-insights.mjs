@@ -15,6 +15,17 @@ assert.deepEqual(context,Object.fromEntries(catalog.places.filter(p=>Object.hasO
 const sol=placeInsights(get('kalinino-solnechny'),options);
 assert(sol.current.some(f=>f.key==='day_visit' && f.recordedValue===true));
 assert(sol.collections.some(c=>c.id==='day-visit'));
+const sunny = get('kalinino-solnechny');
+for (const mode of ['page','detail']) {
+  const markup = renderPlaceInsights(sunny,{asOf:'2026-12-03',mode});
+  assert.equal((markup.match(/class="insight-condition"/g)??[]).length,3);
+  assert.equal((markup.match(/Условия доступа зависят от тарифа\./g)??[]).length,2);
+  assert(markup.includes('платное дневное посещение без проживания'));
+  assert(!renderPlaceInsights(sunny,{asOf:'2028-01-01',mode}).includes('insight-condition'));
+}
+const unsafe=structuredClone(data);
+unsafe.records[sunny.id].pool.condition='<tag>';
+assert(renderPlaceInsights(sunny,{asOf:'2026-12-03',dataset:unsafe}).includes('&lt;tag&gt;'));
 const camp=placeInsights(get('hoper-reserve-camping'),options);
 assert(camp.tips.some(t=>t.includes('разрешение')));
 assert(camp.current.some(f=>f.key==='pets_allowed' && f.recordedValue===false));
