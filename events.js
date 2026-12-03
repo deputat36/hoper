@@ -1,4 +1,4 @@
-import {isUpcoming} from './event-core.js';
+import {isUpcoming,occursOnLocalDate} from './event-core.js?v=calendar-date-1';
 import {tripEventKey,readTripEvents,changeTripEvent} from './trip-events.js';
 const archive=document.getElementById('afisha-archive');
 const upcomingList=document.getElementById('afisha-upcoming');
@@ -6,17 +6,23 @@ const archiveList=archive?.querySelector('ul');
 const empty=document.getElementById('afisha-empty');
 const filters=document.getElementById('event-filters');
 const count=document.getElementById('event-filter-count');
-const keys=['scope','venue','kind'];
+const keys=['date','scope','venue','kind'].filter(key=>filters?.elements.namedItem(key));
 function readFilters(){
  if(!filters)return;
  const params=new URLSearchParams(location.search);
  for(const key of keys){
   const field=filters.elements.namedItem(key),value=params.get(key)??'';
-  field.value=[...field.options].some(o=>o.value===value)?value:'';
+  field.value=key==='date'||[...field.options].some(o=>o.value===value)?value:'';
  }
 }
 const eventFilterValue=(item,key)=>item.dataset['event'+key[0].toUpperCase()+key.slice(1)];
-function filterMatches(item){return !filters||keys.every(key=>!filters.elements.namedItem(key).value||filters.elements.namedItem(key).value===eventFilterValue(item,key));}
+function matchesFilter(item,key,value){
+ return !value||(key==='date'?occursOnLocalDate(fromElement(item),value):value===eventFilterValue(item,key));
+}
+function filterMatches(item){
+ return !filters||keys.every(key=>matchesFilter(item,key,filters.elements.namedItem(key).value));
+}
+const fromElement=el=>({start:el.dataset.eventStart,end:el.dataset.eventEnd??null,status:el.dataset.eventStatus});
 function eventHashTarget(){
  if(!upcomingList||!archiveList||!location.hash)return null;
  let id;
@@ -42,7 +48,7 @@ function revealEventTarget(){
  if(!filters||!target||filterMatches(target))return;
  for(const key of keys){
   const field=filters.elements.namedItem(key);
-  if(field.value&&field.value!==eventFilterValue(target,key))field.value='';
+  if(!matchesFilter(target,key,field.value))field.value='';
  }
  saveFilters();
 }
@@ -54,7 +60,6 @@ if(filters){
  filters.addEventListener('reset',e=>{e.preventDefault();for(const key of keys)filters.elements.namedItem(key).value='';saveFilters(true);updateCalendar();});
  window.addEventListener('popstate',()=>{readFilters();revealEventTarget();updateCalendar();openArchiveTarget(true);});
 }
-const fromElement=el=>({start:el.dataset.eventStart,end:el.dataset.eventEnd??null,status:el.dataset.eventStatus});
 function updateCalendar(){
   const now=Date.now();
   if(upcomingList&&archiveList&&empty){
@@ -70,11 +75,13 @@ function updateCalendar(){
     const upcomingCount=[...upcomingList.children].filter(item=>!item.hidden).length;
     const archiveCount=[...archiveList.children].filter(item=>!item.hidden).length;
     archive.hidden=!archiveCount;
-    empty.hidden=Boolean(upcomingCount);
+    const archivedForDate=Boolean(filters?.elements.namedItem('date')?.value&&archiveCount&&!upcomingCount);
+    if(archivedForDate)archive.open=true;
+    empty.hidden=Boolean(upcomingCount)||archivedForDate;
     if(count){count.hidden=false;count.textContent='Предстоящих дат: '+upcomingCount+' · В архиве: '+archiveCount;}
-    if(!upcomingCount){
+    if(!empty.hidden){
       const hasUpcoming=upcomingList.children.length>0;
-      empty.textContent=hasUpcoming
+      empty.textContent=hasUpcoming||filters?.elements.namedItem('date')?.value
         ?'По выбранным фильтрам событий нет. Измените условия или сбросьте фильтры.'
         :'В путеводителе пока нет предстоящих событий. Проверьте афиши площадок.';
     }
