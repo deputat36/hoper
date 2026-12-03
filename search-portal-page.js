@@ -15,8 +15,8 @@ function render(){
  if(!index)return;
  const q=input.value.trim(),r=searchPortal(index,{q,kind:kind.value,includeArchive:archive.checked});
  results.replaceChildren();
- if(!q){status.textContent='Введите название места, города, события или маршрута.';more.hidden=true;return;}
- status.textContent=r.guidance||(r.rows.length?(r.approximate?'Возможно, вы имели в виду: ':'Найдено: ')+r.rows.length:'Ничего не найдено. Попробуйте другое название, уберите фильтр или включите архив событий.');
+ if(!q&&!kind.value){status.textContent='Введите название или выберите тип результата.';more.hidden=true;return;}
+ status.textContent=r.guidance||(r.rows.length?(r.approximate?'Возможно, вы имели в виду: ':'Найдено: ')+r.rows.length:(!q?'В этом разделе пока нет подходящих записей. Выберите другой тип или, для событий, включите архив.':'Ничего не найдено. Попробуйте другое название, уберите фильтр или включите архив событий.'));
  if(r.calendarDates){
   const calendarLink=node('a','Открыть афишу');
   calendarLink.href=r.calendarDates.length===1?'/afisha/?date='+encodeURIComponent(r.calendarDates[0])+'#afisha-calendar':'/afisha/';
