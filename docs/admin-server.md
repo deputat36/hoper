@@ -11,7 +11,7 @@ PHP 8.3+; PDO SQLite, fileinfo, session; HTTPS (сервер выставляе�
 1. Скопировать код editor-server в отдельную директорию вне публичного сайта и Git checkout, например /home/account/prikhoperye-editor. Document root нового виртуального хоста должен указывать ТОЛЬКО на editor-server/public. Проверить реальный document root. PHP-модуль требует, чтобы lib.php находился за его пределами.
 2. Создать закрытую папку private рядом с public и lib.php (0700), либо указать абсолютный путь в переменной PRIKHOPERYE_EDITOR_DATA для CLI и PHP. Она не должна находиться под document root или внутри Git. Проверить, что другие сайты на аккаунте не имеют доступа к хранилищу. Не размещать там исходные файлы других проектов.
 3. Под пользователем PHP запустить php setup.php LOGIN, передав новый уникальный пароль 14–72 байта через stdin без записи в историю команд. Например в Bash:
-   
+
        read -r -s -p 'Новый пароль: ' PW; echo
        printf '%s\n' "$PW" | php setup.php editor
        unset PW

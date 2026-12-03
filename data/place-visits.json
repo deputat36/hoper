@@ -1792,8 +1792,8 @@
     },
     "release120-zefir-arrival": {
       "url": "https://zefir-balashov.clients.site/",
-      "label": "ZEFIR · сайт объекта, раздел «Как доехать»",
-      "checked": "2026-12-01"
+      "label": "ZEFIR · сайт гостевого дома, оснащение и подъезд",
+      "checked": "2026-12-03"
     },
     "release120-russia-arrival": {
       "url": "https://russia-bg.ru/contacts/",
@@ -2234,6 +2234,26 @@
       "url": "https://www.sciencejournals.ru/view-article/?a=LesVed2305003Kaganov&j=lesved&n=5&v=0&y=2023",
       "label": "Лесоведение, 2023 · Каганов, Замолодчиков, Мостовая",
       "checked": "2026-12-03"
+    },
+    "c04-d3-zherdevka-park-2026": {
+      "url": "https://gazetazherdevka.ru/news/improvement/2026-09-28/lyubimoe-mesto-otdyha-zherdevtsev-stanovitsya-eschyo-uyutnee-345414",
+      "label": "Жердевские новости · благоустройство парка, 28.09.2026",
+      "checked": "2026-12-03"
+    },
+    "c04-d3-zherdevka-stop": {
+      "url": "https://gazetazherdevka.ru/news/society/2025-10-13/zheleznodorozhnaya-stantsiya-v-zherdevke-poluchila-nazvanie-301262",
+      "label": "Жердевские новости · переименование остановочного пункта, 13.10.2025",
+      "checked": "2026-12-03"
+    },
+    "c04-kulikovo-school-address": {
+      "label": "Куликовская школа · официальный адрес учреждения",
+      "url": "https://kulikovo.nubex.ru/sveden/common/",
+      "checked": "2026-12-03"
+    },
+    "c04-makhrovka-institute": {
+      "label": "Культура.РФ · карточка Махровского дома культуры",
+      "url": "https://www.culture.ru/institutes/29982/makhrovskii-selskii-dom-kultury",
+      "checked": "2026-12-03"
     }
   },
   "places": {
@@ -2250,6 +2270,14 @@
         "format": {
           "text": "Музей ведёт историю с 1913 года; в дальнейшем его экспозиции разместились в бывшем особняке аптекаря Вейса.",
           "source": "deep-bsk-museum"
+        },
+        "contacts": {
+          "text": "Уточните по телефону музея, какие залы открыты и как записаться на экскурсию на выбранную дату.",
+          "source": "deep-bsk-museum",
+          "phone": {
+            "number": "+74735460689",
+            "label": "+7 (47354) 6-06-89"
+          }
         }
       },
       "action": {
@@ -2277,6 +2305,14 @@
         "format": {
           "text": "Картинная галерея имени П. И. Шолохова открылась в мае 2001 года.",
           "source": "deep-bsk-gallery"
+        },
+        "contacts": {
+          "text": "Уточните по телефону галереи, какие залы открыты и можно ли посетить экскурсию.",
+          "source": "deep-bsk-gallery",
+          "phone": {
+            "number": "+74735461479",
+            "label": "+7 (47354) 6-14-79"
+          }
         }
       },
       "action": {
@@ -2980,8 +3016,12 @@
           "source": "dyakov"
         },
         "booking": {
-          "text": "Справки по экскурсиям в отделе музея по телефону +7 845 454-19-34.",
-          "source": "dyakov"
+          "text": "Справки об экскурсиях по телефону музейного отдела.",
+          "source": "dyakov",
+          "phone": {
+            "number": "+78454541934",
+            "label": "+7 (84545) 4-19-34"
+          }
         }
       },
       "questions": [
@@ -5224,12 +5264,12 @@
     "balashov-stay-zefir": {
       "facts": {
         "rooms": {
-          "text": "В карточке ZEFIR указаны санузел и кондиционер в номере. Оснащение выбранного номера уточняйте при бронировании.",
-          "source": "nov29-zefir-map"
+          "text": "По данным гостевого дома, в каждом номере есть оборудованная кухня, санузел, кондиционер и отдельный вход. Оснащение выбранного номера уточняйте при бронировании.",
+          "source": "release120-zefir-arrival"
         },
         "facilities": {
-          "text": "Яндекс Карты указывают Wi-Fi и тренажёрный зал.",
-          "source": "nov29-zefir-map"
+          "text": "Владелец перечисляет мангальную зону, детскую игровую площадку, тренажёрный зал, прачечную и Wi-Fi. Уточняйте доступность услуг на свои даты.",
+          "source": "release120-zefir-arrival"
         },
         "parking": {
           "text": "В карточке гостевого дома указана открытая парковка. Условия и наличие свободных мест уточняйте при бронировании.",
@@ -5974,8 +6014,8 @@
     "makhrovka-dk": {
       "facts": {
         "location": {
-          "text": "В афише учреждения на Культура.РФ указан адрес: село Махровка, улица Ленинская, здание 24.",
-          "source": "release78-makhrovka-afisha"
+          "text": "На Культура.РФ указаны два адреса: Советская, 10 и Ленинская, 24. Перед выездом уточните площадку выбранного мероприятия.",
+          "source": "c04-makhrovka-institute"
         },
         "program": {
           "text": "В афише 2026 года публиковались творческие мероприятия, в том числе конкурс детских рисунков. Даты новых событий и правила участия уточняются в афише учреждения.",
@@ -7494,8 +7534,8 @@
           "source": "c04-kulikovo-school"
         },
         "location": {
-          "text": "хутор Куликовский, Пролетарская, 34.",
-          "source": "c04-kulikovo-school"
+          "text": "Адрес школы: хутор Куликовский, ул. Пролетарская, 34. Вход в музей и время экскурсии согласуйте со школой.",
+          "source": "c04-kulikovo-school-address"
         }
       },
       "action": {
@@ -8186,6 +8226,18 @@
           "source": "c04-e2-shemyaka-science"
         }
       }
+    },
+    "tambov-zherdevka-patriot": {
+      "facts": {
+        "facilities": {
+          "text": "В сентябре 2026 года районная газета сообщала о работах по благоустройству спортивной и детской зон. Завершение работ и доступность оборудования перед посещением уточняйте.",
+          "source": "c04-d3-zherdevka-park-2026"
+        },
+        "location": {
+          "text": "В октябре 2025 года соседний остановочный пункт 608-й км получил название «Парк Патриот». Расписание поездов и безопасный подход к парку уточняйте отдельно.",
+          "source": "c04-d3-zherdevka-stop"
+        }
+      }
     }
   },
   "relations": [
@@ -8422,6 +8474,30 @@
       "to": "balashov-kuibyshev-park",
       "type": "located_in",
       "source": "balashov-museum"
+    },
+    {
+      "from": "bsk-theatre-square",
+      "to": "bsk-drama",
+      "type": "nearby",
+      "source": "bgo-release-fc-parks-2022"
+    },
+    {
+      "from": "bsk-theatre-square",
+      "to": "bsk-theatre-park",
+      "type": "nearby",
+      "source": "bgo-release-fc-parks-2022"
+    },
+    {
+      "from": "bsk-central-square",
+      "to": "bsk-kornakovsky-square",
+      "type": "nearby",
+      "source": "bgo-release-fc-parks-2022"
+    },
+    {
+      "from": "bsk-south-park",
+      "to": "bsk-soyuz-tma20m",
+      "type": "contains",
+      "source": "bgo-release-fc-parks-2022"
     }
   ]
 }

@@ -1,16 +1,20 @@
 // Editorial holds suspend suggestions while safe access is being verified.
 export const recommendationHolds = new Map([
-  ['novohopersk-krymskaya-gorka', {field:'facilities', source:'nav123-gorka-warning'}]
+  ['novohopersk-krymskaya-gorka', {
+    field:'facilities', source:'nav123-gorka-warning',
+    // Pin the reviewed warning; edits require an explicit safety review.
+    text:'В апреле 2024 года сообщалось об опасном состоянии парка. Безопасное открытие не подтверждено; не планируйте посещение до проверки.'
+  }]
 ]);
 export const safetyHoldWarning = 'Не планируйте посещение до подтверждения безопасности.';
 
 export function validateRecommendationHolds(catalog, visits) {
   const places = new Map(catalog.places.map(place => [place.id, place]));
-  for (const [id, {field, source}] of recommendationHolds) {
+  for (const [id, {field, source, text}] of recommendationHolds) {
     const place = places.get(id);
     const fact = visits.places[id]?.facts?.[field];
     if (!place || place.nav !== false || !['verify', 'restricted'].includes(place.access) ||
-        !fact?.text?.trim() || fact.source !== source || !visits.sources[source]) {
+        !fact?.text?.trim() || fact.source !== source || fact.text !== text || !visits.sources[source]) {
       throw new Error('Invalid recommendation hold evidence: ' + id);
     }
   }

@@ -15,8 +15,22 @@ for(const s of rows.services){
  const page=await read(s.place.path.slice(1)+'index.html');
  assert(page.includes('/uslugi/#'+s.id));assert.equal(patchPlaceServices(page,s.placeId,rows),page);
  for(const f of s.facts)assert(directory.includes(f.evidence.url));
+ const expected=visits.places[s.placeId].action;
+ if(expected){
+  assert.equal(s.action.label,expected.label);
+  assert.deepEqual(s.action.evidence,visits.sources[expected.source]);
+  const article=directory.split('id="'+s.id+'">')[1].split('</article>')[0];
+  assert(article.includes('class="button outline" href="'+s.action.evidence.url+'"'));
+ }
+
 }
 for(const entry of providerSearchRows(rows))assert.deepEqual(index.find(x=>x.id===entry.id),entry);
+const withoutAction=structuredClone(visits);
+delete withoutAction.places[data.services[0].placeId].action;
+const noActionRows=providerRows(data,catalog,withoutAction);
+assert.equal(noActionRows.services[0].action,null);
+const noActionArticle=renderProviderDirectory(directory,noActionRows).split('id="'+data.services[0].id+'">')[1].split('</article>')[0];
+assert(!noActionArticle.includes('class="button outline"'));
 const search=preparePortalIndex(index);
 assert(searchPortal(search,{q:'прокат велосипеда',kind:'service'}).rows.some(x=>x.id==='svc-hoper-bike-rental'));
 assert(searchPortal(search,{q:'Хопёрский заповедник',kind:'organization'}).rows.some(x=>x.id==='org-hoper-reserve'));

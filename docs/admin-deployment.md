@@ -7,7 +7,7 @@
 
 ## Установочный пакет
 CI Editor installation package создаёт артефакт prikhoperye-editor-install (хранится 14 дней) с ZIP и манифестом SHA256, только из разрешённых файлов точной ревизии. Либо оператор собирает его в чистом checkout командой:
-    
+
     python scripts/package-editor.py /private/path/prikhoperye-editor.zip
 
 Распаковать в отдельный каталог вне Git checkout, не поверх существующей рабочей установки. Код и данные хранить раздельно, например /home/account/prikhoperye-editor/releases/REV и /home/account/prikhoperye-editor-data. Последний путь передать PHP-FPM и CLI через PRIKHOPERYE_EDITOR_DATA. Папка данных должна быть закрыта, режим 0700, файлы 0600. Не использовать общий webroot и не назначать 777.
@@ -31,7 +31,7 @@ CI Editor installation package создаёт артефакт prikhoperye-edito
 
 ## Резервное копирование
 Полностью остановить запись PHP и все worker-процессы. Резервная папка вне webroot и Git, с ограниченным доступом и отдельным защищённым носителем. Не копировать БД при существующих journal/WAL/SHM.
-    
+
     python3 maintenance.py backup /private/editor-data /private/backups/editor-2026-12-02 --offline-confirm
     python3 maintenance.py restore /private/backups/editor-2026-12-02 /private/editor-restored --offline-confirm
 

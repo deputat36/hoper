@@ -120,6 +120,21 @@ robots = RobotFileParser()
 robots.parse((ROOT / 'robots.txt').read_text().splitlines())
 if DOMAIN + '/sitemap.xml' not in (robots.site_maps() or []):
     fail('robots.txt does not reference the canonical sitemap')
+# Utility pages are navigational tools, not search-engine landing pages.
+# Check the policy in both directions: the sitemap check below also rejects
+# indexed landing pages that accidentally acquire noindex.
+for utility_url in ('/404.html', '/poisk/', '/sravnenie/', '/travel-backup/'):
+    utility_file = target_file(utility_url)
+    utility_page = pages.get(utility_file)
+    if utility_page is None:
+        fail('Missing utility page: ' + utility_url)
+        continue
+    directives = re.split(r'[\s,]+', utility_page.meta.get('robots', '').lower())
+    if 'noindex' not in directives:
+        fail('Utility page must remain noindex: ' + utility_url)
+    if DOMAIN + utility_url in urls:
+        fail('Utility page must not appear in sitemap: ' + utility_url)
+
 indexable = {}
 titles, descriptions = defaultdict(list), defaultdict(list)
 for url in urls:
