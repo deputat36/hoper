@@ -1,4 +1,4 @@
-import {labels,singular,preparePortalIndex,searchPortal,archived} from './search-portal-core.js?v=search-language-1';
+import {labels,singular,preparePortalIndex,searchPortal,archived} from './search-portal-core.js?v=filter-browse-1';
 const form=document.getElementById('portal-search-form'),input=document.getElementById('portal-query'),kind=document.getElementById('portal-kind'),archive=document.getElementById('portal-archive'),results=document.getElementById('portal-results'),status=document.getElementById('portal-status'),more=document.getElementById('portal-more');
 let index,limit=30;
 function read(){
