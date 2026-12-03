@@ -17,7 +17,7 @@ import { createDayPlan, dayPlanKey } from './trip-days.js?v=2';
 import { createTimeBudget, recommendations, durationSource, parseMinutes, formatMinutes, timeKey } from './trip-time.js?v=1';
 import { createTripView } from './trip-view.js?v=lodging-geo-1';
 import { requestRoadPath, routeRequest } from './routing.js?v=endpoints-1';
-import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js?v=guide-31';
+import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js?v=search-language-1';
 import { availableFeatures, featureDefinitions, featureKeys, featureRequirements, matchesFeatures } from './features.js?v=insights-v1';
 import { buildCollections } from './collections.js?v=insights-v1';
 import journeyRelations from './data/journey-relations.js';
