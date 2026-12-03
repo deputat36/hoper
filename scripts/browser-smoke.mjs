@@ -71,6 +71,17 @@ try {
   await page.locator('#history-resources-h + ul a[href="/stati/"]').click();
   await visible(page,'a[href="/stati/literary-borisoglebsk/"]');
   await overflow(page);
+  await go(page,'/poisk/?kind=place');
+  await page.waitForFunction(()=>document.querySelectorAll('#portal-results > li').length===30);
+  await page.locator('#portal-more').click();
+  await page.waitForFunction(()=>document.querySelectorAll('#portal-results > li').length===60);
+  await page.locator('#portal-kind').selectOption('person');
+  await visible(page,'#portal-results a[href="/lyudi/gorky/"]');
+  assert.equal(new URL(page.url()).searchParams.get('kind'),'person');
+  assert.equal(new URL(page.url()).searchParams.has('q'),false);
+  await page.locator('#portal-kind').selectOption('');
+  assert.equal(await page.locator('#portal-results > li').count(),0);
+  assert.equal(await page.locator('#portal-more').isVisible(),false);
   await go(page,'/poisk/?q='+encodeURIComponent('Алексей Пешков')+'&kind=person');
   await visible(page,'#portal-results a[href="/lyudi/gorky/"]');
   await page.locator('#portal-results a[href="/lyudi/gorky/"]').click();
