@@ -50,4 +50,29 @@ for(const row of rows){
 }
 assert(!(await read('sitemap.xml')).includes('/poisk/'));
 assert((await read('poisk/index.html')).includes('noindex,follow'));
+
+ // Calendar intent: deterministic Moscow time, explicit event intent only.
+ const cal=(q,at='2026-12-03T12:25:00+03:00',opts={})=>searchPortal(index,{q,now:Date.parse(at),...opts});
+ const target='event-ivanovka-russian-classics-2026-2026-12-05';
+ assert(cal('Афиша на выходные').rows.some(r=>r.id===target));
+ assert.deepEqual(cal('Афиша на выходные').calendarDates,['2026-12-05','2026-12-06']);
+ assert(cal('Афиша на 5 декабря').rows.some(r=>r.id===target));
+ assert.deepEqual(cal('Афиша на 5 декабря 2026').rows,cal('Афиша на 5 декабря').rows);
+ assert.deepEqual(cal('Мероприятия завтра').calendarDates,['2026-12-04']);
+ assert.deepEqual(cal('Афиша сегодня','2026-12-03T21:15:00Z').calendarDates,['2026-12-04']);
+ assert.deepEqual(cal('Афиша завтра','2026-12-31T12:00:00+03:00').calendarDates,['2027-01-01']);
+ assert.deepEqual(cal('Афиша на выходные','2026-12-06T21:30:00Z').calendarDates,['2026-12-12','2026-12-13']);
+ assert(cal('Афиша на 13 декабря').rows.some(r=>r.id.includes('ivanovka-ermakov-75')));
+ for(const q of ['Афиша на 31 февраля','Афиша на 29 февраля 2027']){
+  assert.equal(cal(q).rows.length,0);assert.match(cal(q).guidance,/Такой календарной даты нет/);
+ }
+ assert.deepEqual(cal('Афиша на 29 февраля 2028').calendarDates,['2028-02-29']);
+ assert.equal(cal('Афиша на 28 ноября').rows.length,0);
+ assert(cal('Афиша на 28 ноября',undefined,{includeArchive:true}).rows.some(r=>r.id.includes('tsarevna-lyagushka')));
+ assert(!cal('Афиша на выходные',undefined,{kind:'place'}).calendarDates);
+ assert(!cal('Куда сходить с детьми на выходных').calendarDates);
+ const fixtureBase={kind:'event',name:'Тест',path:'/afisha/#test',start:'2026-12-04T23:00:00+03:00',end:'2026-12-05T01:00:00+03:00',status:'scheduled'};
+ const fixtures=preparePortalIndex([{...fixtureBase,id:'overnight'}, {...fixtureBase,id:'midnight',end:'2026-12-05T00:00:00+03:00'},{...fixtureBase,id:'cancelled',status:'cancelled'},{...fixtureBase,id:'postponed',status:'postponed'}]);
+ assert.deepEqual(searchPortal(fixtures,{q:'Афиша на 5 декабря',now:Date.parse('2026-12-03T12:00:00+03:00'),includeArchive:true}).rows.map(r=>r.id),['overnight']);
+
 console.log('Portal search: '+rows.length+' unique entries, route roles, locality anchors, archives, guide and author search, public-only media and valid destinations.');

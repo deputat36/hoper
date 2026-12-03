@@ -1,4 +1,36 @@
 import {normalize,queryTerms,prepareSearch,nameRelevance,searchPlaces} from './search.js';
+import {isUpcoming,occursOnLocalDate} from './event-core.js';
+function eventDateIntent(term,now){
+ const m=term.match(/^(?:афиша|события|мероприятия) (?:на )?(.+)$/u);
+ if(!m)return null;
+ const d=new Date(now+10800000),today=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()),fmt=t=>new Date(t).toISOString().slice(0,10);
+ const value=m[1];
+ if(value==='сегодня'||value==='завтра')return {dates:[fmt(today+(value==='завтра'?86400000:0))]};
+ if(/^(?:ближайшие )?выходные$|^в выходные$/u.test(value)){
+  const sat=today+(d.getUTCDay()===0?-1:6-d.getUTCDay())*86400000;
+  return {dates:[fmt(sat),fmt(sat+86400000)]};
+ }
+ const months='января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
+ const match=value.match(/^(\d{1,2}) ([а-я]+)(?: (\d{4})(?: года)?)?$/u);
+ if(!match||!months.includes(match[2]))return null;
+ const year=match[3]?Number(match[3]):d.getUTCFullYear(),month=months.indexOf(match[2]),day=Number(match[1]);
+ const t=Date.UTC(year,month,day),check=new Date(t);
+ if(year<1900||year>2100||check.getUTCFullYear()!==year||check.getUTCMonth()!==month||check.getUTCDate()!==day)return {invalid:true};
+ return {dates:[fmt(t)]};
+}
+function calendarSearch(index,term,kind,now,includeArchive){
+ if(kind&&kind!=='event')return null;
+ const intent=eventDateIntent(term,now);
+ if(!intent)return null;
+ if(intent.invalid)return {rows:[],approximate:false,guidance:'Такой календарной даты нет. Проверьте число, месяц и год.',calendarDates:[]};
+ const dates=intent.dates,local=new Date(now+10800000).toISOString().slice(0,10);
+ const historical=dates.every(date=>date<local);
+ const rows=index.map(x=>x.row).filter(row=>row.kind==='event'&&row.status==='scheduled'&&(historical?includeArchive:isUpcoming(row,now))&&dates.some(date=>occursOnLocalDate(row,date))).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)||a.id.localeCompare(b.id));
+ const label=dates.map(d=>d.split('-').reverse().join('.')).join(' — ');
+ const guidance=historical?(includeArchive?'Архив афиши на '+label+'.':'Дата '+label+' уже прошла. Включите архив событий или укажите другую дату.'):(rows.length?'Афиша на '+label+'. Уточните билеты у организатора.':'В каталоге пока нет предстоящих событий на '+label+'. Это не означает, что мероприятий нет.');
+ return {rows,approximate:false,guidance,calendarDates:dates};
+}
+
 export const labels={place:'Места',route:'Маршруты',territory:'Территории',event:'События',collection:'Подборки',author:'Авторы',video:'Видео',organization:'Организации',service:'Услуги и активности',photo:'Фотографии',person:'Исторические личности',history:'Историческая хронология',article:'Краеведческие статьи'};
 export const singular={place:'Место',route:'Маршрут',territory:'Территория',event:'Событие',collection:'Подборка',author:'Автор',video:'Видео',organization:'Организация',service:'Услуга / активность',photo:'Фотография',person:'Историческая личность',history:'Историческое событие',article:'Краеведческая статья'};
 export function preparePortalIndex(rows){
@@ -44,6 +76,7 @@ const tripSuggestions = [
 export function searchPortal(index,{q='',kind='',includeArchive=false,now=Date.now()}={}){
  const term=normalize(q),terms=portalTerms(q);
  if(!term||!terms.length)return {rows:[],approximate:false};
+ const calendar=calendarSearch(index,term,kind,now,includeArchive);if(calendar)return calendar;
  const allowed=index.filter(x=>(!kind||x.row.kind===kind||(kind==='place'&&x.row.alsoPlace))&&(includeArchive||!archived(x.row,now)));
  if(!kind){
   const suggestion=tripSuggestions.find(({query})=>query.test(term));
