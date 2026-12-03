@@ -2089,6 +2089,11 @@
       "url": "https://riavrn.ru/news/eshe-3-uchastnika-konkursa-samoe-krasivoe-selo-v-voronezhskoj-oblasti-osmotrela-komissiya/",
       "label": "РИА Воронеж · конкурсная комиссия, 29.07.2024",
       "checked": "2026-12-03"
+    },
+    "povorino-playgrounds-inspection-2026": {
+      "label": "Материалы проверки в публикации по делу Поворинского районного суда № 2а-194/2026 от 22 июля 2026 года",
+      "url": "https://reputation.su/sudrf/400281815",
+      "checked": "2026-12-03"
     }
   },
   "places": {
@@ -3837,6 +3842,10 @@
         "parking": {
           "text": "В публикации о благоустройстве указана парковка при сквере.",
           "source": "povorino-squares"
+        },
+        "restrictions": {
+          "text": "Проверка выявила нарушения в игровом комплексе. Устранение нарушений не подтверждено. Пока не пользуйтесь оборудованием.",
+          "source": "povorino-playgrounds-inspection-2026"
         }
       }
     },
@@ -7788,6 +7797,14 @@
       "action": {
         "label": "Перечень приходов",
         "source": "c04-urupinsk-parishes"
+      }
+    },
+    "povorino-victory-park": {
+      "facts": {
+        "restrictions": {
+          "text": "Проверка выявила нарушения на игровых площадках. Устранение нарушений не подтверждено. Пока не пользуйтесь оборудованием.",
+          "source": "povorino-playgrounds-inspection-2026"
+        }
       }
     }
   },

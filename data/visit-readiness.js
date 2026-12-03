@@ -686,6 +686,16 @@ export default {
       "checked": "2026-11-28"
     }
   ],
+  "povorino-yubileyny-square": [
+    {
+      "key": "restrictions",
+      "text": "Проверка выявила нарушения в игровом комплексе. Устранение нарушений не подтверждено. Пока не пользуйтесь оборудованием.",
+      "source": "povorino-playgrounds-inspection-2026",
+      "label": "Материалы проверки в публикации по делу Поворинского районного суда № 2а-194/2026 от 22 июля 2026 года",
+      "url": "https://reputation.su/sudrf/400281815",
+      "checked": "2026-12-03"
+    }
+  ],
   "vg-uryupinsk-gallery": [
     {
       "key": "booking",
@@ -1974,6 +1984,16 @@ export default {
       "source": "c04-c-uryupinsk-lakes",
       "label": "Региональный центр туризма · образовательные маршруты",
       "url": "https://turizm34region.ru/%D1%80%D0%B5%D0%B5%D1%81%D1%82%D1%80-%D0%BF%D0%BE%D0%B7%D0%BD%D0%B0%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85-%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%BE%D0%B2-2/",
+      "checked": "2026-12-03"
+    }
+  ],
+  "povorino-victory-park": [
+    {
+      "key": "restrictions",
+      "text": "Проверка выявила нарушения на игровых площадках. Устранение нарушений не подтверждено. Пока не пользуйтесь оборудованием.",
+      "source": "povorino-playgrounds-inspection-2026",
+      "label": "Материалы проверки в публикации по делу Поворинского районного суда № 2а-194/2026 от 22 июля 2026 года",
+      "url": "https://reputation.su/sudrf/400281815",
       "checked": "2026-12-03"
     }
   ]
