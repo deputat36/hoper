@@ -1,4 +1,5 @@
 import {readFile,writeFile} from 'node:fs/promises';
+import {versionSearchAssets} from './search-cache.mjs';
 import catalog from '../data/catalog.js';
 import registry from '../data/entity-registry.js';
 import localityPages from '../data/locality-pages.js';
@@ -32,5 +33,10 @@ const historical=historicalRows(JSON.parse(await read('data/historical-people.js
 const timeline=timelineRows(JSON.parse(await read('data/historical-timeline.json')),catalog,JSON.parse(await read('data/place-visits.json')));
 const articles=articleRows(JSON.parse(await read('data/articles.json')),catalog,JSON.parse(await read('data/place-visits.json')),JSON.parse(await read('data/historical-people.json')),JSON.parse(await read('data/historical-timeline.json')));
 const rows=buildSearchIndex(catalog,registry,eventData,videoData,geography,guides,localityPages,[...providerSearchRows(providers),...photoSearchRows(media),...historicalSearchRows(historical),...timelineSearchRows(timeline),...articleSearchRows(articles)]);
-await write('data/search-index.js',serializeSearchIndex(rows));
+const serialized=serializeSearchIndex(rows);
+const oldModule=await read('search-portal-page.js'),oldHtml=await read('poisk/index.html');
+const versioned=versionSearchAssets(serialized,oldModule,oldHtml);
+await write('data/search-index.js',serialized);
+if(versioned.module!==oldModule)await write('search-portal-page.js',versioned.module);
+if(versioned.html!==oldHtml)await write('poisk/index.html',versioned.html);
 console.log('Public search index: '+rows.length+' entries.');
