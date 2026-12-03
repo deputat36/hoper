@@ -1,7 +1,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import features from '../data/place-features.js';
 import { guideDate, guideText, guideVideoLink, publicCollection } from '../collection-content.js';
-import { trailEntries, patchTrailSection } from './route-directory.mjs';
+import { trailEntries, patchTrailSection, patchRouteStopAccess } from './route-directory.mjs';
 import { resolvePlaceProfileKey } from './place-types.mjs';
 import { snapshotDate } from './place-insights-page.mjs';
 import {buildLocalityPages} from './locality-guides.mjs';
@@ -102,6 +102,7 @@ async function updateRoutes(catalog) {
     const detail = fileUrl(route.path.slice(1) + 'index.html');
     const current = await readFile(detail, 'utf8');
     let updated = current.replaceAll('/#routes"', '/marshruty/"');
+    updated = patchRouteStopAccess(updated,route.stops.map(id=>places.get(id)));
     const videoSection = renderVideoSection('route',route.id,videoCatalog);
     const jumpMarker = /<!-- route-video-jump:start -->[\s\S]*?<!-- route-video-jump:end -->/;
     const jump = videoSection ? '<!-- route-video-jump:start --><div class="guide-actions"><a class="button outline" href="#videos-h">К видео по маршруту</a></div><!-- route-video-jump:end -->' : '';

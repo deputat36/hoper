@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
 import { buildEntityGraph } from './entity-core.mjs';
+import { patchRouteStopAccess } from './route-directory.mjs';
 import { validateFeatures } from '../features.js';
 import featureData from '../data/place-features.js';
 import insightContext from '../data/place-insights-context.js';
@@ -88,6 +89,13 @@ for (const route of catalog.routes) {
   assert(route.stops.every(id => ids.has(id)), route.id);
   assert.equal(new Set(route.stops).size, route.stops.length, route.id);
   assert.equal(route.navigationPoints, route.stops.filter(id => canNavigate(catalog.places.find(p=>p.id===id))).length, route.id + ': navigation count');
+  const html = await readFile(siteFile(route.path + 'index.html'), 'utf8');
+  assert.equal(patchRouteStopAccess(html,route.stops.map(id => catalog.places.find(p => p.id===id))),html,route.id + ': route stop access');
+  if (route.id==='pady-estate') {
+    const museumStop = html.match(/<li class="guide-list-item"[^]*?<\/li>/g)
+      .find(item => item.includes('href="/mesta/pady-volost-museum/"'));
+    assert(museumStop?.includes('data-route-stop-access>По предварительной записи</span>'));
+  }
   if (route.sourceStopCount !== undefined) {
     assert(Number.isInteger(route.sourceStopCount) && route.sourceStopCount >= route.stops.length && route.published === true, route.id + ': invalid source stop count');
   }
