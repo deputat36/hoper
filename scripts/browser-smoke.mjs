@@ -1002,8 +1002,10 @@ try {
   await go(page,'/avtory/');
   await visible(page,'a[href="/avtory/alisher-sharipov/"]');
   await go(page,'/avtory/alisher-sharipov/');
-  await visible(page,'#playlists-h');
-  assert.equal(await page.locator('a[href^="https://vkvideo.ru/video/playlist/"]').count(),12);
+  assert.equal(await page.locator('#playlists-h,a[href*="/video/playlist/"]').count(),0);
+  await visible(page,'.vk-video-card .vk-video-external');
+  assert.equal(await page.locator('.vk-video-card iframe').count(),0);
+  assert(await page.locator('.vk-video-card .vk-video-external').first().evaluate(a=>a.getBoundingClientRect().height>=44));
   await overflow(page);
   await go(page,'/tools/editor/videos.html');
   await visible(page,'#video-workspace');

@@ -335,3 +335,17 @@
 .vk-video-credit { color:var(--muted); font-size:.78rem; }
 .vk-video-external { justify-self:start; color:var(--green); font-size:.82rem; font-weight:650; text-underline-offset:3px; }
 @media(max-width:620px){.vk-video-section .section-heading{align-items:start}.vk-video-grid{grid-template-columns:1fr}.vk-video-copy{padding:12px}}
+
+/* Video UX: compact, quiet cards; the 16:9 player expands only after a click. */
+.vk-video-section .vk-video-grid > .vk-video-card:only-child { width:100%; max-width:680px; }
+.vk-video-card-link { border-top:1px solid var(--border); }
+.vk-video-copy { gap:6px; padding:14px 16px; }
+.vk-video-stage:not(.is-playing) { aspect-ratio:auto; min-height:74px; background:var(--surface); border-bottom:1px solid var(--border); }
+.vk-video-stage:not(.is-playing) .vk-video-load { flex-direction:row; justify-content:flex-start; gap:12px; min-height:74px; padding:12px 16px; text-align:left; }
+.vk-video-play-mark { flex:none; width:40px; height:40px; box-shadow:none; }
+.vk-video-play-mark svg { width:20px; height:20px; }
+.vk-video-external { display:inline-flex; align-items:center; gap:9px; min-height:44px; max-width:100%; padding:8px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface); text-decoration:none; line-height:1.35; overflow-wrap:anywhere; }
+.vk-video-external::before { content:""; flex:none; width:0; height:0; border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:9px solid currentColor; }
+.vk-video-external:hover { border-color:var(--green); text-decoration:underline; }
+.vk-video-external:focus-visible,.vk-video-load:focus-visible { outline:2px solid var(--green); outline-offset:-2px; }
+@media(max-width:620px){.vk-video-copy{padding:12px}.vk-video-stage:not(.is-playing) .vk-video-load{padding:10px 12px}}
