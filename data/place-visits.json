@@ -2094,6 +2094,126 @@
       "label": "Материалы проверки в публикации по делу Поворинского районного суда № 2а-194/2026 от 22 июля 2026 года",
       "url": "https://reputation.su/sudrf/400281815",
       "checked": "2026-12-03"
+    },
+    "c04-d-listopadovka-memorial": {
+      "url": "https://riavrn.ru/districts/gribanovsky/v-gribanovskom-sele-listopadovka-postroili-novyj-voennyj-memorial-na-meste-starogo/",
+      "label": "РИА Воронеж · новый мемориал, 07.10.2024",
+      "checked": "2026-12-03"
+    },
+    "c04-d-listopadovka-improvements": {
+      "url": "https://riavrn.ru/districts/gribanovsky/v-gribanovskom-sele-listopadovka-obshestvenniki-blagoustroili-territoriyu-memoriala/",
+      "label": "РИА Воронеж · благоустройство территории, 01.10.2026",
+      "checked": "2026-12-03"
+    },
+    "c04-d-ternovka-park-2017": {
+      "url": "https://riavrn.ru/districts/ternovsky/v-ternovke-otkryli-novyy-park-otdykha/",
+      "label": "РИА Воронеж · открытие парка, 2017",
+      "checked": "2026-12-03"
+    },
+    "c04-d-ternovka-project-2026": {
+      "url": "https://bloknotborisoglebsk.ru/news/k-rabote-nad-kontseptsiey-prostranstv-ternovka-par-1986006",
+      "label": "Блокнот Борисоглебск · проект Терновка-парк, 24.06.2026",
+      "checked": "2026-12-03"
+    },
+    "c04-d-peski-wedding-alley": {
+      "url": "https://riavrn.ru/districts/povorinsky/obshchestvenniki-povorinskogo-sela-otkryli-alleyu-molodozhenov/",
+      "label": "РИА Воронеж · открытие аллеи, 11.10.2016",
+      "checked": "2026-12-03"
+    },
+    "c04-d-novokhopersk-tos": {
+      "url": "https://riavrn.ru/districts/novokhopyorsk/ot-idej--k-komfortnoj-zhizni-chto-daet-novohopercam-uchastie-v-otkrytyh-konkursah-blagoustrojstva/",
+      "label": "РИА Воронеж · проекты благоустройства, 09.12.2022",
+      "checked": "2026-12-03"
+    },
+    "c04-d-krasnoe-lilac": {
+      "url": "https://voronezhnews.ru/fn_1330308.html",
+      "label": "Воронежские новости · открытие композиции Сирень, 22.05.2023",
+      "checked": "2026-12-03"
+    },
+    "c04-d2-balashov-ruby-walk": {
+      "url": "https://kcson-balashov.ru/?p=10999",
+      "label": "КЦСОН Балашовского района · экскурсия по Рубиновой линии",
+      "checked": "2026-12-03"
+    },
+    "c04-d2-balashov-childrens-day": {
+      "url": "https://cevd-bal.ru/2026/06/02/1-%D0%B8%D1%8E%D0%BD%D1%8F-%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA-%D0%B4%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B0-2/",
+      "label": "Центр Созвездие · праздник 1 июня 2026 года",
+      "checked": "2026-12-03"
+    },
+    "c04-d2-metropol-history": {
+      "url": "https://prosar.ru/page-joy.php?j=4395",
+      "label": "Про Саратов · история Метрополя",
+      "checked": "2026-12-03"
+    },
+    "c04-d2-metropol-diocese": {
+      "url": "https://saratov-eparhia.ru/eparchies/balasovskaia-eparxiia",
+      "label": "Саратовская митрополия · Балашовская епархия",
+      "checked": "2026-12-03"
+    },
+    "c04-d2-theatre-park": {
+      "url": "https://kcson-balashov.ru/?page_id=4785",
+      "label": "КЦСОН Балашовского района · посещение драматического театра",
+      "checked": "2026-12-03"
+    },
+    "c04-d2-ivanov-history": {
+      "url": "https://www.tursar.ru/page-joy.php?j=4419",
+      "label": "Туристический Саратов · дом Иванова, 27.02.2023",
+      "checked": "2026-12-03"
+    },
+    "c04-d2-ivanov-museum": {
+      "url": "https://ok.ru/mubalashov/topic/153225905730518",
+      "label": "Балашовский краеведческий музей · сохранение деревянного наследия",
+      "checked": "2026-12-03"
+    },
+    "c04-d2-bolashev-embankment": {
+      "url": "https://balashovadmin.ru/news/1322-20-dekabrya-2019-goda-sostoitsya-torzhestvennoe-otkrytie-gorodskoj-naberezhnoj/",
+      "label": "Администрация Балашова · открытие набережной, 19.12.2019",
+      "checked": "2026-12-03"
+    },
+    "c04-d2-pinerovka-tree": {
+      "url": "https://sarnovosti.ru/news/ispolnyayushchaya-zhelaniya-saratovskaya-sosna-priznana-udivitelnym-derevom-rossii/",
+      "label": "Регион 64 · включение сосны в реестр, 09.10.2025",
+      "checked": "2026-12-03"
+    },
+    "c04-d2-pinerovka-road": {
+      "url": "https://saratov.aif.ru/society/v-balashovskom-rayone-otremontirovali-dorogu-k-sosne-ispolnyayushchey-zhelaniya",
+      "label": "АиФ Саратов · ремонт подъезда к Пинеровке, 19.11.2025",
+      "checked": "2026-12-03"
+    },
+    "c04-d3-uvarovo-cherries": {
+      "url": "https://gazetarzhaksa.ru/news/society/2026-08-01/rzhaksintsy-mogut-otpravitsya-na-poiski-vishnevarikov-k-sosedyam-338190",
+      "label": "Знамя труда · Вишнёвая семейка, 01.08.2026",
+      "checked": "2026-12-03"
+    },
+    "c04-d3-uvarovo-victory": {
+      "url": "https://tur-uvarovo.ru/chto-posmotret/dostoprimechatelnosti-114352.html",
+      "label": "Муниципальный путеводитель Уварова · мемориал Победа",
+      "checked": "2026-12-03"
+    },
+    "c04-d3-uvarovo-fountain": {
+      "url": "https://gazetauvarovo.ru/news/improvement/2026-06-23/pobeditelya-v-golosovanii-za-ob-ekty-blagoustroystva-opredelili-v-uvarove-332942",
+      "label": "Уваровская жизнь · план ремонта фонтана, 23.06.2026",
+      "checked": "2026-12-03"
+    },
+    "c04-d3-zherdevka-railway": {
+      "url": "https://top68.ru/articles/society/2017-03-03/noveyshaya-istoriya-zherdevskogo-rayona-promyshlennost-75328",
+      "label": "ТОП68 · история железной дороги и промышленности Жердевки",
+      "checked": "2026-12-03"
+    },
+    "c04-d3-alexikovo-history": {
+      "url": "https://contest.miroznai.ru/?mid=956&p=5",
+      "label": "Мирознай · школьное краеведческое исследование истории вокзала Алексиково",
+      "checked": "2026-12-03"
+    },
+    "c04-d3-podpesochnoe-tos": {
+      "url": "https://www.urupinsk.net/city/tos/news.php?ELEMENT_ID=30024",
+      "label": "Администрация Урюпинска · прогулка ТОС Северный-4, 30.03.2026",
+      "checked": "2026-12-03"
+    },
+    "c04-d3-novonik-victory": {
+      "url": "https://vlg.aif.ru/society/details/372447",
+      "label": "АиФ Волгоград · история мемориала со ссылкой на администрацию области, 2011",
+      "checked": "2026-12-03"
     }
   },
   "places": {
@@ -7804,6 +7924,194 @@
         "restrictions": {
           "text": "Проверка выявила нарушения на игровых площадках. Устранение нарушений не подтверждено. Пока не пользуйтесь оборудованием.",
           "source": "povorino-playgrounds-inspection-2026"
+        }
+      }
+    },
+    "griban-central-square-skver": {
+      "facts": {
+        "facilities": {
+          "text": "В репортаже 2023 года описаны мощёные дорожки, беседки, скамейки и освещение в Большом и Малом скверах.",
+          "source": "griban-pond"
+        },
+        "format": {
+          "text": "В Большом сквере устроен мемориал Славы; его можно включить в прогулку по центру посёлка.",
+          "source": "griban-pond"
+        }
+      }
+    },
+    "listopadovka-war-memorial": {
+      "facts": {
+        "period": {
+          "text": "В 2024 году старую разрушавшуюся композицию заменили новым мемориалом с памятной стеной и плитами с именами погибших.",
+          "source": "c04-d-listopadovka-memorial"
+        },
+        "format": {
+          "text": "В публикации от 1 октября 2026 года сообщается о новом мощении прилегающей территории и установке шести фонарей. Озеленение ещё планировалось.",
+          "source": "c04-d-listopadovka-improvements"
+        }
+      }
+    },
+    "ternovka-recreation-park": {
+      "facts": {
+        "facilities": {
+          "text": "При открытии в 2017 году здесь были устроены две игровые площадки, беседка, дорожки, скамейки и кованое дерево для молодожёнов. Нынешнее состояние оборудования требует проверки.",
+          "source": "c04-d-ternovka-park-2017"
+        },
+        "format": {
+          "text": "В июне 2026 года сообщалось о разработке проекта объединения общественных пространств Терновки пешеходными связями. Не все запланированные работы выполнены или подтверждены.",
+          "source": "c04-d-ternovka-project-2026"
+        }
+      }
+    },
+    "peski-newlyweds-alley": {
+      "facts": {
+        "format": {
+          "text": "Аллею открыли 8 октября 2016 года по инициативе ТОС «Центр». При открытии здесь были декоративная арка, мостик, часы и дерево желаний. Сохранность элементов уточняйте.",
+          "source": "c04-d-peski-wedding-alley"
+        }
+      }
+    },
+    "povorino-moskovsky-square": {
+      "facts": {
+        "facilities": {
+          "text": "При благоустройстве 2021 года установили скамейки и освещение, организовали фотозону и парковку, высадили ели и липы. Текущее состояние и доступность парковки уточняйте.",
+          "source": "povorino-squares"
+        }
+      }
+    },
+    "troitskoe-sports-square": {
+      "facts": {
+        "equipment": {
+          "text": "При открытии в 2022 году площадку оборудовали для уличной гимнастики и игр с мячом, установили скамейки и табличку с правилами. Перед использованием проверьте состояние оборудования и соблюдайте правила площадки.",
+          "source": "c04-d-novokhopersk-tos"
+        }
+      }
+    },
+    "krasnoe-rachmaninov-square": {
+      "facts": {
+        "format": {
+          "text": "В мае 2023 года к юбилею Сергея Рахманинова открыли скульптурную композицию «Сирень» в селе Красном. Это тематическая остановка для знакомства с музыкальной историей края.",
+          "source": "c04-d-krasnoe-lilac"
+        }
+      }
+    },
+    "balashov-kuibyshev-park": {
+      "facts": {
+        "format": {
+          "text": "Парк открыт 1 апреля 1935 года на бывшей Троицкой базарной площади. В описании музейной экскурсии «Рубиновая линия» парк связан с Монументом Славы и прогулкой по историческому центру.",
+          "source": "c04-d2-balashov-ruby-walk"
+        },
+        "facilities": {
+          "text": "1 июня 2026 года в парке состоялся праздник с концертом и мастер-классами. Новые мероприятия и состояние оборудования уточняйте перед визитом.",
+          "source": "c04-d2-balashov-childrens-day"
+        }
+      }
+    },
+    "balashov-metropol": {
+      "facts": {
+        "period": {
+          "text": "По краеведческой справке, трёхэтажную гостиницу купца В. Ф. Семёнова построили в 1903–1904 годах.",
+          "source": "c04-d2-metropol-history"
+        },
+        "interior": {
+          "text": "По адресу Советская, 168 указано управление Балашовской епархии. Это не действующая гостиница; туристический вход в здание не подтверждён.",
+          "source": "c04-d2-metropol-diocese"
+        }
+      }
+    },
+    "balashov-theatre-park": {
+      "facts": {
+        "facilities": {
+          "text": "В описании благоустройства вокруг нового здания театра упомянуты фонтан, ротонда, детские площадки и открытая сцена. Нынешнее состояние и работа оборудования требуют уточнения.",
+          "source": "c04-d2-theatre-park"
+        }
+      }
+    },
+    "balashov-ivanov-house": {
+      "facts": {
+        "period": {
+          "text": "Михаил Иванов приобрёл усадьбу в 1886 году; в 1898 году здесь построили механическую мельницу. Дом семьи относится к деревянной архитектуре рубежа XIX–XX веков.",
+          "source": "c04-d2-ivanov-history"
+        },
+        "restrictions": {
+          "text": "Краеведческий музей в публикации прошлых лет сообщал о постепенном разрушении дома. Текущее состояние не проверено; не заходите внутрь или на частный участок, осмотр возможен только с безопасной общедоступной стороны.",
+          "source": "c04-d2-ivanov-museum"
+        }
+      }
+    },
+    "balashov-bolashev-monument": {
+      "facts": {
+        "location": {
+          "text": "Памятник установлен у пересечения Советской улицы и улицы Карла Маркса. В декабре 2019 года здесь назначили начало мероприятий по открытию обновлённой набережной.",
+          "source": "c04-d2-bolashev-embankment"
+        }
+      }
+    },
+    "pinerovka-old-pine": {
+      "facts": {
+        "format": {
+          "text": "В октябре 2025 года региональное издание сообщило о включении сосны в национальный реестр старовозрастных и удивительных деревьев. Приведённые на тот момент оценки — около 160 лет и 20 м высоты.",
+          "source": "c04-d2-pinerovka-tree"
+        },
+        "arrival": {
+          "text": "В 2025 году отремонтировали семикилометровый автомобильный подъезд к посёлку Пинеровка от дороги Балашов — Романовка. Это не подтверждает наличие дороги непосредственно к дереву; последний участок пути уточняйте.",
+          "source": "c04-d2-pinerovka-road"
+        }
+      }
+    },
+    "tambov-uvarovo-cherry-square": {
+      "facts": {
+        "format": {
+          "text": "В августе 2026 года районная газета сообщила об установке восьми бронзовых фигурок «Вишнёвая семейка» в четырёх общественных пространствах Уварова. Одна из остановок квеста — Вишнёвый сквер; остальные находятся у пруда второго микрорайона, на набережной Вороны и у краеведческого музея.",
+          "source": "c04-d3-uvarovo-cherries"
+        }
+      }
+    },
+    "tambov-uvarovo-victory-park": {
+      "facts": {
+        "period": {
+          "text": "Мемориал открыли в 1970 году, стелы с именами появились к 1975 году, Вечный огонь зажгли в 1985 году. В 1987 году создали аллею Славы.",
+          "source": "c04-d3-uvarovo-victory"
+        },
+        "format": {
+          "text": "По итогам городского голосования в июне 2026 года капитальный ремонт фонтана запланирован на 2027 год. Это план работ, а не подтверждение действующего фонтана.",
+          "source": "c04-d3-uvarovo-fountain"
+        }
+      }
+    },
+    "tambov-zherdevka-railway-station": {
+      "facts": {
+        "period": {
+          "text": "Станция первоначально называлась Бурнак; железнодорожное сообщение здесь началось в 1869 году. По районной исторической публикации, отреставрированный вокзальный комплекс открыли в декабре 2013 года.",
+          "source": "c04-d3-zherdevka-railway"
+        },
+        "format": {
+          "text": "История станции связана с торговлей зерном и развитием пристанционного поселения. Осматривайте здание только из общедоступной зоны, не выходите на пути.",
+          "source": "c04-d3-zherdevka-railway"
+        }
+      }
+    },
+    "vg-alexikovo-station": {
+      "facts": {
+        "format": {
+          "text": "В местном краеведческом исследовании прослеживается связь строительства железной дороги Грязи — Царицын с развитием Новониколаевского и торговли зерном. Осмотр возможен только из общедоступных зон, без выхода на железнодорожные пути.",
+          "source": "c04-d3-alexikovo-history"
+        }
+      }
+    },
+    "vg-lake-podpesochnoe": {
+      "facts": {
+        "format": {
+          "text": "В сообщении администрации от 30 марта 2026 года описана групповая прогулка любителей северной ходьбы по Тропе здоровья к Хопру и вдоль берега Подпесочного. Это подтверждает использование берега в конкретной прогулке, но не гарантирует проходимость всех подходов или разрешение на купание.",
+          "source": "c04-d3-podpesochnoe-tos"
+        }
+      }
+    },
+    "vg-novonikolaevsky-victory-park": {
+      "facts": {
+        "period": {
+          "text": "По публикации со ссылкой на областную администрацию, в 1975 году в парке перезахоронили умерших от ран в годы войны. В 2010 году установили памятную доску.",
+          "source": "c04-d3-novonik-victory"
         }
       }
     }
