@@ -25,8 +25,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==11.3.0
-      - name: Download and verify all nine originals
-        run: python scripts/import-photo-bgo-batch01.py
+      - name: Download and verify two Commons originals
+        run: python scripts/import-photo-bgo-batch01.py --group commons
       - name: Generate and validate site
         run: |
           node scripts/build-place-cards.mjs
@@ -35,12 +35,26 @@ jobs:
       - name: Export reviewable binary patch (not publish)
         run: |
           git add -N media/photos
-          git diff --binary > "$RUNNER_TEMP/bgo-photo-batch01.patch"
+          git diff --binary > "$RUNNER_TEMP/bgo-photo-commons.patch"
           git diff --stat
-          test -s "$RUNNER_TEMP/bgo-photo-batch01.patch"
+          test -s "$RUNNER_TEMP/bgo-photo-commons.patch"
       - uses: actions/upload-artifact@v4
         with:
-          name: bgo-photo-batch01-review
-          path: ${{ runner.temp }}/bgo-photo-batch01.patch
+          name: bgo-photo-commons-review
+          path: ${{ runner.temp }}/bgo-photo-commons.patch
           retention-days: 7
           if-no-files-found: error
+  probe-domophoto:
+    if: github.head_ref == 'content/bgo-photo-batch01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Record actual original dimensions and hashes, no import
+        run: python scripts/probe-photo-bgo-domophoto.py
