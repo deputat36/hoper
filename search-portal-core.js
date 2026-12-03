@@ -1,4 +1,4 @@
-import {normalize,queryTerms,prepareSearch,nameRelevance,searchPlaces} from './search.js';
+import {normalize,queryTerms,prepareSearch,nameRelevance,searchPlaces,matchesWord} from './search.js?v=search-language-1';
 import {isUpcoming,occursOnLocalDate} from './event-core.js';
 function eventDateIntent(term,now){
  const m=term.match(/^(?:афиша|события|мероприятия) (?:на )?(.+)$/u);
@@ -38,9 +38,35 @@ export function preparePortalIndex(rows){
 }
 export function archived(row,now=Date.now()){return row.kind==='event'&&(row.status!=='scheduled'||Date.parse(row.end??row.start)<=now);}
 function portalTerms(q){return queryTerms(q).map(t=>t.replace(/^(маршрут|событи|мероприяти|спектакл|афиш|подборк|путеводител|автор|видео|район|город|сплав|мастер-класс).*/u,'$1'));}
-function matchGeneric(entry,terms){return terms.every(t=>entry.words.some(w=>w.startsWith(t)&&(t!=='дет'||!w.startsWith('детал'))));}
+function matchGeneric(entry,terms){return terms.every(t=>entry.words.some(w=>matchesWord(w,t)));}
+
+
+function localLodging(index,term,kind){
+ if(kind&&kind!=='place')return null;
+ const match=term.match(/^(?:где (?:остановиться(?: на ночь)?|переночевать)|гостиниц(?:а|ы|у|е|ами)?|ночлег) (?:в )?(борисоглебск(?:е|а)?|балашов(?:е|а)?)$/u);
+ if(!match)return null;
+ const city=match[1].startsWith('борисоглебск')?'борисоглебск':'балашов';
+ const rows=index.map(x=>x.row).filter(r=>r.kind==='place'&&r.lodgingType&&normalize((r.context||'').split(' · ')[0])===city).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+ return {rows,approximate:false,guidance:rows.length?'Варианты размещения в выбранном городе из каталога. Условия, стоимость и наличие мест уточняйте у владельцев.':'В каталоге пока нет подходящих вариантов размещения в этом городе.'};
+}
 
 const tripSuggestions = [
+ {
+  query: /^(?:куда сходить|что посмотреть) с (?:детьми|семьей) (?:на |в )?выходн(?:ые|ых)$/u,
+  paths: ['/podborki/borisoglebsk-s-detmi/'],
+  guidance: 'Семейная подборка по Борисоглебску на 2–3 часа. Это идеи для прогулки, не расписание мероприятий; часы работы уточняйте.',
+ },
+ {
+  query: /^(?:где (?:поесть|перекусить)|питание) в борисоглебске$/u,
+  paths: ['/podborki/food/'],
+  guidance: 'Подборка мест с описанными условиями питания в Прихопёрье, включая Борисоглебск и окрестности. Это не полный каталог кафе; уточните условия посещения.',
+ },
+ {
+  query: /^(?:где купаться|куда поехать купаться)$/u,
+  paths: ['/podborki/pool/'],
+  guidance: 'Подборка мест с бассейнами. Доступ зависит от условий посещения; сведений о текущем разрешении купания в открытых водоёмах эта выдача не содержит.',
+ },
+
  {
   query: /^(?:отдых с (?:возможностью ночлега|ночлегом)|где (?:переночевать|остановиться на ночь))$/u,
   paths: ['/temy/nochleg/'],
@@ -57,12 +83,12 @@ const tripSuggestions = [
   guidance: 'Семейный план на 2–3 часа в Борисоглебске. Две остановки и запасной вариант в помещении.',
  },
  {
-  query: /^(?:(?:где|куда) (?:погулять|прогуляться|сходить) зимой|зимняя прогулка|прогулка зимой)$/u,
+  query: /^(?:(?:где|куда) (?:погулять|прогуляться|сходить) зимой|зимняя прогулка|прогулка зимой)(?: в борисоглебске)?$/u,
   paths: ['/podborki/parki-i-skvery/', '/temy/muzei/'],
   guidance: 'Подборки для прогулки и для отдыха в помещении. Перед выходом проверьте сезонный доступ и часы работы.',
  },
  {
-  query: /^(?:(?:что посмотреть|куда сходить) (?:в борисоглебске )?|прогулка (?:в борисоглебске )?)(?:за|на) (?:два|2|два три|2 3) часа(?: в борисоглебске)?$/u,
+  query: /^(?:(?:что посмотреть|куда сходить) (?:в борисоглебске )?|прогулка (?:в борисоглебске )?)(?:за|на) (?:два|2|три|3|два три|2 3) часа(?: в борисоглебске)?$/u,
   paths: ['/podborki/borisoglebsk-po-puti/', '/marshruty/borisoglebsk-center/'],
   guidance: 'Идеи для короткой остановки в Борисоглебске. Выберите часть маршрута и заложите время на дорогу и посещение.',
  },
@@ -77,6 +103,7 @@ export function searchPortal(index,{q='',kind='',includeArchive=false,now=Date.n
  const term=normalize(q),terms=portalTerms(q);
  if(!term||!terms.length)return {rows:[],approximate:false};
  const calendar=calendarSearch(index,term,kind,now,includeArchive);if(calendar)return calendar;
+ const lodging=localLodging(index,term,kind);if(lodging)return lodging;
  const allowed=index.filter(x=>(!kind||x.row.kind===kind||(kind==='place'&&x.row.alsoPlace))&&(includeArchive||!archived(x.row,now)));
  if(!kind){
   const suggestion=tripSuggestions.find(({query})=>query.test(term));
