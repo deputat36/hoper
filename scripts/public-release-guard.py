@@ -54,6 +54,15 @@ def verify_approval(mode,report,expected):
         require(re.fullmatch(r'[a-f0-9]{64}',expected),'Approved preview SHA-256 required')
         require(digest==expected,'Prepared artifact differs from approved preview')
     return digest
+def prepare_receipt(mode,site,report,revision,host,expected):
+    require(mode in ('publish','rollback'),'Receipt requires publication or rollback')
+    digest=verify_approval(mode,report,expected)
+    verify_record(site,report,revision,host)
+    receipt={'revision':revision,'host':host,'manifest_sha256':digest}
+    with (site/'release-revision.json').open('x',encoding='utf-8') as file:
+        json.dump(receipt,file,sort_keys=True)
+        file.write('\n')
+
 def main():
     a=argparse.ArgumentParser(description=__doc__);sub=a.add_subparsers(dest='command',required=True)
     v=sub.add_parser('revision');v.add_argument('mode');v.add_argument('revision');v.add_argument('main');v.add_argument('host');v.add_argument('confirmation')
@@ -61,6 +70,9 @@ def main():
     for command in ('record','verify'):
         p=sub.add_parser(command);p.add_argument('site',type=Path);p.add_argument('report',type=Path);p.add_argument('revision');p.add_argument('host')
     d=sub.add_parser('approval');d.add_argument('mode');d.add_argument('report',type=Path);d.add_argument('expected')
+    receipt=sub.add_parser('receipt')
+    receipt.add_argument('mode');receipt.add_argument('site',type=Path);receipt.add_argument('report',type=Path)
+    receipt.add_argument('revision');receipt.add_argument('host');receipt.add_argument('expected')
     x=a.parse_args()
     if x.command=='revision':
         verify_revision(x.mode,x.revision,x.main,x.host,x.confirmation)
@@ -70,6 +82,7 @@ def main():
     elif x.command=='record':record(x.site,x.report,x.revision,x.host)
     elif x.command=='approval':
         print(verify_approval(x.mode,x.report,x.expected));return
+    elif x.command=='receipt':prepare_receipt(x.mode,x.site,x.report,x.revision,x.host,x.expected)
     else:verify_record(x.site,x.report,x.revision,x.host)
     print('Release guard: OK ('+x.command+')')
 if __name__=='__main__':main()

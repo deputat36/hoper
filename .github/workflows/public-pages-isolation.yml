@@ -33,7 +33,7 @@ jobs:
           host=$(cat "$site/CNAME")
           python scripts/public-release-guard.py record "$site" "$RUNNER_TEMP/release.json" "$revision" "$host"
           python scripts/public-release-guard.py verify "$site" "$RUNNER_TEMP/release.json" "$revision" "$host"
-          python scripts/public-release-guard.py approval preview "$RUNNER_TEMP/release.json" "" 
+          python scripts/public-release-guard.py approval preview "$RUNNER_TEMP/release.json" ""
           printf '%s\n' "$revision" > "$RUNNER_TEMP/public-revision.txt"
           cd "$site"
           find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/public-inventory.sha256"

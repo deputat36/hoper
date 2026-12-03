@@ -67,7 +67,7 @@ document.getElementById('geo-filters').hidden=false;
 function revealHash(){
  const d=document.getElementById(location.hash.slice(1));
  if(!d)return;
- if(d.classList.contains('geo-locality')||d.classList.contains('geo-region')){
+ if(d.matches('.geo-locality, .geo-area, .geo-region')){
   input.value='';select.value='';category.value='';populateAreas('');apply();
   // A direct geographic link takes precedence over previously selected filters.
   const url=new URL(location.href);

@@ -71,6 +71,10 @@ jobs:
           name: public-release-record
           path: ${{ runner.temp }}/release.json
           retention-days: 30
+      - name: Bind Pages artifact to the approved revision and manifest
+        if: inputs.operation != 'preview'
+        run: |
+          python scripts/public-release-guard.py receipt "$OP" "$RUNNER_TEMP/public-pages" "$RUNNER_TEMP/release.json" "$REV" "$HOST" "$EXPECTED_DIGEST"
       - name: Upload only verified static files
         if: inputs.operation != 'preview'
         uses: actions/upload-pages-artifact@v4
@@ -86,7 +90,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ format('https://{0}/release-revision.json', inputs.host) }}
     env:
       OP: ${{ inputs.operation }}
       REV: ${{ inputs.revision }}
@@ -111,6 +115,19 @@ jobs:
           test "$(git show "$main_sha:CNAME")" = "$HOST"
           gh api "repos/$GITHUB_REPOSITORY/pages" > "$RUNNER_TEMP/pages-settings.json"
           python scripts/public-release-guard.py settings "$RUNNER_TEMP/pages-settings.json" "$HOST"
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-release-record
+          path: ${{ runner.temp }}/approved-release
+      - name: Reconstruct expected artifact from the approved release
+        run: |
+          expected="$RUNNER_TEMP/expected-public-pages"
+          python scripts/stage-public-pages.py "$expected" --revision "$REV"
+          python scripts/public-release-guard.py receipt "$OP" "$expected" "$RUNNER_TEMP/approved-release/release.json" "$REV" "$HOST" "$EXPECTED_DIGEST"
       - name: Deploy reviewed static artifact
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify the selected revision on the public origin
+        run: |
+          python scripts/check-live-site.py --controlled-stage "$RUNNER_TEMP/expected-public-pages"
+          printf 'Live receipt and fingerprint verified for %s on %s\n' "$REV" "$HOST" >> "$GITHUB_STEP_SUMMARY"

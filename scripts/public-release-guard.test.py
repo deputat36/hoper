@@ -36,4 +36,34 @@ class TestGuard(unittest.TestCase):
         with self.subTest(mode=mode),self.assertRaises(ValueError):g.verify_approval(mode,second,expected)
       (site/'index.html').write_text('changed');second.unlink();g.record(site,second,A,OLD)
       with self.assertRaises(ValueError):g.verify_approval('publish',second,digest)
+ def test_receipt_binds_published_revision_and_approved_manifest(self):
+    import json
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as t:
+      root=Path(t)
+      for revision,mode in [(A,'publish'),(B,'rollback')]:
+        site=root/revision;site.mkdir();(site/'CNAME').write_text(OLD);(site/'index.html').write_text('same bytes')
+        report=root/(mode+'.json')
+        g.record(site,report,revision,OLD)
+        digest=g.manifest_digest(report)
+        for bad in [(mode,A if revision==B else B,OLD,digest),
+                    (mode,revision,NEW,digest),(mode,revision,OLD,'0'*64),
+                    ('preview',revision,OLD,'')]:
+          with self.assertRaises(ValueError):g.prepare_receipt(bad[0],site,report,*bad[1:])
+        self.assertFalse((site/'release-revision.json').exists())
+        g.prepare_receipt(mode,site,report,revision,OLD,digest)
+        receipt=json.loads((site/'release-revision.json').read_text())
+        self.assertEqual(receipt,{'revision':revision,'host':OLD,'manifest_sha256':digest})
+      spec=importlib.util.spec_from_file_location('smoke',Path(__file__).with_name('check-live-site.py'))
+      smoke=importlib.util.module_from_spec(spec);spec.loader.exec_module(smoke)
+      def serve(site):
+        def fetch(path,**_):
+          return (site/path.lstrip('/')).read_bytes(),'application/json'
+        return fetch
+      for expected,live in [(A,A),(B,B),(A,B),(B,A)]:
+        with patch.object(smoke,'ROOT',root/expected),patch.object(smoke,'fetch',serve(root/live)),patch.object(smoke,'sleep'):
+          if expected==live:smoke.verify_release_receipt()
+          else:
+            with self.assertRaises(smoke.ReleaseMismatch):smoke.verify_release_receipt()
+
 if __name__=='__main__':unittest.main()
