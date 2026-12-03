@@ -1,5 +1,5 @@
 import {relationNames} from './history-core.mjs';
-const domain="https://prikhoperye.tosborisoglebsk.ru";
+import {domain,generatedSitemapPattern} from './site-origin.mjs';
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function linkItems(p){
  return p.links.map(l=>'<li class="guide-list-item"><div><p class="guide-list-location">'+esc(relationNames[l.kind])+' · '+esc(l.place.locality)+' · '+esc(l.place.region)+'</p><h3><a href="'+esc(l.place.path)+'">'+esc(l.place.name)+'</a></h3><p>'+esc(l.evidence.text)+'</p><small><a href="'+esc(l.source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.source.label)+'</a> · Сверено <time datetime="'+esc(l.source.checked)+'">'+esc(l.source.checked)+'</time></small></div></li>').join('');
@@ -22,7 +22,7 @@ export function renderPersonPage(directory,p){
  return top+content+directory.slice(directory.indexOf('<footer class="site-foot"'));
 }
 export function patchHistorySitemap(xml,rows){
- const clean=xml.replace(/<url><loc>https:\/\/prikhoperye\.tosborisoglebsk\.ru\/lyudi\/[a-z0-9-]+\/<\/loc><\/url>/g,'');
+ const clean=xml.replace(generatedSitemapPattern('/lyudi/[a-z0-9-]+/'),'');
  if(!clean.includes('</urlset>'))throw Error('Invalid sitemap');
  const block=[...rows].sort((a,b)=>a.path.localeCompare(b.path,'en')).map(p=>'<url><loc>'+domain+p.path+'</loc></url>').join('');
  const anchor=clean.includes('<url><loc>'+domain+'/stati/</loc></url>')?'<url><loc>'+domain+'/stati/</loc></url>':'</urlset>';
