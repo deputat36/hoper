@@ -40,9 +40,12 @@ try{
     registry.placeProfiles[id]=key;
   }
   await writeFile(join(work,'data/entity-registry.js'),'export default '+JSON.stringify(registry)+';\n');
+  const searchAssets=['data/search-index.js','search-portal-page.js','poisk/index.html'];
+  const beforeSearch=await Promise.all(searchAssets.map(p=>read(work,p)));
   const preview=run(work,'python',['scripts/apply-release.py',patchPath]);
   assert.match(preview,/Preview: \d+ file\(s\)\./);
   assert.deepEqual(parse(await read(work,'data/catalog.js')),baseline,'Preview modified catalog');
+  assert.deepEqual(await Promise.all(searchAssets.map(p=>read(work,p))),beforeSearch,'Preview modified search assets');
   const applied=run(work,'python',['scripts/apply-release.py',patchPath,'--write']);
   assert.match(applied,/Applied: \d+ file\(s\)\./);
   const catalog=parse(await read(work,'data/catalog.js'));
@@ -75,6 +78,8 @@ try{
     }
   }
   for(const edge of patch.relations)assert(visits.relations.some(e=>JSON.stringify(e)===JSON.stringify(edge)));
+  const cache=run(work,'node',['scripts/check-search-cache.mjs']);
+  assert.match(cache,/exact content versions/);
   const entity=run(work,'node',['scripts/check-entity-core.mjs']);
   const site=run(work,'python',['scripts/check-site.py']);
   assert.match(site,/0 warnings; 0 errors/);
