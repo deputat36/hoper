@@ -79,6 +79,16 @@ try {
   await visible(page,'#portal-results a[href="/lyudi/gorky/"]');
   assert.equal(new URL(page.url()).searchParams.get('kind'),'person');
   assert.equal(new URL(page.url()).searchParams.has('q'),false);
+  await page.goBack();
+  await page.waitForFunction(()=>document.querySelectorAll('#portal-results > li').length===60);
+  assert.equal(new URL(page.url()).searchParams.get('kind'),'place');
+  assert.equal(await page.locator('#portal-kind').inputValue(),'place');
+  await page.goForward();
+  await visible(page,'#portal-results a[href="/lyudi/gorky/"]');
+  assert.equal(await page.locator('#portal-kind').inputValue(),'person');
+  const historyLength=await page.evaluate(()=>history.length);
+  await page.locator('#portal-search-form button[type="submit"]').click();
+  assert.equal(await page.evaluate(()=>history.length),historyLength);
   await page.locator('#portal-kind').selectOption('');
   assert.equal(await page.locator('#portal-results > li').count(),0);
   assert.equal(await page.locator('#portal-more').isVisible(),false);
