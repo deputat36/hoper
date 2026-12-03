@@ -51,6 +51,19 @@ class Page(HTMLParser):
         if self._title:
             self.title.append(data)
 
+class LiveRequestError(RuntimeError):
+    """HTTP, transport or redirect check failed; not proof of global outage."""
+
+
+class ReleaseMismatch(RuntimeError):
+    """A responding endpoint did not match the expected release."""
+
+
+def same_origin(url):
+    parts = urlsplit(url)
+    return parts.scheme == "https" and parts.netloc == HOST
+
+
 def fetch(path, expected=200, retries=3, fresh=False):
     url = BASE + path
     last = None
@@ -65,19 +78,19 @@ def fetch(path, expected=200, retries=3, fresh=False):
                 content_type = response.headers.get("Content-Type", "")
             if status != expected:
                 last = RuntimeError(f"{path}: expected HTTP {expected}, got {status}")
-            elif urlsplit(final_url).netloc != HOST:
+            elif not same_origin(final_url):
                 last = RuntimeError(f"{path}: unexpected redirect to {final_url}")
             else:
                 return body, content_type
         except HTTPError as error:
-            if error.code == expected:
+            if error.code == expected and same_origin(error.geturl()):
                 return error.read(), error.headers.get("Content-Type", "")
             last = error
         except (URLError, TimeoutError, OSError) as error:
             last = error
         if attempt + 1 < retries:
             sleep(min(5 * (attempt + 1), 20))
-    raise RuntimeError(f"Live request failed: {url}: {last}")
+    raise LiveRequestError(f"Live request failed: {url}: {last}")
 
 def sitemap_urls(body):
     root = ET.fromstring(body)
@@ -92,18 +105,24 @@ def sitemap_urls(body):
 def fetch_matching(path, matcher, attempts=4):
     """Retry cache lag; a newer deployment may legitimately supersede this SHA."""
     last = None
+    last_mismatch = None
     for attempt in range(attempts):
         try:
             body, content_type = fetch(path, retries=1, fresh=True)
             matcher(body)
             return body, content_type
-        except (RuntimeError, ET.ParseError) as error:
+        except LiveRequestError as error:
             last = error
+        except (RuntimeError, ET.ParseError) as error:
+            last_mismatch = last = error
         if attempt + 1 < attempts:
             sleep(3 * (attempt + 1))
-    raise RuntimeError(f"Release verification failed for {path}: {last}. "
-                       "CDN lag or a superseding deployment is possible; "
-                       "this does not by itself prove the site is unavailable.")
+    if last_mismatch is not None:
+        raise ReleaseMismatch(f"Release not confirmed for {path}: {last_mismatch}. "
+                              "CDN lag, a superseding deployment or differing content is possible; "
+                              f"last attempt: {last}. This is not proof of outage.")
+    raise LiveRequestError(f"Release check could not reach expected endpoint {path}: {last}. "
+                           "This is not proof of global outage.")
 
 
 def match_sitemap(body, expected):
@@ -124,6 +143,14 @@ def verify_release_files():
     # .nojekyll publishes these files unchanged. Verify representative public
     # content and code rather than assuming that HTTP 200 proves the release.
     files = {
+        "/": "index.html",
+        "/app.js": "app.js",
+        "/style.css": "style.css",
+        "/travel-backup/": "travel-backup/index.html",
+        "/travel-backup.js": "travel-backup.js",
+        "/travel-backup-page.js": "travel-backup-page.js",
+        "/travel-backup.css": "travel-backup.css",
+        "/mesta/bsk-museum/": "mesta/bsk-museum/index.html",
         "/afisha/": "afisha/index.html",
         "/poisk/": "poisk/index.html",
         "/data/catalog.js": "data/catalog.js",
@@ -232,6 +259,12 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except ReleaseMismatch as error:
+        print(f"RELEASE NOT CONFIRMED: {error}", file=sys.stderr)
+        sys.exit(2)
+    except LiveRequestError as error:
+        print(f"LIVE REQUEST FAILED: {error}", file=sys.stderr)
+        sys.exit(1)
     except Exception as error:
-        print(f"LIVE SITE ERROR: {error}", file=sys.stderr)
+        print(f"LIVE CHECK ERROR: {error}", file=sys.stderr)
         sys.exit(1)
