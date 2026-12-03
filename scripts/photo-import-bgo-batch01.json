@@ -51,7 +51,10 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "previewWidth": 1000,
-    "previewHeight": 726
+    "previewHeight": 726,
+    "originalWidth": 1300,
+    "originalHeight": 944,
+    "sha1": "e1050092de77507ea4da6b00d4c375ae4b8b35f0"
   },
   {
     "id": "tantsyrey-dimitri",
@@ -67,7 +70,10 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "previewWidth": 1000,
-    "previewHeight": 647
+    "previewHeight": 647,
+    "originalWidth": 1500,
+    "originalHeight": 970,
+    "sha1": "fd8679fdbac5bad0b6f06b25183b420c8769a8d4"
   },
   {
     "id": "tretyaki-church",
@@ -83,7 +89,10 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "previewWidth": 1000,
-    "previewHeight": 672
+    "previewHeight": 672,
+    "originalWidth": 1400,
+    "originalHeight": 941,
+    "sha1": "ac79bdfe80547e8f9f9ae15769e9a433913f491a"
   },
   {
     "id": "bsk-zabnina-gymnasium",
@@ -100,7 +109,10 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "previewWidth": 1000,
-    "previewHeight": 654
+    "previewHeight": 654,
+    "originalWidth": 1500,
+    "originalHeight": 981,
+    "sha1": "505e8275a35c78fa88b52624a3a65a67b8dc94a8"
   },
   {
     "id": "bsk-boris-gleb",
@@ -117,7 +129,10 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "previewWidth": 1000,
-    "previewHeight": 673
+    "previewHeight": 673,
+    "originalWidth": 1400,
+    "originalHeight": 942,
+    "sha1": "344fa0880e13c415aef13f520c8d0b04559ddfac"
   },
   {
     "id": "bsk-nasledie",
@@ -134,7 +149,10 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "previewWidth": 1000,
-    "previewHeight": 650
+    "previewHeight": 650,
+    "originalWidth": 1500,
+    "originalHeight": 975,
+    "sha1": "dc3a5c42027ec73221feaba0816704266b0661f2"
   },
   {
     "id": "bsk-voronezh-commercial-bank",
@@ -151,6 +169,9 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "previewWidth": 1000,
-    "previewHeight": 665
+    "previewHeight": 665,
+    "originalWidth": 1500,
+    "originalHeight": 997,
+    "sha1": "d99c8287c1bc3a06c6206aaa257417ae717afbb1"
   }
 ]
