@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {capture,serializeBackup,parseBackup,previewTransfer,applyTransfer,transferKeys} from '../travel-backup.js';
+import {bookmarkKey,stopKey,roundTripKey} from '../trip.js';
+import {libraryKey,tripModeKey,createTripLibrary} from '../trip-library.js';
+import {timeKey} from '../trip-time.js';
+import {dayPlanKey} from '../trip-days.js';
+import {expenseKey} from '../trip-expenses.js';
+import {tripEventKey} from '../trip-events.js';
+function storage(entries={}){const data=new Map(Object.entries(entries));return {getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k),data};}
+function source(){const s=storage({[bookmarkKey]:'["a","b"]',[stopKey]:'["a","b"]',[roundTripKey]:'1',[tripModeKey]:'pd',[timeKey]:JSON.stringify({visits:{a:60},breaks:5,road:30,roadSignature:'test'}),[dayPlanKey]:JSON.stringify({boundaries:['b'],settings:{a:{start:'09:00',end:'17:00',date:'2026-12-03',arrivals:{a:'10:00'},breaks:10,road:null,signature:''}}}),[expenseKey]:JSON.stringify({visits:{a:10000},extras:{food:20000}}),[tripEventKey]:'{"event-a":60}',unrelated:'secret'});assert(createTripLibrary(()=>s).save('Поездка').ok);return s;}
+test('round trip preserves all nine whitelisted keys and never reads unrelated storage',()=>{const s=source(),raw=serializeBackup(s),dst=storage({unrelated:'untouched'});assert(!raw.includes('secret'));const p=previewTransfer(dst,parseBackup(raw));assert.equal(p.draft,'restored');assert.equal(dst.getItem(stopKey),null);applyTransfer(dst,p);assert.deepEqual(capture(dst).values,capture(s).values);assert.equal(dst.getItem('unrelated'),'untouched');});
+test('existing draft kept, incoming stored separately, repeated merge not duplicated',()=>{const dst=storage({[stopKey]:'["c"]',[bookmarkKey]:'["c"]'}),incoming=capture(source());const p=previewTransfer(dst,incoming);assert.equal(p.draft,'saved-copy');assert.equal(p.added,1);applyTransfer(dst,p);assert.equal(dst.getItem(stopKey),'["c"]');assert.deepEqual(JSON.parse(dst.getItem(bookmarkKey)),['c','a','b']);assert.equal(previewTransfer(dst,incoming).added,0);});
+test('invalid file and extra keys rejected',()=>{const b=capture(source());b.values.unrelated='bad';assert.throws(()=>parseBackup(JSON.stringify(b)));delete b.values.unrelated;b.values[expenseKey]='{"visits":{"a":-1},"extras":{}}';assert.throws(()=>parseBackup(JSON.stringify(b)));});
+test('stale preview rejects changes and storage errors roll back',()=>{const dst=storage(),b=capture(source()),p=previewTransfer(dst,b);dst.setItem(stopKey,'["c"]');assert.throws(()=>applyTransfer(dst,p));dst.removeItem(stopKey);const p2=previewTransfer(dst,b);const old=dst.setItem;dst.setItem=(k,v)=>{if(k===expenseKey)throw Error('quota');old(k,v);};assert.throws(()=>applyTransfer(dst,p2));assert(transferKeys.every(k=>dst.getItem(k)===null));});
+test('full library rejects transfer without writing',()=>{const dst=storage({[stopKey]:'["c"]'});for(let i=0;i<40;i++)assert(createTripLibrary(()=>dst).save('Копия '+i).ok);const old=dst.getItem(libraryKey);assert.throws(()=>previewTransfer(dst,capture(source())));assert.equal(dst.getItem(libraryKey),old);});
