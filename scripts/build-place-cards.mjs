@@ -134,6 +134,8 @@ ${checked || ''}
 
 function visitCard(place, profile, edit, quickFacts) {
   const { facts = {}, sources = {}, action } = edit;
+  const relocation = edit.relations.find(link => link.type === 'relocated_to' && link.forward);
+  const relocationLink = relocation ? '<p class="place-location-note">Музей переехал. <a href="'+escape(relocation.place.path)+'">Открыть действующую площадку</a> · '+evidenceLink(relocation.source)+'</p>' : '';
   const hold = recommendationHolds.get(place.id);
   const exact = canNavigate(place);
   const externalMap = action?.kind === 'map';
@@ -164,7 +166,7 @@ function visitCard(place, profile, edit, quickFacts) {
   return `<aside class="guide-aside place-visit" aria-labelledby="visit-h">
 <h2 id="visit-h">${escape(profile.visit)}</h2>
 <p class="place-access${restricted || place.access === 'verify' ? ' caution' : ''}">${escape(access)}</p>
-${hold ? `<p class="place-access caution" data-visit-hold>${escape(facts[hold.field].text)} ${evidenceLink(hold.source)}</p>
+${relocationLink ? relocationLink+'\n' : ''}${hold ? `<p class="place-access caution" data-visit-hold>${escape(facts[hold.field].text)} ${evidenceLink(hold.source)}</p>
 ` : ''}<dl class="place-key-details">
 ${row(addressLabel, escape(address))}
 </dl>
@@ -275,7 +277,8 @@ function renderCard(source, place, edit, profile) {
 
   html = marked(html, 'place-visit', visitCard(place, profile, edit, quickFacts));
   const photo = html.includes('id="place-photo"') ? '<a href="#place-photo">Фото</a>' : '';
-  const related = edit.relations.length ? '<a href="#relations-h">Связанные места</a>' : '';
+  const publicRelations = edit.relations.filter(link => link.type !== 'relocated_to' || !link.forward);
+  const related = publicRelations.length ? '<a href="#relations-h">Связанные места</a>' : '';
   const suggestions = journeySuggestions(place);
   const nearbyNav = suggestions.includes('id="nearby-h"') ? '<a href="#nearby-h">Рядом</a>' : '';
   const lodgingNav = suggestions.includes('id="lodging-h"') ? '<a href="#lodging-h">Ночлег</a>' : '';
@@ -303,8 +306,8 @@ function renderCard(source, place, edit, profile) {
   }
   html = marked(html, 'place-facts', factsHtml);
   html = marked(html, 'place-questions', faq + checksHtml, /<section class="guide-section" aria-labelledby="sources-h">/);
-  if (edit.relations.length || html.includes('<!-- place-relations:start -->')) {
-    html = marked(html, 'place-relations', edit.relations.length ? relatedPlaces(edit.relations) : '',
+  if (publicRelations.length || html.includes('<!-- place-relations:start -->')) {
+    html = marked(html, 'place-relations', publicRelations.length ? relatedPlaces(publicRelations) : '',
       /<ul class="guide-tags">/);
   }
 
@@ -337,8 +340,8 @@ for (const { from, to, type, source } of relations) {
   }
   pairs.add(pair);
   const [forward, reverse] = relationLabels[type];
-  linksById.get(from).push({ place: placesById.get(to), label: forward, source });
-  linksById.get(to).push({ place: placesById.get(from), label: reverse, source });
+  linksById.get(from).push({ place: placesById.get(to), label: forward, source, type, forward: true });
+  linksById.get(to).push({ place: placesById.get(from), label: reverse, source, type, forward: false });
 }
 for (const id of Object.keys(editorial)) {
   if (!placesById.has(id)) throw new Error(`Unknown place ${id}`);

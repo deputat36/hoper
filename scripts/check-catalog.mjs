@@ -34,10 +34,11 @@ assert(!canNavigate({ precision: 'locality', lat: 51.36, lon: 42.07 }));
 assert(!canNavigate({ precision: 'place', access: 'restricted', nav: true, lat: 51.36, lon: 42.07 }));
 
 const relatedById = new Map(catalog.places.map(place => [place.id, []]));
-for (const { from, to, source } of visits.relations ?? []) {
+for (const { from, to, source, type } of visits.relations ?? []) {
   assert(from !== to && ids.has(from) && ids.has(to) && Object.hasOwn(visits.sources, source));
-  relatedById.get(from).push({ id: to, source });
-  relatedById.get(to).push({ id: from, source });
+  const sectionName = type === 'relocated_to' ? 'place-visit' : 'place-relations';
+  relatedById.get(from).push({ id: to, source, sectionName });
+  relatedById.get(to).push({ id: from, source, sectionName: 'place-relations' });
 }
 
 for (const place of catalog.places) {
@@ -53,13 +54,17 @@ for (const place of catalog.places) {
   const card = await readFile(siteFile(place.path + 'index.html'), 'utf8');
   const canonical = [...card.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(match => match[1]);
   assert.deepEqual(canonical, [domain + place.path], place.id);
-  const related = relatedById.get(place.id);
-  if (related.length) {
-    const section = card.split('<!-- place-relations:start -->')[1]?.split('<!-- place-relations:end -->')[0];
-    assert(section?.includes('id="relations-h"'), place.id);
-    for (const { id, source } of related) {
-      assert(section.includes(`href="/mesta/${id}/"`) && section.includes(`href="#evidence-${source}"`), place.id);
-      assert(card.includes(`id="evidence-${source}"`), place.id);
+  for (const { id, source, sectionName } of relatedById.get(place.id)) {
+    const section = card.split(`<!-- ${sectionName}:start -->`)[1]?.split(`<!-- ${sectionName}:end -->`)[0];
+    const target = `href="/mesta/${id}/"`;
+    assert(section?.includes(target) && section.includes(`href="#evidence-${source}"`), place.id);
+    assert(card.includes(`id="evidence-${source}"`), place.id);
+    if (sectionName === 'place-visit') {
+      assert(section.includes(`${target}>Открыть действующую площадку</a>`), place.id);
+      const relations = card.split('<!-- place-relations:start -->')[1]?.split('<!-- place-relations:end -->')[0];
+      assert(!relations?.includes(target), place.id);
+    } else {
+      assert(section.includes('id="relations-h"'), place.id);
     }
   }
   if (visits.places[place.id]?.action?.kind === 'map') {

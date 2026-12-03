@@ -51,5 +51,12 @@ assert.throws(()=>check([e('museum-b','museum-a'),e('museum-b','museum-c')]),/mu
 assert.throws(()=>check([e('museum-b','museum-a'),e('museum-a','museum-c'),e('museum-c','museum-b')]),/museum hierarchy cycle/);
 assert.throws(()=>check([e('park','museum-a')]),/cultural places/);
 assert.throws(()=>check([e('museum-b','museum-a','same_museum'),e('museum-a','museum-b','same_museum')]),/duplicate/);
+const historical='vg-tepikinskaya-museum',current='vg-levykinsky-gorodok';
+const relocation=visits.relations.find(edge=>edge.type==='relocated_to'&&edge.from===historical);
+assert.equal(relocation.to,current);
+assert.equal(relationNeighbors(catalog,[relocation],current)[0].label,'Прежняя площадка музея');
+assert.equal(catalog.places.find(p=>p.id===historical).nav,false);
+assert(!catalog.routes.some(route=>route.stops.includes(historical)));
+assert.throws(()=>check([e('museum-b','museum-a','relocated_to')]),/non-navigable former site/);
 assert.equal(JSON.stringify(visits),before);
 console.log('Relations: vocabulary, inverse labels, duplicate and cycle protection, source conflicts, patch format.');

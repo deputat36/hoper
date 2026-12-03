@@ -7793,6 +7793,12 @@
   },
   "relations": [
     {
+      "from": "vg-tepikinskaya-museum",
+      "to": "vg-levykinsky-gorodok",
+      "type": "relocated_to",
+      "source": "c04-c-tepikinskaya-museum"
+    },
+    {
       "type": "contains",
       "to": "bsk-ferris-wheel",
       "source": "bgo-release-fc-wheel-2023",
