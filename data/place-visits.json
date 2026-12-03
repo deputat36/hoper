@@ -8444,6 +8444,30 @@
       "to": "balashov-kuibyshev-park",
       "type": "located_in",
       "source": "balashov-museum"
+    },
+    {
+      "from": "bsk-theatre-square",
+      "to": "bsk-drama",
+      "type": "nearby",
+      "source": "bgo-release-fc-parks-2022"
+    },
+    {
+      "from": "bsk-theatre-square",
+      "to": "bsk-theatre-park",
+      "type": "nearby",
+      "source": "bgo-release-fc-parks-2022"
+    },
+    {
+      "from": "bsk-central-square",
+      "to": "bsk-kornakovsky-square",
+      "type": "nearby",
+      "source": "bgo-release-fc-parks-2022"
+    },
+    {
+      "from": "bsk-south-park",
+      "to": "bsk-soyuz-tma20m",
+      "type": "contains",
+      "source": "bgo-release-fc-parks-2022"
     }
   ]
 }
