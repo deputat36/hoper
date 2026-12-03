@@ -14,7 +14,7 @@ import {timeKey} from '../trip-time.js';
 import {dayPlanKey} from '../trip-days.js';
 import {expenseKey} from '../trip-expenses.js';
 import {tripEventKey} from '../trip-events.js';
-const root=fileURLToPath(new URL('../',import.meta.url));
+const root=process.env.PUBLIC_STAGE?resolve(process.env.PUBLIC_STAGE):fileURLToPath(new URL('../',import.meta.url));
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg'};
 async function server(){
  const s=createServer(async(req,res)=>{
@@ -94,14 +94,16 @@ try{
  await visit(old.origin);assert.deepEqual(await state(),before);
  assert.equal(await page.evaluate(()=>localStorage.getItem('unrelated')),'private-fixture');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(writes,[]);
- // Verify the real entry point in the current portal HTML, independently of planner/map network requests.
- const home=await readFile(join(root,'index.html'),'utf8');
- const dialog=home.match(/<dialog id="trip-library-dialog"[\s\S]*?<\/dialog>/);
- assert(dialog&&dialog[0].includes('href="/travel-backup/"'),'Missing backup link in travel library');
- await page.setContent(dialog[0].replace('<dialog ','<dialog open '));
+ // Real mobile application entry point, served from the staged artifact when configured.
+ await page.goto(old.origin+'/#planner');
+ await page.locator('#trip-library-open').click();
+ await page.locator('#trip-library-dialog[open]').waitFor();
  await page.locator('#trip-library-dialog a[href="/travel-backup/"]').click();
  await page.waitForURL(old.origin+'/travel-backup/');
  await page.locator('#backup-download').waitFor();
+ assert.deepEqual(await state(),before);
+ assert.deepEqual(writes,[]);
+ console.log('Actual planner dialog → backup page: OK');
  console.log('Travel backup mobile browser: isolated origins, real download/import, reload, merge, repeat, invalid input, stale preview and no external transmission: OK');
  await ctx.close();
 }finally{await browser?.close();await old?.close();await next?.close();await rm(dirs,{recursive:true,force:true});}
