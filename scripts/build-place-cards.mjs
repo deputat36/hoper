@@ -22,6 +22,7 @@ import { buildPublicGuides } from './public-guides.mjs';
 import {journeyRecommendations,journeyDistanceLabel} from '../journey-recommendations.js';
 import {recommendationHolds,validateRecommendationHolds} from '../trip-readiness.js?v=2';
 import {localityDirectoryUrl} from './geographic-guides.mjs';
+import {districtGuideLink,districtGuidePath} from './inzhavinsky-guide.mjs';
 import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
 import featureData from '../data/place-features.js';
 import videoCatalog from '../data/videos.js';
@@ -328,7 +329,8 @@ function renderCard(source, place, edit, profile) {
     ? ` <a href="/pomoch/?place=${place.id}&amp;topic=photo">Предложить фото</a>` : '';
   const editLink = `<p class="place-editor-link"><a href="/pomoch/?place=${place.id}">Предложить уточнение</a>${photoLink}</p>`;
   html = marked(html, 'place-editor-link', editLink, /<ul class="guide-tags">/);
-  html = marked(html,'place-territory-link',`<p class="geo-region-link"><a href="${escape(localityDirectoryUrl(place))}">Все места: ${escape(place.locality)} · ${escape(place.area)}</a></p>`,/<ul class="guide-tags">/);
+  const districtLink = districtGuideLink(districtGuidePath(place.region,place.area));
+  html = marked(html,'place-territory-link',`<p class="geo-region-link"><a href="${escape(localityDirectoryUrl(place))}">Все места: ${escape(place.locality)} · ${escape(place.area)}</a>${districtLink ? ' · ' + districtLink : ''}</p>`,/<ul class="guide-tags">/);
   return patchPlaceInsightsPage(withSchema(html, profile, place), place, { asOf: snapshotAsOf });
 }
 

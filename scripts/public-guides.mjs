@@ -6,6 +6,7 @@ import { resolvePlaceProfileKey } from './place-types.mjs';
 import { snapshotDate } from './place-insights-page.mjs';
 import {buildLocalityPages} from './locality-guides.mjs';
 import {buildGeographicDirectory} from './geographic-guides.mjs';
+import {districtRouteGuideLink} from './inzhavinsky-guide.mjs';
 import videoCatalog from '../data/videos.js';
 import {buildAuthorPages} from './build-author-pages.mjs';
 import {buildVideoLibrary} from './build-video-library.mjs';
@@ -122,6 +123,14 @@ async function updateRoutes(catalog) {
       updated=updated.replace('src="/guide-actions.js"', 'src="/guide-actions.js?v=videos-1"')
         .replace('href="/guide.css"', 'href="/guide.css?v=videos-1"');
     }
+    const districtLink = districtRouteGuideLink(route);
+    const districtMarker = /<!-- route-district:start -->[\s\S]*?<!-- route-district:end -->/;
+    const districtBlock = districtLink
+      ? '<!-- route-district:start --><p class="geo-region-link">' + districtLink + '</p><!-- route-district:end -->'
+      : '';
+    if (districtMarker.test(updated)) updated = updated.replace(districtMarker, () => districtBlock);
+    else if (districtBlock) updated = replaceRegion(updated, /<div class="guide-detail-grid">/,
+      districtBlock + '\n<div class="guide-detail-grid">', route.id + ' district link');
     if (updated !== current) await writeFile(detail, updated);
   }
 }
