@@ -22,6 +22,7 @@ import { buildPublicGuides } from './public-guides.mjs';
 import {journeyRecommendations,journeyDistanceLabel} from '../journey-recommendations.js';
 import {recommendationHolds,validateRecommendationHolds} from '../trip-readiness.js?v=2';
 import {localityDirectoryUrl} from './geographic-guides.mjs';
+import {districtGuideLink,districtGuidePath} from './inzhavinsky-guide.mjs';
 import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
 import featureData from '../data/place-features.js';
 import videoCatalog from '../data/videos.js';
@@ -134,6 +135,8 @@ ${checked || ''}
 
 function visitCard(place, profile, edit, quickFacts) {
   const { facts = {}, sources = {}, action } = edit;
+  const relocation = edit.relations.find(link => link.type === 'relocated_to' && link.forward);
+  const relocationLink = relocation ? '<p class="place-location-note">Музей переехал. <a href="'+escape(relocation.place.path)+'">Открыть действующую площадку</a> · '+evidenceLink(relocation.source)+'</p>' : '';
   const hold = recommendationHolds.get(place.id);
   const exact = canNavigate(place);
   const externalMap = action?.kind === 'map';
@@ -164,12 +167,12 @@ function visitCard(place, profile, edit, quickFacts) {
   return `<aside class="guide-aside place-visit" aria-labelledby="visit-h">
 <h2 id="visit-h">${escape(profile.visit)}</h2>
 <p class="place-access${restricted || place.access === 'verify' ? ' caution' : ''}">${escape(access)}</p>
-${hold ? `<p class="place-access caution" data-visit-hold>${escape(facts[hold.field].text)} ${evidenceLink(hold.source)}</p>
+${relocationLink ? relocationLink+'\n' : ''}${hold ? `<p class="place-access caution" data-visit-hold>${escape(facts[hold.field].text)} ${evidenceLink(hold.source)}</p>
 ` : ''}<dl class="place-key-details">
 ${row(addressLabel, escape(address))}
 </dl>
 <div class="guide-actions place-visit-actions">${buttons.join('')}${call}
-<button class="button outline" data-guide-trip="${place.id}" type="button" aria-pressed="false" hidden>${icon('route')}<span>В маршрут</span></button>
+<button class="button outline" data-guide-trip="${place.id}" type="button" aria-pressed="false" hidden>${icon('route')}<span>В маршрут</span></button>${resolvePlaceProfileKey(place) === 'trail' ? '\n<a class="button outline" href="/#planner">Открыть мой маршрут</a>' : ''}
 <button class="button outline guide-save" data-guide-save="${place.id}" type="button" aria-pressed="false" aria-label="В избранное" title="В избранное" hidden>${icon('bookmark')}</button>
 <button class="button outline guide-save" data-guide-share type="button" aria-label="Поделиться карточкой" title="Поделиться карточкой" hidden>${icon('share')}</button>${place.category === 'stay' ? '\n<a class="button outline" href="/sravnenie/?add=' + escape(place.id) + '">Сравнить жильё</a>' : ''}
 </div>
@@ -249,14 +252,17 @@ function withCover(html, cover, place) {
 }
 
 function journeySuggestions(place){
-  const {sights,lodging,routes}=journeyRecommendations(place,catalog,{relations});
+  const {sights,lodging,routes}=journeyRecommendations(place,catalog,{relations,asOf:snapshotAsOf});
   const cards=(entries,attribute)=>entries.map(entry=>{
     const p=entry.place,c=p.cover;
     const photo=c?'<div class="nearby-photo"><img src="'+escape(c.thumb)+'" alt="'+escape(c.alt)+'" loading="lazy" decoding="async"><small>Фото '+escape(c.author)+' · '+escape(c.year)+' · <a href="'+escape(c.source)+'" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="'+escape(c.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+escape(c.license)+'</a></small></div>':'';
-    return '<li class="nearby-card" data-'+attribute+'-id="'+escape(p.id)+'">'+photo+'<div class="nearby-copy"><p class="nearby-meta">'+escape(journeyDistanceLabel(entry))+'</p><h3><a href="'+escape(p.path)+'">'+escape(p.name)+'</a></h3><p>'+escape(p.locality)+' · '+escape(accessLabels[p.access]??'Условия уточняются')+'</p></div></li>';
+    const secondary=attribute==='lodging'&&p.category!=='stay';
+    return '<li class="nearby-card" data-'+attribute+'-id="'+escape(p.id)+'"'+(secondary?' data-secondary-lodging hidden':'')+'>'+photo+'<div class="nearby-copy"><p class="nearby-meta">'+escape(journeyDistanceLabel(entry))+'</p><h3><a href="'+escape(p.path)+'">'+escape(p.name)+'</a></h3><p>'+escape(p.locality)+' · '+escape(secondary?'Отдых с возможностью ночлега':accessLabels[p.access]??'Условия уточняются')+'</p></div></li>';
   }).join('');
   const nearby=sights.length?'<section class="guide-section guide-nearby" aria-labelledby="nearby-h"><div class="section-heading"><div><h2 id="nearby-h">Что посмотреть рядом</h2><p>До 10 км по прямой, не по дороге. Если расстояние неизвестно, показаны места в том же населённом пункте.</p></div><a class="button outline" href="/?view=map&amp;near='+escape(place.id)+'#catalog">Места на карте</a></div><ul class="nearby-grid">'+cards(sights,'nearby')+'</ul></section>':'';
-  const stay=lodging.length?'<section class="guide-section guide-nearby" aria-labelledby="lodging-h"><div class="section-heading"><div><h2 id="lodging-h">Где остановиться</h2><p>Варианты в пределах 20 км по прямой или в том же населённом пункте, если расстояние неизвестно. Наличие мест, цены и условия уточняйте у владельцев.</p></div></div><ul class="nearby-grid">'+cards(lodging,'lodging')+'</ul></section>':'';
+  const primary=lodging.some(entry=>entry.place.category==='stay');
+  const secondary=lodging.some(entry=>entry.place.category!=='stay');
+  const stay=lodging.length?'<section class="guide-section guide-nearby" aria-labelledby="lodging-h"'+(primary?'':' hidden')+'><div class="section-heading"><div><h2 id="lodging-h">Где остановиться</h2><p>Варианты в пределах 20 км по прямой или в том же населённом пункте, если расстояние неизвестно. Наличие мест, цены и условия уточняйте у владельцев.</p></div></div><ul class="nearby-grid">'+cards(lodging,'lodging')+'</ul></section>'+(secondary?'<script type="module" src="/place-lodging.js"></script>':''):'';
   const plans=routes.length?'<section class="guide-section" aria-labelledby="plans-h"><h2 id="plans-h">Входит в готовые маршруты</h2><ul>'+routes.map(r=>'<li><a href="'+escape(r.path)+'">'+escape(r.name)+'</a></li>').join('')+'</ul></section>':'';
   return nearby+stay+plans;
 }
@@ -275,10 +281,11 @@ function renderCard(source, place, edit, profile) {
 
   html = marked(html, 'place-visit', visitCard(place, profile, edit, quickFacts));
   const photo = html.includes('id="place-photo"') ? '<a href="#place-photo">Фото</a>' : '';
-  const related = edit.relations.length ? '<a href="#relations-h">Связанные места</a>' : '';
+  const publicRelations = edit.relations.filter(link => link.type !== 'relocated_to' || !link.forward);
+  const related = publicRelations.length ? '<a href="#relations-h">Связанные места</a>' : '';
   const suggestions = journeySuggestions(place);
   const nearbyNav = suggestions.includes('id="nearby-h"') ? '<a href="#nearby-h">Рядом</a>' : '';
-  const lodgingNav = suggestions.includes('id="lodging-h"') ? '<a href="#lodging-h">Ночлег</a>' : '';
+  const lodgingNav = suggestions.includes('id="lodging-h"') ? '<a href="#lodging-h"'+(suggestions.includes('aria-labelledby="lodging-h" hidden')?' hidden':'')+'>Ночлег</a>' : '';
   const routeNav = suggestions.includes('id="plans-h"') ? '<a href="#plans-h">Маршруты</a>' : '';
   const videoSection = renderVideoSection('place',place.id,videoCatalog);
   const videoNav = videoSection ? '<a href="#videos-h">Видео</a>' : '';
@@ -303,8 +310,8 @@ function renderCard(source, place, edit, profile) {
   }
   html = marked(html, 'place-facts', factsHtml);
   html = marked(html, 'place-questions', faq + checksHtml, /<section class="guide-section" aria-labelledby="sources-h">/);
-  if (edit.relations.length || html.includes('<!-- place-relations:start -->')) {
-    html = marked(html, 'place-relations', edit.relations.length ? relatedPlaces(edit.relations) : '',
+  if (publicRelations.length || html.includes('<!-- place-relations:start -->')) {
+    html = marked(html, 'place-relations', publicRelations.length ? relatedPlaces(publicRelations) : '',
       /<ul class="guide-tags">/);
   }
 
@@ -322,7 +329,8 @@ function renderCard(source, place, edit, profile) {
     ? ` <a href="/pomoch/?place=${place.id}&amp;topic=photo">Предложить фото</a>` : '';
   const editLink = `<p class="place-editor-link"><a href="/pomoch/?place=${place.id}">Предложить уточнение</a>${photoLink}</p>`;
   html = marked(html, 'place-editor-link', editLink, /<ul class="guide-tags">/);
-  html = marked(html,'place-territory-link',`<p class="geo-region-link"><a href="${escape(localityDirectoryUrl(place))}">Все места: ${escape(place.locality)} · ${escape(place.area)}</a></p>`,/<ul class="guide-tags">/);
+  const districtLink = districtGuideLink(districtGuidePath(place.region,place.area));
+  html = marked(html,'place-territory-link',`<p class="geo-region-link"><a href="${escape(localityDirectoryUrl(place))}">Все места: ${escape(place.locality)} · ${escape(place.area)}</a>${districtLink ? ' · ' + districtLink : ''}</p>`,/<ul class="guide-tags">/);
   return patchPlaceInsightsPage(withSchema(html, profile, place), place, { asOf: snapshotAsOf });
 }
 
@@ -337,8 +345,8 @@ for (const { from, to, type, source } of relations) {
   }
   pairs.add(pair);
   const [forward, reverse] = relationLabels[type];
-  linksById.get(from).push({ place: placesById.get(to), label: forward, source });
-  linksById.get(to).push({ place: placesById.get(from), label: reverse, source });
+  linksById.get(from).push({ place: placesById.get(to), label: forward, source, type, forward: true });
+  linksById.get(to).push({ place: placesById.get(from), label: reverse, source, type, forward: false });
 }
 for (const id of Object.keys(editorial)) {
   if (!placesById.has(id)) throw new Error(`Unknown place ${id}`);
@@ -404,6 +412,8 @@ if(calendarBefore!==calendarAfter)await writeFile(calendarPath,calendarAfter);
 
 // Regenerate the planner's evidence index along with public place cards.
 await import('./build-visit-readiness.mjs');
+const publicJourneyRelations=relations.map(({from,to,type})=>({from,to,type}));
+await writeFile(new URL('../data/journey-relations.js',import.meta.url), 'export default '+JSON.stringify(publicJourneyRelations)+';\n');
 const providerPath=new URL('../uslugi/index.html',import.meta.url);
 const providerBefore=await readFile(providerPath,'utf8');
 const providerAfter=renderProviderDirectory(providerBefore,providerView);

@@ -94,6 +94,14 @@ try{
  await visit(old.origin);assert.deepEqual(await state(),before);
  assert.equal(await page.evaluate(()=>localStorage.getItem('unrelated')),'private-fixture');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(writes,[]);
+ // Verify the real entry point in the current portal HTML, independently of planner/map network requests.
+ const home=await readFile(join(root,'index.html'),'utf8');
+ const dialog=home.match(/<dialog id="trip-library-dialog"[\s\S]*?<\/dialog>/);
+ assert(dialog&&dialog[0].includes('href="/travel-backup/"'),'Missing backup link in travel library');
+ await page.setContent(dialog[0].replace('<dialog ','<dialog open '));
+ await page.locator('#trip-library-dialog a[href="/travel-backup/"]').click();
+ await page.waitForURL(old.origin+'/travel-backup/');
+ await page.locator('#backup-download').waitFor();
  console.log('Travel backup mobile browser: isolated origins, real download/import, reload, merge, repeat, invalid input, stale preview and no external transmission: OK');
  await ctx.close();
 }finally{await browser?.close();await old?.close();await next?.close();await rm(dirs,{recursive:true,force:true});}

@@ -50,7 +50,7 @@ function renderEventFilters(rows){
  const venues=[...new Map(rows.map(s=>[s.venueId,s.venue.name])).entries()].sort((a,b)=>a[1].localeCompare(b[1],"ru"));
  const kinds=[...new Set(rows.map(s=>s.event.kind))].sort((a,b)=>a.localeCompare(b,"ru")).map(k=>[k,k]);
  const select=(name,label,opts)=>`<label for="event-filter-${name}">${label} <select id="event-filter-${name}" name="${name}"><option value="">Все</option>${opts.map(([id,text])=>`<option value="${escape(id)}">${escape(text)}</option>`).join("")}</select></label>`;
- return rows.length?`<form id="event-filters" class="video-filters" hidden>${select("scope","Населённый пункт",scopes)}${select("venue","Площадка",venues)}${select("kind","Формат",kinds)}<button type="reset" class="button outline">Сбросить</button></form><p id="event-filter-count" role="status" hidden></p>`:"";
+ return rows.length?`<form id="event-filters" class="video-filters" hidden><label for="event-filter-date">Дата <input id="event-filter-date" name="date" type="date"></label>${select("scope","Населённый пункт",scopes)}${select("venue","Площадка",venues)}${select("kind","Формат",kinds)}<button type="reset" class="button outline">Сбросить</button></form><p id="event-filter-count" role="status" hidden></p>`:"";
 }
 
 export function patchEventFilters(page,rows){

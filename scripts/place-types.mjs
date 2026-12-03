@@ -104,7 +104,7 @@ const types = {
   art: profile('Городское искусство', ['Найти работу', 'История работы', 'Что заметить'],
     'location viewpoint period', [['viewpoint', 'Откуда удобно рассмотреть работу?']], 'Страница объекта'),
   park: profile('Прогулка и отдых', ['Спланировать прогулку', 'Как устроено место', 'Чем заняться'],
-    'location facilities hours accessibility parking season', [
+    'restrictions location facilities hours accessibility parking season', [
       ['facilities', 'Какие зоны и услуги работают в день визита?'],
       ['accessibility', 'Какое покрытие у дорожек, есть ли ступени?'],
     ], 'Страница площадки'),

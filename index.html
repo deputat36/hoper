@@ -20,11 +20,11 @@
   }
   </script>
   <link rel="icon" type="image/png" sizes="64x64" href="./media/mark.png?v=3">
-  <link rel="stylesheet" href="./style.css?v=group-access-1">
+  <link rel="stylesheet" href="./style.css?v=feature-condition-1">
   <link rel="stylesheet" href="./guide.css">
   <link rel="stylesheet" href="/trip-events.css?v=1">
-  <link rel="modulepreload" href="./data/catalog.js?v=mural-date-1">
-  <script type="module" src="./app.js?v=storage-status-1"></script>
+  <link rel="modulepreload" href="./data/catalog.js?v=balashov-library-1">
+  <script type="module" src="./app.js?v=search-language-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -98,7 +98,10 @@
           </div>
         </div>
         <figure class="hero-figure">
-          <img src="/media/photos/vorona-khoper-2024.webp" srcset="/media/photos/vorona-khoper-2024-thumb.webp 520w, /media/photos/vorona-khoper-2024.webp 1200w" sizes="(max-width: 725px) calc(100vw - 32px), 50vw" width="1200" height="800" alt="Устье Вороны с осенними деревьями на берегу. Вдали видно русло Хопра" fetchpriority="high">
+          <picture>
+            <source media="(max-width: 725px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+            <img src="/media/photos/vorona-khoper-2024.webp" srcset="/media/photos/vorona-khoper-2024-thumb.webp 520w, /media/photos/vorona-khoper-2024.webp 1200w" sizes="(max-width: 725px) calc(100vw - 32px), 50vw" width="1200" height="800" alt="Устье Вороны с осенними деревьями на берегу. Вдали видно русло Хопра" fetchpriority="high">
+          </picture>
           <figcaption>Устье Вороны у Хопра · 2024. Фото Сергей Подгоров · <a href="https://commons.wikimedia.org/wiki/File:%D0%A3%D1%81%D1%82%D1%8C%D0%B5_%D1%80%D0%B5%D0%BA%D0%B8_%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B0._%D0%9D%D0%B0_%D0%B4%D0%B0%D0%BB%D1%8C%D0%BD%D0%B5%D0%BC_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5_%D1%80%D0%B5%D0%BA%D0%B0_%D0%A5%D0%BE%D0%BF%D1%91%D1%80.jpg" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · Кадрирование и размер изменены</figcaption>
         </figure>
       </div>
@@ -143,7 +146,9 @@
         <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><h3 id="empty-title">Места не найдены</h3><p id="empty-copy">Проверьте запрос или снимите часть условий.</p>
         <button id="empty-reset" class="button outline" type="button">Сбросить поиск и фильтры</button>
       </div>
-      <div id="card-grid" class="card-grid"></div>
+      <div id="card-grid" class="card-grid">
+        <p id="catalog-fallback" style="grid-column:1/-1"><a class="text-button" href="/mesta/">Открыть все места и описания</a> · <a class="text-button" href="/data/places.csv">Скачать каталог</a></p>
+      </div>
       <div id="map-panel" class="map-panel" hidden>
         <div class="map-toolbar">
           <div class="view-toggle map-toggle" role="group" aria-label="Фон карты">
@@ -199,7 +204,6 @@
         <p class="map-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span id="map-note-copy">Число на метке означает несколько мест рядом. Пунктирная рамка означает ориентир по населённому пункту. Кольца показывают расстояние по прямой.</span></p>
       </div>
       <div class="pagination" id="pagination" hidden><button type="button" id="more" class="button outline">Показать ещё <svg class="icon"><use href="#i-plus"/></svg></button></div>
-      <noscript><p class="empty"><a href="/mesta/">Открыть все места и описания</a> · <a href="./data/places.csv">Скачать каталог</a></p></noscript>
     </section>
 
     <section class="wrap home-explore" aria-labelledby="home-explore-title"><h2 id="home-explore-title">Ещё идеи для поездки</h2><nav class="home-explore-links" aria-label="Разделы путеводителя"><a href="/territorii/">Районы и населённые пункты</a><a href="/podborki/">Подборки</a><a href="/marshruty/">Маршруты</a><a href="/afisha/">Афиша</a><a href="/temy/istoriya/">История края</a><a href="/media-library/">Фото и видео</a><a href="/uslugi/">Услуги и активности</a></nav></section>
@@ -257,6 +261,7 @@
       <section id="trip-events" class="guide-section" aria-labelledby="trip-events-h"><h3 id="trip-events-h">События в путешествии</h3><p>События имеют собственную дату и время. Добавляйте их в афише, а площадки — в остановки маршрута.</p><p id="trip-event-status" role="status">Выберите событие в афише.</p><ul id="trip-event-list" class="trip-event-list"></ul><div class="guide-actions"><a class="button outline" href="/afisha/">Выбрать событие</a></div><p class="trip-note">Сохранённые путешествия включают события. Печатный план и копирование текста с остановками включают расписание; ссылка на маршрут пока передаёт только остановки.</p></section>
       <section id="incoming-trip" class="incoming-trip" aria-labelledby="incoming-trip-title" hidden>
         <h3 id="incoming-trip-title">Маршрут по ссылке</h3>
+        <p>Если у вас уже есть план, новые остановки добавятся в конец, а способ передвижения останется прежним.</p>
         <p id="incoming-trip-round" hidden>Круговой маршрут с возвращением к старту. Настройка применяется при добавлении в пустой план.</p><ol id="incoming-trip-stops"></ol>
         <div class="guide-actions">
           <button id="incoming-trip-add" class="button primary" type="button">Добавить в мой маршрут</button>
@@ -288,6 +293,11 @@
           <textarea id="trip-text" aria-label="Текст маршрута" readonly hidden></textarea>
         </aside>
       </div>
+      <details id="trip-lodging" class="guide-section" hidden>
+        <summary>Ночлег рядом с последней остановкой</summary>
+        <p class="trip-note">Проверьте наличие мест и условия бронирования.</p>
+        <div id="trip-lodging-list"></div>
+      </details>
     </section>
 
     </details>
@@ -358,6 +368,7 @@
       </form>
       <p id="trip-library-status" role="status"></p><ul id="trip-library-list" aria-label="Сохранённые путешествия"></ul>
       <p class="trip-note">До 40 копий в этом браузере. Избранное остаётся общим. Очистка данных браузера удалит сохранённые планы.</p>
+      <p class="trip-note"><a href="/travel-backup/">Скачать или восстановить резервную копию путешествий</a>. Перенесите планы в другой браузер или на новый адрес портала.</p>
     </div>
   </dialog>
   <dialog id="trip-print-dialog" class="trip-optimize-dialog trip-print-dialog" aria-label="Печатный путеводитель">
