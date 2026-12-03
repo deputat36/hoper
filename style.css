@@ -479,6 +479,7 @@ dialog.filter-dialog { position: fixed; inset: 0 0 0 auto; width: min(480px, 100
 .insight-fact dd { margin:4px 0 0; }
 .insight-fact dd strong { display:block; color:var(--ink); font-size:.98rem; }
 .insight-fact small,.insight-previous { display:block; margin-top:5px; color:var(--muted); font-size:.78rem; }
+.insight-condition { display:block; margin-top:5px; font-size:.85rem; line-height:1.45; }
 .insight-fact a,.insight-collections a { color:var(--green); text-underline-offset:3px; }
 .insight-tips { margin:12px 0; padding:12px 12px 12px 29px; border-left:3px solid var(--green); background:var(--leaf); border-radius:0 8px 8px 0; font-size:.91rem; }
 .insight-older summary { cursor:pointer; padding-block:8px; font-weight:600; }
