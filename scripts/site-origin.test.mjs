@@ -55,7 +55,8 @@ test('author directory, author profile and video library keep new canonical and 
    await cp(new URL('../author-pages.js',import.meta.url),join(dir,'author-pages.js'));
    const {renderAuthorPages}=await import(pathToFileURL(join(dir,'author-pages.js')).href);
    const {renderLibraryPage}=await import(pathToFileURL(join(dir,'scripts','video-library-render.mjs')).href);
-   const pages=renderAuthorPages({contributors:{fixture:{publicProfile:true,name:'Автор',projectName:'Проект',projectDescription:'Описание'}},videos:[],playlists:[]},{places:[],routes:[]},()=>'',origin);
+   const pages=renderAuthorPages({contributors:{fixture:{publicProfile:true,name:'Автор',projectName:'Проект',projectDescription:'Описание'}},videos:[],playlists:[{contributorId:'fixture',title:'Private editorial lead',url:'https://vk.com/video/playlist/fixture'}]},{places:[],routes:[]},()=>'',origin);
+   for(const html of Object.values(pages))assert.doesNotMatch(html,/playlists-h|Private editorial lead|\/video\/playlist\//);
    pages['/video/']=renderLibraryPage([],{},()=>{throw Error('unexpected card')});
    for(const [path,html] of Object.entries(pages)){
     assert(html.includes('rel="canonical" href="'+origin+path+'"'));
