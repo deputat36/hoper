@@ -14,6 +14,7 @@ import checkSlyudyFeatures from './browser-slyudy-features.mjs';
 import checkCompareLeisure from './browser-compare-leisure.mjs';
 import checkMuseumRelocation from './browser-museum-relocation.mjs';
 import checkPovorinoPlaygrounds from './browser-povorino-playgrounds.mjs';
+import {checkVideoLinks} from './browser-video-links.mjs';
 const expectedTrails=trailEntries(catalogSnapshot,resolvePlaceProfileKey).length;
 const expectedCityPlaces=catalogSnapshot.places.filter(p=>p.locality==='Борисоглебск'&&p.area==='Борисоглебский городской округ'&&p.region==='Воронежская область').length;
 
@@ -1170,6 +1171,7 @@ try {
   await checkCompareLeisure(browser,base,390);
   await checkMuseumRelocation(browser,base,390);
   await checkPovorinoPlaygrounds(browser,base,390);
+  await checkVideoLinks(browser,base,390);
   await desktop.close();
   const mobile = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,locale:'ru-RU'});
   await localOnly(mobile);
@@ -1434,6 +1436,8 @@ try {
   assert.equal(await vkFrame.getAttribute('title'),'Путешествие по Прихопёрью');
   assert.equal(await vkFrame.getAttribute('allowfullscreen'),'');
   assert.equal(await videoPage.locator('.vk-video-card iframe').count(),1);
+  await visible(videoPage,'.vk-video-card .vk-video-external');
+  assert.equal(await videoPage.locator('.vk-video-card .vk-video-external').getAttribute('target'),'_blank');
   await overflow(videoPage);
   await videoContext.close();
   assert.deepEqual(problems,[]);
