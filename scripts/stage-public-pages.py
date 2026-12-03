@@ -47,6 +47,11 @@ def inventory(root,sha):
             raise ValueError('Unreviewed root data file: '+name)
         selected.add(name)
     if not REQUIRED<=selected:raise ValueError('Public build incomplete: '+', '.join(sorted(REQUIRED-selected)))
+    # Optional migration feature: an incomplete public backup UI must never ship.
+    backup={'travel-backup/index.html','travel-backup.js','travel-backup-page.js','travel-backup.css'}
+    home=git(root,'show',sha+':index.html').decode('utf-8')
+    if selected & backup or '/travel-backup/' in home:
+        if not backup<=selected:raise ValueError('Travel backup incomplete: '+', '.join(sorted(backup-selected)))
     return selected
 
 def stage(dest,revision,root=ROOT):

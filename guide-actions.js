@@ -108,7 +108,7 @@ const insightPlaceId = document.querySelector('.place-page [data-guide-trip]')?.
 if (insightPlaceId) {
   import('./data/place-insights-context.js?v=insights-v1').then(async ({default:context})=>{
     if (!Object.hasOwn(context,insightPlaceId)) return;
-    const {renderPlaceInsights} = await import('./place-insights.js?v=insights-v1');
+    const {renderPlaceInsights} = await import('./place-insights.js?v=feature-condition-1');
     const nav = document.querySelector('.place-sections');
     let current = document.querySelector('[data-place-insights]');
     if (!nav && !current) return;

@@ -1,4 +1,5 @@
 import {hasMapPoint} from '../trip.js';
+import {districtGuidePath} from './inzhavinsky-guide.mjs';
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
@@ -37,7 +38,10 @@ export function buildSearchIndex(catalog,registry,eventData,videoData,geoHtml,gu
  for(const a of registry.areas){
   const region=registry.regions.find(r=>r.id===a.regionId)?.name;
   if(!geoHtml.includes('id="'+a.id+'"'))throw Error("Missing area anchor "+a.id);
-  add({id:a.id,kind:"territory",name:a.name,path:"/territorii/#"+a.id,context:region,summary:"Места в каталоге этой территории",keywords:"район городской округ территория"});
+  const guide = districtGuidePath(region,a.name);
+  add({id:a.id,kind:"territory",name:a.name,path:guide??"/territorii/#"+a.id,context:region,
+   summary:guide?"Места, маршруты и условия посещения":"Места в каталоге этой территории",
+   keywords:"район городской округ территория"});
  }
  const groups=[...geoHtml.matchAll(/<details class="geo-locality" id="([^"]+)" data-region="([^"]+)" data-area="([^"]+)" data-locality="([^"]+)">/g)];
  for(const [,anchor,r,a,l] of groups){

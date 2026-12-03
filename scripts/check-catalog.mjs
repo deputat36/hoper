@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
 import { buildEntityGraph } from './entity-core.mjs';
+import { patchRouteStopAccess } from './route-directory.mjs';
 import { validateFeatures } from '../features.js';
 import featureData from '../data/place-features.js';
 import insightContext from '../data/place-insights-context.js';
@@ -34,10 +35,11 @@ assert(!canNavigate({ precision: 'locality', lat: 51.36, lon: 42.07 }));
 assert(!canNavigate({ precision: 'place', access: 'restricted', nav: true, lat: 51.36, lon: 42.07 }));
 
 const relatedById = new Map(catalog.places.map(place => [place.id, []]));
-for (const { from, to, source } of visits.relations ?? []) {
+for (const { from, to, source, type } of visits.relations ?? []) {
   assert(from !== to && ids.has(from) && ids.has(to) && Object.hasOwn(visits.sources, source));
-  relatedById.get(from).push({ id: to, source });
-  relatedById.get(to).push({ id: from, source });
+  const sectionName = type === 'relocated_to' ? 'place-visit' : 'place-relations';
+  relatedById.get(from).push({ id: to, source, sectionName });
+  relatedById.get(to).push({ id: from, source, sectionName: 'place-relations' });
 }
 
 for (const place of catalog.places) {
@@ -53,13 +55,17 @@ for (const place of catalog.places) {
   const card = await readFile(siteFile(place.path + 'index.html'), 'utf8');
   const canonical = [...card.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(match => match[1]);
   assert.deepEqual(canonical, [domain + place.path], place.id);
-  const related = relatedById.get(place.id);
-  if (related.length) {
-    const section = card.split('<!-- place-relations:start -->')[1]?.split('<!-- place-relations:end -->')[0];
-    assert(section?.includes('id="relations-h"'), place.id);
-    for (const { id, source } of related) {
-      assert(section.includes(`href="/mesta/${id}/"`) && section.includes(`href="#evidence-${source}"`), place.id);
-      assert(card.includes(`id="evidence-${source}"`), place.id);
+  for (const { id, source, sectionName } of relatedById.get(place.id)) {
+    const section = card.split(`<!-- ${sectionName}:start -->`)[1]?.split(`<!-- ${sectionName}:end -->`)[0];
+    const target = `href="/mesta/${id}/"`;
+    assert(section?.includes(target) && section.includes(`href="#evidence-${source}"`), place.id);
+    assert(card.includes(`id="evidence-${source}"`), place.id);
+    if (sectionName === 'place-visit') {
+      assert(section.includes(`${target}>Открыть действующую площадку</a>`), place.id);
+      const relations = card.split('<!-- place-relations:start -->')[1]?.split('<!-- place-relations:end -->')[0];
+      assert(!relations?.includes(target), place.id);
+    } else {
+      assert(section.includes('id="relations-h"'), place.id);
     }
   }
   if (visits.places[place.id]?.action?.kind === 'map') {
@@ -83,6 +89,13 @@ for (const route of catalog.routes) {
   assert(route.stops.every(id => ids.has(id)), route.id);
   assert.equal(new Set(route.stops).size, route.stops.length, route.id);
   assert.equal(route.navigationPoints, route.stops.filter(id => canNavigate(catalog.places.find(p=>p.id===id))).length, route.id + ': navigation count');
+  const html = await readFile(siteFile(route.path + 'index.html'), 'utf8');
+  assert.equal(patchRouteStopAccess(html,route.stops.map(id => catalog.places.find(p => p.id===id))),html,route.id + ': route stop access');
+  if (route.id==='pady-estate') {
+    const museumStop = html.match(/<li class="guide-list-item"[^]*?<\/li>/g)
+      .find(item => item.includes('href="/mesta/pady-volost-museum/"'));
+    assert(museumStop?.includes('data-route-stop-access>По предварительной записи</span>'));
+  }
   if (route.sourceStopCount !== undefined) {
     assert(Number.isInteger(route.sourceStopCount) && route.sourceStopCount >= route.stops.length && route.published === true, route.id + ': invalid source stop count');
   }
