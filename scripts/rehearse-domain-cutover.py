@@ -81,6 +81,15 @@ def main():
             after=paths((work/'sitemap.xml').read_text(encoding='utf-8'),NEW)
             if before!=after:raise RuntimeError('URL paths changed during rehearsal')
             report['new_urls']=len(after)
+            # Combined rehearsal only: stage the new origin without any production deployment.
+            if (work/'scripts/stage-public-pages.py').is_file() and (work/'travel-backup/index.html').is_file():
+                backup=['travel-backup/index.html','travel-backup.js','travel-backup-page.js','travel-backup.css']
+                if any('/travel-backup/' in p for p in after):raise RuntimeError('Backup utility must remain outside sitemap')
+                if '/travel-backup/' not in (work/'index.html').read_text():raise RuntimeError('Backup entry point missing')
+                for name in backup:
+                    old=subprocess.check_output(['git','show','HEAD:'+name],cwd=work)
+                    if (work/name).read_bytes()!=old:raise RuntimeError('Backup file changed: '+name)
+                if 'noindex,follow' not in (work/backup[0]).read_text():raise RuntimeError('Backup robots policy lost')
             run(work,'first-diff','git','diff','--binary')
             run(work,'repeat-build','node','scripts/build-place-cards.mjs')
             second=run(work,'second-diff','git','diff','--binary')
@@ -96,6 +105,19 @@ def main():
                     if OLD_URL.search(m[2]):remaining.append({'file':str(rel),'kind':'structured data'})
                 if OLD_URL.search(text):remaining.append({'file':str(rel),'kind':'remaining old URL; manual review'})
             report['remaining_html_references']=remaining
+            if (work/'scripts/stage-public-pages.py').is_file() and (work/'travel-backup/index.html').is_file():
+                run(work,'commit-disposable-new-domain','git','-c','user.name=Migration rehearsal','-c','user.email=rehearsal@example.invalid','commit','-am','Disposable new-domain test')
+                staged=Path(tmp)/'new-domain-public'
+                run(work,'stage-new-domain','python3','scripts/stage-public-pages.py',str(staged))
+                for name in backup:
+                    if (staged/name).read_bytes()!=(work/name).read_bytes():raise RuntimeError('Staged backup differs: '+name)
+                for name in ('editor-server','editor-preview','scripts','docs','tools','.github'):
+                    if (staged/name).exists():raise RuntimeError('Private path in staged output: '+name)
+                revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=work,text=True).strip()
+                manifest=out/'new-domain-release.json'
+                run(work,'record-new-domain','python3','scripts/public-release-guard.py','record',str(staged),str(manifest),revision,urlsplit(NEW).hostname)
+                run(work,'verify-new-domain','python3','scripts/public-release-guard.py','verify',str(staged),str(manifest),revision,urlsplit(NEW).hostname)
+                report['combined_stage']='passed-offline'
             report['status']='review-required' if remaining else 'passed-offline'
     except Exception as e:
         report['error']=str(e)
