@@ -15,6 +15,17 @@ class TestStage(unittest.TestCase):
     def test_isolation(self):
         out=self.base/'out';stage.stage(out,'HEAD',self.root)
         self.assertEqual({str(p.relative_to(out)) for p in out.rglob('*') if p.is_file()},set(stage.REQUIRED)|{'mesta/a/index.html','media/photos/a.webp','app.js','poisk/index.html','sravnenie/index.html'})
+    def test_travel_backup_complete(self):
+        files={'travel-backup/index.html':'<meta name="robots" content="noindex,follow">','travel-backup.js':'export {}','travel-backup-page.js':'import "/travel-backup.js"','travel-backup.css':'body {}'}
+        self.write(files);self.write({'index.html':'<a href="/travel-backup/">Backup</a>'});self.commit()
+        out=self.base/'out';stage.stage(out,'HEAD',self.root)
+        for name,value in files.items():self.assertEqual((out/name).read_text(),value)
+    def test_travel_backup_incomplete(self):
+        for files in [{'index.html':'<a href="/travel-backup/">Backup</a>'},{'index.html':'home','travel-backup/index.html':'backup'}]:
+            with self.subTest(files=files):
+                self.write(files);self.commit();out=self.base/'out'
+                with self.assertRaisesRegex(ValueError,'Travel backup incomplete'):stage.stage(out,'HEAD',self.root)
+                self.assertFalse(out.exists())
     def test_reject_unreviewed_paths(self):
         for name in ['data/editor.sqlite','media/secret.zip','data/.env','private/secret.json','leak.json','media/script.php']:
             with self.subTest(name=name):
