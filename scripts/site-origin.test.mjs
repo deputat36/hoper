@@ -43,3 +43,28 @@ test('real article and history generators use both origins and remain repeatable
   }finally{await rm(dir,{recursive:true,force:true});}
  }
 });
+
+test('author directory, author profile and video library keep new canonical and breadcrumbs',async()=>{
+ for(const origin of [previousDomain,target]){
+  const dir=await mkdtemp(join(tmpdir(),'hoper-media-origin-'));
+  try{
+   await mkdir(join(dir,'scripts'));
+   await writeFile(join(dir,'CNAME'),new URL(origin).hostname+'\n');
+   await writeFile(join(dir,'package.json'),'{"type":"module"}');
+   for(const name of ['site-origin.mjs','video-library-render.mjs'])await cp(new URL('./'+name,import.meta.url),join(dir,'scripts',name));
+   await cp(new URL('../author-pages.js',import.meta.url),join(dir,'author-pages.js'));
+   const {renderAuthorPages}=await import(pathToFileURL(join(dir,'author-pages.js')).href);
+   const {renderLibraryPage}=await import(pathToFileURL(join(dir,'scripts','video-library-render.mjs')).href);
+   const pages=renderAuthorPages({contributors:{fixture:{publicProfile:true,name:'Автор',projectName:'Проект',projectDescription:'Описание'}},videos:[],playlists:[]},{places:[],routes:[]},()=>'',origin);
+   pages['/video/']=renderLibraryPage([],{},()=>{throw Error('unexpected card')});
+   for(const [path,html] of Object.entries(pages)){
+    assert(html.includes('rel="canonical" href="'+origin+path+'"'));
+    assert(html.includes('property="og:url" content="'+origin+path+'"'));
+    assert(html.includes('property="og:image" content="'+origin+'/media/brand-mark.png"'));
+    assert(html.includes('"item":"'+origin+path+'"'));
+    if(origin===target)assert(!html.includes(previousDomain));
+   }
+   assert.equal(Object.keys(pages).length,3);
+  }finally{await rm(dir,{recursive:true,force:true});}
+ }
+});
