@@ -1133,6 +1133,18 @@ try {
   await visible(page,'#region-saratovskaya-oblast');
   assert.equal(await page.locator('#geo-query').inputValue(),'');
   assert.equal(await page.locator('#geo-area').inputValue(),'');
+  // Search and shared geographic links must reveal a district even with incompatible filters.
+  await go(page,'/territorii/?q=несуществующее-место-987654321#geo-area-004');
+  await visible(page,'#geo-area-004');
+  assert.equal(await page.locator('#geo-query').inputValue(),'');
+  assert.equal(new URL(page.url()).searchParams.has('q'),false);
+  assert.equal(new URL(page.url()).hash,'#geo-area-004');
+  await page.locator('#geo-region').selectOption('Воронежская область');
+  await page.locator('#geo-area').selectOption('Борисоглебский городской округ');
+  await page.evaluate(()=>{location.hash='geo-area-009';});
+  await visible(page,'#geo-area-009');
+  assert.equal(await page.locator('#geo-area').inputValue(),'');
+  assert.equal(new URL(page.url()).searchParams.has('area'),false);
   await page.locator('#geo-region').selectOption('Воронежская область');
   await page.locator('#geo-area').selectOption('Борисоглебский городской округ');
   await page.locator('#geo-region').selectOption('Тамбовская область');
