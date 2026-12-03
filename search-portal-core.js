@@ -101,7 +101,21 @@ const tripSuggestions = [
 
 export function searchPortal(index,{q='',kind='',includeArchive=false,now=Date.now()}={}){
  const term=normalize(q),terms=portalTerms(q);
- if(!term||!terms.length)return {rows:[],approximate:false};
+ if(!term){
+  if(!kind||!Object.hasOwn(labels,kind))return {rows:[],approximate:false};
+  const rows=index.map(x=>x.row).filter(row=>(row.kind===kind||(kind==='place'&&row.alsoPlace))&&(includeArchive||!archived(row,now)));
+  rows.sort((a,b)=>{
+   if(kind==='event'){
+    const aArchived=archived(a,now),bArchived=archived(b,now);
+    if(aArchived!==bArchived)return Number(aArchived)-Number(bArchived);
+    const dateOrder=aArchived?Date.parse(b.start)-Date.parse(a.start):Date.parse(a.start)-Date.parse(b.start);
+    if(dateOrder)return dateOrder;
+   }
+   return a.name.localeCompare(b.name,'ru')||a.id.localeCompare(b.id);
+  });
+  return {rows,approximate:false};
+ }
+ if(!terms.length)return {rows:[],approximate:false};
  const calendar=calendarSearch(index,term,kind,now,includeArchive);if(calendar)return calendar;
  const lodging=localLodging(index,term,kind);if(lodging)return lodging;
  const allowed=index.filter(x=>(!kind||x.row.kind===kind||(kind==='place'&&x.row.alsoPlace))&&(includeArchive||!archived(x.row,now)));

@@ -78,6 +78,10 @@ def main():
             run(work,'new-domain-build','node','scripts/build-place-cards.mjs')
             run(work,'new-domain-site','python3','scripts/check-site.py')
             run(work,'new-domain-catalog','node','scripts/check-catalog.mjs')
+            run(work,'new-domain-search-cache','node','scripts/check-search-cache.mjs')
+            for name in ('data/search-index.js', 'data/events.json', 'data/catalog.js'):
+                original=subprocess.check_output(['git','show','HEAD:'+name],cwd=work)
+                if (work/name).read_bytes()!=original:raise RuntimeError('Domain changed public data: '+name)
             after=paths((work/'sitemap.xml').read_text(encoding='utf-8'),NEW)
             if before!=after:raise RuntimeError('URL paths changed during rehearsal')
             report['new_urls']=len(after)

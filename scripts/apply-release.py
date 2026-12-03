@@ -319,16 +319,17 @@ def main():
     base = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     with tempfile.TemporaryDirectory(prefix='hoper-release-') as tmp:
         files = Path(tmp)
-        for directory in ['data', 'scripts', 'mesta', 'pomoch', 'podborki', 'marshruty', 'goroda', 'territorii', 'avtory', 'video', 'afisha', 'temy', 'uslugi', 'media-library', 'lyudi', 'istoriya', 'stati']:
+        for directory in ['data', 'scripts', 'mesta', 'pomoch', 'podborki', 'marshruty', 'goroda', 'territorii', 'avtory', 'video', 'afisha', 'temy', 'uslugi', 'media-library', 'lyudi', 'istoriya', 'stati', 'poisk']:
             shutil.copytree(ROOT / directory, files / directory)
         for file in ['CNAME', 'index.html', 'sitemap.xml', 'trip.js', 'features.js', 'collections.js',
                      'collection-content.js', 'place-insights.js', 'relation-core.js', 'nearby.js', 'journey-recommendations.js', 'trip-readiness.js',
-                     'app.js', 'style.css', 'guide.css', 'guide-actions.js', 'vk-videos.js', 'author-pages.js', 'video-library.js', 'event-core.js', 'events.js']:
+                     'app.js', 'style.css', 'guide.css', 'guide-actions.js', 'vk-videos.js', 'author-pages.js', 'video-library.js', 'event-core.js', 'events.js', 'search-portal-page.js']:
             shutil.copyfile(ROOT / file, files / file)
         directories = apply_patch(files, patch)
         subprocess.run(['node', '--input-type=module', '-e', "import catalog from './data/catalog.js'; import {validateFeatures} from './features.js'; import {validateRelations} from './relation-core.js'; import {readFile} from 'node:fs/promises'; const visits=JSON.parse(await readFile('./data/place-visits.json','utf8')); validateFeatures(catalog, visits); validateRelations(catalog, visits);"], cwd=files, check=True)
         subprocess.run(['node', 'scripts/build-place-cards.mjs'], cwd=files, check=True)
         outputs = [files / 'index.html', files / 'sitemap.xml', files / 'pomoch/index.html',
+                   files / 'search-portal-page.js', files / 'poisk/index.html',
                    files / 'app.js', files / 'style.css', files / 'guide.css', files / 'guide-actions.js', files / 'vk-videos.js',
                    files / 'marshruty/index.html', *(files / 'marshruty').glob('*/index.html'),
                    *(files / 'podborki').glob('*/index.html'),
