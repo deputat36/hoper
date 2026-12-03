@@ -3,6 +3,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import localityPages from '../data/locality-pages.js';
 import {guideText as esc} from '../collection-content.js';
 import {canNavigate} from '../trip.js';
+import {buildInzhavinskyGuide,districtGuideLink,districtGuidePath} from './inzhavinsky-guide.mjs';
 const regions={'Воронежская область':'voronezhskaya-oblast','Тамбовская область':'tambovskaya-oblast','Саратовская область':'saratovskaya-oblast','Волгоградская область':'volgogradskaya-oblast'};
 const sort=new Intl.Collator('ru-RU');
 const key=p=>JSON.stringify([p.region,p.area,p.locality]);
@@ -26,12 +27,16 @@ export async function buildGeographicDirectory(catalog){
  const all=Map.groupBy(groups,g=>g.region);
  const nav='<nav class="geo-region-nav" aria-label="Области">'+[...all].map(([name,items])=>'<a href="#region-'+regions[name]+'">'+esc(name)+' <span>'+items.reduce((n,g)=>n+g.places.length,0)+'</span></a>').join('')+'</nav>';
  const summary='<p class="geo-summary"><strong>'+catalog.places.length+' мест</strong> · '+groups.length+' территориальных групп · '+new Set(groups.map(g=>JSON.stringify([g.region,g.area]))).size+' районов и территорий · '+all.size+' области. Это охват каталога, не административный реестр. Окрестности и межрайонные территории сохраняются в формулировках источника каталога.</p>';
+ const renderDistrictLink=(region,area)=>{
+  const link=districtGuideLink(districtGuidePath(region,area));
+  return link ? '<p class="geo-region-link">'+link+'</p>' : '';
+ };
  const body=[...all].map(([name,items])=>{
   const areas=Map.groupBy(items,g=>g.area);
   return '<section class="geo-region" id="region-'+regions[name]+'"><h2><a href="/territorii/'+regions[name]+'/">'+esc(name)+'</a></h2>'+[...areas].map(([area,locs])=>'<section class="geo-area"><h3>'+esc(area)+' <small>'+locs.reduce((n,g)=>n+g.places.length,0)+' мест</small></h3><div class="geo-localities">'+locs.map(g=>{
     const near=g.places.find(canNavigate)??g.places[0];
     return '<details class="geo-locality" id="'+g.anchor+'" data-region="'+esc(g.region)+'" data-area="'+esc(g.area)+'" data-locality="'+esc(g.locality)+'"><summary><strong>'+esc(g.locality)+'</strong><span>'+g.places.length+' мест</span></summary><div class="geo-locality-body">'+(g.guide?'<a class="button outline" href="'+g.guide+'">Мини-путеводитель</a>':'')+'<a class="button outline" href="/?near='+esc(near.id)+'#catalog">В каталоге</a><ul>'+g.places.map(p=>'<li data-geo-category="'+esc(p.category)+'"><a data-geo-place="'+esc(p.id)+'" href="'+esc(p.path)+'">'+esc(p.name)+'</a></li>').join('')+'</ul></div></details>';
-  }).join('')+'</div></section>').join('')+'</section>';
+  }).join('')+'</div>'+renderDistrictLink(name,area)+'</section>').join('')+'</section>';
  }).join('\n');
  const path=new URL('../territorii/index.html',import.meta.url);
  let html=await readFile(path,'utf8');
@@ -43,11 +48,13 @@ export async function buildGeographicDirectory(catalog){
  for(const [name,slug] of Object.entries(regions)){
   const url=new URL('../territorii/'+slug+'/index.html',import.meta.url);
   const page=await readFile(url,'utf8');
-  const block='<p class="geo-region-link"><a class="button outline" href="/territorii/#region-'+slug+'">Все районы и населённые пункты области</a></p>';
+  const block='<p class="geo-region-link"><a class="button outline" href="/territorii/#region-'+slug+'">Все районы и населённые пункты области</a></p>'+[...new Set(all.get(name)?.map(group=>group.area))]
+   .map(area=>renderDistrictLink(name,area)).join('');
   const m=/<!-- geographic-link:start -->[\s\S]*?<!-- geographic-link:end -->/;
   const out='<!-- geographic-link:start -->'+block+'<!-- geographic-link:end -->';
   const updated=m.test(page)?page.replace(m,()=>out):page.replace(/(<\/div>\s*<ul class="guide-tags">)/,(_,a)=>a.replace('</div>','</div>'+out));
   if(!updated.includes(out))throw Error('Missing region insertion point '+name);
   if(page!==updated)await writeFile(url,updated);
  }
+ await buildInzhavinskyGuide(catalog,groups);
 }

@@ -27,7 +27,9 @@ export function providerRows(data,catalog,visits){
  const services=data.services.map(s=>{
   const draft=visits.places[s.placeId],facts=s.factKeys.map(k=>draft.facts[k]);
   if(s.question!==undefined){const q=draft.questions.find(q=>q.question===s.question);facts.push({text:q.answer,source:q.source});}
-  return {...s,place:places.get(s.placeId),provider:byOrg.get(s.providerId),facts:facts.map(f=>({...f,evidence:visits.sources[f.source]}))};
+  const source=draft.action&&visits.sources[draft.action.source];
+  const action=source&&typeof draft.action.label==="string"&&draft.action.label.trim()&&/^https?:\/\//i.test(source.url)?{label:draft.action.label,evidence:source}:null;
+  return {...s,place:places.get(s.placeId),provider:byOrg.get(s.providerId),facts:facts.map(f=>({...f,evidence:visits.sources[f.source]})),action};
  });
  return {organizations,services};
 }

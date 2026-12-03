@@ -1,5 +1,33 @@
 // Generated from data/place-visits.json by scripts/build-visit-readiness.mjs.
 export default {
+  "bsk-museum": [
+    {
+      "key": "contacts",
+      "text": "Уточните по телефону музея, какие залы открыты и как записаться на экскурсию на выбранную дату.",
+      "source": "deep-bsk-museum",
+      "label": "Культура.РФ · Борисоглебский историко-художественный музей",
+      "url": "https://www.culture.ru/institutes/10519/borisoglebskii-istoriko-khudozhestvennyi-muzei",
+      "checked": "2026-12-01",
+      "phone": {
+        "number": "+74735460689",
+        "label": "+7 (47354) 6-06-89"
+      }
+    }
+  ],
+  "bsk-gallery": [
+    {
+      "key": "contacts",
+      "text": "Уточните по телефону галереи, какие залы открыты и можно ли посетить экскурсию.",
+      "source": "deep-bsk-gallery",
+      "label": "Культура.РФ · картинная галерея Шолохова",
+      "url": "https://www.culture.ru/institutes/10984/kartinnaya-galereya-im-p-i-sholokhova",
+      "checked": "2026-12-01",
+      "phone": {
+        "number": "+74735461479",
+        "label": "+7 (47354) 6-14-79"
+      }
+    }
+  ],
   "bsk-crafts": [
     {
       "key": "booking",
@@ -349,11 +377,15 @@ export default {
   "balashov-dyakov-house": [
     {
       "key": "booking",
-      "text": "Справки по экскурсиям в отделе музея по телефону +7 845 454-19-34.",
+      "text": "Справки об экскурсиях по телефону музейного отдела.",
       "source": "dyakov",
       "label": "Администрация Балашова · экскурсии Дома Дьякова",
       "url": "https://balashovadmin.ru/balashov/afisha/kraevedcheskij-muzej/636-tematicheskie-vystavki-i-peshekhodnye-ekskursii-po-istoricheskomu-tsentru-goroda/",
-      "checked": "2026-11-28"
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+78454541934",
+        "label": "+7 (84545) 4-19-34"
+      }
     }
   ],
   "bsk-kazan": [

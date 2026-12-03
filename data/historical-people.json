@@ -59,6 +59,14 @@
           "placeId": "bsk-volkonsky-plaque",
           "kind": "commemorated_at",
           "fact": "viewpoint"
+        },
+        {
+          "placeId": "bsk-mutual-credit-house",
+          "kind": "documented_at",
+          "evidence": {
+            "source": "release82-mutual-credit",
+            "text": "В 1918 году в здание перевезли библиотеку и собрание картин С. М. Волконского из Павловки. Сейчас здесь учебный корпус; доступ для осмотра не подтверждён."
+          }
         }
       ]
     },
@@ -191,6 +199,14 @@
           "placeId": "bobylevka-trinity-church",
           "kind": "documented_at",
           "fact": "heritage"
+        },
+        {
+          "placeId": "tambov-uvarovo-museum",
+          "kind": "documented_at",
+          "evidence": {
+            "source": "history-uvarovo-museum-collection",
+            "text": "В описании собрания музея — семейные документы Рахманиновых и рояль XIX века, на котором играл композитор. Экспонирование и место приёма посетителей уточняйте из-за ремонта."
+          }
         }
       ]
     },
@@ -306,6 +322,79 @@
           "fact": "format"
         }
       ]
+    },
+    {
+      "id": "person-grigory-kornakovsky",
+      "name": "Григорий Андреевич Корнаковский",
+      "aliases": [
+        "Г. А. Корнаковский",
+        "Григорий Корнаковский"
+      ],
+      "role": "Лесовод",
+      "summary": "Лесовод (1853–1907), работавший в Теллермановском лесничестве с 1886 года. Его наследие связано с восстановлением дубрав, опытными посадками и озеленением Борисоглебска.",
+      "links": [
+        {
+          "placeId": "tellerman-kornakovsky-house",
+          "kind": "lived_at",
+          "evidence": {
+            "source": "history-kornakovsky-encyclopedia",
+            "text": "Энциклопедия связывает дом в посёлке Теллермановский с жизнью и работой лесовода; на здании установлена памятная доска. Доступ внутрь уточняйте."
+          }
+        },
+        {
+          "placeId": "griban-demidov-ravine",
+          "kind": "created_at",
+          "fact": "format"
+        },
+        {
+          "placeId": "bsk-kornakovsky-square",
+          "kind": "created_at",
+          "evidence": {
+            "source": "history-kornakovsky-encyclopedia",
+            "text": "В энциклопедии упомянут сквер на улице Свободы, заложенный Корнаковским."
+          }
+        }
+      ]
+    },
+    {
+      "id": "person-matvey-damir",
+      "name": "Матвей Константинович Дамир",
+      "aliases": [
+        "М. К. Дамир",
+        "Матвей Дамир"
+      ],
+      "role": "Земский врач",
+      "summary": "Земский врач Карай-Салтыкова. В муниципальной экскурсионной программе его память связана с врачебным участком и местом захоронения.",
+      "links": [
+        {
+          "placeId": "tambov-inzhavino-damir-memory",
+          "kind": "commemorated_at",
+          "evidence": {
+            "source": "release106-routes",
+            "text": "Муниципальный путеводитель включает мемориальную доску М. К. Дамиру и место его захоронения в экскурсию по Карай-Салтыкову. Уточняйте подходы у местных организаторов."
+          }
+        }
+      ]
+    },
+    {
+      "id": "person-mitrofan-studenikin",
+      "name": "Митрофан Яковлевич Студеникин",
+      "aliases": [
+        "М. Я. Студеникин",
+        "Митрофан Студеникин"
+      ],
+      "role": "Врач-педиатр, академик",
+      "summary": "Врач-педиатр (1923–2013), уроженец Листопадовки. В родном селе в 2017 году появился парк, посвящённый его памяти.",
+      "links": [
+        {
+          "placeId": "listopadovka-studenikin-park",
+          "kind": "commemorated_at",
+          "evidence": {
+            "source": "history-studenikin-pediatrics",
+            "text": "Профессиональный медицинский журнал сообщает об открытии парка в Листопадовке в честь академика в 2017 году."
+          }
+        }
+      ]
     }
   ],
   "sources": {
@@ -328,6 +417,21 @@
       "label": "Российская академия художеств · открытие памятника Пастернаку, 2012",
       "url": "https://rah.ru/news/detail.php?ID=21710",
       "checked": "2026-12-01"
+    },
+    "history-kornakovsky-encyclopedia": {
+      "label": "Воронежская энциклопедия · Г. А. Корнаковский",
+      "url": "https://vrnency.ru/vol-2/ve-2-k/b-00455-k",
+      "checked": "2026-12-03"
+    },
+    "history-studenikin-pediatrics": {
+      "label": "Журнал «Педиатрия» · к столетию М. Я. Студеникина",
+      "url": "https://pediatriajournal.ru/memory/item46",
+      "checked": "2026-12-03"
+    },
+    "history-uvarovo-museum-collection": {
+      "label": "ВМузей · коллекция краеведческого музея Уварова",
+      "url": "https://vmuzey.com/museum/kraevedcheskiy-muzey-goroda-uvarovo",
+      "checked": "2026-12-03"
     }
   }
 }
