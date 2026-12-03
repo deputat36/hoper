@@ -100,6 +100,21 @@
       "title": "«Карнавальная ночь»",
       "kind": "Спектакль",
       "minimumAge": 12
+    },
+    "ivanovka-russian-classics-2026": {
+      "title": "Шедевры русской классической музыки",
+      "kind": "Концерт",
+      "minimumAge": 6
+    },
+    "ivanovka-ermakov-75": {
+      "title": "Хранителю Ивановки посвящается…",
+      "kind": "Памятная программа",
+      "minimumAge": 6
+    },
+    "balashov-night-before-christmas": {
+      "title": "Ночь перед Рождеством",
+      "kind": "Музыкальная сказка",
+      "minimumAge": 16
     }
   },
   "occurrences": [
@@ -450,6 +465,45 @@
       "status": "scheduled",
       "source": {
         "url": "https://sar.afishagoroda.ru/events/karnavalnaia-noc-2",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "ivanovka-russian-classics-2026-2026-12-05",
+      "eventId": "ivanovka-russian-classics-2026",
+      "venueId": "tambov-ivanovka-rachmaninov",
+      "start": "2026-12-05T13:00:00+03:00",
+      "end": "2026-12-05T15:00:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://www.onlinetambov.ru/afisha/concert/kontsert-shedevry-russkoy-klassicheskoy-muzyki/",
+        "label": "Программа концерта",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "ivanovka-ermakov-75-2026-12-13",
+      "eventId": "ivanovka-ermakov-75",
+      "venueId": "tambov-ivanovka-rachmaninov",
+      "start": "2026-12-13T10:00:00+03:00",
+      "end": "2026-12-13T17:00:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://www.onlinetambov.ru/afisha/concert/kontsert-khranitelyu-ivanovki-posvyashchaetsya-/",
+        "label": "Программа памятного дня",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-night-before-christmas-2026-12-29",
+      "eventId": "balashov-night-before-christmas",
+      "venueId": "balashov-drama",
+      "start": "2026-12-29T18:00:00+03:00",
+      "end": "2026-12-29T20:40:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/noc-pered-rozdestvom-9",
         "label": "Расписание и билеты",
         "checked": "2026-12-03"
       }
