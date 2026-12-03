@@ -26,6 +26,14 @@ assert.equal(duplicate.photos.find(x=>x.cover.asset===p.cover.asset).places.leng
 for(const change of [c=>c.author='',c=>c.licenseUrl='https://example.com/',c=>c.src='/bad.webp']){
  const broken=structuredClone(catalog);change(broken.places.find(p=>p.cover).cover);assert.throws(()=>mediaRows(broken,videos,parseVkVideoSource),/Media:/);
 }
+// CC BY 4.0 is a distinct valid licence, not a CC BY-SA substitute.
+const by4=structuredClone(catalog);
+const by4Cover=by4.places.find(p=>p.cover).cover;
+by4Cover.license='CC BY 4.0';
+by4Cover.licenseUrl='https://creativecommons.org/licenses/by/4.0/';
+assert(mediaRows(by4,videos,parseVkVideoSource).photos.some(m=>m.rights.license==='CC BY 4.0'));
+by4Cover.licenseUrl='https://creativecommons.org/licenses/by-sa/4.0/';
+assert.throws(()=>mediaRows(by4,videos,parseVkVideoSource),/Media:/);
 const fixture={...videos,videos:[{id:'fixture-video',title:'Тестовый ролик',contributorId:'alisher-sharipov',source:'https://vkvideo.ru/video-201963958_123456789',placeIds:[p.id],routeIds:[],published:true,order:1},{id:'draft-video',title:'Черновик',contributorId:'alisher-sharipov',source:'https://vkvideo.ru/video-201963958_123456790',placeIds:[p.id],routeIds:[],published:false,order:2}]};
 validateVideoCatalog(fixture,catalog.places,catalog.routes);
 const withVideo=mediaRows(catalog,fixture,parseVkVideoSource);
