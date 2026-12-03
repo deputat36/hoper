@@ -26,6 +26,14 @@ assert(find('плетение из эколозы','event').some(r=>r.path.inclu
 assert(!find('Царевна-лягушка','event').length);
 assert(find('Царевна-лягушка','event',true).length===1);
 assert(!find('','').length);
+assert(!find('','unknown').length);
+assert.deepEqual(new Set(find('','route').map(r=>r.id)),new Set(rows.filter(r=>r.kind==='route').map(r=>r.id)));
+assert.deepEqual(new Set(find('','place').map(r=>r.id)),new Set(rows.filter(r=>r.kind==='place'||r.alsoPlace).map(r=>r.id)));
+assert(find('','photo').length>0);
+assert(find('','photo').every(r=>r.kind==='photo'));
+assert.deepEqual(new Set(find('','event',true).map(r=>r.id)),new Set(rows.filter(r=>r.kind==='event').map(r=>r.id)));
+assert(find('','event').length<find('','event',true).length);
+assert(find('','event').every((r,i,a)=>i===0||Date.parse(a[i-1].start)<=Date.parse(r.start)));
 for(const [q,paths] of [
  ['Где погулять зимой?', ['/podborki/parki-i-skvery/', '/temy/muzei/']],
  ['Что посмотреть за два часа', ['/podborki/borisoglebsk-po-puti/', '/marshruty/borisoglebsk-center/']],
