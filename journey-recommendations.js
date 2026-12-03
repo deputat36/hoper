@@ -1,5 +1,7 @@
 import {straightDistance,nearbyLabel} from './nearby.js';
 import {recommendationHolds} from './trip-readiness.js?v=2';
+import {eligibleLodging} from './features.js?v=insights-v1';
+import featureData from './data/place-features.js';
 
 // One allocation for all geographic recommendation blocks. Editorial links retain priority.
 const collator=new Intl.Collator('ru-RU');
@@ -21,8 +23,8 @@ function ranked(place,places,exclude,category,radius){
  * Unknown points: only same fully identified locality; never override a known long distance.
  * No object is repeated across editorial links, sights and lodging.
  */
-export function journeyRecommendations(place,catalog,{relations=[]}={}){
- const used=new Set([place.id]);
+export function journeyRecommendations(place,catalog,{relations=[],exclude=[],asOf}={}){
+ const used=new Set([place.id,...exclude]);
  for(const r of relations){
   if(r.from===place.id)used.add(r.to);
   if(r.to===place.id)used.add(r.from);
@@ -32,8 +34,12 @@ export function journeyRecommendations(place,catalog,{relations=[]}={}){
   for(const entry of entries)used.add(entry.place.id);
   return entries;
  };
- const sights=take(p=>p.category!=='stay',10,4);
+ const formerSites=new Set(relations.filter(r=>r.type==='relocated_to').map(r=>r.from));
+ for(const id of formerSites)used.add(id);
+ const sights=take(p=>p.category!=='stay'&&!featureData.records[p.id]?.lodging_available?.value,10,4);
  const lodging=take(p=>p.category==='stay',20,3);
+ const remaining=3-lodging.length;
+ if(remaining)lodging.push(...take(p=>p.category!=='stay'&&eligibleLodging(p,{asOf}),20,remaining));
  const routes=catalog.routes.filter(r=>r.stops.includes(place.id));
  return {sights,lodging,routes};
 }
