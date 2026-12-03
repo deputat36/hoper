@@ -134,7 +134,7 @@ export async function buildPublicGuides(catalog, sources, eventData) {
     .map(place => {
       const { id, name, path, category, region, locality, distanceKm, precision, lodgingType } = place;
       return { id, name, path, category, region, locality, distanceKm, precision, lodgingType,
-        ...(category === 'stay' ? { navigable: canNavigate(place) } : {}),
+        ...(category === 'stay' || features.records[id]?.lodging_available ? { navigable: canNavigate(place) } : {}),
         ...(videoCounts.has(id) ? { videoCount: videoCounts.get(id) } : {}) };
     });
   const context = JSON.stringify({ places, lodgingTypes: catalog.lodgingTypes });

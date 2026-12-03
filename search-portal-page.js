@@ -1,4 +1,4 @@
-import {labels,singular,preparePortalIndex,searchPortal,archived} from './search-portal-core.js?v=9';
+import {labels,singular,preparePortalIndex,searchPortal,archived} from './search-portal-core.js?v=lodging-intent-1';
 const form=document.getElementById('portal-search-form'),input=document.getElementById('portal-query'),kind=document.getElementById('portal-kind'),archive=document.getElementById('portal-archive'),results=document.getElementById('portal-results'),status=document.getElementById('portal-status'),more=document.getElementById('portal-more');
 let index,limit=30;
 function read(){
@@ -45,7 +45,7 @@ archive.addEventListener('change',()=>{limit=30;sync();render();});
 more.addEventListener('click',()=>{limit+=30;render();});
 window.addEventListener('popstate',()=>{read();limit=30;render();});
 try{
- const {default:rows}=await import('./data/search-index.js?v=mobile-trip-1');
+ const {default:rows}=await import('./data/search-index.js?v=balashov-library-1');
  index=preparePortalIndex(rows);render();
 }catch{
  status.textContent='Поисковый индекс не загрузился. Воспользуйтесь ссылками на разделы ниже или обновите страницу.';

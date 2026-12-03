@@ -6,6 +6,7 @@ export const relationLabels = Object.freeze({
   historical_connection: ['Связано с историей места','Связано с историей места'],
   nearby: ['Рядом','Рядом'],
   museum_unit_of: ['Основной музей','Музейная площадка'],
+  relocated_to: ['Действующая площадка музея','Прежняя площадка музея'],
   same_museum: ['Другая площадка этого музея','Другая площадка этого музея']
 });
 const symmetric = new Set(['related_activity','historical_connection','nearby']);
@@ -18,7 +19,7 @@ export function relationKey(edge){
   return key(type,...[from,to].sort());
 }
 export function validateRelations(catalog,visits){
-  const places=new Map(catalog.places.map(p=>[p.id,p])),ids=new Set(places.keys()),seen=new Set(),pairs=new Set(),children=new Map(),museumParents=new Map();
+  const places=new Map(catalog.places.map(p=>[p.id,p])),ids=new Set(places.keys()),seen=new Set(),pairs=new Set(),children=new Map(),museumParents=new Map(),relocations=new Map();
   const cultural=id=>['museums','culture'].includes(places.get(id)?.category);
   for(const edge of visits.relations??[]){
     if(!edge||Object.keys(edge).sort().join(',')!=='from,source,to,type')fail('invalid relation fields');
@@ -36,6 +37,11 @@ export function validateRelations(catalog,visits){
         if(museumParents.has(from))fail('multiple main museums: '+from);
         museumParents.set(from,to);
       }
+    }
+    if(type==='relocated_to'){
+      if(!cultural(from)||!cultural(to)||places.get(from).nav!==false)fail('museum relocation requires cultural places and a non-navigable former site: '+from+' '+to);
+      if(relocations.has(from))fail('multiple relocation destinations: '+from);
+      relocations.set(from,to);
     }
     if(type==='contains'||type==='located_in'){
       const [parent,child]=type==='contains'?[from,to]:[to,from];
@@ -62,6 +68,13 @@ export function validateRelations(catalog,visits){
     while(parent!==undefined){
       if(chain.has(parent))fail('museum hierarchy cycle: '+parent);
       chain.add(parent);parent=museumParents.get(parent);
+    }
+  }
+  for(const id of relocations.keys()){
+    const chain=new Set([id]);let next=relocations.get(id);
+    while(next!==undefined){
+      if(chain.has(next))fail('relocation cycle: '+next);
+      chain.add(next);next=relocations.get(next);
     }
   }
   return seen.size;
