@@ -1936,5 +1936,45 @@ export default {
       "url": "https://gazetarzhaksa.ru/news/society/2026-11-17/v-tsentre-dosugovoy-deyatelnosti-rzhaksy-sozdayotsya-novoe-prostranstvo-dlya-molodyozhi-351444",
       "checked": "2026-12-03"
     }
+  ],
+  "tambov-muchkap-kraeved-museum": [
+    {
+      "key": "contacts",
+      "text": "В справочнике областной библиотечной сети указан телефон +7 (47546) 3-19-38 и почта mbuk-cb@r46.tambov.gov.ru. Уточните возможность посещения музейной экспозиции.",
+      "source": "c04-c-muchkap-library",
+      "label": "Библиотеки Тамбовской области · контакты Мучкапской библиотеки",
+      "url": "https://regionlib.ru/%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D1%8B-%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA/",
+      "checked": "2026-12-03"
+    }
+  ],
+  "vg-novonikolaevsky-sport-creativity": [
+    {
+      "key": "contacts",
+      "text": "На сайте центра указан телефон +7 (84444) 6-14-41 и почта nnk_do.sport@volganet.ru.",
+      "source": "c04-c-novonik-sport",
+      "label": "Новониколаевский центр спорта и творчества · основные сведения",
+      "url": "https://csitnovonik.edusite.ru/sveden/common",
+      "checked": "2026-12-03"
+    }
+  ],
+  "vg-tepikinskaya-museum": [
+    {
+      "key": "booking",
+      "text": "Для действующих музейных программ обращайтесь в Урюпинский районный музей. Работа прежней площадки в Тепикинской не подтверждена.",
+      "source": "c04-c-tepikinskaya-museum",
+      "label": "Фонд Тимченко · история музейного проекта",
+      "url": "https://fondtimchenko.ru/baza-znaniy/practice/khopyerskie-bayki/",
+      "checked": "2026-12-03"
+    }
+  ],
+  "vg-lake-samodurovskoye": [
+    {
+      "key": "season",
+      "text": "В реестре указан период май–октябрь для учебного маршрута. Доступность самостоятельных подходов не подтверждена.",
+      "source": "c04-c-uryupinsk-lakes",
+      "label": "Региональный центр туризма · образовательные маршруты",
+      "url": "https://turizm34region.ru/%D1%80%D0%B5%D0%B5%D1%81%D1%82%D1%80-%D0%BF%D0%BE%D0%B7%D0%BD%D0%B0%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85-%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%BE%D0%B2-2/",
+      "checked": "2026-12-03"
+    }
   ]
 };
