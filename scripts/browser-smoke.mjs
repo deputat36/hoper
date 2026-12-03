@@ -1191,6 +1191,9 @@ try {
   const phone = await mobile.newPage();watch(phone);
   await phone.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
   await go(phone,'/');
+  assert.match(await phone.locator('.hero-figure img').evaluate(img=>img.currentSrc),/^data:image\/gif/);
+  assert(await phone.locator('.hero-figure').isHidden());
+
   await visible(phone,'#card-grid .place-card');
   await visible(phone,'#hero-search');
   assert(await phone.locator('#hero-search').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight));
