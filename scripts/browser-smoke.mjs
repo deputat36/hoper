@@ -1030,6 +1030,18 @@ try {
   await page.locator('#video-query').fill('легенды хопра');
   await visible(page,'#video-results .library-entry:not([hidden]) a[href="/mesta/hoper-legends-trail/"]');
   assert.equal(await page.locator('#video-results .library-entry:not([hidden])').count(),1);
+  assert.equal(new URL(page.url()).searchParams.get('q'),'легенды хопра');
+  await page.locator('#video-author').selectOption('alisher-sharipov');
+  assert.equal(new URL(page.url()).searchParams.get('author'),'alisher-sharipov');
+  const filteredVideoUrl=page.url();
+  await page.reload({waitUntil:'domcontentloaded'});
+  await visible(page,'#video-results .library-entry:not([hidden]) a[href="/mesta/hoper-legends-trail/"]');
+  assert.equal(await page.locator('#video-query').inputValue(),'легенды хопра');
+  assert.equal(await page.locator('#video-author').inputValue(),'alisher-sharipov');
+  assert.equal(page.url(),filteredVideoUrl);
+  await page.locator('#video-filters button[type="reset"]').click();
+  assert.equal(new URL(page.url()).search,'');
+  assert.equal(await page.locator('#video-results .library-entry[hidden]').count(),0);
   assert.equal(await page.locator('iframe').count(),0);
   await overflow(page);
   await go(page,'/avtory/');
