@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="./guide.css">
   <link rel="stylesheet" href="/trip-events.css?v=1">
   <link rel="modulepreload" href="./data/catalog.js?v=balashov-library-1">
-  <script type="module" src="./app.js?v=balashov-library-1"></script>
+  <script type="module" src="./app.js?v=lodging-geo-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -289,6 +289,11 @@
           <textarea id="trip-text" aria-label="Текст маршрута" readonly hidden></textarea>
         </aside>
       </div>
+      <details id="trip-lodging" class="guide-section" hidden>
+        <summary>Ночлег рядом с последней остановкой</summary>
+        <p class="trip-note">Проверьте наличие мест и условия бронирования.</p>
+        <div id="trip-lodging-list"></div>
+      </details>
     </section>
 
     </details>
