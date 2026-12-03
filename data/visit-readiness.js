@@ -2006,5 +2006,25 @@ export default {
       "url": "https://ok.ru/mubalashov/topic/153225905730518",
       "checked": "2026-12-03"
     }
+  ],
+  "peski-cultural-center": [
+    {
+      "key": "contacts",
+      "text": "В справочнике Культура.РФ опубликована почта dkpeski@yandex.ru. Перед поездкой уточните программу и адрес входа.",
+      "source": "c04-e-peski-culture",
+      "label": "Культура.РФ · Песковский дом культуры № 1",
+      "url": "https://www.culture.ru/institutes/30214/peskovskii-dom-kultury-1",
+      "checked": "2026-12-03"
+    }
+  ],
+  "vg-shemyakinskaya-dacha": [
+    {
+      "key": "restrictions",
+      "text": "Опубликованная координата относится к научной площадке наблюдения внутри лесного массива. Разрешённый туристический подход и действующий режим охраны не подтверждены; не используйте её как точку входа.",
+      "source": "c04-e2-shemyaka-science",
+      "label": "Лесоведение, 2023 · Каганов, Замолодчиков, Мостовая",
+      "url": "https://www.sciencejournals.ru/view-article/?a=LesVed2305003Kaganov&j=lesved&n=5&v=0&y=2023",
+      "checked": "2026-12-03"
+    }
   ]
 };
