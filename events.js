@@ -1,4 +1,4 @@
-import {isUpcoming} from './event-core.js';
+import {isUpcoming,occursOnLocalDate} from './event-core.js?v=calendar-date-1';
 import {tripEventKey,readTripEvents,changeTripEvent} from './trip-events.js';
 const archive=document.getElementById('afisha-archive');
 const upcomingList=document.getElementById('afisha-upcoming');
@@ -6,32 +6,60 @@ const archiveList=archive?.querySelector('ul');
 const empty=document.getElementById('afisha-empty');
 const filters=document.getElementById('event-filters');
 const count=document.getElementById('event-filter-count');
-const keys=['scope','venue','kind'];
+const keys=['date','scope','venue','kind'].filter(key=>filters?.elements.namedItem(key));
 function readFilters(){
  if(!filters)return;
  const params=new URLSearchParams(location.search);
  for(const key of keys){
   const field=filters.elements.namedItem(key),value=params.get(key)??'';
-  field.value=[...field.options].some(o=>o.value===value)?value:'';
+  field.value=key==='date'||[...field.options].some(o=>o.value===value)?value:'';
  }
 }
-function filterMatches(item){return !filters||keys.every(key=>!filters.elements.namedItem(key).value||filters.elements.namedItem(key).value===item.dataset['event'+key[0].toUpperCase()+key.slice(1)]);}
-function saveFilters(){
+const eventFilterValue=(item,key)=>item.dataset['event'+key[0].toUpperCase()+key.slice(1)];
+function matchesFilter(item,key,value){
+ return !value||(key==='date'?occursOnLocalDate(fromElement(item),value):value===eventFilterValue(item,key));
+}
+function filterMatches(item){
+ return !filters||keys.every(key=>matchesFilter(item,key,filters.elements.namedItem(key).value));
+}
+const fromElement=el=>({start:el.dataset.eventStart,end:el.dataset.eventEnd??null,status:el.dataset.eventStatus});
+function eventHashTarget(){
+ if(!upcomingList||!archiveList||!location.hash)return null;
+ let id;
+ try{id=decodeURIComponent(location.hash.slice(1));}catch{return null;}
+ const target=document.getElementById(id);
+ return target?.matches('[data-event-start]')&&(target.parentElement===upcomingList||target.parentElement===archiveList)?target:null;
+}
+function saveFilters(clearHiddenTarget=false){
  const url=new URL(location.href);
  for(const key of keys){
   const value=filters.elements.namedItem(key).value;
   if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
  }
+ // An intentional filter change takes precedence over an old session anchor.
+ const target=clearHiddenTarget?eventHashTarget():null;
+ if(target&&!filterMatches(target))url.hash='afisha-calendar';
  history.replaceState(null,'',url);
+}
+// Opening a specific session is an explicit navigation action. Keep compatible
+// filters, but remove any that would hide the requested session.
+function revealEventTarget(){
+ const target=eventHashTarget();
+ if(!filters||!target||filterMatches(target))return;
+ for(const key of keys){
+  const field=filters.elements.namedItem(key);
+  if(!matchesFilter(target,key,field.value))field.value='';
+ }
+ saveFilters();
 }
 if(filters){
  readFilters();
+ revealEventTarget();
  filters.hidden=false;
- filters.addEventListener('change',()=>{saveFilters();updateCalendar();});
- filters.addEventListener('reset',e=>{e.preventDefault();for(const key of keys)filters.elements.namedItem(key).value='';saveFilters();updateCalendar();});
- window.addEventListener('popstate',()=>{readFilters();updateCalendar();});
+ filters.addEventListener('change',()=>{saveFilters(true);updateCalendar();});
+ filters.addEventListener('reset',e=>{e.preventDefault();for(const key of keys)filters.elements.namedItem(key).value='';saveFilters(true);updateCalendar();});
+ window.addEventListener('popstate',()=>{readFilters();revealEventTarget();updateCalendar();openArchiveTarget(true);});
 }
-const fromElement=el=>({start:el.dataset.eventStart,end:el.dataset.eventEnd??null,status:el.dataset.eventStatus});
 function updateCalendar(){
   const now=Date.now();
   if(upcomingList&&archiveList&&empty){
@@ -47,11 +75,13 @@ function updateCalendar(){
     const upcomingCount=[...upcomingList.children].filter(item=>!item.hidden).length;
     const archiveCount=[...archiveList.children].filter(item=>!item.hidden).length;
     archive.hidden=!archiveCount;
-    empty.hidden=Boolean(upcomingCount);
+    const archivedForDate=Boolean(filters?.elements.namedItem('date')?.value&&archiveCount&&!upcomingCount);
+    if(archivedForDate)archive.open=true;
+    empty.hidden=Boolean(upcomingCount)||archivedForDate;
     if(count){count.hidden=false;count.textContent='Предстоящих дат: '+upcomingCount+' · В архиве: '+archiveCount;}
-    if(!upcomingCount){
+    if(!empty.hidden){
       const hasUpcoming=upcomingList.children.length>0;
-      empty.textContent=hasUpcoming
+      empty.textContent=hasUpcoming||filters?.elements.namedItem('date')?.value
         ?'По выбранным фильтрам событий нет. Измените условия или сбросьте фильтры.'
         :'В путеводителе пока нет предстоящих событий. Проверьте афиши площадок.';
     }
@@ -94,11 +124,8 @@ function syncEventActions(now){
 }
 window.addEventListener('storage',e=>{if(e.key===tripEventKey)syncEventActions(Date.now());});
 function openArchiveTarget(focus=false){
-  if(!archiveList||!location.hash)return;
-  let id;
-  try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
-  const target=document.getElementById(id);
-  if(!target?.matches('[data-event-start]')||target.hidden)return;
+  const target=eventHashTarget();
+  if(!target||target.hidden)return;
   if(archiveList.contains(target))archive.open=true;
   if(focus){
     target.tabIndex=-1;
@@ -107,6 +134,6 @@ function openArchiveTarget(focus=false){
   }
 }
 updateCalendar();
-window.addEventListener('pageshow',()=>{updateCalendar();openArchiveTarget(true);});
-window.addEventListener('hashchange',()=>openArchiveTarget(true));
+window.addEventListener('pageshow',()=>{readFilters();revealEventTarget();updateCalendar();openArchiveTarget(true);});
+window.addEventListener('hashchange',()=>{revealEventTarget();updateCalendar();openArchiveTarget(true);});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCalendar();});

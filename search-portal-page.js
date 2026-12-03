@@ -1,4 +1,4 @@
-import {labels,singular,preparePortalIndex,searchPortal,archived} from './search-portal-core.js?v=9';
+import {labels,singular,preparePortalIndex,searchPortal,archived} from './search-portal-core.js?v=search-language-1';
 const form=document.getElementById('portal-search-form'),input=document.getElementById('portal-query'),kind=document.getElementById('portal-kind'),archive=document.getElementById('portal-archive'),results=document.getElementById('portal-results'),status=document.getElementById('portal-status'),more=document.getElementById('portal-more');
 let index,limit=30;
 function read(){
@@ -17,10 +17,15 @@ function render(){
  results.replaceChildren();
  if(!q){status.textContent='Введите название места, города, события или маршрута.';more.hidden=true;return;}
  status.textContent=r.guidance||(r.rows.length?(r.approximate?'Возможно, вы имели в виду: ':'Найдено: ')+r.rows.length:'Ничего не найдено. Попробуйте другое название, уберите фильтр или включите архив событий.');
+ if(r.calendarDates){
+  const calendarLink=node('a','Открыть афишу');
+  calendarLink.href=r.calendarDates.length===1?'/afisha/?date='+encodeURIComponent(r.calendarDates[0])+'#afisha-calendar':'/afisha/';
+  status.append(' ',calendarLink);
+ }
  const fragment=document.createDocumentFragment();
  for(const row of r.rows.slice(0,limit)){
   const li=node('li',null,'guide-list-item portal-result'),content=node('div'),label=node('p',singular[row.kind]+(archived(row)?' · Архив':''),'guide-list-location');
-  const h=node('h3'),link=node('a',row.name);link.href=row.path;
+  const h=node('h3'),link=node('a',row.name);link.href=row.kind==='event'&&r.calendarDates?.length===1?'/afisha/?date='+encodeURIComponent(r.calendarDates[0])+row.path.slice('/afisha/'.length):row.path;
   if(row.kind==='event'&&row.context)link.setAttribute('aria-label',row.name+' — '+row.context);
   h.append(link);
   content.append(label,h);
@@ -45,7 +50,7 @@ archive.addEventListener('change',()=>{limit=30;sync();render();});
 more.addEventListener('click',()=>{limit+=30;render();});
 window.addEventListener('popstate',()=>{read();limit=30;render();});
 try{
- const {default:rows}=await import('./data/search-index.js?v=mobile-trip-1');
+ const {default:rows}=await import('./data/search-index.js?v=events-a04-1');
  index=preparePortalIndex(rows);render();
 }catch{
  status.textContent='Поисковый индекс не загрузился. Воспользуйтесь ссылками на разделы ниже или обновите страницу.';

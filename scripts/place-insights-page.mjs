@@ -26,7 +26,8 @@ export function patchPlaceInsightsPage(html, place, options = {}) {
     const clean = part.replace(link,'');
     return block ? clean.replace('</nav>',link+'</nav>') : clean;
   });
-  if (block) html = html.replace(/src="\/guide-actions\.js(?:\?[^"]*)?"/,'src="/guide-actions.js?v=insights-v1"')
-      .replace(/href="\/style\.css(?:\?[^"]*)?"/,'href="/style.css?v=insights-v1"');
+  const version = block.includes('class="insight-condition"') ? 'feature-condition-1' : 'insights-v1';
+  if (block) html = html.replace(/src="\/guide-actions\.js(?:\?[^"]*)?"/,'src="/guide-actions.js?v='+version+'"')
+      .replace(/href="\/style\.css(?:\?[^"]*)?"/,'href="/style.css?v='+version+'"');
   return html;
 }

@@ -102,6 +102,9 @@ def main():
 
     sample_paths = [
         "/pomoch/",
+        "/afisha/",
+        "/temy/nochleg/",
+        "/goroda/borisoglebsk/",
         "/mesta/bsk-museum/",
         "/mesta/kalinino-solnechny/",
         "/mesta/hoper-reserve/",
@@ -132,12 +135,22 @@ def main():
         raise RuntimeError("Static place insights missing on representative accommodation page")
     if "region-1" not in pages["/marshruty/"].ids or "collection-results" not in pages["/podborki/parking/"].ids:
         raise RuntimeError("Static guide or collection is missing")
+    if not {"afisha-calendar", "afisha-upcoming", "afisha-archive"}.issubset(pages["/afisha/"].ids):
+        raise RuntimeError("Static event calendar or archive is missing")
+    if "locality-events-h" not in pages["/goroda/borisoglebsk/"].ids:
+        raise RuntimeError("City event section is missing")
+    search = check_html("/poisk/")
+    search_robots = {token.strip() for token in search.robots.split(",")}
+    if not {"portal-search-form", "portal-results"}.issubset(search.ids) or not {"noindex", "follow"}.issubset(search_robots) or BASE + "/poisk/" in urls:
+        raise RuntimeError("Search utility or its crawl settings are missing")
+
     comparison = check_html("/sravnenie/")
     if "comparison-places" not in comparison.ids or "noindex" not in comparison.robots or BASE + "/sravnenie/" in urls:
         raise RuntimeError("Comparison utility or its crawl settings are missing")
 
     assets = ("/style.css", "/guide.css", "/app.js", "/data/catalog.js", "/data/public-place-context.js",
-              "/compare-lodging.js", "/media/hero-1120.webp", "/robots.txt")
+              "/compare-lodging.js", "/events.js", "/search-portal-page.js",
+              "/media/hero-1120.webp", "/robots.txt")
     for path in assets:
         asset, _ = fetch(path)
         if not asset:
@@ -151,7 +164,7 @@ def main():
     if "Здесь пока нет тропы".encode() not in error_body:
         raise RuntimeError("Custom 404 content was not served")
 
-    print(f"Live site: homepage + {len(sample_paths)} representative pages + comparison + {len(assets)} assets; "
+    print(f"Live site: homepage + {len(sample_paths)} representative pages + comparison + search + {len(assets)} assets; "
           f"{len(urls)} unique sitemap URLs; custom HTTP 404; canonical/SEO metadata passed.")
 
 if __name__ == "__main__":

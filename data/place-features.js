@@ -262,6 +262,15 @@ export default {
       "categories": [
         "stay"
       ]
+    },
+    "lodging_available": {
+      "label": "Возможен ночлег",
+      "group": "comfort",
+      "type": "boolean",
+      "maxAgeDays": 90,
+      "categories": [
+        "leisure"
+      ]
     }
   },
   "records": {
@@ -332,6 +341,16 @@ export default {
         }
       },
       "food": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "format",
+          "source": "release18-lepota",
+          "text": "На сайте комплекса также указаны кафе и варианты ночлега. Условия размещения и отдельного банного визита уточняются у площадки.",
+          "checked": "2026-11-29"
+        }
+      },
+      "lodging_available": {
         "value": true,
         "status": "reported",
         "evidence": {
@@ -956,6 +975,36 @@ export default {
           "text": "В карточке гостевого дома указана открытая парковка. Условия и наличие свободных мест уточняйте при бронировании.",
           "checked": "2026-11-29"
         }
+      },
+      "kitchen": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "rooms",
+          "source": "release120-zefir-arrival",
+          "text": "По данным гостевого дома, в каждом номере есть оборудованная кухня, санузел, кондиционер и отдельный вход. Оснащение выбранного номера уточняйте при бронировании.",
+          "checked": "2026-12-03"
+        }
+      },
+      "grill_area": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "release120-zefir-arrival",
+          "text": "Владелец перечисляет мангальную зону, детскую игровую площадку, тренажёрный зал, прачечную и Wi-Fi. Уточняйте доступность услуг на свои даты.",
+          "checked": "2026-12-03"
+        }
+      },
+      "playground": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "release120-zefir-arrival",
+          "text": "Владелец перечисляет мангальную зону, детскую игровую площадку, тренажёрный зал, прачечную и Wi-Fi. Уточняйте доступность услуг на свои даты.",
+          "checked": "2026-12-03"
+        }
       }
     },
     "makashevka-dvoriki": {
@@ -1031,6 +1080,68 @@ export default {
           "source": "nov29-luch-tutu",
           "text": "В разделе вопросов Туту указано, что мотель принимает гостей с питомцами. Условия и доплату согласуйте с администрацией.",
           "checked": "2026-11-29"
+        }
+      }
+    },
+    "repnoe-slyudyanochka": {
+      "sauna": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "c04-slyudyanochka-facilities",
+          "text": "На сайте описаны восемь домиков, беседки, баня и детская площадка. Уточняйте доступность услуг на дату поездки.",
+          "checked": "2026-12-02"
+        }
+      },
+      "gazebo": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "c04-slyudyanochka-facilities",
+          "text": "На сайте описаны восемь домиков, беседки, баня и детская площадка. Уточняйте доступность услуг на дату поездки.",
+          "checked": "2026-12-02"
+        }
+      },
+      "playground": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "c04-slyudyanochka-facilities",
+          "text": "На сайте описаны восемь домиков, беседки, баня и детская площадка. Уточняйте доступность услуг на дату поездки.",
+          "checked": "2026-12-02"
+        }
+      },
+      "parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "c04-slyudyanochka-facilities",
+          "text": "На сайте заявлена бесплатная парковка.",
+          "checked": "2026-12-02"
+        }
+      },
+      "free_parking": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "parking",
+          "source": "c04-slyudyanochka-facilities",
+          "text": "На сайте заявлена бесплатная парковка.",
+          "checked": "2026-12-02"
+        }
+      },
+      "lodging_available": {
+        "value": true,
+        "status": "reported",
+        "evidence": {
+          "fact": "facilities",
+          "source": "c04-slyudyanochka-facilities",
+          "text": "На сайте описаны восемь домиков, беседки, баня и детская площадка. Уточняйте доступность услуг на дату поездки.",
+          "checked": "2026-12-02"
         }
       }
     }

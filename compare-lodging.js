@@ -1,9 +1,9 @@
-import data from './data/public-place-context.js';
-import { featureDefinitions, recordedFeatures } from './features.js?v=insights-v1';
+import data from './data/public-place-context.js?v=leisure-1';
+import { eligibleLodging, featureDefinitions, recordedFeatures } from './features.js?v=leisure-1';
 import { guideDate, guideText } from './collection-content.js';
 import { readIds, writeIds } from './trip.js?v=geo-2';
 
-const lodging = data.places.filter(place => place.category === 'stay');
+const lodging = data.places.filter(place => eligibleLodging(place));
 const byId = new Map(lodging.map(place => [place.id, place]));
 const storageKey = 'prikhoperye100.comparison.v1';
 const getStorage = () => localStorage;
@@ -31,11 +31,13 @@ function savedIds() {
 function placeSummary(place) {
   const location = [...new Set([place.locality, place.region])].join(' · ');
   const away = Number.isFinite(place.distanceKm)
-    ? (place.precision === 'locality' ? '≈ ' : '') + distance.format(place.distanceKm) + ' км от Борисоглебска по прямой'
+    ? distance.format(place.distanceKm) + ' км от Борисоглебска по прямой' +
+      (place.precision === 'locality' ? ' до населённого пункта' : '')
     : 'Расстояние уточняется';
+  const approach = place.navigable === false ? '<p class="comparison-distance">Точный вход или подъезд уточняйте.</p>' : '';
   return '<li class="comparison-place"><h2><a href="' + guideText(place.path) + '">' + guideText(place.name) +
-    '</a></h2><p>' + guideText(data.lodgingTypes[place.lodgingType] || 'Ночлег') + '</p><p>' + guideText(location) +
-    '</p><p class="comparison-distance">' + guideText(away) + '</p><button class="text-button" type="button" data-remove="' +
+    '</a></h2><p>' + guideText(data.lodgingTypes[place.lodgingType] || (place.category === 'leisure' ? 'Отдых с возможностью ночлега' : 'Ночлег')) + '</p><p>' + guideText(location) +
+    '</p><p class="comparison-distance">' + guideText(away) + '</p>' + approach + '<button class="text-button" type="button" data-remove="' +
     guideText(place.id) + '" aria-label="' + guideText('Убрать из сравнения: ' + place.name) + '">Убрать</button></li>';
 }
 

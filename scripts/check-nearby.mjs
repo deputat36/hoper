@@ -3,10 +3,14 @@ import {readFile} from 'node:fs/promises';
 import catalog from '../data/catalog.js';
 import {journeyRecommendations,journeyDistanceLabel} from '../journey-recommendations.js';
 import {straightDistance} from '../nearby.js';
-const {relations}=JSON.parse(await readFile(new URL('../data/place-visits.json',import.meta.url),'utf8'));
+import journeyRelations from '../data/journey-relations.js';
+import {snapshotDate} from './place-insights-page.mjs';
+const {relations,sources}=JSON.parse(await readFile(new URL('../data/place-visits.json',import.meta.url),'utf8'));
+const asOf=snapshotDate(sources);
+assert.deepEqual(journeyRelations,relations.map(({from,to,type})=>({from,to,type})));
 let sights=0,lodging=0,sightCards=0,lodgingCards=0;
 for(const p of catalog.places){
- const recs=journeyRecommendations(p,catalog,{relations});
+ const recs=journeyRecommendations(p,catalog,{relations,asOf});
  const html=await readFile(new URL('..'+p.path+'index.html',import.meta.url),'utf8');
  const section=html.split('<!-- journey-suggestions:start -->')[1]?.split('<!-- journey-suggestions:end -->')[0];
  assert(section!==undefined,p.id);

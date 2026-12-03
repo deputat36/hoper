@@ -55,6 +55,11 @@ export default {
     "category": "museums",
     "distanceKm": 75.16
   },
+  "repnoe-slyudyanochka": {
+    "id": "repnoe-slyudyanochka",
+    "category": "leisure",
+    "distanceKm": 78.682
+  },
   "balashov-stay-kozyr": {
     "id": "balashov-stay-kozyr",
     "category": "stay",

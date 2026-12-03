@@ -1,15 +1,17 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import features from '../data/place-features.js';
 import { guideDate, guideText, guideVideoLink, publicCollection } from '../collection-content.js';
-import { trailEntries, patchTrailSection } from './route-directory.mjs';
+import { trailEntries, patchTrailSection, patchRouteStopAccess } from './route-directory.mjs';
 import { resolvePlaceProfileKey } from './place-types.mjs';
 import { snapshotDate } from './place-insights-page.mjs';
 import {buildLocalityPages} from './locality-guides.mjs';
 import {buildGeographicDirectory} from './geographic-guides.mjs';
+import {districtRouteGuideLink} from './inzhavinsky-guide.mjs';
 import videoCatalog from '../data/videos.js';
 import {buildAuthorPages} from './build-author-pages.mjs';
 import {buildVideoLibrary} from './build-video-library.mjs';
 import { renderVideoSection, validateVideoCatalog, publishedPlaceVideoCounts, videosFor } from '../vk-videos.js';
+import { canNavigate } from '../trip.js';
 
 const root = new URL('../', import.meta.url);
 const fileUrl = path => new URL(path, root);
@@ -100,9 +102,18 @@ async function updateRoutes(catalog) {
     const detail = fileUrl(route.path.slice(1) + 'index.html');
     const current = await readFile(detail, 'utf8');
     let updated = current.replaceAll('/#routes"', '/marshruty/"');
+    updated = patchRouteStopAccess(updated,route.stops.map(id=>places.get(id)));
     const videoSection = renderVideoSection('route',route.id,videoCatalog);
+    const jumpMarker = /<!-- route-video-jump:start -->[\s\S]*?<!-- route-video-jump:end -->/;
+    const jump = videoSection ? '<!-- route-video-jump:start --><div class="guide-actions"><a class="button outline" href="#videos-h">К видео по маршруту</a></div><!-- route-video-jump:end -->' : '';
+    if (jumpMarker.test(updated)) updated = updated.replace(jumpMarker, () => jump);
+    else if (jump) {
+      const layout = /<\/div>(\s*<div class="guide-detail-grid">)/;
+      if (!layout.test(updated)) throw new Error(route.id+': missing route heading for video link');
+      updated = updated.replace(layout, (_, grid) => jump + '</div>' + grid);
+    }
     const marker = /<!-- route-videos:start -->[\s\S]*?<!-- route-videos:end -->/;
-    const replacement = '<!-- route-videos:start -->\n' + videoSection + '\n<!-- route-videos:end -->';
+    const replacement = '<!-- route-videos:start -->\n' + videoSection.replace('id="videos-h"', 'id="videos-h" tabindex="-1"') + '\n<!-- route-videos:end -->';
     const hasVideoMarker=marker.test(updated);
     if(videoSection||hasVideoMarker){
       if(!hasVideoMarker){
@@ -113,6 +124,14 @@ async function updateRoutes(catalog) {
       updated=updated.replace('src="/guide-actions.js"', 'src="/guide-actions.js?v=videos-1"')
         .replace('href="/guide.css"', 'href="/guide.css?v=videos-1"');
     }
+    const districtLink = districtRouteGuideLink(route);
+    const districtMarker = /<!-- route-district:start -->[\s\S]*?<!-- route-district:end -->/;
+    const districtBlock = districtLink
+      ? '<!-- route-district:start --><p class="geo-region-link">' + districtLink + '</p><!-- route-district:end -->'
+      : '';
+    if (districtMarker.test(updated)) updated = updated.replace(districtMarker, () => districtBlock);
+    else if (districtBlock) updated = replaceRegion(updated, /<div class="guide-detail-grid">/,
+      districtBlock + '\n<div class="guide-detail-grid">', route.id + ' district link');
     if (updated !== current) await writeFile(detail, updated);
   }
 }
@@ -122,8 +141,12 @@ export async function buildPublicGuides(catalog, sources, eventData) {
   const videoCounts=publishedPlaceVideoCounts(videoCatalog);
   const places = catalog.places
     .filter(place => place.category === 'stay' || Object.hasOwn(features.records, place.id))
-    .map(({ id, name, path, category, region, locality, distanceKm, precision, lodgingType }) =>
-      ({ id, name, path, category, region, locality, distanceKm, precision, lodgingType, ...(videoCounts.has(id)?{videoCount:videoCounts.get(id)}:{}) }));
+    .map(place => {
+      const { id, name, path, category, region, locality, distanceKm, precision, lodgingType } = place;
+      return { id, name, path, category, region, locality, distanceKm, precision, lodgingType,
+        ...(category === 'stay' || features.records[id]?.lodging_available ? { navigable: canNavigate(place) } : {}),
+        ...(videoCounts.has(id) ? { videoCount: videoCounts.get(id) } : {}) };
+    });
   const context = JSON.stringify({ places, lodgingTypes: catalog.lodgingTypes });
   await writeFile(fileUrl('data/public-place-context.js'), '// Generated public catalogue context.\nexport default ' + context + ';\n');
 

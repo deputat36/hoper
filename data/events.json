@@ -70,6 +70,66 @@
       "title": "«Полночь. Магия. Новый год.»",
       "kind": "Спектакль",
       "minimumAge": 16
+    },
+    "ivanovka-ded-moroz-birthday": {
+      "title": "День рождения Деда Мороза",
+      "kind": "Детский праздник",
+      "minimumAge": 0
+    },
+    "ivanovka-hello-new-year": {
+      "title": "Здравствуй, Новый год!",
+      "kind": "Детский праздник",
+      "minimumAge": 0
+    },
+    "ivanovka-vocal-piano-2027": {
+      "title": "Концерт вокальной и фортепианной музыки",
+      "kind": "Концерт",
+      "minimumAge": 0
+    },
+    "ivanovka-christmas-2027": {
+      "title": "Рождество Христово в Ивановке",
+      "kind": "Праздник",
+      "minimumAge": 0
+    },
+    "balashov-snegurushka": {
+      "title": "«Снегурушка»",
+      "kind": "Детский спектакль",
+      "minimumAge": 0
+    },
+    "balashov-karnavalnaya-noch": {
+      "title": "«Карнавальная ночь»",
+      "kind": "Спектакль",
+      "minimumAge": 12
+    },
+    "ivanovka-russian-classics-2026": {
+      "title": "Шедевры русской классической музыки",
+      "kind": "Концерт",
+      "minimumAge": 6
+    },
+    "ivanovka-ermakov-75": {
+      "title": "Хранителю Ивановки посвящается…",
+      "kind": "Памятная программа",
+      "minimumAge": 6
+    },
+    "balashov-night-before-christmas": {
+      "title": "Ночь перед Рождеством",
+      "kind": "Музыкальная сказка",
+      "minimumAge": 16
+    },
+    "alexander-malinin-concert-2026": {
+      "title": "Концерт Александра Малинина",
+      "kind": "Концерт",
+      "minimumAge": 6
+    },
+    "balashov-shurochka-snegurochka": {
+      "title": "«Шурочка-Снегурочка»",
+      "kind": "Детский спектакль",
+      "minimumAge": 0
+    },
+    "balashov-snegopad-dlya-kiry": {
+      "title": "«Снегопад для Киры»",
+      "kind": "Спектакль",
+      "minimumAge": 12
     }
   },
   "occurrences": [
@@ -305,6 +365,266 @@
         "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/s1240",
         "label": "Билеты и время показа",
         "checked": "2026-12-02"
+      }
+    },
+    {
+      "id": "ivanovka-ded-moroz-birthday-2026-12-19-1100",
+      "eventId": "ivanovka-ded-moroz-birthday",
+      "venueId": "tambov-ivanovka-rachmaninov",
+      "start": "2026-12-19T11:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://muzkarta.ru/afisha/novogodniye-prazdniki-v-ivanovke-4",
+        "label": "Программа музея и запись",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "ivanovka-ded-moroz-birthday-2026-12-19-1300",
+      "eventId": "ivanovka-ded-moroz-birthday",
+      "venueId": "tambov-ivanovka-rachmaninov",
+      "start": "2026-12-19T13:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://muzkarta.ru/afisha/novogodniye-prazdniki-v-ivanovke-4",
+        "label": "Программа музея и запись",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "ivanovka-hello-new-year-2026-12-26-1000",
+      "eventId": "ivanovka-hello-new-year",
+      "venueId": "tambov-ivanovka-rachmaninov",
+      "start": "2026-12-26T10:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://muzkarta.ru/afisha/novogodniye-prazdniki-v-ivanovke-4",
+        "label": "Программа музея и запись",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "ivanovka-hello-new-year-2026-12-26-1200",
+      "eventId": "ivanovka-hello-new-year",
+      "venueId": "tambov-ivanovka-rachmaninov",
+      "start": "2026-12-26T12:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://muzkarta.ru/afisha/novogodniye-prazdniki-v-ivanovke-4",
+        "label": "Программа музея и запись",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "ivanovka-vocal-piano-2027-2027-01-02-1300",
+      "eventId": "ivanovka-vocal-piano-2027",
+      "venueId": "tambov-ivanovka-rachmaninov",
+      "start": "2027-01-02T13:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://muzkarta.ru/afisha/novogodniye-prazdniki-v-ivanovke-4",
+        "label": "Программа музея и запись",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "ivanovka-christmas-2027-2027-01-07-1200",
+      "eventId": "ivanovka-christmas-2027",
+      "venueId": "tambov-ivanovka-rachmaninov",
+      "start": "2027-01-07T12:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://muzkarta.ru/afisha/novogodniye-prazdniki-v-ivanovke-4",
+        "label": "Программа музея и запись",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-snegurushka-2026-12-19-1100",
+      "eventId": "balashov-snegurushka",
+      "venueId": "balashov-drama",
+      "start": "2026-12-19T11:00:00+03:00",
+      "end": "2026-12-19T12:10:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/sneguruska",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-karnavalnaya-noch-2026-12-20-1700",
+      "eventId": "balashov-karnavalnaya-noch",
+      "venueId": "balashov-drama",
+      "start": "2026-12-20T17:00:00+03:00",
+      "end": "2026-12-20T20:30:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/karnavalnaia-noc-2",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-karnavalnaya-noch-2026-12-30-1800",
+      "eventId": "balashov-karnavalnaya-noch",
+      "venueId": "balashov-drama",
+      "start": "2026-12-30T18:00:00+03:00",
+      "end": "2026-12-30T21:30:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/karnavalnaia-noc-2",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "ivanovka-russian-classics-2026-2026-12-05",
+      "eventId": "ivanovka-russian-classics-2026",
+      "venueId": "tambov-ivanovka-rachmaninov",
+      "start": "2026-12-05T13:00:00+03:00",
+      "end": "2026-12-05T15:00:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://www.onlinetambov.ru/afisha/concert/kontsert-shedevry-russkoy-klassicheskoy-muzyki/",
+        "label": "Программа концерта",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "ivanovka-ermakov-75-2026-12-13",
+      "eventId": "ivanovka-ermakov-75",
+      "venueId": "tambov-ivanovka-rachmaninov",
+      "start": "2026-12-13T10:00:00+03:00",
+      "end": "2026-12-13T17:00:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://www.onlinetambov.ru/afisha/concert/kontsert-khranitelyu-ivanovki-posvyashchaetsya-/",
+        "label": "Программа памятного дня",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-night-before-christmas-2026-12-29",
+      "eventId": "balashov-night-before-christmas",
+      "venueId": "balashov-drama",
+      "start": "2026-12-29T18:00:00+03:00",
+      "end": "2026-12-29T20:40:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/noc-pered-rozdestvom-9",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "alexander-malinin-concert-2026-2026-12-08-1900",
+      "eventId": "alexander-malinin-concert-2026",
+      "venueId": "bsk-zvezdny",
+      "start": "2026-12-08T19:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://koncertkassa.ru/voronezhskaya-oblast/borisoglebsk/tsdk-zvezdnyj/kontsert-aleksandra-malinina-3/",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "alexander-malinin-concert-2026-2026-12-09-1900",
+      "eventId": "alexander-malinin-concert-2026",
+      "venueId": "balashov-culture-center",
+      "start": "2026-12-09T19:00:00+03:00",
+      "end": null,
+      "status": "scheduled",
+      "source": {
+        "url": "https://koncertkassa.ru/saratovskaya-oblast/balashov/tsentr-kultury/kontsert-aleksandra-malinina-2/",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-shurochka-snegurochka-2026-12-20-1100",
+      "eventId": "balashov-shurochka-snegurochka",
+      "venueId": "balashov-drama",
+      "start": "2026-12-20T11:00:00+03:00",
+      "end": "2026-12-20T12:20:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/surocka-snegurocka",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-shurochka-snegurochka-2026-12-23-1100",
+      "eventId": "balashov-shurochka-snegurochka",
+      "venueId": "balashov-drama",
+      "start": "2026-12-23T11:00:00+03:00",
+      "end": "2026-12-23T12:20:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/surocka-snegurocka",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-shurochka-snegurochka-2026-12-27-1100",
+      "eventId": "balashov-shurochka-snegurochka",
+      "venueId": "balashov-drama",
+      "start": "2026-12-27T11:00:00+03:00",
+      "end": "2026-12-27T12:20:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/surocka-snegurocka",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-snegopad-dlya-kiry-2026-12-25-1800",
+      "eventId": "balashov-snegopad-dlya-kiry",
+      "venueId": "balashov-drama",
+      "start": "2026-12-25T18:00:00+03:00",
+      "end": "2026-12-25T20:30:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/snegopad-dlia-kiry",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-snegopad-dlya-kiry-2026-12-26-1700",
+      "eventId": "balashov-snegopad-dlya-kiry",
+      "venueId": "balashov-drama",
+      "start": "2026-12-26T17:00:00+03:00",
+      "end": "2026-12-26T19:30:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/snegopad-dlia-kiry",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
+      }
+    },
+    {
+      "id": "balashov-snegopad-dlya-kiry-2026-12-27-1700",
+      "eventId": "balashov-snegopad-dlya-kiry",
+      "venueId": "balashov-drama",
+      "start": "2026-12-27T17:00:00+03:00",
+      "end": "2026-12-27T19:30:00+03:00",
+      "status": "scheduled",
+      "source": {
+        "url": "https://sar.afishagoroda.ru/events/snegopad-dlia-kiry",
+        "label": "Расписание и билеты",
+        "checked": "2026-12-03"
       }
     }
   ]
