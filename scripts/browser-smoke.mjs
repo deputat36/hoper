@@ -511,6 +511,9 @@ try {
   const {occurrences} = JSON.parse(await readFile(new URL('../data/events.json', import.meta.url), 'utf8'));
   const pendingOccurrences = occurrences.filter(row=>isUpcoming(row,calendarTime.getTime()));
   const dramaCount = pendingOccurrences.filter(row=>row.venueId==='bsk-drama').length;
+  const borisoglebskVenues = new Set(catalogSnapshot.places.filter(place=>
+    place.locality==='Борисоглебск'&&place.area==='Борисоглебский городской округ').map(place=>place.id));
+  const borisoglebskCount = pendingOccurrences.filter(row=>borisoglebskVenues.has(row.venueId)).length;
   await page.clock.setFixedTime(calendarTime);
   await go(page,'/afisha/');
   await visible(page,'#pletenie-iz-ekolozy-2026-12-04 [data-event-toggle]');
@@ -540,10 +543,10 @@ try {
   await overflow(page);
   await go(page,'/goroda/borisoglebsk/');
   await visible(page,'#locality-events-h');
-  assert.equal(await page.locator('#locality-events-h ~ ul li:visible').count(),pendingOccurrences.length);
+  assert.equal(await page.locator('#locality-events-h ~ ul li:visible').count(),borisoglebskCount);
   await page.locator('a[href^="/afisha/?scope="]').click();
   await visible(page,'#event-filters');
-  assert.equal(await page.locator('#afisha-upcoming li:visible').count(),pendingOccurrences.length);
+  assert.equal(await page.locator('#afisha-upcoming li:visible').count(),borisoglebskCount);
   await page.locator('#event-filter-venue').selectOption('bsk-drama');
   assert.equal(await page.locator('#afisha-upcoming li:visible').count(),dramaCount);
   await page.locator('#event-filter-kind').selectOption('Мастер-класс');
@@ -557,7 +560,13 @@ try {
   assert.equal(await page.locator('#afisha-upcoming li:visible').count(),1);
   await visible(page,'#pletenie-iz-ekolozy-2026-12-04');
   await overflow(page);
-  await page.clock.setFixedTime(new Date('2027-01-01T12:00:00Z'));
+  await go(page,'/afisha/?date=2026-12-19');
+  await visible(page,'#ivanovka-ded-moroz-birthday-2026-12-19-1100');
+  await visible(page,'#ivanovka-ded-moroz-birthday-2026-12-19-1300');
+  await visible(page,'#balashov-snegurushka-2026-12-19-1100');
+  await page.locator('#event-filter-venue').selectOption('tambov-ivanovka-rachmaninov');
+  assert.equal(await page.locator('#afisha-upcoming li:visible').count(),2);
+  await page.clock.setFixedTime(Math.max(...occurrences.map(row=>Date.parse(row.end??row.start)))+1);
   await go(page,'/afisha/');
   await visible(page,'#afisha-empty');
   assert.match(await page.locator('#afisha-empty').textContent(),/пока нет предстоящих событий/);
