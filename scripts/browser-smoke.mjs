@@ -65,6 +65,33 @@ try {
   await visible(staticCatalog,'main a[href^="/mesta/"][href$="/"]');
   await unavailable.close();
 
+  // The static fallback must work even when scripts or the index cannot load.
+  const noSearchJs = await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+  await localOnly(noSearchJs);
+  const staticSearch = await noSearchJs.newPage();
+  await go(staticSearch,'/poisk/?kind=organization');
+  assert.equal(await staticSearch.locator('#portal-search-form').isVisible(),false);
+  assert.match(await staticSearch.locator('#portal-status').textContent(),/разделами ниже/);
+  const orgFallback='[aria-labelledby="portal-sections-h"] a[href="/uslugi/#operators-h"]';
+  await visible(staticSearch,orgFallback);
+  await staticSearch.locator(orgFallback).click();
+  assert.equal(new URL(staticSearch.url()).hash,'#operators-h');
+  await visible(staticSearch,'#operators-h');
+  await noSearchJs.close();
+  const brokenSearch = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+  await localOnly(brokenSearch);
+  await brokenSearch.route('**/data/search-index.js*',route=>route.abort());
+  const failedSearch=await brokenSearch.newPage();
+  await go(failedSearch,'/poisk/?kind=organization&q=музей');
+  await failedSearch.waitForFunction(()=>document.getElementById('portal-status').textContent.includes('индекс не загрузился'));
+  assert.equal(await failedSearch.locator('#portal-search-form').isVisible(),false);
+  assert.equal(await failedSearch.locator('#portal-more').isVisible(),false);
+  assert.equal(new URL(failedSearch.url()).searchParams.get('q'),'музей');
+  await visible(failedSearch,orgFallback);
+  await failedSearch.locator(orgFallback).click();
+  await visible(failedSearch,'#operators-h');
+  await brokenSearch.close();
+
   await visible(page,'.home-explore-links a[href="/temy/istoriya/"]');
   await page.locator('.home-explore-links a[href="/temy/istoriya/"]').click();
   await visible(page,'#history-resources-h');

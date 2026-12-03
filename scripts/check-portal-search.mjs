@@ -57,7 +57,14 @@ for(const row of rows){
  if(row.path.includes('#'))assert(page.includes('id="'+row.path.split('#')[1]+'"'),row.id);
 }
 assert(!(await read('sitemap.xml')).includes('/poisk/'));
-assert((await read('poisk/index.html')).includes('noindex,follow'));
+const searchPage=await read('poisk/index.html');
+assert(searchPage.includes('noindex,follow'));
+const sections=searchPage.match(/<section class="guide-section" aria-labelledby="portal-sections-h">([\s\S]*?)<\/section>/)?.[1];
+assert(sections,'Missing static section navigation');
+for(const href of ['/mesta/','/marshruty/','/territorii/','/afisha/','/podborki/','/avtory/','/video/','/lyudi/','/istoriya/','/stati/','/media-library/','/uslugi/#operators-h','/uslugi/'])assert(sections.includes('href="'+href+'"'),href);
+assert((await read('uslugi/index.html')).includes('id="operators-h"'));
+assert.match(searchPage,/<form id="portal-search-form"[^>]* hidden>/);
+assert(!searchPage.includes('Поиск загружается'));
 
  // Calendar intent: deterministic Moscow time, explicit event intent only.
  const cal=(q,at='2026-12-03T12:25:00+03:00',opts={})=>searchPortal(index,{q,now:Date.parse(at),...opts});
