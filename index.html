@@ -146,7 +146,9 @@
         <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><h3 id="empty-title">Места не найдены</h3><p id="empty-copy">Проверьте запрос или снимите часть условий.</p>
         <button id="empty-reset" class="button outline" type="button">Сбросить поиск и фильтры</button>
       </div>
-      <div id="card-grid" class="card-grid"></div>
+      <div id="card-grid" class="card-grid">
+        <p id="catalog-fallback" style="grid-column:1/-1"><a class="text-button" href="/mesta/">Открыть все места и описания</a> · <a class="text-button" href="/data/places.csv">Скачать каталог</a></p>
+      </div>
       <div id="map-panel" class="map-panel" hidden>
         <div class="map-toolbar">
           <div class="view-toggle map-toggle" role="group" aria-label="Фон карты">
@@ -202,7 +204,6 @@
         <p class="map-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span id="map-note-copy">Число на метке означает несколько мест рядом. Пунктирная рамка означает ориентир по населённому пункту. Кольца показывают расстояние по прямой.</span></p>
       </div>
       <div class="pagination" id="pagination" hidden><button type="button" id="more" class="button outline">Показать ещё <svg class="icon"><use href="#i-plus"/></svg></button></div>
-      <noscript><p class="empty"><a href="/mesta/">Открыть все места и описания</a> · <a href="./data/places.csv">Скачать каталог</a></p></noscript>
     </section>
 
     <section class="wrap home-explore" aria-labelledby="home-explore-title"><h2 id="home-explore-title">Ещё идеи для поездки</h2><nav class="home-explore-links" aria-label="Разделы путеводителя"><a href="/territorii/">Районы и населённые пункты</a><a href="/podborki/">Подборки</a><a href="/marshruty/">Маршруты</a><a href="/afisha/">Афиша</a><a href="/temy/istoriya/">История края</a><a href="/media-library/">Фото и видео</a><a href="/uslugi/">Услуги и активности</a></nav></section>

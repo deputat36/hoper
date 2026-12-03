@@ -53,6 +53,18 @@ try {
   await page.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
   await go(page,'/');
   await visible(page,'#hero-search');
+  await visible(page,'#card-grid a[href^="/mesta/"]');
+  assert.equal(await page.locator('#catalog-fallback').count(),0);
+  const unavailable = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+  await localOnly(unavailable);
+  await unavailable.route('**/data/catalog.js*',route=>route.abort());
+  const staticCatalog = await unavailable.newPage();
+  await go(staticCatalog,'/#catalog');
+  await staticCatalog.getByRole('link',{name:'Открыть все места и описания',exact:true}).click();
+  assert.equal(new URL(staticCatalog.url()).pathname,'/mesta/');
+  await visible(staticCatalog,'main a[href^="/mesta/"][href$="/"]');
+  await unavailable.close();
+
   await visible(page,'.home-explore-links a[href="/temy/istoriya/"]');
   await page.locator('.home-explore-links a[href="/temy/istoriya/"]').click();
   await visible(page,'#history-resources-h');
