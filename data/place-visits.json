@@ -1989,6 +1989,51 @@
       "url": "https://balbibl.ru/%D0%BE%D0%B1-%D1%83%D1%87%D1%80%D0%B5%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D1%86%D0%B1%D1%81/",
       "label": "Городская ЦБС Балашова — адрес Центральной детской библиотеки",
       "checked": "2026-12-03"
+    },
+    "c04-b-balashov-culture-news": {
+      "url": "https://ok.ru/kulturabalashov",
+      "label": "Управление культуры и туризма Балашовского района · новости и анонсы",
+      "checked": "2026-12-03"
+    },
+    "c04-b-romanovka-culture-news": {
+      "url": "https://ok.ru/group53192192426124",
+      "label": "Отдел культуры и кино Романовского района · лента мероприятий",
+      "checked": "2026-12-03"
+    },
+    "c04-b-romanovka-program": {
+      "url": "https://www.voshodrus.ru/news/sportivnyy-prazdnik-sostoyalsya-na-ploshchadke-mechta/",
+      "label": "Восход · районный праздник, публикация 22.07.2026",
+      "checked": "2026-12-03"
+    },
+    "c04-b-bolshoy-karay-formats": {
+      "url": "https://www.voshodrus.ru/news/imya-o-a-shevtsovoy-zaneseno-na-rayonnuyu-dosku-pocheta/",
+      "label": "Восход · коллективы и творчество Большекарайского СДК",
+      "checked": "2026-12-03"
+    },
+    "c04-b-rzhaksa-exhibition": {
+      "url": "https://gazetarzhaksa.ru/news/culture/2026-09-16/vystavka-narodnyh-umeltsev-otkrylas-v-rzhakse-343933",
+      "label": "Знамя труда · выставка народных умельцев, 16.09.2026",
+      "checked": "2026-12-03"
+    },
+    "c04-b-rzhaksa-renovation": {
+      "url": "https://gazetarzhaksa.ru/news/society/2026-11-17/v-tsentre-dosugovoy-deyatelnosti-rzhaksy-sozdayotsya-novoe-prostranstvo-dlya-molodyozhi-351444",
+      "label": "Знамя труда · ремонт второго этажа, 17.11.2026",
+      "checked": "2026-12-03"
+    },
+    "c04-b-narodnoe-exhibition": {
+      "url": "https://riavrn.ru/districts/ternovsky/v-ternovskom-sele-narodnoe-provedut-vystavki-posvyashennye-kulture-raznyh-narodnostej/",
+      "label": "РИА Воронеж · выставки национальных культур, 2026",
+      "checked": "2026-12-03"
+    },
+    "c04-b-muchkap-bog-2026": {
+      "url": "https://gazetamuchkap.ru/articles/ecology/2026-07-07/v-muchkapskom-okruge-nahoditsya-samoe-yuzhnoe-klyukvennoe-boloto-rossii-334688",
+      "label": "Мучкапские новости · Большое клюквенное болото, 07.07.2026",
+      "checked": "2026-12-03"
+    },
+    "c04-b-nizhnevoroninsky-encyclopedia": {
+      "url": "https://tambweb.ru/%D0%97%D0%90%D0%9A%D0%90%CC%81%D0%97%D0%9D%D0%98%D0%9A_%C2%AB%D0%9D%D0%98%D0%96%D0%9D%D0%95%D0%92%D0%9E%D0%A0%D0%9E%CC%81%D0%9D%D0%98%D0%9D%D0%A1%D0%9A%D0%98%D0%99%C2%BB",
+      "label": "Тамбовская энциклопедия · статья Г. А. Лады, обновлена 24.09.2025",
+      "checked": "2026-12-03"
     }
   },
   "places": {
@@ -7467,6 +7512,98 @@
         "location": {
           "text": "По сведениям городской ЦБС, Центральная детская библиотека находится в переулке Гагарина, 2. Уточните вход перед визитом.",
           "source": "balashov-central-childrens-library-address"
+        }
+      }
+    },
+    "balashov-culture-center": {
+      "facts": {
+        "location": {
+          "text": "Балашов, Карла Маркса, 96. Адрес указан в анонсах управления культуры.",
+          "source": "c04-b-balashov-culture-news"
+        },
+        "format": {
+          "text": "Управление культуры публикует анонсы концертов и отчёты о мероприятиях центра.",
+          "source": "c04-b-balashov-culture-news"
+        }
+      },
+      "action": {
+        "label": "Анонсы управления культуры",
+        "source": "c04-b-balashov-culture-news"
+      }
+    },
+    "romanovka-culture-house": {
+      "facts": {
+        "format": {
+          "text": "Отдел культуры публикует сведения о районных мероприятиях и расписание кинотеатра. Проверяйте площадку конкретной программы.",
+          "source": "c04-b-romanovka-culture-news"
+        },
+        "program": {
+          "text": "Работники дома культуры участвуют и в выездных программах: в июле 2026 года районная газета рассказала о концерте на площадке «Мечта».",
+          "source": "c04-b-romanovka-program"
+        }
+      },
+      "action": {
+        "label": "Новости и афиша отдела культуры",
+        "source": "c04-b-romanovka-culture-news"
+      }
+    },
+    "bolshoy-karay-culture": {
+      "facts": {
+        "program": {
+          "text": "В районной ленте публикуются мероприятия дома культуры; например, концерт 28 ноября 2026 года. Актуальные программы уточняйте.",
+          "source": "c04-b-romanovka-culture-news"
+        },
+        "format": {
+          "text": "В районной публикации описаны хоровые и эстрадные коллективы, театр миниатюр, вязание и вышивка. Доступность занятий гостям уточняйте.",
+          "source": "c04-b-bolshoy-karay-formats"
+        }
+      },
+      "action": {
+        "label": "Новости учреждений культуры",
+        "source": "c04-b-romanovka-culture-news"
+      }
+    },
+    "tambov-rzhaksa-culture-centre": {
+      "facts": {
+        "format": {
+          "text": "В сентябре 2026 года в центре проходила выставка работ местных мастеров с мастер-классами. Новые выставки ищите в афише учреждения.",
+          "source": "c04-b-rzhaksa-exhibition"
+        },
+        "hours": {
+          "text": "17 ноября 2026 года районная газета сообщала о ремонте второго этажа. Перед визитом уточните, какие помещения и программы доступны.",
+          "source": "c04-b-rzhaksa-renovation"
+        }
+      }
+    },
+    "narodnoe-cultural-center": {
+      "facts": {
+        "location": {
+          "text": "Село Народное, Центральная, 42.",
+          "source": "c04-b-narodnoe-exhibition"
+        },
+        "format": {
+          "text": "В 2026 году учреждение объявило серию выставок о национальных культурах. Первая посвящалась культуре Таджикистана. Актуальную экспозицию уточняйте у дома культуры.",
+          "source": "c04-b-narodnoe-exhibition"
+        }
+      }
+    },
+    "tambov-large-cranberry-bog": {
+      "facts": {
+        "protectedArea": {
+          "text": "Площадь памятника природы составляет 22 га по публикации районной газеты от 7 июля 2026 года.",
+          "source": "c04-b-muchkap-bog-2026"
+        },
+        "format": {
+          "text": "Охраняемый болотный комплекс у бывшего посёлка Савино сохраняет редкую для лесостепи сфагновую растительность и клюкву. Безопасный маршрут посещения не подтверждён.",
+          "source": "c04-b-muchkap-bog-2026"
+        }
+      }
+    },
+    "tambov-nizhnevoroninsky-reserve": {
+      "facts": {
+        "format": {
+          "text": "По Тамбовской энциклопедии, заказник создан в 2013 году для охраны животных, в том числе редких околоводных млекопитающих и птиц; расположен в Уваровском и Мучкапском округах. Актуальные границы и условия доступа сверяйте отдельно.",
+          "source": "c04-b-nizhnevoroninsky-encyclopedia"
         }
       }
     }

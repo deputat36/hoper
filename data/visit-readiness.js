@@ -1926,5 +1926,15 @@ export default {
       "url": "https://urupinskoe.blagochin.ru/xramy/",
       "checked": "2026-12-02"
     }
+  ],
+  "tambov-rzhaksa-culture-centre": [
+    {
+      "key": "hours",
+      "text": "17 ноября 2026 года районная газета сообщала о ремонте второго этажа. Перед визитом уточните, какие помещения и программы доступны.",
+      "source": "c04-b-rzhaksa-renovation",
+      "label": "Знамя труда · ремонт второго этажа, 17.11.2026",
+      "url": "https://gazetarzhaksa.ru/news/society/2026-11-17/v-tsentre-dosugovoy-deyatelnosti-rzhaksy-sozdayotsya-novoe-prostranstvo-dlya-molodyozhi-351444",
+      "checked": "2026-12-03"
+    }
   ]
 };
