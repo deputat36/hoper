@@ -1,0 +1,125 @@
+{
+  "base": "3435ef4688d10c837cda04969b8d56592c292dab",
+  "sources": {
+    "refresh012-petro-history": {
+      "url": "https://www.elitsy.ru/parish/12968/detail/",
+      "label": "Елицы · историческая справка Петропавловского прихода",
+      "checked": "2026-12-04"
+    },
+    "refresh012-blago-contacts": {
+      "url": "https://borisoglebsk.blagochin.ru/kontakty/",
+      "label": "Благочиние · контактные адреса сельских приходов",
+      "checked": "2026-12-04"
+    },
+    "refresh012-makhrovka-history": {
+      "url": "https://hrammahrovka.ru/church/about/",
+      "label": "Казанский приход Махровки · история",
+      "checked": "2026-12-04"
+    },
+    "refresh012-tantsyrey-history": {
+      "url": "https://sobory.ru/article/?object=56437",
+      "label": "Соборы.ру · история Димитриевского храма",
+      "checked": "2026-12-04"
+    },
+    "refresh012-tantsyrey-street": {
+      "url": "https://smartik.ru/borisoglebsk/post/241693635",
+      "label": "Борисоглебский вестник · история названия Колхозоградской улицы (архив публикации)",
+      "checked": "2026-12-04"
+    },
+    "refresh012-tretyaki-history": {
+      "url": "https://elitsy.ru/parish/24386/detail/",
+      "label": "Елицы · история Космо-Дамиановского прихода",
+      "checked": "2026-12-04"
+    },
+    "refresh012-tretyaki-tour": {
+      "url": "https://borisoglebsk.blagochin.ru/2022/06/13/selskie-shkolniki-posetili-xram-svyatyx-kosmy-i-damiana/",
+      "label": "Благочиние · экскурсия школьников 13 июня 2022",
+      "checked": "2026-12-04"
+    },
+    "refresh012-bogana-history": {
+      "url": "https://pokrov-bogana.ru/",
+      "label": "Покровский приход Боганы · история храма",
+      "checked": "2026-12-04"
+    }
+  },
+  "create": [],
+  "update": [
+    {
+      "id": "petrovskoe-pavel",
+      "previous_facts": {
+        "location": {
+          "text": "Борисоглебское благочиние указывает дом 11А на улице Свободы. Перед поездкой проверьте вход у прихода.",
+          "source": "release18-bgo-parishes"
+        }
+      },
+      "facts": {
+        "location": {
+          "text": "В разделе контактов благочиния указан адрес Почтовая, 12, тогда как перечень храмов указывает Свободы, 11А. Перед поездкой уточните фактический адрес входа; адреса не следует автоматически считать взаимозаменяемыми.",
+          "source": "refresh012-blago-contacts"
+        },
+        "period": {
+          "text": "Закладной камень нового храма освятили 11 марта 2013 года. Первая литургия в новом здании состоялась 12 июля 2014 года, в день 260-летия села.",
+          "source": "refresh012-petro-history"
+        }
+      }
+    },
+    {
+      "id": "makhrovka-kazan-church",
+      "previous_facts": {
+        "location": {
+          "text": "Приход указывает село Махровка. Номер здания уточните перед визитом.",
+          "source": "release18-makhrovka-contact"
+        },
+        "period": {
+          "text": "Первый деревянный храм освятили в 1904 году. Нынешний храм освятили в июле 2017 года.",
+          "source": "release18-makhrovka-church"
+        }
+      },
+      "facts": {
+        "location": {
+          "text": "В контактном перечне благочиния указан адрес: село Махровка, улица Свободы, 1А. Точный вход уточняйте у прихода; координаты не подтверждены.",
+          "source": "refresh012-blago-contacts"
+        },
+        "period": {
+          "text": "Деревянный храм освятили в 1904 году, закрыли в 1937-м. Приход зарегистрировали вновь в 1991 году. Современный храм отстроили и освятили 30 июля 2017 года.",
+          "source": "refresh012-makhrovka-history"
+        }
+      }
+    },
+    {
+      "id": "tantsyrey-dimitri",
+      "facts": {
+        "period": {
+          "text": "Современный храм возведён в 2013–2014 годах. Он продолжает историю прежней сельской Димитриевской церкви.",
+          "source": "refresh012-tantsyrey-history"
+        },
+        "format": {
+          "text": "Местная газета связывает название Колхозоградской улицы с обсуждавшимся в 1930 году переименованием Борисоглебска в Колхозград. Храм расположен на этой улице.",
+          "source": "refresh012-tantsyrey-street"
+        }
+      }
+    },
+    {
+      "id": "tretyaki-church",
+      "facts": {
+        "period": {
+          "text": "Прежний храм разрушили в 1934 году. Вновь построенную церковь освятили 14 ноября 2003 года.",
+          "source": "refresh012-tretyaki-history"
+        },
+        "format": {
+          "text": "13 июня 2022 года приход организовал экскурсию для школьников, посвящённую истории, устройству и святыням храма. Возможность аналогичного визита для других групп согласуйте заранее.",
+          "source": "refresh012-tretyaki-tour"
+        }
+      }
+    },
+    {
+      "id": "bogana-pokrov-church",
+      "facts": {
+        "period": {
+          "text": "Приходская история начинается с часовни 1705 года и деревянной церкви 1707 года. Исторический храм построили в 1872–1874 годах; современную церковь возвели в 2020 году и освятили 26 ноября 2023 года.",
+          "source": "refresh012-bogana-history"
+        }
+      }
+    }
+  ]
+}
