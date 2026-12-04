@@ -132,6 +132,8 @@ try {
   await visible(page,'#portal-results a[href="/istoriya/#hist-gorky-1888"]');
   await page.locator('#portal-results a[href="/istoriya/#hist-gorky-1888"]').click();
   await visible(page,'#hist-gorky-1888');
+  await visible(page,'.history-centuries a[href="#century-19"]');
+  assert.equal(await page.locator('#hist-gorky-1888').evaluate(el=>getComputedStyle(el,'::before').width),'12px');
   await page.locator('#hist-gorky-1888 a[href="/mesta/bsk-gorky-house/"]').click();
   await visible(page,'#place-timeline-h');
   await page.locator('a[href="/istoriya/#hist-gorky-1888"]').click();
