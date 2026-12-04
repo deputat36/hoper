@@ -2,6 +2,22 @@
 export default {
   "bsk-museum": [
     {
+      "key": "hours",
+      "text": "На билетной площадке музея указаны часы посещения 10:00–17:00, выходные — воскресенье и понедельник. Перед поездкой сверяйте расписание конкретной экспозиции и праздничных дней.",
+      "source": "refresh001-museum-hours",
+      "label": "Борисоглебский музей · часы посещения музея и галереи",
+      "url": "https://quicktickets.ru/borisoglebsk-muzej/contact",
+      "checked": "2026-12-04"
+    },
+    {
+      "key": "tickets",
+      "text": "В календаре музея доступны даты выставок и экскурсий. Для пешеходных экскурсий по историческому центру указана предварительная запись и группа от 10 человек.",
+      "source": "refresh001-museum-program",
+      "label": "Борисоглебский музей · календарь и запись на экскурсии",
+      "url": "https://quicktickets.ru/borisoglebsk-muzej",
+      "checked": "2026-12-04"
+    },
+    {
       "key": "contacts",
       "text": "Уточните по телефону музея, какие залы открыты и как записаться на экскурсию на выбранную дату.",
       "source": "deep-bsk-museum",
@@ -15,6 +31,14 @@ export default {
     }
   ],
   "bsk-gallery": [
+    {
+      "key": "hours",
+      "text": "На билетной площадке музейного учреждения указан график галереи: вторник–суббота, 08:15–17:15 без перерыва, воскресенье и понедельник — выходные. Уточните режим конкретной выставки перед визитом.",
+      "source": "refresh001-museum-hours",
+      "label": "Борисоглебский музей · часы посещения музея и галереи",
+      "url": "https://quicktickets.ru/borisoglebsk-muzej/contact",
+      "checked": "2026-12-04"
+    },
     {
       "key": "contacts",
       "text": "Уточните по телефону галереи, какие залы открыты и можно ли посетить экскурсию.",
@@ -36,6 +60,14 @@ export default {
       "label": "Библиотека имени Виктора Кина · раздел площадки",
       "url": "https://bgocbs.ru/tsgb-im-v-kina",
       "checked": "2026-11-28"
+    },
+    {
+      "key": "booking",
+      "text": "Для записи читателем нужен документ, удостоверяющий личность. Временно пребывающие в городе посетители без местной регистрации могут пользоваться фондом в помещении библиотеки. Условия посещения музея редкой книги уточняйте отдельно.",
+      "source": "refresh002-library-faq",
+      "label": "Борисоглебская ЦБС · правила обслуживания и краеведческие ресурсы",
+      "url": "https://bgocbs.ru/component/content/article/2-uncategorised/2339-chasto-zadavaemye-voprosy",
+      "checked": "2026-12-04"
     },
     {
       "key": "contacts",
@@ -66,6 +98,14 @@ export default {
       "label": "РИА «Глас-Медиа» — День открытых дверей Дома ремёсел",
       "url": "https://ria-glas.ru/2024/novosti/dom-remesel-otkryl-svoi-dveri-dlya-budushhih-masterov/",
       "checked": "2026-11-29"
+    },
+    {
+      "key": "age",
+      "text": "В афише встречались занятия по плетению из эколозы для участников от 12 лет. Возрастные ограничения зависят от конкретного мастер-класса; уточните действующую программу.",
+      "source": "refresh002-crafts-eco",
+      "label": "Мой Борисоглебск · афиша мастер-классов",
+      "url": "https://mybsk.ru/category/posters/posters-mybsk-projects/",
+      "checked": "2026-12-04"
     },
     {
       "key": "contacts",
@@ -448,6 +488,28 @@ export default {
       }
     }
   ],
+  "bsk-drama": [
+    {
+      "key": "tickets",
+      "text": "На билетной площадке театра можно выбрать спектакль по дате и возрастному ограничению, проверить условия покупки билетов и наличие мероприятий по Пушкинской карте.",
+      "source": "refresh001-theatre-program",
+      "label": "Драмтеатр · афиша и билеты",
+      "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo",
+      "checked": "2026-12-04"
+    },
+    {
+      "key": "contacts",
+      "text": "Общий контактный телефон театра, опубликованный на билетной площадке. По нему можно уточнить, как связаться с кассой.",
+      "source": "refresh001-theatre-contacts",
+      "label": "Драмтеатр · контакты организации",
+      "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/contact",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735461080",
+        "label": "+7 (47354) 6-10-80"
+      }
+    }
+  ],
   "balashov-dyakov-house": [
     {
       "key": "booking",
@@ -762,6 +824,48 @@ export default {
       "checked": "2026-11-28"
     }
   ],
+  "bsk-confluence": [
+    {
+      "key": "season",
+      "text": "Режим реки зависит от весеннего половодья и ледостава. Исторические гидрологические данные не подтверждают безопасный лёд или доступный берег в конкретный день; не выходите на лёд ради осмотра устья.",
+      "source": "refresh004-vorona-encyclopedia",
+      "label": "Воронежская энциклопедия · река Ворона, обновление 17.06.2026",
+      "url": "https://vrnency.ru/vol-1/ve-1-v/a-00178-v",
+      "checked": "2026-12-04"
+    }
+  ],
+  "bsk-city-park": [
+    {
+      "key": "season",
+      "text": "В архивной публикации сообщалось о сокращении работы аттракционов осенью в зависимости от погоды. Актуальный зимний режим не подтверждён; уточните его у парка перед визитом.",
+      "source": "refresh002-park-season",
+      "label": "РИА Глас-Медиа · сообщение об осеннем сокращении графика аттракционов",
+      "url": "https://smartik.ru/borisoglebsk/post/258034238",
+      "checked": "2026-12-04"
+    },
+    {
+      "key": "contacts",
+      "text": "Справочный телефон парка, опубликованный на Яндекс Картах. Перед поездкой уточните работу колеса обозрения и других аттракционов.",
+      "source": "refresh002-park-contact",
+      "label": "Яндекс Карты · карточка городского парка",
+      "url": "https://yandex.com/maps/org/gorodskoy_park_kultury_i_otdykha/165036513560/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735462334",
+        "label": "+7 (47354) 6-23-34"
+      }
+    }
+  ],
+  "bsk-vorona-embankment": [
+    {
+      "key": "season",
+      "text": "Осенью 2026 года в районе набережной и понтонного моста проводили экологическую акцию «ЭкоБум». Это подтверждает использование территории в тот период, но не режим зимнего обслуживания дорожек и переходов.",
+      "source": "refresh004-embankment-autumn",
+      "label": "Мой Борисоглебск · экологическая акция у набережной осенью 2026",
+      "url": "https://mybsk.ru/ekobum-na-beregu-vorony/",
+      "checked": "2026-12-04"
+    }
+  ],
   "bsk-zvezdny": [
     {
       "key": "hours",
@@ -977,11 +1081,11 @@ export default {
   "bsk-wooden-architecture-museum": [
     {
       "key": "booking",
-      "text": "В афише площадки была отдельная экскурсия по экспозиции. Если хотите прийти с экскурсоводом, обратитесь в Дом ремёсел.",
-      "source": "release16-wood-tour",
-      "label": "«Культура.РФ» — экскурсия по уличной экспозиции, 2024 год",
-      "url": "https://www.culture.ru/events/4967082/ekskursiya-po-narodnomu-muzeyu-derevyannoe-zodchestvo-borisoglebska",
-      "checked": "2026-11-29"
+      "text": "В описании экскурсии ЦКС рассказывается об истории домовой резьбы Борисоглебска, орнаментах и деталях наличников. Программа была заявлена для возраста 6+. Новые даты и возможность посещения мастерских нужно уточнять у организатора.",
+      "source": "refresh002-wood-tour",
+      "label": "ЦКС БГО · описание экскурсии по деревянному зодчеству",
+      "url": "https://quicktickets.ru/borisoglebsk-cks/e509",
+      "checked": "2026-12-04"
     },
     {
       "key": "tickets",
@@ -990,6 +1094,18 @@ export default {
       "label": "«Воронеж многонациональный» · расширение экспозиции у Дома ремёсел",
       "url": "https://xn----8sbafgkhtktgiebccdagbd4a4m4exa.xn--p1ai/news/v-borisoglebske-otkryli-vtoruyu-chast-muzeya-russkogo-derevyannogo-zodchestva/",
       "checked": "2026-11-29"
+    },
+    {
+      "key": "contacts",
+      "text": "В сообщении об открытии музея 17 мая 2024 года указан телефон Дома ремёсел. Уточните по нему действующие условия посещения и экскурсии.",
+      "source": "refresh002-wood-opening",
+      "label": "РИА Воронеж · открытие экспозиции 17 мая 2024 года",
+      "url": "https://borisoglebsk.riavrn.ru/news/v-borisoglebske-otkryli-muzej-derevyannogo-zodchestva/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735462092",
+        "label": "+7 (47354) 6-20-92"
+      }
     }
   ],
   "bsk-equestrian": [
@@ -1454,6 +1570,14 @@ export default {
         "number": "+78007750000",
         "label": "8 (800) 775-00-00"
       }
+    },
+    {
+      "key": "accessibility",
+      "text": "Для организации помощи маломобильным пассажирам обращайтесь в Центр содействия мобильности РЖД не менее чем за 24 часа до поездки: 8 (800) 775-00-00. Уточните доступность конкретных услуг на вокзале.",
+      "source": "refresh005-station-assistance",
+      "label": "Дирекция железнодорожных вокзалов · Центр содействия мобильности",
+      "url": "https://dzvr.ru/passengers/passportaccess/info.php",
+      "checked": "2026-12-04"
     }
   ],
   "bsk-tellerman-forest": [
