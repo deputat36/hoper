@@ -1,0 +1,79 @@
+name: Entity refresh preview (research only)
+on:
+  push:
+    branches: [research/entity-refresh-009-bgo-lodging]
+  pull_request:
+    branches: [main]
+    paths: [docs/entity-refresh-009-010-consolidated.json, .github/workflows/entity-refresh-preview.yml]
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event_name == 'push' || github.event.pull_request.head.ref == 'research/entity-refresh-009-bgo-lodging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Isolated import preview
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/refresh-result"
+          cp docs/entity-refresh-009-010-consolidated.json "$RUNNER_TEMP/refresh-result/input.json"
+          python -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["base"] == "3435ef4688d10c837cda04969b8d56592c292dab"' "$RUNNER_TEMP/refresh-result/input.json"
+          git checkout --detach 3435ef4688d10c837cda04969b8d56592c292dab
+          python scripts/apply-release.py "$RUNNER_TEMP/refresh-result/input.json" 2>&1 | tee "$RUNNER_TEMP/refresh-result/preview.log"
+          python scripts/apply-release.py "$RUNNER_TEMP/refresh-result/input.json" --write 2>&1 | tee "$RUNNER_TEMP/refresh-result/apply.log"
+          python scripts/check-site.py 2>&1 | tee "$RUNNER_TEMP/refresh-result/site.log"
+          failed=0
+          for script in scripts/check-*.mjs; do
+            echo "=== $script ===" | tee -a "$RUNNER_TEMP/refresh-result/regressions.log"
+            if ! node "$script" 2>&1 | tee -a "$RUNNER_TEMP/refresh-result/regressions.log"; then
+              failed=1
+              echo "FAILED: $script" | tee -a "$RUNNER_TEMP/refresh-result/regressions.log"
+            fi
+          done
+          git diff --binary > "$RUNNER_TEMP/refresh-result/generated.patch"
+          node scripts/build-place-cards.mjs
+          git diff --binary > "$RUNNER_TEMP/refresh-result/rebuilt.patch"
+          cmp "$RUNNER_TEMP/refresh-result/generated.patch" "$RUNNER_TEMP/refresh-result/rebuilt.patch"
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: entity-refresh-preview
+          path: ${{ runner.temp }}/refresh-result/
+          retention-days: 7
+  assemble_release:
+    needs: preview
+    if: github.event_name == 'push' && github.ref == 'refs/heads/research/entity-refresh-009-bgo-lodging'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 3435ef4688d10c837cda04969b8d56592c292dab
+      - uses: actions/download-artifact@v4
+        with:
+          name: entity-refresh-preview
+          path: ${{ runner.temp }}/refresh-result
+      - name: Materialize validated release branch (never main)
+        run: |
+          set -euo pipefail
+          cmp "$RUNNER_TEMP/refresh-result/generated.patch" "$RUNNER_TEMP/refresh-result/rebuilt.patch"
+          git -c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol apply --index "$RUNNER_TEMP/refresh-result/generated.patch"
+          git -c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Content: verified entity refresh release for 10 BGO places"
+          git push origin HEAD:refs/heads/release/entity-refresh-009-010-validated
