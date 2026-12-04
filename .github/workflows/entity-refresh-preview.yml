@@ -1,0 +1,47 @@
+name: Entity refresh preview (research only)
+on:
+  push:
+    branches: [research/entity-refresh-001-004-consolidated]
+  pull_request:
+    branches: [main]
+    paths: [docs/entity-refresh-001-004-consolidated.json, .github/workflows/entity-refresh-preview.yml]
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event_name == 'push' || github.event.pull_request.head.ref == 'research/entity-refresh-001-004-consolidated'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Isolated import preview
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/refresh-result"
+          cp docs/entity-refresh-001-004-consolidated.json "$RUNNER_TEMP/refresh-result/input.json"
+          python -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["base"] == "43d2a52b362f5aac8bd7db33d8ea0d8c11bc33d5"' "$RUNNER_TEMP/refresh-result/input.json"
+          git checkout --detach 43d2a52b362f5aac8bd7db33d8ea0d8c11bc33d5
+          python scripts/apply-release.py "$RUNNER_TEMP/refresh-result/input.json" 2>&1 | tee "$RUNNER_TEMP/refresh-result/preview.log"
+          python scripts/apply-release.py "$RUNNER_TEMP/refresh-result/input.json" --write 2>&1 | tee "$RUNNER_TEMP/refresh-result/apply.log"
+          python scripts/check-site.py 2>&1 | tee "$RUNNER_TEMP/refresh-result/site.log"
+          for script in scripts/check-*.mjs; do node "$script"; done 2>&1 | tee "$RUNNER_TEMP/refresh-result/regressions.log"
+          git diff --binary > "$RUNNER_TEMP/refresh-result/generated.patch"
+          node scripts/build-place-cards.mjs
+          git diff --binary > "$RUNNER_TEMP/refresh-result/rebuilt.patch"
+          cmp "$RUNNER_TEMP/refresh-result/generated.patch" "$RUNNER_TEMP/refresh-result/rebuilt.patch"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: entity-refresh-preview
+          path: ${{ runner.temp }}/refresh-result/
+          retention-days: 7
