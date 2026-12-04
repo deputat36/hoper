@@ -158,6 +158,25 @@ def verify_release_files():
         "/data/search-index.js": "data/search-index.js",
         "/search-portal-core.js": "search-portal-core.js",
         "/search-portal-page.js": "search-portal-page.js",
+        # BGO routes and editorial release: verify the actual changed public files.
+        "/marshruty/borisoglebsk-center/": "marshruty/borisoglebsk-center/index.html",
+        "/marshruty/borisoglebsk-narodnaya-family/": "marshruty/borisoglebsk-narodnaya-family/index.html",
+        "/data/place-sources.js": "data/place-sources.js",
+        "/data/place-visits.json": "data/place-visits.json",
+        "/data/places.csv": "data/places.csv",
+        "/data/visit-readiness.js": "data/visit-readiness.js",
+        "/mesta/bsk-k2/": "mesta/bsk-k2/index.html",
+        "/mesta/bsk-library/": "mesta/bsk-library/index.html",
+        "/mesta/bsk-pobeda/": "mesta/bsk-pobeda/index.html",
+        "/mesta/bsk-zvezdny/": "mesta/bsk-zvezdny/index.html",
+        "/mesta/chigorak-dk/": "mesta/chigorak-dk/index.html",
+        "/mesta/makhrovka-dk/": "mesta/makhrovka-dk/index.html",
+        "/mesta/tretyaki-dk/": "mesta/tretyaki-dk/index.html",
+        "/podborki/bath/": "podborki/bath/index.html",
+        "/podborki/food/": "podborki/food/index.html",
+        "/podborki/guided/": "podborki/guided/index.html",
+        "/podborki/parking/": "podborki/parking/index.html",
+        "/podborki/pool/": "podborki/pool/index.html",
     }
     for path, filename in files.items():
         expected = sha256((ROOT / filename).read_bytes()).hexdigest()
@@ -203,6 +222,7 @@ def main():
         "/mesta/bsk-nature-privoronye-museum/",
         "/marshruty/",
         "/marshruty/borisoglebsk-center/",
+        "/marshruty/borisoglebsk-narodnaya-family/",
         "/podborki/parking/",
         "/lyudi/",
         "/lyudi/gorky/",
