@@ -28,6 +28,36 @@ export default {
       }
     }
   ],
+  "bsk-library": [
+    {
+      "key": "hours",
+      "text": "По опубликованному графику библиотека работает с 9:00 до 18:00; обычный выходной — пятница. В июле–августе на сайте указаны выходные суббота и воскресенье. График нужного отдела, музея редкой книги и праздничных дней уточняйте отдельно.",
+      "source": "library",
+      "label": "Библиотека имени Виктора Кина · раздел площадки",
+      "url": "https://bgocbs.ru/tsgb-im-v-kina",
+      "checked": "2026-11-28"
+    },
+    {
+      "key": "contacts",
+      "text": "Для уточнения графика отдела и посещения музея редкой книги позвоните в библиотеку.",
+      "source": "library",
+      "label": "Библиотека имени Виктора Кина · раздел площадки",
+      "url": "https://bgocbs.ru/tsgb-im-v-kina",
+      "checked": "2026-11-28",
+      "phone": {
+        "number": "+74735461130",
+        "label": "+7 (47354) 6-11-30"
+      }
+    },
+    {
+      "key": "accessibility",
+      "text": "Библиотека сообщает о пандусе, расширенных дверных проёмах, тактильных табличках и адаптированном санузле. Доступность конкретного зала уточняйте перед визитом.",
+      "source": "library",
+      "label": "Библиотека имени Виктора Кина · раздел площадки",
+      "url": "https://bgocbs.ru/tsgb-im-v-kina",
+      "checked": "2026-11-28"
+    }
+  ],
   "bsk-crafts": [
     {
       "key": "booking",
@@ -58,6 +88,50 @@ export default {
       "label": "Балашовский драмтеатр · билеты и возврат",
       "url": "https://xn--80abk1a0b.xn--p1ai/bilety",
       "checked": "2026-11-28"
+    }
+  ],
+  "bsk-k2": [
+    {
+      "key": "tickets",
+      "text": "Онлайн-билет можно вернуть через раздел «Мои билеты», билет из кассы — в кассе до начала сеанса. Условия и исключения уточняйте у оператора.",
+      "source": "bgo-cinema-return-dec26",
+      "label": "Кинотеатры Борисоглебска · возврат билетов",
+      "url": "https://borisoglebsk.film/ticket-return?facility=pobeda",
+      "checked": "2026-12-04"
+    },
+    {
+      "key": "contacts",
+      "text": "По данным оператора, кинотеатр открыт ежедневно с 09:00 до окончания последнего сеанса. Время сеансов уточняйте в афише.",
+      "source": "bgo-cinema-contacts-dec26",
+      "label": "Кинотеатры Борисоглебска · адреса, контакты и режим",
+      "url": "https://borisoglebsk.film/cinema?facility=pobeda",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+79155822002",
+        "label": "+7 (915) 582-20-02"
+      }
+    }
+  ],
+  "bsk-pobeda": [
+    {
+      "key": "tickets",
+      "text": "Онлайн-билет можно вернуть через раздел «Мои билеты», билет из кассы — в кассе до начала сеанса. Условия и исключения уточняйте у оператора.",
+      "source": "bgo-cinema-return-dec26",
+      "label": "Кинотеатры Борисоглебска · возврат билетов",
+      "url": "https://borisoglebsk.film/ticket-return?facility=pobeda",
+      "checked": "2026-12-04"
+    },
+    {
+      "key": "contacts",
+      "text": "По данным оператора, кинотеатр открыт ежедневно с 09:00 до окончания последнего сеанса. Время сеансов уточняйте в афише.",
+      "source": "bgo-cinema-contacts-dec26",
+      "label": "Кинотеатры Борисоглебска · адреса, контакты и режим",
+      "url": "https://borisoglebsk.film/cinema?facility=pobeda",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735462580",
+        "label": "+7 (47354) 6-25-80"
+      }
     }
   ],
   "tambov-ivanovka-rachmaninov": [
@@ -688,6 +762,36 @@ export default {
       "checked": "2026-11-28"
     }
   ],
+  "bsk-zvezdny": [
+    {
+      "key": "hours",
+      "text": "Организация указывает рабочие часы: понедельник — пятница, 08:00–17:00. Время мероприятий и работы кассы уточняйте отдельно.",
+      "source": "bgo-cks-contact-dec26",
+      "label": "ЦКС БГО · контакты организации и кассы",
+      "url": "https://quicktickets.ru/borisoglebsk-cks/contact",
+      "checked": "2026-12-04"
+    },
+    {
+      "key": "tickets",
+      "text": "В общем календаре клубной системы выберите мероприятие именно во дворце культуры на Чкалова, 55.",
+      "source": "bgo-cks-calendar-dec26",
+      "label": "ЦКС БГО · билеты и календарь",
+      "url": "https://quicktickets.ru/borisoglebsk-cks",
+      "checked": "2026-12-04"
+    },
+    {
+      "key": "contacts",
+      "text": "Касса Централизованной клубной системы БГО.",
+      "source": "bgo-cks-contact-dec26",
+      "label": "ЦКС БГО · контакты организации и кассы",
+      "url": "https://quicktickets.ru/borisoglebsk-cks/contact",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735462532",
+        "label": "+7 (47354) 6-25-32"
+      }
+    }
+  ],
   "povorino-railway-station": [
     {
       "key": "hours",
@@ -982,6 +1086,36 @@ export default {
       "label": "«Мой Борисоглебск» · состояние мостика на тропе 19 ноября 2026",
       "url": "https://mybsk.ru/na-trope-kornakovskogo-zamenyat-avarijnyj-mostik-borisoglebtsev-prosyat-vybirat-drugoj-marshrut/",
       "checked": "2026-11-29"
+    }
+  ],
+  "tretyaki-dk": [
+    {
+      "key": "booking",
+      "text": "Уточните возможность посещения выставки работ Николая Третьякова и действующий порядок доступа через учреждение.",
+      "source": "bgo-tretyaki-culture-dec26",
+      "label": "Культура.РФ · Третьяковский КДЦ, контакты и описание",
+      "url": "https://www.culture.ru/institutes/39709/tretyakovskii-kulturno-dosugovyi-centr",
+      "checked": "2026-12-04"
+    },
+    {
+      "key": "tickets",
+      "text": "Ищите события центра в общем календаре клубной системы. Сверяйте площадку: Третьяки, Народная, 15А.",
+      "source": "bgo-cks-calendar-dec26",
+      "label": "ЦКС БГО · билеты и календарь",
+      "url": "https://quicktickets.ru/borisoglebsk-cks",
+      "checked": "2026-12-04"
+    },
+    {
+      "key": "contacts",
+      "text": "Для справок о мероприятиях можно обратиться в головное учреждение — ЦКС БГО. Это общий номер, не отдельный телефон центра в Третьяках.",
+      "source": "bgo-cks-contact-dec26",
+      "label": "ЦКС БГО · контакты организации и кассы",
+      "url": "https://quicktickets.ru/borisoglebsk-cks/contact",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735465085",
+        "label": "+7 (47354) 6-50-85"
+      }
     }
   ],
   "balashov-stay-kozyr": [
@@ -1308,6 +1442,20 @@ export default {
       "checked": "2026-11-30"
     }
   ],
+  "bsk-station": [
+    {
+      "key": "contacts",
+      "text": "Единый центр поддержки клиентов РЖД (федеральный номер, не местная справочная).",
+      "source": "release78-station-rzd",
+      "label": "Дирекция железнодорожных вокзалов · Борисоглебск",
+      "url": "https://dzv.rzdsupport.ru/stations/borisoglebsk",
+      "checked": "2026-11-30",
+      "phone": {
+        "number": "+78007750000",
+        "label": "8 (800) 775-00-00"
+      }
+    }
+  ],
   "bsk-tellerman-forest": [
     {
       "key": "restrictions",
@@ -1326,6 +1474,34 @@ export default {
       "label": "Борисоглебская ЦБС · адреса библиотек в разделе периодики",
       "url": "https://www.bgocbs.ru/resursy/periodika",
       "checked": "2026-11-30"
+    }
+  ],
+  "makhrovka-dk": [
+    {
+      "key": "tickets",
+      "text": "Выбирайте событие в общем календаре клубной системы и проверяйте адрес именно этой программы.",
+      "source": "bgo-cks-calendar-dec26",
+      "label": "ЦКС БГО · билеты и календарь",
+      "url": "https://quicktickets.ru/borisoglebsk-cks",
+      "checked": "2026-12-04"
+    }
+  ],
+  "chigorak-dk": [
+    {
+      "key": "booking",
+      "text": "Декабрьская программа включает знакомство с предметами старинного быта и творческое занятие. Отдельный визит вне события согласуйте с организатором.",
+      "source": "bgo-chigorak-folklore-dec26",
+      "label": "ЦКС БГО · фольклорная программа в Чигораке",
+      "url": "https://quicktickets.ru/borisoglebsk-cks/e657",
+      "checked": "2026-12-04"
+    },
+    {
+      "key": "tickets",
+      "text": "События Чигоракского ДК публикуются в общем билетном календаре ЦКС БГО. Проверьте село, адрес и условия выбранной программы.",
+      "source": "bgo-cks-calendar-dec26",
+      "label": "ЦКС БГО · билеты и календарь",
+      "url": "https://quicktickets.ru/borisoglebsk-cks",
+      "checked": "2026-12-04"
     }
   ],
   "bsk-family-art": [

@@ -71,6 +71,7 @@ def verify_source(db,row):
     WHERE p.id=? AND i.id=?""",(row['photo_id'],row['inbox_id'])).fetchone()
     require(q and tuple(q)==(row['inbox_version'],'accepted','confirmed',row['metadata_version'],row['links_version'],row['generation']),'Approved material changed')
 SEARCH_VERSION_FILES={'poisk/index.html','search-portal-page.js'}
+COMPACT_CATALOG='data/catalog-compact.js'
 
 def verify_search_outputs(work,paths):
     changed=SEARCH_VERSION_FILES.intersection(paths)
@@ -92,7 +93,7 @@ assert.equal(read(':poisk/index.html'), expected.html);
 """],work)
 
 def validate_paths(paths,asset):
-    fixed={'data/catalog.js','media/photos/'+asset+'.webp','media/photos/'+asset+'-thumb.webp'} | SEARCH_VERSION_FILES
+    fixed={'data/catalog.js',COMPACT_CATALOG,'media/photos/'+asset+'.webp','media/photos/'+asset+'-thumb.webp'} | SEARCH_VERSION_FILES
     require(all(p in fixed or re.fullmatch(r'mesta/[a-z0-9-]+/index.html',p) or p in {'media-library/index.html','data/search-index.js','data/public-search.js','data/portal-search.js','data/entity-registry.js','data/place-insights-context.js','pomoch/index.html','data/public-search-index.js'} for p in paths),'Unexpected generated path; manual review required')
 def build(root,db,row,work):
     verify_source(db,row);package=package_path(root,row)
@@ -112,6 +113,8 @@ def build(root,db,row,work):
     require(paths,'No changes to publish')
     validate_paths(paths,asset)
     verify_search_outputs(work,paths)
+    if (work/COMPACT_CATALOG).is_file():
+        require(COMPACT_CATALOG in paths,'Missing generated compact catalogue update')
     require('data/catalog.js' in paths and 'media/photos/'+asset+'.webp' in paths and 'media/photos/'+asset+'-thumb.webp' in paths,'Incomplete release changes')
     tree=cmd(['git','write-tree'],work)
     summary=cmd(['git','diff','--cached','--stat'],work)

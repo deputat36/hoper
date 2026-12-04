@@ -1,4 +1,4 @@
-import { canNavigate, navigationLabel, routeIn2Gis, routeInYandex, sharedTripLimit, tripShareUrl, tripText } from './trip.js';
+import { canNavigate, navigationLabel, routeIn2Gis, routeInYandex, sharedTripLimit, tripShareUrl, tripText } from './trip.js?v=storage-status-1';
 
 export function createTripView({ trip, icon, escape, linkPlace, onChange, onMap, onBuild, onMode, onRender, eventText=()=>'' }) {
   const $ = id => document.getElementById(id);

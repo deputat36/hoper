@@ -1,31 +1,33 @@
-import catalog from './data/catalog.js?v=balashov-library-1';
+import catalog from './data/catalog-compact.js?v=compact-1';
 import { navigationReferences } from './data/navigation-index.js?v=2';
 
-import { validLocation, distanceBetween } from './map-location.js?v=2';
+import { validLocation, distanceBetween } from './map-location.js?v=module-unify-1';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
-import { createMap } from './map.js?v=group-access-1';
+import { createMap } from './map.js?v=module-unify-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=storage-status-1';
-import { proposeTripOrder } from './trip-optimize.js?v=2';
-import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=3';
+import { proposeTripOrder } from './trip-optimize.js?v=module-unify-1';
+import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=module-unify-1';
 import {tripEventKey} from './trip-events.js?v=session-status-1';
 import {createEventPlanner} from './trip-event-planner.js?v=session-status-1';
-import { createExpenses, expenseKey, expenseCategories, parseExpense, formatExpense } from './trip-expenses.js?v=1';
-import { buildPrintPlan } from './trip-print.js?v=1';
+import { createExpenses, expenseKey, expenseCategories, parseExpense, formatExpense } from './trip-expenses.js?v=module-unify-1';
+import { buildPrintPlan } from './trip-print.js?v=module-unify-1';
 import { recommendationHolds, safetyHoldWarning, visitReadiness } from './trip-readiness.js?v=2';
-import { assessVisit } from './trip-schedule.js?v=1';
+import { assessVisit } from './trip-schedule.js?v=module-unify-1';
 import { createDayPlan, dayPlanKey } from './trip-days.js?v=2';
-import { createTimeBudget, recommendations, durationSource, parseMinutes, formatMinutes, timeKey } from './trip-time.js?v=1';
-import { createTripView } from './trip-view.js?v=lodging-geo-1';
-import { requestRoadPath, routeRequest } from './routing.js?v=endpoints-1';
+import { createTimeBudget, recommendations, durationSource, parseMinutes, formatMinutes, timeKey } from './trip-time.js?v=module-unify-1';
+import { createTripView } from './trip-view.js?v=module-unify-1';
+import { requestRoadPath, routeRequest } from './routing.js?v=module-unify-1';
 import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } from './search.js?v=search-language-1';
 import { availableFeatures, featureDefinitions, featureKeys, featureRequirements, matchesFeatures } from './features.js?v=insights-v1';
 import { buildCollections } from './collections.js?v=insights-v1';
 import journeyRelations from './data/journey-relations.js';
-import {journeyRecommendations,journeyDistanceLabel} from './journey-recommendations.js';
+import {journeyRecommendations,journeyDistanceLabel} from './journey-recommendations.js?v=module-unify-1';
 import { renderPlaceInsights } from './place-insights.js?v=feature-condition-1';
-import videoCatalog from './data/videos.js?v=video-catalog-1';
-import { renderVideoSection, installVkVideoPlayers, publishedPlaceVideoCounts } from './vk-videos.js?v=video-catalog-1';
-const placeVideoCounts=publishedPlaceVideoCounts(videoCatalog);
+import videoCounts from './data/place-video-counts.js';
+const placeVideoCounts=new Map(Object.entries(videoCounts));
+let videoCatalogRequest,videoRendererRequest;
+const loadVideoRenderer=()=>videoRendererRequest??=import('./vk-videos.js?v=video-catalog-1').catch(error=>{videoRendererRequest=null;throw error;});
+const loadVideoCatalog=()=>videoCatalogRequest??=import('./data/videos.js?v=video-catalog-1').then(module=>module.default).catch(error=>{videoCatalogRequest=null;throw error;});
 
 const $ = id => document.getElementById(id);
 const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
@@ -234,8 +236,9 @@ function bookmark(place, className) {
     icon('bookmark') + (className.includes('button ') ? '<span>' + (marked ? 'Сохранено' : 'Сохранить') + '</span>' : '') + '</button>';
 }
 
-function linkPlace(place, label, className = '') {
-  return '<a class="' + className + '" href="' + html(place.path || detailUrl('place', place.id)) + '">' + label + '</a>';
+function linkPlace(place, label, className = '', accessibleName = '') {
+  return '<a class="' + className + '" href="' + html(place.path || detailUrl('place', place.id)) + '"' +
+    (accessibleName ? ' aria-label="' + html(accessibleName) + '"' : '') + '>' + label + '</a>';
 }
 
 function placeImage(place, loading = 'lazy') {
@@ -277,7 +280,7 @@ function placeVideoLink(place) {
 
 function card(place) {
   return '<article class="place-card" style="--tone:var(--' + place.category + ')">' +
-    '<div class="card-media' + (place.cover ? '' : ' no-photo') + '">' + linkPlace(place, placeImage(place)) +
+    '<div class="card-media' + (place.cover ? '' : ' no-photo') + '">' + linkPlace(place, placeImage(place), 'card-media-link', 'Открыть место: ' + place.name) +
     '<span class="card-photo-caption">' + (place.cover ? 'Фото' : 'Без фото') + '</span><div class="card-tools">' +
     tripButton(place, true) + bookmark(place, 'card-bookmark') + '</div></div>' + photoCredit(place.cover, 'card-photo-credit') +
     '<div class="card-body">' + tinyCategory(place) + '<h3>' + linkPlace(place, html(place.name)) + '</h3>' + addressLine(place) + positionTag(place) + placeVideoLink(place) +
@@ -324,7 +327,7 @@ function placeDetail(place) {
     '<h3>Как посетить</h3><p><span class="access-label" data-kind="' + place.access + '">' + html(accessLabels[place.access]) + '</span> ' + positionTag(place) + '</p>' +
     '<p style="margin-top:7px">' + html([place.address, place.visit].filter(Boolean).join('. ')) + '</p>' +
     renderPlaceInsights(place, { mode: 'detail' }) +
-    renderVideoSection('place',place.id,videoCatalog) +
+    '<div data-detail-videos></div>' +
     '<h3>Источники</h3><div id="legacy-place-sources"><a href="' + html(place.path + '#sources-h') + '">Источники на странице места</a></div>' +
     nearby + lodgingBlock + relatedRoutes +
     '<p class="detail-footnote">' + html([place.locationNote, positionNote].filter(Boolean).join(' ')) + ' Расстояние по прямой от Борисоглебска.</p></article>';
@@ -335,7 +338,7 @@ function routeDetail(route) {
     linkPlace(placeById.get(id), html(placeById.get(id).name)) + '</li>').join('');
   return '<article class="detail-main"><div class="route-label">' + icon('route') + html(route.area) + '</div>' +
     '<h2 id="detail-title">' + html(route.name) + '</h2><p class="detail-intro">' + html(route.summary) + '</p>' +
-    renderVideoSection('route',route.id,videoCatalog) +
+    '<div data-detail-videos></div>' +
     '<h3>' + (route.published ? 'Точки ориентирования' : 'Остановки') + '</h3>' +
     ((route.sourceStopCount ?? route.stops.length) > route.stops.length ? '<p class="detail-footnote">В официальном описании: ' + route.sourceStopCount + '. В план можно добавить: ' + route.stops.length + '. Остальные остановки указаны на странице маршрута.</p>' : '') +
     '<ol class="route-stops">' + links + '</ol>' +
@@ -1281,7 +1284,6 @@ function notify(message) {
 }
 
 const detail = $('detail');
-installVkVideoPlayers(detail);
 let placeSources;
 function renderDetailFromUrl() {
   const active = new URL(location.href);
@@ -1293,6 +1295,13 @@ function renderDetailFromUrl() {
     return;
   }
   $('detail-content').innerHTML = place ? placeDetail(place) : routeDetail(route);
+  const videoSlot=$('detail-content').querySelector('[data-detail-videos]');
+  if(videoSlot)Promise.all([loadVideoCatalog(),loadVideoRenderer()]).then(([data,renderer])=>{
+    if(videoSlot.isConnected){
+      renderer.installVkVideoPlayers(detail);
+      videoSlot.innerHTML=renderer.renderVideoSection(place?'place':'route', (place??route).id, data);
+    }
+  }).catch(()=>{if(videoSlot.isConnected)videoSlot.innerHTML='<p><a href="'+html((place??route).path+'#videos-h')+'">Видео на странице путеводителя</a></p>';});
   if (place) {
     const container = $('legacy-place-sources');
     placeSources ||= import('./data/place-sources.js?v=mural-date-1').then(module => module.default);

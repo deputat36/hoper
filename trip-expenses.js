@@ -1,4 +1,4 @@
-import {featureState} from './features.js';
+import {featureState} from './features.js?v=insights-v1';
 export const expenseKey='prikhoperye100.trip.expenses.v1';
 export const expenseCategories=Object.freeze({food:'Питание',stay:'Проживание вне остановок',rental:'Аренда оборудования',entertainment:'Дополнительные развлечения',other:'Прочие расходы',reserve:'Резерв'});
 const validId=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,99}$/.test(id);

@@ -101,6 +101,10 @@ with tempfile.TemporaryDirectory() as tmp:
         new_sha,tree,summary=w.build(root,db,row,work)
         assert new_sha==sha and tree==r['tree_sha'] and summary==r['summary'],'Preview is not deterministic'
         paths=w.cmd(['git','diff','--cached','--name-only'],work).splitlines()
+        assert w.COMPACT_CATALOG in paths
+        try:w.validate_paths([*paths,'data/unrelated.json'],asset)
+        except RuntimeError as err:assert str(err)=='Unexpected generated path; manual review required'
+        else:raise AssertionError('Unrelated data file accepted')
         assert w.SEARCH_VERSION_FILES <= set(paths)
         for incomplete in [set(paths)-{'poisk/index.html'}, w.SEARCH_VERSION_FILES]:
             try:w.verify_search_outputs(work,incomplete)

@@ -1,5 +1,5 @@
-import { canNavigate } from './trip.js';
-import { distanceBetween } from './map-location.js';
+import { canNavigate } from './trip.js?v=storage-status-1';
+import { distanceBetween } from './map-location.js?v=module-unify-1';
 export const optimizationLimit=40;
 const epsilon=0.000001;
 export function proposeTripOrder(places,roundTrip=false) {

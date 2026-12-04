@@ -1,4 +1,4 @@
-import { routePoints } from './trip.js';
+import { routePoints } from './trip.js?v=storage-status-1';
 
 const streetService = 'https://routing.openstreetmap.de/';
 const maxStops = 20;

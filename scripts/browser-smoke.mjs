@@ -51,13 +51,19 @@ try {
   const page = await desktop.newPage();watch(page);
   // A fixed editorial date makes tests independent of later evidence expiry.
   await page.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
+  const startupRequests=[];
+  const recordStartup=request=>startupRequests.push(new URL(request.url()).pathname);
+  page.on('request',recordStartup);
   await go(page,'/');
   await visible(page,'#hero-search');
-  await visible(page,'#card-grid a[href^="/mesta/"]');
+  await visible(page,'#card-grid .place-card h3 a');
+  page.off('request',recordStartup);
+  assert.equal(startupRequests.filter(path=>path==='/data/catalog-compact.js').length,1,'Compact catalogue must load exactly once');
+  for(const path of ['/data/catalog.js','/data/videos.js','/vk-videos.js','/data/search-index.js'])assert(!startupRequests.includes(path),'Unexpected startup request '+path);
   assert.equal(await page.locator('#catalog-fallback').count(),0);
   const unavailable = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   await localOnly(unavailable);
-  await unavailable.route('**/data/catalog.js*',route=>route.abort());
+  await unavailable.route('**/data/catalog-compact.js*',route=>route.abort());
   const staticCatalog = await unavailable.newPage();
   await go(staticCatalog,'/#catalog');
   await staticCatalog.getByRole('link',{name:'Открыть все места и описания',exact:true}).click();
@@ -132,6 +138,8 @@ try {
   await visible(page,'#portal-results a[href="/istoriya/#hist-gorky-1888"]');
   await page.locator('#portal-results a[href="/istoriya/#hist-gorky-1888"]').click();
   await visible(page,'#hist-gorky-1888');
+  await visible(page,'.history-centuries a[href="#century-19"]');
+  assert.equal(await page.locator('#hist-gorky-1888').evaluate(el=>getComputedStyle(el,'::before').width),'12px');
   await page.locator('#hist-gorky-1888 a[href="/mesta/bsk-gorky-house/"]').click();
   await visible(page,'#place-timeline-h');
   await page.locator('a[href="/istoriya/#hist-gorky-1888"]').click();
@@ -599,6 +607,9 @@ try {
   await go(page,'/afisha/#tsarevna-lyagushka-2026-11-28');
   await visible(page,'#afisha-archive #tsarevna-lyagushka-2026-11-28');
   await go(page,'/mesta/bsk-drama/');
+  await visible(page,'.place-key-details:not(.place-quick-facts) dd');
+  assert.match(await page.locator('.place-key-details:not(.place-quick-facts) dd').first().textContent(),/Народная/);
+  assert.equal(await page.locator('.place-key-details:not(.place-quick-facts) > div').first().evaluate(el=>getComputedStyle(el,'::before').width),'21px');
   await visible(page,'#place-events-h');
   assert.equal(await page.locator('[data-event-preview] li:visible').count(),dramaCount);
   await page.locator('[data-event-preview] a[href="/afisha/#golos-epokhi-2026-12-18"]').click();
@@ -638,6 +649,8 @@ try {
   await page.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
   await go(page,'/mesta/kalinino-solnechny/');
   await visible(page,'#insights-h');
+  await visible(page,'.insight-fact dd strong');
+  assert.ok(await page.locator('.insight-fact a').count()>0);
   await visible(page,'.place-photo-request a');
   assert.equal(await page.locator('img[src^="/media/places/"]').count(),0);
   assert.equal(await page.locator('#insights-h').count(),1);
@@ -1280,10 +1293,15 @@ try {
   const phone = await mobile.newPage();watch(phone);
   await phone.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
   await go(phone,'/');
-  assert.match(await phone.locator('.hero-figure img').evaluate(img=>img.currentSrc),/^data:image\/gif/);
-  assert(await phone.locator('.hero-figure').isHidden());
+  await visible(phone,'.hero-figure img');
+  await phone.waitForFunction(()=>{const i=document.querySelector('.hero-figure img');return i?.complete&&i.naturalWidth>0;});
+  assert.match(await phone.locator('.hero-figure img').evaluate(img=>img.currentSrc),/vorona-khoper-2024-thumb\.webp$/);
+  assert.equal(await phone.locator('.home-photo-card').count(),3);
 
   await visible(phone,'#card-grid .place-card');
+  assert.match(await phone.locator('#card-grid .card-media-link').first().getAttribute('aria-label'),/^Открыть место: .+/);
+  const cardAction=await phone.locator('#card-grid .card-add').first().boundingBox();
+  assert(cardAction.width>=44&&cardAction.height>=44,'Mobile route button must have a 44px target');
   await visible(phone,'#hero-search');
   assert(await phone.locator('#hero-search').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight));
   assert.equal(await phone.locator('details.home-disclosure[open]').count(),0);
@@ -1367,6 +1385,8 @@ try {
   await visible(phone,'#map-preview h3 a');
   await phone.locator('#map-fullscreen-toggle').click();
   await visible(phone,'#map-fullscreen[open] .map-stage');
+  assert((await phone.locator('#map-fullscreen .map-stage').boundingBox()).height>=150,'Fullscreen map must retain usable height');
+  await overflow(phone);
   await phone.locator('#map-legend-toggle').click();
   await visible(phone,'#map-legend [data-map-category="stay"]');
   assert(await phone.locator('#map-legend [data-map-category="nature"]').isDisabled());
@@ -1441,20 +1461,44 @@ try {
   assert.match(await phone.locator('.place-location-note').innerText(),/не установлены|требует проверки/);
   await overflow(phone);
   await mobile.close();
-  for (const width of [360,430,768,1024,1920]) {
+  for (const width of [320,390,768,1440,1920]) {
     const context = await browser.newContext({viewport:{width,height:880},deviceScaleFactor:1});
     await localOnly(context);
     const view = await context.newPage();watch(view);
     await view.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
     for (const [path, selector] of [
       ['/','#catalog-title'],['/marshruty/','.route-card'],['/podborki/parking/','#collection-results li'],
+      ['/podborki/','.collection-grid'],['/istoriya/','.history-centuries'],['/goroda/borisoglebsk/','.city-category-nav'],
+      ['/territorii/','.geo-locality summary'],['/lyudi/','#guide-content'],['/media-library/','#guide-content'],
       ['/sravnenie/?add=kalinino-solnechny','.comparison-metric'], ['/mesta/hoper-reserve/','#visit-h'],
       ['/mesta/bsk-museum/','#visit-h'],['/mesta/bsk-drama/','#visit-h'],
       ['/mesta/bsk-city-park/','#visit-h'],['/afisha/','#guide-content'],['/pomoch/','#contribution-form'],
     ]) {
       await go(view,path);
       await visible(view,selector);
+      await view.evaluate(()=>document.fonts.ready.then(()=>true));
       await overflow(view);
+      if(path==='/') {
+        assert.match(await view.locator('body').evaluate(el=>getComputedStyle(el).fontFamily),/Onest/);
+        assert.match(await view.locator('.wordmark').first().evaluate(el=>getComputedStyle(el).fontFamily),/Guide Serif/);
+        assert.match(await view.locator('h1').first().evaluate(el=>getComputedStyle(el).fontFamily),/Manrope/);
+        if(width<=600) assert.equal(await view.locator('.hero-search input').evaluate(el=>getComputedStyle(el).fontSize),'16px');
+      }
+      if(path==='/pomoch/'&&width<=600) assert.equal(await view.locator('.contribution-form input:not([type="hidden"])').first().evaluate(el=>getComputedStyle(el).fontSize),'16px');
+      if(path==='/podborki/') {
+        assert.ok(await view.locator('.collection-tile').count()>=14);
+        const first=view.locator('.collection-tile h3 a').first();
+        await first.focus();
+        assert.equal(await first.evaluate(el=>getComputedStyle(el.closest('.collection-tile')).outlineStyle),'solid');
+      }
+      if(path==='/istoriya/') {
+        assert.ok(await view.locator('.history-centuries a').count()>=4);
+        assert.ok(await view.locator('.history-photo').count()>0);
+        const img=view.locator('.history-photo img').first();
+        await img.scrollIntoViewIfNeeded();
+        await img.evaluate(el=>el.decode());
+        assert.ok(await img.evaluate(el=>el.naturalWidth>0));
+      }
     }
     await context.close();
   }
@@ -1496,6 +1540,7 @@ try {
   const fixtureVideo={id:'fixture-video',title:'Тест видео',description:'',source:'https://vkvideo.ru/video-1_2',contributorId:'fixture-author',placeIds:['bsk-museum'],routeIds:[],order:1,published:true};
   const fixtureCatalog={contributors:{'fixture-author':{name:'Тестовый автор'}},videos:[fixtureVideo,{...fixtureVideo,id:'fixture-draft',source:'https://vkvideo.ru/video-1_3',placeIds:['bsk-gallery'],published:false},{...fixtureVideo,id:'fixture-route',source:'https://vkvideo.ru/video-1_4',placeIds:[],routeIds:['borisoglebsk-center']}]};
   await videoCatalogContext.route(/\/data\/videos\.js(?:\?.*)?$/,route=>route.fulfill({status:200,contentType:'text/javascript',body:'export default '+JSON.stringify(fixtureCatalog)+';'}));
+  await videoCatalogContext.route(/\/data\/place-video-counts\.js(?:\?.*)?$/,route=>route.fulfill({status:200,contentType:'text/javascript',body:'export default {"bsk-museum":1};'}));
   const videoCatalogPage=await videoCatalogContext.newPage();watch(videoCatalogPage);
   await go(videoCatalogPage,'/?video=1#catalog');
   await visible(videoCatalogPage,'#card-grid .place-video-link[href="/mesta/bsk-museum/#videos-h"]');
@@ -1516,6 +1561,13 @@ try {
   await visible(videoCatalogPage,'#card-grid .place-video-link');
   assert.equal(await videoCatalogPage.locator('#card-grid .place-card').count(),1);
   await overflow(videoCatalogPage);
+  // The legacy modal loads the detailed video data and renderer only when opened.
+  const videoRequests=[];
+  videoCatalogPage.on('request',request=>videoRequests.push(new URL(request.url()).pathname));
+  await go(videoCatalogPage,'/?place=bsk-museum');
+  await visible(videoCatalogPage,'#detail[open] [data-detail-videos] .vk-video-card');
+  assert(videoRequests.includes('/data/videos.js'));
+  assert(videoRequests.includes('/vk-videos.js'));
   await videoCatalogContext.close();
   const videoContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   await localOnly(videoContext);
