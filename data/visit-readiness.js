@@ -1342,6 +1342,20 @@ export default {
       }
     }
   ],
+  "tantsyrey-memory": [
+    {
+      "key": "contacts",
+      "text": "Телефон образовательной организации из федерального каталога. Уточните возможность визита, дату и состав группы.",
+      "source": "refresh014-tants-museum",
+      "label": "Школьный музей Победы · Танцырей",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-tantsyreyskaya-sosh/",
+      "checked": "2026-12-05",
+      "phone": {
+        "number": "+74735474574",
+        "label": "+7 (47354) 7-45-74"
+      }
+    }
+  ],
   "tretyaki-dk": [
     {
       "key": "booking",
@@ -1508,6 +1522,16 @@ export default {
       }
     }
   ],
+  "makashevka-school-museum": [
+    {
+      "key": "booking",
+      "text": "Краеведческая публикация 2020 года описывает старую деревянную школу как закрытую из-за аварийного состояния. Завершение ремонта не подтверждено. Не входите в старое здание; наличие и местонахождение доступной коллекции уточняйте у образовательной организации.",
+      "source": "refresh014-makash-warning",
+      "label": "Наша история · краеведческое описание Макашевки, 2020",
+      "url": "https://nashahistory.ru/node/4938",
+      "checked": "2026-12-05"
+    }
+  ],
   "makashevka-library": [
     {
       "key": "hours",
@@ -1529,21 +1553,29 @@ export default {
   "bogana-heritage-museum": [
     {
       "key": "contacts",
-      "text": "В карточке проекта Музея Победы указан телефон школы +7 (47354) 7-33-43; адрес — улица Революционная.",
-      "source": "release80-bogana-museum",
-      "label": "Школьный Музей Победы · Наше наследие",
+      "text": "Федеральный каталог подтверждает телефон школы. Посещение музея, допуск внешних гостей и время экскурсии согласуйте с администрацией.",
+      "source": "refresh014-bogana-museum",
+      "label": "Школьный музей Победы · Богана",
       "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-boganskaya-sosh/",
-      "checked": "2026-11-30"
+      "checked": "2026-12-05",
+      "phone": {
+        "number": "+74735473343",
+        "label": "+7 (47354) 7-33-43"
+      }
     }
   ],
   "gubari-memory-museum": [
     {
       "key": "contacts",
-      "text": "Опубликованный телефон учреждения: +7 (47354) 7-65-29.",
-      "source": "release80-gubari-museum",
-      "label": "Школьный Музей Победы · На волнах памяти",
+      "text": "Контакт образовательной организации по федеральному каталогу. Свободный вход не подтверждён, согласуйте экскурсию заранее.",
+      "source": "refresh014-gubari-museum",
+      "label": "Школьный музей Победы · Губари",
       "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-gubarevskaya-sosh/",
-      "checked": "2026-11-30"
+      "checked": "2026-12-05",
+      "phone": {
+        "number": "+74735476529",
+        "label": "+7 (47354) 7-65-29"
+      }
     }
   ],
   "bsk-nature-privoronye-museum": [
