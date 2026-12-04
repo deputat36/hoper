@@ -24,9 +24,9 @@ import journeyRelations from './data/journey-relations.js';
 import {journeyRecommendations,journeyDistanceLabel} from './journey-recommendations.js?v=module-unify-1';
 import { renderPlaceInsights } from './place-insights.js?v=feature-condition-1';
 import videoCounts from './data/place-video-counts.js';
-import { renderVideoSection, installVkVideoPlayers } from './vk-videos.js?v=video-catalog-1';
 const placeVideoCounts=new Map(Object.entries(videoCounts));
-let videoCatalogRequest;
+let videoCatalogRequest,videoRendererRequest;
+const loadVideoRenderer=()=>videoRendererRequest??=import('./vk-videos.js?v=video-catalog-1').catch(error=>{videoRendererRequest=null;throw error;});
 const loadVideoCatalog=()=>videoCatalogRequest??=import('./data/videos.js?v=video-catalog-1').then(module=>module.default).catch(error=>{videoCatalogRequest=null;throw error;});
 
 const $ = id => document.getElementById(id);
@@ -1284,7 +1284,6 @@ function notify(message) {
 }
 
 const detail = $('detail');
-installVkVideoPlayers(detail);
 let placeSources;
 function renderDetailFromUrl() {
   const active = new URL(location.href);
@@ -1297,8 +1296,11 @@ function renderDetailFromUrl() {
   }
   $('detail-content').innerHTML = place ? placeDetail(place) : routeDetail(route);
   const videoSlot=$('detail-content').querySelector('[data-detail-videos]');
-  if(videoSlot)loadVideoCatalog().then(data=>{
-    if(videoSlot.isConnected)videoSlot.innerHTML=renderVideoSection(place?'place':'route', (place??route).id, data);
+  if(videoSlot)Promise.all([loadVideoCatalog(),loadVideoRenderer()]).then(([data,renderer])=>{
+    if(videoSlot.isConnected){
+      renderer.installVkVideoPlayers(detail);
+      videoSlot.innerHTML=renderer.renderVideoSection(place?'place':'route', (place??route).id, data);
+    }
   }).catch(()=>{if(videoSlot.isConnected)videoSlot.innerHTML='<p><a href="'+html((place??route).path+'#videos-h')+'">Видео на странице путеводителя</a></p>';});
   if (place) {
     const container = $('legacy-place-sources');

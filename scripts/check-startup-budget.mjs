@@ -31,7 +31,7 @@ const totals=rows.reduce((t,r)=>({bytes:t.bytes+r.bytes,gzip:t.gzip+r.gzip}),{by
 assert.ok(rows.some(r=>r.path==='data/catalog-compact.js'));
 assert.ok(!rows.some(r=>r.path==='data/catalog.js'),'Full editorial catalogue must not be in the startup graph');
 assert.ok(rows.some(r=>r.path==='data/place-video-counts.js'));
-assert.ok(!rows.some(r=>r.path==='data/videos.js'),'Full video catalogue must be loaded on demand');
+assert.ok(!rows.some(r=>r.path==='data/videos.js'||r.path==='vk-videos.js'),'Full video catalogue and renderer must be loaded on demand');
 assert.ok(!rows.some(r=>r.path==='data/search-index.js'),'Full site-search index must remain off the homepage static dependency graph');
 assert.ok(!rows.some(r=>r.path==='data/place-sources.js'||r.path==='data/visit-readiness.js'),'Detailed evidence must remain on demand');
 assert.ok(totals.bytes<=1_600_000,'Homepage startup CSS/JS exceeded 1.6 MB uncompressed; review before increasing');

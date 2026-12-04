@@ -51,11 +51,15 @@ try {
   const page = await desktop.newPage();watch(page);
   // A fixed editorial date makes tests independent of later evidence expiry.
   await page.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
+  const startupRequests=[];
+  const recordStartup=request=>startupRequests.push(new URL(request.url()).pathname);
+  page.on('request',recordStartup);
   await go(page,'/');
   await visible(page,'#hero-search');
-  await visible(page,'#card-grid a[href^="/mesta/"]');
-  assert(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname==='/data/catalog-compact.js')));
-  assert(!await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname==='/data/catalog.js')));
+  await visible(page,'#card-grid .place-card h3 a');
+  page.off('request',recordStartup);
+  assert.equal(startupRequests.filter(path=>path==='/data/catalog-compact.js').length,1,'Compact catalogue must load exactly once');
+  for(const path of ['/data/catalog.js','/data/videos.js','/vk-videos.js','/data/search-index.js'])assert(!startupRequests.includes(path),'Unexpected startup request '+path);
   assert.equal(await page.locator('#catalog-fallback').count(),0);
   const unavailable = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   await localOnly(unavailable);
@@ -1557,6 +1561,13 @@ try {
   await visible(videoCatalogPage,'#card-grid .place-video-link');
   assert.equal(await videoCatalogPage.locator('#card-grid .place-card').count(),1);
   await overflow(videoCatalogPage);
+  // The legacy modal loads the detailed video data and renderer only when opened.
+  const videoRequests=[];
+  videoCatalogPage.on('request',request=>videoRequests.push(new URL(request.url()).pathname));
+  await go(videoCatalogPage,'/?place=bsk-museum');
+  await visible(videoCatalogPage,'#detail[open] [data-detail-videos] .vk-video-card');
+  assert(videoRequests.includes('/data/videos.js'));
+  assert(videoRequests.includes('/vk-videos.js'));
   await videoCatalogContext.close();
   const videoContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   await localOnly(videoContext);
