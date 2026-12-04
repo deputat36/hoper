@@ -47,14 +47,32 @@ function withBreadcrumbs(html, name, directory, items) {
   return pattern.test(html) ? html.replace(pattern, () => block) : html.replace('</head>', () => block + '</head>');
 }
 
-function routeCard(route, showIcon) {
+function routeVisual(route, places) {
+  const place = route.stops.map(id => places.get(id)).find(p => p?.cover?.thumb && p.cover.source && p.cover.licenseUrl);
+  if (place) {
+    const c = place.cover;
+    return '<figure class="route-visual route-visual-photo"><a href="' + guideText(route.path) +
+      '" tabindex="-1" aria-hidden="true"><img src="' + guideText(c.thumb) + '" alt="" width="' + c.thumbWidth +
+      '" height="' + Math.round(c.thumbWidth * c.height / c.width) + '" loading="lazy" decoding="async"></a><figcaption>' +
+      guideText(place.name) + ' · Фото ' + guideText(c.author) + ' · ' + guideText(c.year) +
+      ' · <a href="' + guideText(c.source) + '" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="' +
+      guideText(c.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + guideText(c.license) +
+      '</a> · Кадрирование и размер изменены</figcaption></figure>';
+  }
+  const count = route.stops.length;
+  return '<div class="route-visual route-visual-scheme" aria-hidden="true"><div class="route-stop-dots">' +
+    route.stops.map((_, i) => '<span>' + (i + 1) + '</span>').join('') +
+    '</div><small>Остановки в плане · не карта</small></div>';
+}
+
+function routeCard(route, showIcon, places) {
   const count = route.stops.length;
   const points = route.navigationPoints;
   const described = route.sourceStopCount ?? count;
   const label = described + ' ' + stopNouns[plural.select(described)] + (described > count ? ' · ' + count + ' в плане' : '') + ' · ' +
     (points ? points + ' для навигатора' : 'точки для навигатора уточняются');
   const icon = showIcon ? '<svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>' : '';
-  return '<article class="route-card"><div class="route-label">' + icon +
+  return '<article class="route-card">' + routeVisual(route, places) + '<div class="route-label">' + icon +
     guideText(route.area) + '</div><h3><a href="' + guideText(route.path) + '">' + guideText(route.name) +
     '</a></h3><p>' + guideText(route.summary) + '</p><p class="route-meta' + (points < 2 ? ' caution' : '') +
     '">' + label + '</p>'+guideVideoLink(route,videosFor('route',route.id,videoCatalog).length)+'</article>';
@@ -82,16 +100,16 @@ async function updateCollections(places, asOf) {
 async function updateRoutes(catalog) {
   const home = fileUrl('index.html');
   const homePage = await readFile(home, 'utf8');
-  const featured = catalog.routes.slice(0, 3).map(route => routeCard(route, true)).join('\n');
+  const places = new Map(catalog.places.map(place => [place.id, place]));
+  const featured = catalog.routes.slice(0, 3).map(route => routeCard(route, true, places)).join('\n');
   await writeFile(home, replaceRegion(homePage, /<!-- home-routes:start -->[\s\S]*?<!-- home-routes:end -->/,
     '<!-- home-routes:start -->\n' + featured + '\n<!-- home-routes:end -->', 'home routes'));
 
-  const places = new Map(catalog.places.map(place => [place.id, place]));
   const regions = Map.groupBy(catalog.routes, route => places.get(route.stops[0]).region);
   const routeGroups = [...regions].map(([region, routes], i) => (
     '<section class="guide-section" aria-labelledby="region-' + (i + 1) + '"><h2 id="region-' + (i + 1) +
     '">' + guideText(region) + '</h2><div class="routes-grid">\n' +
-    routes.map(route => routeCard(route, false)).join('\n') + '\n</div></section>'
+    routes.map(route => routeCard(route, false, places)).join('\n') + '\n</div></section>'
   )).join('\n');
   const path = fileUrl('marshruty/index.html');
   const page = replaceRegion(await readFile(path, 'utf8'), /<!-- route-cards:start -->[\s\S]*?<!-- route-cards:end -->/,

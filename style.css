@@ -957,3 +957,16 @@ dialog.trip-readiness-dialog { width:min(680px,calc(100% - 24px)); }
   .home-explore-links a { padding:8px; gap:7px; }
   .home-explore-icon { width:30px; height:30px; }
 }
+
+/* Route cards: an actual stop photograph, or a clearly non-geographic itinerary diagram. */
+.route-visual { margin:0 0 14px; border-radius:10px; overflow:hidden; background:var(--leaf); }
+.route-visual-photo img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.route-visual-photo figcaption { padding:7px 9px; font-size:.72rem; line-height:1.4; color:var(--muted); overflow-wrap:anywhere; }
+.route-visual-photo figcaption a { color:var(--green); text-underline-offset:2px; }
+.route-visual-scheme { min-height:110px; display:grid; align-content:center; gap:13px; padding:12px; color:var(--green); text-align:center; }
+.route-stop-dots { display:flex; align-items:center; justify-content:center; gap:0; }
+.route-stop-dots span { display:grid; place-items:center; flex:0 0 28px; height:28px; border:1px solid var(--green); border-radius:50%; background:var(--surface); color:var(--green); font-weight:700; font-size:.8rem; }
+.route-stop-dots span+span { margin-left:9px; position:relative; }
+.route-stop-dots span+span::before { content:""; position:absolute; width:9px; height:1px; left:-10px; background:var(--green); }
+.route-visual-scheme small { font-size:.78rem; }
+.route-card .route-visual + .route-label { margin-bottom:8px; }
