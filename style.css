@@ -570,8 +570,8 @@ main > .route-section { background:var(--section-bg); border-block:1px solid var
 .section-heading h2, .catalog > h2 { letter-spacing:-.025em; }
 .place-card, .route-card, .trip-start { box-shadow:var(--shadow); }
 .card-media, .detail-img { background:var(--section-bg); }
-.card-media.no-photo { aspect-ratio:auto; min-height:74px; }
-.card-media.no-photo > a { min-height:74px; padding-right:100px; }
+.card-media.no-photo { aspect-ratio:auto; min-height:56px; }
+.card-media.no-photo > a { min-height:56px; padding-right:106px; }
 .place-image-placeholder { display:flex; align-items:center; justify-content:flex-start; gap:10px; padding:16px; color:var(--muted); font-size:.84rem; }
 .place-image-placeholder .icon { width:27px; height:27px; opacity:1; color:var(--tone,var(--green)); }
 .card-media.no-photo .card-photo-caption { display:none; }
@@ -583,7 +583,7 @@ main > .route-section { background:var(--section-bg); border-block:1px solid var
 .card-bottom { border-color:var(--border); }
 .card-body > p { color:var(--muted); }
 .empty,.trip-stops li,.trip-actions,.map-toolbar,.map-note { background:var(--section-bg); }
-@media(max-width:470px) { main > .catalog { padding-inline:10px; margin-block:8px 26px; } main > .trip-starts { padding-block:12px; } .card-media.no-photo > a { min-height:78px; } }
+@media(max-width:470px) { main > .catalog { padding-inline:10px; margin-block:8px 26px; } main > .trip-starts { padding-block:12px; } }
 
 /* Search-first home: one primary action, optional details below results. */
 .hero { background:#f2f6f2; }
@@ -928,10 +928,13 @@ dialog.trip-readiness-dialog { width:min(680px,calc(100% - 24px)); }
 .hero-figure img { aspect-ratio: 4/3; }
 .card-media:not(.no-photo) { aspect-ratio: 16/10; }
 .card-media.no-photo { background: radial-gradient(ellipse at 20% 100%,color-mix(in srgb,var(--tone,var(--green)) 13%,transparent),transparent 70%), var(--leaf); }
-.card-media.no-photo .place-image-placeholder .icon { width:34px; height:34px; padding:5px; box-sizing:content-box; border:1px solid color-mix(in srgb,var(--tone,var(--green)) 30%,transparent); border-radius:12px; background:var(--surface); }
+.card-media.no-photo .place-image-placeholder .icon { flex:none; width:24px; height:24px; padding:4px; box-sizing:content-box; border:1px solid color-mix(in srgb,var(--tone,var(--green)) 30%,transparent); border-radius:12px; background:var(--surface); }
 .card-body > p { -webkit-line-clamp:2; }
 .home-explore { margin-block:32px 24px; }
 .home-explore h2 { font-size:clamp(1.55rem,2.7vw,2.25rem); margin-bottom:16px; }
+.home-explore > .section-heading { align-items:center; flex-direction:row; flex-wrap:wrap; gap:6px 12px; margin-bottom:12px; }
+.home-explore > .section-heading h2 { margin:0; }
+.home-explore > .section-heading a { display:inline-flex; align-items:center; min-height:44px; }
 .home-photo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
 .home-photo-card { margin:0; min-width:0; overflow:hidden; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); }
 .home-photo-card > a { display:block; color:var(--ink); text-decoration:none; }
@@ -976,7 +979,9 @@ dialog.trip-readiness-dialog { width:min(680px,calc(100% - 24px)); }
 .home-explore-icon, .trip-start > .icon:first-child, .guide-list-icon { background-color:var(--brand-icon-tile); }
 .home-explore-icon .icon, .trip-start > .icon:first-child, .card-category .icon, .category .icon { stroke-width:var(--brand-icon-stroke); }
 .card-media.no-photo { background-image:var(--brand-river-pattern), radial-gradient(ellipse at 20% 100%,color-mix(in srgb,var(--tone,var(--green)) 13%,transparent),transparent 70%); background-repeat:no-repeat; background-position:right center; background-size:200px auto,100% 100%; }
-.card-media.no-photo .place-image-placeholder { position:relative; }
+.card-media.no-photo .place-image-placeholder { position:relative; min-height:56px; padding:6px 10px; gap:7px; height:auto; }
+.card-media.no-photo .place-image-placeholder > span { min-width:0; overflow-wrap:anywhere; }
+.card-media.no-photo .card-tools { top:6px; right:8px; }
 .card-media.no-photo .place-image-placeholder .icon { border-radius:12px; background:var(--surface); }
 .route-visual-scheme { background-image:var(--brand-river-pattern); background-size:220px auto; background-repeat:no-repeat; background-position:right bottom; }
 .route-visual-scheme small { background:var(--leaf); width:fit-content; max-width:100%; margin-inline:auto; padding-inline:6px; border-radius:4px; }
