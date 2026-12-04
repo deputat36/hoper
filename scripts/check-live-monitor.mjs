@@ -15,6 +15,23 @@ m=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 
 class LiveChecks(unittest.TestCase):
+    def test_controlled_release_isolation(self):
+        with patch.object(m,'fetch',return_value=(b'not found','text/html')) as fetch:
+            m.verify_release_isolation()
+        requests={call.args[0]:call.kwargs for call in fetch.call_args_list}
+        self.assertIn('/editor-server/public/index.php',requests)
+        self.assertIn('/editor-preview/index.html',requests)
+        self.assertIn('/tools/editor/index.html',requests)
+        self.assertIn('/scripts/stage-public-pages.py',requests)
+        self.assertEqual(len(requests),6)
+        self.assertTrue(all(options==dict(expected=404,retries=2,fresh=True) for options in requests.values()))
+
+    def test_controlled_release_rejects_served_operational_file(self):
+        error=m.LiveRequestError('expected HTTP 404, got 200')
+        with patch.object(m,'fetch',side_effect=error):
+            with self.assertRaisesRegex(m.LiveRequestError,'got 200'):
+                m.verify_release_isolation()
+
     def test_digest(self):
         m.match_digest(b'correct',sha256(b'correct').hexdigest())
         with self.assertRaises(RuntimeError):

@@ -256,6 +256,7 @@ def main(receipt=False):
 
     fingerprint_count = verify_release_files()
     if receipt:
+        verify_release_isolation()
         verify_release_receipt()
     print(f"Live site: homepage + {len(sample_paths)} representative pages + comparison + search + {len(assets)} assets; "
           f"{len(urls)} unique sitemap URLs; custom HTTP 404; canonical/SEO metadata passed. "
@@ -264,6 +265,21 @@ def main(receipt=False):
 def verify_release_receipt():
     expected = sha256((ROOT / "release-revision.json").read_bytes()).hexdigest()
     fetch_matching("/release-revision.json", lambda body: match_digest(body, expected))
+
+
+def verify_release_isolation():
+    # Probe known paths so legacy root publication cannot pass the staged release check.
+    paths = (
+        "/editor-server/public/index.php",
+        "/editor-preview/index.html",
+        "/tools/editor/index.html",
+        "/scripts/stage-public-pages.py",
+        "/docs/public-release-runbook.md",
+        "/.github/workflows/controlled-public-release.yml",
+    )
+    for path in paths:
+        fetch(path, expected=404, retries=2, fresh=True)
+    print(f"Controlled release isolation: {len(paths)} private or operational paths returned HTTP 404.")
 
 
 if __name__ == "__main__":

@@ -251,7 +251,11 @@ with (ROOT / 'data/places.csv').open(encoding='utf-8-sig', newline='') as stream
     rows = list(csv.DictReader(stream, delimiter=';'))
 if len(rows) != len(ids) or {r['ID'] for r in rows} != ids:
     fail('Catalog and CSV IDs differ')
+csv_by_id = {r['ID']: r for r in rows}
 for p in places:
+    row = csv_by_id.get(p['id'])
+    if row is not None and row.get('Адрес') != (p.get('address') or ''):
+        fail(f"{p['id']}: CSV address differs from catalog")
     if not sources.get(p['id']):
         fail(f"{p['id']}: no public sources")
     if DOMAIN + p['path'] not in urls:
