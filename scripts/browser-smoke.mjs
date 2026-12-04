@@ -1280,8 +1280,10 @@ try {
   const phone = await mobile.newPage();watch(phone);
   await phone.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
   await go(phone,'/');
-  assert.match(await phone.locator('.hero-figure img').evaluate(img=>img.currentSrc),/^data:image\/gif/);
-  assert(await phone.locator('.hero-figure').isHidden());
+  await visible(phone,'.hero-figure img');
+  await phone.waitForFunction(()=>{const i=document.querySelector('.hero-figure img');return i?.complete&&i.naturalWidth>0;});
+  assert.match(await phone.locator('.hero-figure img').evaluate(img=>img.currentSrc),/vorona-khoper-2024-thumb\.webp$/);
+  assert.equal(await phone.locator('.home-photo-card').count(),3);
 
   await visible(phone,'#card-grid .place-card');
   await visible(phone,'#hero-search');
