@@ -51,9 +51,8 @@ function routeVisual(route, places) {
   const place = route.stops.map(id => places.get(id)).find(p => p?.cover?.thumb && p.cover.source && p.cover.licenseUrl);
   if (place) {
     const c = place.cover;
-    return '<figure class="route-visual route-visual-photo"><a href="' + guideText(route.path) +
-      '" tabindex="-1" aria-hidden="true"><img src="' + guideText(c.thumb) + '" alt="" width="' + c.thumbWidth +
-      '" height="' + Math.round(c.thumbWidth * c.height / c.width) + '" loading="lazy" decoding="async"></a><figcaption>' +
+    return '<figure class="route-visual route-visual-photo"><img src="' + guideText(c.thumb) + '" alt="" width="' + c.thumbWidth +
+      '" height="' + Math.round(c.thumbWidth * c.height / c.width) + '" loading="lazy" decoding="async"><figcaption>' +
       guideText(place.name) + ' · Фото ' + guideText(c.author) + ' · ' + guideText(c.year) +
       ' · <a href="' + guideText(c.source) + '" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="' +
       guideText(c.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + guideText(c.license) +
