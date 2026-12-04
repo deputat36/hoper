@@ -1,0 +1,130 @@
+{
+  "base": "3435ef4688d10c837cda04969b8d56592c292dab",
+  "sources": {
+    "refresh013-petro-school": {
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-bgo-sosh-6-s-petrovskoe/",
+      "label": "Школьный музей Победы · Петровское",
+      "checked": "2026-12-05"
+    },
+    "refresh013-chig-school": {
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-chigorakskaya-sosh/",
+      "label": "Школьный музей Победы · Чигорак",
+      "checked": "2026-12-05"
+    },
+    "refresh013-tret-school": {
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-tretyakovskaya-sosh/",
+      "label": "Школьный музей Победы · Третьяки",
+      "checked": "2026-12-05"
+    },
+    "refresh013-orion": {
+      "url": "https://orioncentr.ru/documents/school-museum/katalog-shkolnyh-muzeev/borisoglebskij-rajon/",
+      "label": "Орион · каталог школьных музеев БГО",
+      "checked": "2026-12-05"
+    },
+    "refresh013-gallery": {
+      "url": "https://bloknotborisoglebsk.ru/news/nikolay-tretyakov-peredal-v-dar-novomu-kulturno-do-1065719",
+      "label": "Информация администрации БГО от 04.02.2019 · галерея в КДЦ",
+      "checked": "2026-12-05"
+    },
+    "refresh013-estate": {
+      "url": "https://base.garant.ru/414253375/",
+      "label": "Приказ Минархитектуры Воронежской области от 21.04.2026 № 45-01-04/182 (поисковая копия)",
+      "checked": "2026-12-05"
+    },
+    "refresh013-estate-report": {
+      "url": "https://ria-glas.ru/2021/novosti/potomok-dvoryan-zveginczovyh-posetil-rodovoe-gnezdo/",
+      "label": "Глас-Медиа · усадьба и её история, 2021",
+      "checked": "2026-12-05"
+    }
+  },
+  "create": [],
+  "update": [
+    {
+      "id": "petrovskoe-history-museum",
+      "facts": {
+        "contacts": {
+          "text": "В федеральном проекте «Школьный музей Победы» опубликован телефон образовательной организации. Согласуйте посещение музея с администрацией школы.",
+          "source": "refresh013-petro-school",
+          "phone": {
+            "number": "+74735471906",
+            "label": "+7 (47354) 7-19-06"
+          }
+        },
+        "booking": {
+          "text": "Музей находится в школе № 6, а не в отдельном общедоступном музейном здании. Внешним посетителям необходимо заранее согласовать экскурсию со школой.",
+          "source": "refresh013-petro-school"
+        }
+      }
+    },
+    {
+      "id": "chigorak-russian-hut",
+      "facts": {
+        "location": {
+          "text": "Адрес образовательной организации по карточке проекта «Школьный музей Победы»: Первомайский переулок, 7, село Чигорак. Вход для посетителей уточняйте у школы.",
+          "source": "refresh013-chig-school"
+        },
+        "contacts": {
+          "text": "В опубликованной карточке музея указан телефон школы. Согласуйте дату, состав группы и допуск.",
+          "source": "refresh013-chig-school",
+          "phone": {
+            "number": "+74735470694",
+            "label": "+7 (47354) 7-06-94"
+          }
+        }
+      }
+    },
+    {
+      "id": "tretyaki-native-land",
+      "facts": {
+        "location": {
+          "text": "В федеральном каталоге указан адрес Третьяковской СОШ: улица Свободы, 5. Посещение согласуйте со школой.",
+          "source": "refresh013-tret-school"
+        },
+        "contacts": {
+          "text": "Телефон образовательной организации в карточке музея.",
+          "source": "refresh013-tret-school",
+          "phone": {
+            "number": "+74735477588",
+            "label": "+7 (47354) 7-75-88"
+          }
+        },
+        "exhibition": {
+          "text": "По областному каталогу музей открыт 17 января 2006 года. Художественная экспозиция посвящена местной природе, истории Третьяков и русской культуре. Актуальный состав выставки уточняйте у школы.",
+          "source": "refresh013-orion"
+        }
+      },
+      "previous_facts": {
+        "exhibition": {
+          "text": "В каталоге «Ориона» указаны краеведческие разделы музея и дата открытия — 17 января 2006 года.",
+          "source": "release18-school-catalog"
+        }
+      }
+    },
+    {
+      "id": "tretyaki-art-gallery",
+      "facts": {
+        "location": {
+          "text": "В сообщении администрации БГО от февраля 2019 года выставочный зал с подаренными картинами указан на втором этаже культурно-досугового центра. Действующее расположение и доступность уточняйте у КДЦ.",
+          "source": "refresh013-gallery"
+        },
+        "booking": {
+          "text": "Перед поездкой уточните у культурно-досугового центра, открыта ли выставка для индивидуальных посетителей или требуется согласованная экскурсия.",
+          "source": "refresh013-gallery"
+        }
+      }
+    },
+    {
+      "id": "petrovskoe-zvegintsov-estate",
+      "facts": {
+        "heritage": {
+          "text": "Усадьба упомянута под названием «Усадьба Звягинцевых» в приказе об изменениях правил землепользования БГО от 21 апреля 2026 года; в поисковой копии приведена ссылка на утверждение границ территории памятника в 2025 году. Это не подтверждает открытый доступ.",
+          "source": "refresh013-estate"
+        },
+        "format": {
+          "text": "По местной публикации 2021 года на территории имения ранее работали мельницы и существовала узкоколейная связь со станцией Звегинцево. После национализации усадьба использовалась как дом отдыха. Осмотр возможен только с разрешённой общедоступной территории, если такая доступна.",
+          "source": "refresh013-estate-report"
+        }
+      }
+    }
+  ]
+}
