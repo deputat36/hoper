@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Smoke-test the real GitHub Pages custom domain after a successful deployment."""
+from argparse import ArgumentParser
 from html.parser import HTMLParser
 from pathlib import Path
 from time import sleep
@@ -174,7 +175,9 @@ def check_html(path):
         raise RuntimeError(f"{path}: missing/duplicate title, H1, description or canonical")
     return page
 
-def main():
+def main(receipt=False):
+    if receipt:
+        verify_release_receipt()
     body, content_type = fetch("/", retries=8)
     if "text/html" not in content_type.lower():
         raise RuntimeError(f"Homepage is not HTML: {content_type}")
@@ -252,13 +255,44 @@ def main():
         raise RuntimeError("Custom 404 content was not served")
 
     fingerprint_count = verify_release_files()
+    if receipt:
+        verify_release_isolation()
+        verify_release_receipt()
     print(f"Live site: homepage + {len(sample_paths)} representative pages + comparison + search + {len(assets)} assets; "
           f"{len(urls)} unique sitemap URLs; custom HTTP 404; canonical/SEO metadata passed. "
           f"Exact sitemap URL set and SHA256 of {fingerprint_count} representative files matched checkout.")
 
+def verify_release_receipt():
+    expected = sha256((ROOT / "release-revision.json").read_bytes()).hexdigest()
+    fetch_matching("/release-revision.json", lambda body: match_digest(body, expected))
+
+
+def verify_release_isolation():
+    # Probe known paths so legacy root publication cannot pass the staged release check.
+    paths = (
+        "/editor-server/public/index.php",
+        "/editor-preview/index.html",
+        "/tools/editor/index.html",
+        "/scripts/stage-public-pages.py",
+        "/docs/public-release-runbook.md",
+        "/.github/workflows/controlled-public-release.yml",
+    )
+    for path in paths:
+        fetch(path, expected=404, retries=2, fresh=True)
+    print(f"Controlled release isolation: {len(paths)} private or operational paths returned HTTP 404.")
+
+
 if __name__ == "__main__":
+    parser = ArgumentParser()
+    parser.add_argument("--controlled-stage", type=Path,
+                        help="Verify an approved staged artifact including its release receipt")
+    args = parser.parse_args()
     try:
-        main()
+        if args.controlled_stage:
+            ROOT = args.controlled_stage.resolve()
+            HOST = (ROOT / "CNAME").read_text(encoding="utf-8").strip()
+            BASE = "https://" + HOST
+        main(receipt=args.controlled_stage is not None)
     except ReleaseMismatch as error:
         print(f"RELEASE NOT CONFIRMED: {error}", file=sys.stderr)
         sys.exit(2)

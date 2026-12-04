@@ -6,7 +6,12 @@ permissions:
   contents: read
 jobs:
   live:
-    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')
+    # The controlled job verifies its approved artifact before reporting success.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'github-pages' &&
+      !endsWith(github.event.deployment_status.environment_url, '/release-revision.json'))
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
