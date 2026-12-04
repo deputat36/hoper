@@ -57,3 +57,27 @@ jobs:
           name: entity-refresh-preview
           path: ${{ runner.temp }}/refresh-result/
           retention-days: 7
+  assemble_release:
+    needs: preview
+    if: github.event_name == 'push' && github.ref == 'refs/heads/research/entity-refresh-001-004-consolidated'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 43d2a52b362f5aac8bd7db33d8ea0d8c11bc33d5
+      - uses: actions/download-artifact@v4
+        with:
+          name: entity-refresh-preview
+          path: ${{ runner.temp }}/refresh-result
+      - name: Materialize validated release branch (never main)
+        run: |
+          set -euo pipefail
+          cmp "$RUNNER_TEMP/refresh-result/generated.patch" "$RUNNER_TEMP/refresh-result/rebuilt.patch"
+          git apply --index "$RUNNER_TEMP/refresh-result/generated.patch"
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Content: verified entity refresh release for 18 BGO places"
+          git push origin HEAD:refs/heads/release/entity-refresh-001-005-validated
