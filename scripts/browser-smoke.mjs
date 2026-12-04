@@ -1534,6 +1534,7 @@ try {
   const fixtureVideo={id:'fixture-video',title:'Тест видео',description:'',source:'https://vkvideo.ru/video-1_2',contributorId:'fixture-author',placeIds:['bsk-museum'],routeIds:[],order:1,published:true};
   const fixtureCatalog={contributors:{'fixture-author':{name:'Тестовый автор'}},videos:[fixtureVideo,{...fixtureVideo,id:'fixture-draft',source:'https://vkvideo.ru/video-1_3',placeIds:['bsk-gallery'],published:false},{...fixtureVideo,id:'fixture-route',source:'https://vkvideo.ru/video-1_4',placeIds:[],routeIds:['borisoglebsk-center']}]};
   await videoCatalogContext.route(/\/data\/videos\.js(?:\?.*)?$/,route=>route.fulfill({status:200,contentType:'text/javascript',body:'export default '+JSON.stringify(fixtureCatalog)+';'}));
+  await videoCatalogContext.route(/\/data\/place-video-counts\.js(?:\?.*)?$/,route=>route.fulfill({status:200,contentType:'text/javascript',body:'export default {"bsk-museum":1};'}));
   const videoCatalogPage=await videoCatalogContext.newPage();watch(videoCatalogPage);
   await go(videoCatalogPage,'/?video=1#catalog');
   await visible(videoCatalogPage,'#card-grid .place-video-link[href="/mesta/bsk-museum/#videos-h"]');

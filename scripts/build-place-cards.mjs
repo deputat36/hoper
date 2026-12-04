@@ -26,7 +26,7 @@ import {districtGuideLink,districtGuidePath} from './inzhavinsky-guide.mjs';
 import { patchPlaceInsightsPage, snapshotDate } from './place-insights-page.mjs';
 import featureData from '../data/place-features.js';
 import videoCatalog from '../data/videos.js';
-import { renderVideoSection, validateVideoCatalog,parseVkVideoSource } from '../vk-videos.js';
+import { publishedPlaceVideoCounts, renderVideoSection, validateVideoCatalog,parseVkVideoSource } from '../vk-videos.js';
 import {buildPhotoQueue,photoCategoryLabels} from './photo-queue.mjs';
 
 const { sources: sourceIndex, places: editorial, relations = [] } = JSON.parse(await readFile(new URL('../data/place-visits.json', import.meta.url), 'utf8'));
@@ -404,6 +404,8 @@ const withCount = marked(withPriority,'photo-coverage',count);
 const updatedForm = marked(withCount,'photo-groups',groupedRequests);
 if (updatedForm !== formHtml) await writeFile(formPath, updatedForm);
 
+await writeFile(new URL('../data/place-video-counts.js',import.meta.url),
+  '// Generated from published video links; do not edit.\nexport default '+JSON.stringify(Object.fromEntries(publishedPlaceVideoCounts(videoCatalog)))+';\n');
 await buildPublicGuides(catalog, sourceIndex, eventData);
 const calendarPath=new URL('../afisha/index.html',import.meta.url);
 const calendarBefore=await readFile(calendarPath,'utf8');

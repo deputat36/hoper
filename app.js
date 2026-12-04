@@ -23,9 +23,11 @@ import { buildCollections } from './collections.js?v=insights-v1';
 import journeyRelations from './data/journey-relations.js';
 import {journeyRecommendations,journeyDistanceLabel} from './journey-recommendations.js';
 import { renderPlaceInsights } from './place-insights.js?v=feature-condition-1';
-import videoCatalog from './data/videos.js?v=video-catalog-1';
-import { renderVideoSection, installVkVideoPlayers, publishedPlaceVideoCounts } from './vk-videos.js?v=video-catalog-1';
-const placeVideoCounts=publishedPlaceVideoCounts(videoCatalog);
+import videoCounts from './data/place-video-counts.js';
+import { renderVideoSection, installVkVideoPlayers } from './vk-videos.js?v=video-catalog-1';
+const placeVideoCounts=new Map(Object.entries(videoCounts));
+let videoCatalogRequest;
+const loadVideoCatalog=()=>videoCatalogRequest??=import('./data/videos.js?v=video-catalog-1').then(module=>module.default).catch(error=>{videoCatalogRequest=null;throw error;});
 
 const $ = id => document.getElementById(id);
 const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
@@ -325,7 +327,7 @@ function placeDetail(place) {
     '<h3>Как посетить</h3><p><span class="access-label" data-kind="' + place.access + '">' + html(accessLabels[place.access]) + '</span> ' + positionTag(place) + '</p>' +
     '<p style="margin-top:7px">' + html([place.address, place.visit].filter(Boolean).join('. ')) + '</p>' +
     renderPlaceInsights(place, { mode: 'detail' }) +
-    renderVideoSection('place',place.id,videoCatalog) +
+    '<div data-detail-videos></div>' +
     '<h3>Источники</h3><div id="legacy-place-sources"><a href="' + html(place.path + '#sources-h') + '">Источники на странице места</a></div>' +
     nearby + lodgingBlock + relatedRoutes +
     '<p class="detail-footnote">' + html([place.locationNote, positionNote].filter(Boolean).join(' ')) + ' Расстояние по прямой от Борисоглебска.</p></article>';
@@ -336,7 +338,7 @@ function routeDetail(route) {
     linkPlace(placeById.get(id), html(placeById.get(id).name)) + '</li>').join('');
   return '<article class="detail-main"><div class="route-label">' + icon('route') + html(route.area) + '</div>' +
     '<h2 id="detail-title">' + html(route.name) + '</h2><p class="detail-intro">' + html(route.summary) + '</p>' +
-    renderVideoSection('route',route.id,videoCatalog) +
+    '<div data-detail-videos></div>' +
     '<h3>' + (route.published ? 'Точки ориентирования' : 'Остановки') + '</h3>' +
     ((route.sourceStopCount ?? route.stops.length) > route.stops.length ? '<p class="detail-footnote">В официальном описании: ' + route.sourceStopCount + '. В план можно добавить: ' + route.stops.length + '. Остальные остановки указаны на странице маршрута.</p>' : '') +
     '<ol class="route-stops">' + links + '</ol>' +
@@ -1294,6 +1296,10 @@ function renderDetailFromUrl() {
     return;
   }
   $('detail-content').innerHTML = place ? placeDetail(place) : routeDetail(route);
+  const videoSlot=$('detail-content').querySelector('[data-detail-videos]');
+  if(videoSlot)loadVideoCatalog().then(data=>{
+    if(videoSlot.isConnected)videoSlot.innerHTML=renderVideoSection(place?'place':'route', (place??route).id, data);
+  }).catch(()=>{if(videoSlot.isConnected)videoSlot.innerHTML='<p><a href="'+html((place??route).path+'#videos-h')+'">Видео на странице путеводителя</a></p>';});
   if (place) {
     const container = $('legacy-place-sources');
     placeSources ||= import('./data/place-sources.js?v=mural-date-1').then(module => module.default);
