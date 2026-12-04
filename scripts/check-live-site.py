@@ -154,6 +154,8 @@ def verify_release_files():
         "/afisha/": "afisha/index.html",
         "/poisk/": "poisk/index.html",
         "/data/catalog.js": "data/catalog.js",
+        "/data/catalog-compact.js": "data/catalog-compact.js",
+        "/data/place-video-counts.js": "data/place-video-counts.js",
         "/data/events.json": "data/events.json",
         "/data/search-index.js": "data/search-index.js",
         "/search-portal-core.js": "search-portal-core.js",
