@@ -640,6 +640,18 @@ export default {
       "label": "Гостиница «Борисоглебск» · условия размещения",
       "url": "https://www.hotelborisoglebsk.ru/services/usloviya_razmeweniya/",
       "checked": "2026-11-28"
+    },
+    {
+      "key": "contacts",
+      "text": "На официальной странице контактов указан дополнительный номер администратора.",
+      "source": "refresh009-bsk-contacts",
+      "label": "Гостиница «Борисоглебск» · контакты администратора",
+      "url": "https://hotelborisoglebsk.ru/contacts/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+79003041320",
+        "label": "+7 (900) 304-13-20"
+      }
     }
   ],
   "bsk-stay-russia": [
@@ -1116,6 +1128,18 @@ export default {
       "label": "Мой Борисоглебск — объявление о наборе в спортшколу",
       "url": "https://mybsk.ru/borisoglebskaya-sportivnaya-shkola-otkryvaet-nabor-na-novyj-uchebnyj-god/",
       "checked": "2026-11-29"
+    },
+    {
+      "key": "contacts",
+      "text": "Региональный спортивный реестр публикует телефон Борисоглебской спортивной школы. Это контакт учреждения, а не отдельной кассы конных прогулок; уточните приём гостей.",
+      "source": "refresh010-equestrian-school",
+      "label": "Региональный центр физкультуры и спорта · Борисоглебская СШ",
+      "url": "https://sport-vrn.ru/object/mbou-do-borisoglebskaya-detsko-yunosheskaya-sportivnaya-shkola/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735462512",
+        "label": "+7 (47354) 6-25-12"
+      }
     }
   ],
   "bsk-hoper-base": [
@@ -1172,6 +1196,18 @@ export default {
       "label": "101Hotels — карточка гостевого дома",
       "url": "https://101hotels.com/main/cities/borisoglebsk/gostevoy_dom_belaya_vorona_1.html",
       "checked": "2026-11-29"
+    },
+    {
+      "key": "contacts",
+      "text": "В доступной архивной копии официальной страницы указан телефон бронирования. Подтвердите его актуальность и возможность размещения на выбранные даты.",
+      "source": "refresh009-vorona-contacts",
+      "label": "Белая Ворона · опубликованная контактная страница (архивная копия)",
+      "url": "https://vorona-borisoglebsk.ru/contacts/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+79009332255",
+        "label": "+7 (900) 933-22-55"
+      }
     }
   ],
   "bsk-kaverin-estate": [
@@ -1186,12 +1222,32 @@ export default {
   ],
   "bsk-krutopark": [
     {
+      "key": "hours",
+      "text": "В справочнике опубликован график со вторника по воскресенье, 12:00–20:00. Это не подтверждённое оператором расписание на конкретный день; перед поездкой позвоните.",
+      "source": "refresh010-kruto-directory",
+      "label": "Справка-Регион · адрес, телефон и опубликованный график Крутопарка",
+      "url": "https://borisoglebsk.spravka-region.ru/razvlekatelnie-tsentri",
+      "checked": "2026-12-04"
+    },
+    {
       "key": "booking",
       "text": "В ноябре 2026 года площадка предлагала аренду залов для праздников. Для обычного визита уточните, нужна ли запись.",
       "source": "release16-kruto-activities",
       "label": "Публикация о «Круто Парке» от 20 ноября 2026 года",
       "url": "https://rutube.ru/video/e6df2abe9d99fcd78740900862e68794/",
       "checked": "2026-11-29"
+    },
+    {
+      "key": "contacts",
+      "text": "Один из номеров площадки совпадает в двух городских справочниках. Уточните по нему работу интересующего аттракциона и возможность обычного посещения.",
+      "source": "refresh010-kruto-guide",
+      "label": "Блокнот Борисоглебск · справочная карточка Крутопарка",
+      "url": "https://bloknotborisoglebsk.ru/guide/otdykh_dlya_detey/1592337/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+79521046150",
+        "label": "+7 (952) 104-61-50"
+      }
     }
   ],
   "tellerman-kornakovsky-trail": [
@@ -1318,6 +1374,18 @@ export default {
       "label": "Туту · условия проживания в мотеле",
       "url": "https://hotel.tutu.ru/h_motel_luch/",
       "checked": "2026-11-29"
+    },
+    {
+      "key": "contacts",
+      "text": "Контактный номер из справочника совпадает с опубликованным номером на сайте мотеля. Перед поездкой уточните возможность заселения и стоянки.",
+      "source": "refresh009-luch-phone",
+      "label": "Командировка.ру · контакт мотеля «Луч» (совпадает с поисковой копией сайта мотеля)",
+      "url": "https://www.komandirovka.ru/hotels/borisoglebsk/luch/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+79102427881",
+        "label": "+7 (910) 242-78-81"
+      }
     }
   ],
   "bogana-olekh": [
@@ -1630,6 +1698,14 @@ export default {
   ],
   "bsk-family-art": [
     {
+      "key": "booking",
+      "text": "Библиотека №1 указывает режим: понедельник–пятница 09:00–18:00, суббота 09:00–17:00, воскресенье — выходной; в июле и августе суббота также выходная. Это часы библиотеки, а не расписание центра: заранее согласуйте время занятия и запись.",
+      "source": "refresh010-art-library",
+      "label": "Борисоглебская ЦБС · городская библиотека № 1",
+      "url": "https://bgocbs.ru/biblioteki-sistemy/gorodskaya-biblioteka-1",
+      "checked": "2026-12-04"
+    },
+    {
       "key": "age",
       "text": "По сообщению РИА Воронеж от 29 июня 2026 года проект ориентирован на детей от рождения до 14 лет, а также родителей и педагогов. Возрастные условия отдельных занятий уточняются.",
       "source": "release79-family-art-ria",
@@ -1639,11 +1715,15 @@ export default {
     },
     {
       "key": "contacts",
-      "text": "Телефон библиотеки по официальному справочнику: +7 (47354) 2-52-38. Уточните время занятия, предварительную запись и стоимость, если она предусмотрена.",
-      "source": "release79-library-one",
-      "label": "Борисоглебская ЦБС · городская библиотека №1",
+      "text": "Позвоните в библиотеку, чтобы уточнить время занятия, необходимость записи и возможную плату.",
+      "source": "refresh010-art-library",
+      "label": "Борисоглебская ЦБС · городская библиотека № 1",
       "url": "https://bgocbs.ru/biblioteki-sistemy/gorodskaya-biblioteka-1",
-      "checked": "2026-11-30"
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735425238",
+        "label": "+7 (47354) 2-52-38"
+      }
     }
   ],
   "novotroitskoe-history-school-museum": [
