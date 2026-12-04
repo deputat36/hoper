@@ -1,4 +1,4 @@
-import {clockMinutes} from './trip-days.js';
+import {clockMinutes} from './trip-days.js?v=2';
 // Reviewed projections of exact editorial facts, not live opening status.
 export const scheduleEvidence=Object.freeze({
   'tambov-ivanovka-rachmaninov':{fact:'hours',source:'ivanovka-faq',checked:'2026-11-28',url:'https://ivanovka-museum.ru/posetitelyam/chasto-zadavayemyye-voprosy/',text:'Обычно с 10:00 до 18:00, понедельник выходной. С мая по август музей работает ежедневно, по субботам до 21:00.'},

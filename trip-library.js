@@ -1,8 +1,8 @@
-import {stopKey,roundTripKey} from './trip.js';
-import {timeKey} from './trip-time.js';
-import {dayPlanKey} from './trip-days.js';
-import {expenseKey} from './trip-expenses.js';
-import {tripEventKey,validateEventSelection} from './trip-events.js';
+import {stopKey,roundTripKey} from './trip.js?v=storage-status-1';
+import {timeKey} from './trip-time.js?v=module-unify-1';
+import {dayPlanKey} from './trip-days.js?v=2';
+import {expenseKey} from './trip-expenses.js?v=module-unify-1';
+import {tripEventKey,validateEventSelection} from './trip-events.js?v=session-status-1';
 
 export const libraryKey='prikhoperye100.trip.library.v1';
 export const tripModeKey='prikhoperye100.trip.mode.v1';

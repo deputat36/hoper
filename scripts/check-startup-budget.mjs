@@ -36,5 +36,6 @@ assert.ok(!rows.some(r=>r.path==='data/place-sources.js'||r.path==='data/visit-r
 assert.ok(totals.bytes<=1_600_000,'Homepage startup CSS/JS exceeded 1.6 MB uncompressed; review before increasing');
 assert.ok(totals.gzip<=420_000,'Homepage startup CSS/JS exceeded 420 KB estimated gzip; review before increasing');
 const duplicates=Object.entries(rows.reduce((m,r)=>(m[r.path]=(m[r.path]??0)+1,m),{})).filter(([,n])=>n>1);
+assert.deepEqual(duplicates,[],'A startup module is imported using more than one URL; align module versions');
 console.log(JSON.stringify({staticRequests:rows.length,...totals,duplicates,largest:rows.sort((a,b)=>b.bytes-a.bytes).slice(0,8)},null,2));
 // This is a static estimate, not the actual transfer size or LCP on a live server.

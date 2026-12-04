@@ -1,4 +1,4 @@
-import { canNavigate, routePoints } from './trip.js';
+import { canNavigate, routePoints } from './trip.js?v=storage-status-1';
 export const timeKey='prikhoperye100.trip.time.v1';
 // Only explicit editorial duration facts are converted to planning ranges.
 // A recommendation remains separate from the visitor's own estimate.
