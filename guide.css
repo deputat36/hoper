@@ -464,3 +464,11 @@
 .guide > section[id^="century-"] .guide-list-item small { display:block; margin-top:10px; border-top:1px solid var(--border); padding-top:8px; color:var(--muted); overflow-wrap:anywhere; }
 .guide > section[id^="century-"] .guide-list-item:target { outline:2px solid var(--focus); outline-offset:3px; }
 @media(max-width:540px) { .history-centuries { grid-template-columns:repeat(2,minmax(0,1fr)); } .history-total { padding:12px; } .guide > section[id^="century-"] > .guide-list > li,.guide-section[aria-labelledby="place-timeline-h"] > .guide-list > li { padding:12px; } }
+
+/* Illustrate each historical place once, with explicit capture date and provenance. */
+.guide > section[id^="century-"] .guide-list-item:has(.history-photo) { display:grid; grid-template-columns:minmax(0,200px) minmax(0,1fr); align-items:start; gap:16px; }
+.history-photo { min-width:0; margin:0; background:var(--leaf); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.history-photo img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+.history-photo figcaption { padding:8px; font-size:.72rem; color:var(--muted); line-height:1.45; overflow-wrap:anywhere; }
+.history-photo figcaption a { color:var(--green); }
+@media(max-width:620px) { .guide > section[id^="century-"] .guide-list-item:has(.history-photo) { grid-template-columns:1fr; gap:10px; } .history-photo img { max-height:220px; } }
