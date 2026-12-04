@@ -120,6 +120,20 @@ export default {
       }
     }
   ],
+  "bsk-boris-gleb": [
+    {
+      "key": "contacts",
+      "text": "На официальной странице прихода опубликован телефон. Уточните режим посещения, службы и возможность осмотра интерьера.",
+      "source": "refresh011-boris-parish",
+      "label": "Храм Бориса и Глеба · официальная страница прихода",
+      "url": "https://boris.cerkov.ru/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735456990",
+        "label": "+7 (47354) 5-69-90"
+      }
+    }
+  ],
   "balashov-drama": [
     {
       "key": "tickets",
@@ -536,6 +550,14 @@ export default {
         "number": "+74735465236",
         "label": "+7 (47354) 6-52-36"
       }
+    },
+    {
+      "key": "accessibility",
+      "text": "На официальной странице прихода указано наличие пандуса. Уточните пригодность конкретного входа и возможность перемещения внутри.",
+      "source": "refresh011-kazan-parish",
+      "label": "Казанский храм · официальная страница прихода",
+      "url": "https://kazans.cerkov.ru/",
+      "checked": "2026-12-04"
     }
   ],
   "vg-uryupinsk-local-museum": [
@@ -1260,6 +1282,66 @@ export default {
       "checked": "2026-11-29"
     }
   ],
+  "tretyaki-art-gallery": [
+    {
+      "key": "booking",
+      "text": "Перед поездкой уточните у культурно-досугового центра, открыта ли выставка для индивидуальных посетителей или требуется согласованная экскурсия.",
+      "source": "refresh013-gallery",
+      "label": "Информация администрации БГО от 04.02.2019 · галерея в КДЦ",
+      "url": "https://bloknotborisoglebsk.ru/news/nikolay-tretyakov-peredal-v-dar-novomu-kulturno-do-1065719",
+      "checked": "2026-12-05"
+    }
+  ],
+  "tretyaki-native-land": [
+    {
+      "key": "contacts",
+      "text": "Телефон образовательной организации в карточке музея.",
+      "source": "refresh013-tret-school",
+      "label": "Школьный музей Победы · Третьяки",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-tretyakovskaya-sosh/",
+      "checked": "2026-12-05",
+      "phone": {
+        "number": "+74735477588",
+        "label": "+7 (47354) 7-75-88"
+      }
+    }
+  ],
+  "chigorak-russian-hut": [
+    {
+      "key": "contacts",
+      "text": "В опубликованной карточке музея указан телефон школы. Согласуйте дату, состав группы и допуск.",
+      "source": "refresh013-chig-school",
+      "label": "Школьный музей Победы · Чигорак",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-chigorakskaya-sosh/",
+      "checked": "2026-12-05",
+      "phone": {
+        "number": "+74735470694",
+        "label": "+7 (47354) 7-06-94"
+      }
+    }
+  ],
+  "petrovskoe-history-museum": [
+    {
+      "key": "booking",
+      "text": "Музей находится в школе № 6, а не в отдельном общедоступном музейном здании. Внешним посетителям необходимо заранее согласовать экскурсию со школой.",
+      "source": "refresh013-petro-school",
+      "label": "Школьный музей Победы · Петровское",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-bgo-sosh-6-s-petrovskoe/",
+      "checked": "2026-12-05"
+    },
+    {
+      "key": "contacts",
+      "text": "В федеральном проекте «Школьный музей Победы» опубликован телефон образовательной организации. Согласуйте посещение музея с администрацией школы.",
+      "source": "refresh013-petro-school",
+      "label": "Школьный музей Победы · Петровское",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-bgo-sosh-6-s-petrovskoe/",
+      "checked": "2026-12-05",
+      "phone": {
+        "number": "+74735471906",
+        "label": "+7 (47354) 7-19-06"
+      }
+    }
+  ],
   "tretyaki-dk": [
     {
       "key": "booking",
@@ -1401,21 +1483,29 @@ export default {
   "bsk-nikolai": [
     {
       "key": "contacts",
-      "text": "В перечне благочиния для прихода указан телефон 8 (47354) 2-60-73. Расписание посещения необходимо уточнить.",
-      "source": "release77-bgo-parishes",
-      "label": "Борисоглебское благочиние · перечень храмов",
-      "url": "https://borisoglebsk.blagochin.ru/xramy/",
-      "checked": "2026-11-30"
+      "text": "В справочнике благочиния опубликован телефон Никольского храма на Бланской. Уточните расписание служб и посещения.",
+      "source": "refresh011-blago-contacts",
+      "label": "Борисоглебское благочиние · перечень приходов и контакты",
+      "url": "https://borisoglebsk.blagochin.ru/kontakty/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735426073",
+        "label": "+7 (47354) 2-60-73"
+      }
     }
   ],
   "bsk-sign-cathedral": [
     {
       "key": "contacts",
-      "text": "Опубликованный в справочнике благочиния контакт: 8 (47354) 9-11-24. Актуальное расписание богослужений и возможность осмотра интерьера уточняются.",
-      "source": "release77-bgo-parishes",
-      "label": "Борисоглебское благочиние · перечень храмов",
-      "url": "https://borisoglebsk.blagochin.ru/xramy/",
-      "checked": "2026-11-30"
+      "text": "Благочиние публикует телефон кафедрального собора. По нему уточняйте богослужения и возможность посещения вне службы.",
+      "source": "refresh011-blago-contacts",
+      "label": "Борисоглебское благочиние · перечень приходов и контакты",
+      "url": "https://borisoglebsk.blagochin.ru/kontakty/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735491124",
+        "label": "+7 (47354) 9-11-24"
+      }
     }
   ],
   "makashevka-library": [
