@@ -379,3 +379,25 @@
 .city-category h2[id="list-leisure"] { --city-pictogram:url("./media/brand/leisure.svg"); }
 .city-category h2[id="list-stay"] { --city-pictogram:url("./media/brand/stay.svg"); }
 @media(max-width:360px) { .city-category-nav a { gap:6px; padding-inline:9px; } }
+
+/* Collection storefront: real photographs or distinct abstract category pictograms. */
+.collection-section > .collection-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.collection-grid > .collection-tile { display:flex; flex-direction:column; align-items:stretch; gap:0; padding:0; min-width:0; overflow:hidden; position:relative; }
+.collection-art { background:var(--leaf); overflow:hidden; }
+.collection-art > img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.collection-art-symbol { min-height:104px; display:grid; place-items:center; background-image:var(--brand-river-pattern); background-repeat:no-repeat; background-size:240px auto; background-position:right center; }
+.collection-art-symbol > img { width:52px; height:52px; aspect-ratio:1; object-fit:contain; }
+.collection-tile-copy { padding:15px 16px; flex:1; min-width:0; }
+.collection-tile h3 { font-family:var(--heading,var(--sans)); font-weight:700; line-height:1.28; }
+.collection-tile h3 a { text-decoration:none; }
+.collection-tile h3 a:hover { text-decoration:underline; }
+.collection-tile h3 a::after { content:""; position:absolute; inset:0; }
+.collection-tile:focus-within { outline:2px solid var(--focus); outline-offset:2px; }
+.collection-tile .collection-credit { padding:8px 12px; border-top:1px solid var(--border); margin:0; font-size:.72rem; line-height:1.45; color:var(--muted); overflow-wrap:anywhere; position:relative; z-index:1; }
+.collection-credit a { color:var(--green); }
+#collection-results > .guide-list-item { border-left:3px solid var(--accent); }
+#collection-results > .guide-list-item > div { min-width:0; }
+#collection-results > .guide-list-item h3 { font-family:var(--heading,var(--sans)); }
+#collection-results > .guide-list-item p:has(>small) { padding-top:6px; border-top:1px solid var(--border); font-size:.85rem; }
+@media(max-width:850px) { .collection-section > .collection-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:520px) { .collection-section > .collection-grid { grid-template-columns:1fr; gap:12px; } .collection-art-symbol { min-height:90px; } .collection-tile-copy { padding:12px 14px; } }
