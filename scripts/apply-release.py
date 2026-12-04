@@ -8,7 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -129,11 +129,12 @@ def apply_patch(files, patch):
     places = {p['id']: p for p in catalog['places']}
     require(len(places) == len(catalog['places']), 'Duplicate catalog IDs')
     entries = patch['create'] + patch['update']
-    require(all({'id', 'facts'} <= set(e) <= {'id', 'facts', 'action', 'previous_facts', 'search_terms'}
+    require(all({'id', 'facts'} <= set(e) <= {'id', 'facts', 'action', 'previous_facts', 'search_terms', 'address'}
                 for e in patch['update']), 'Unsupported update fields')
     require(len({entry['id'] for entry in entries}) == len(entries), 'Duplicate patch IDs')
     used_sources = set()
     related_ids = {}
+    address_edits = {}
 
     def attach_source(key, sid):
         source = patch['sources'][sid]
@@ -184,6 +185,7 @@ def apply_patch(files, patch):
         require(entry['facts'], f'{key}: missing facts')
         editorial = visits['places'].setdefault(key, {})
         target = editorial.setdefault('facts', {})
+        previous_location = target.get('location')
         previous_facts = entry.get('previous_facts', {})
         require(set(previous_facts) <= set(entry['facts']), f'{key}: previous facts must have a replacement')
         terms = entry.get('search_terms', [])
@@ -209,6 +211,27 @@ def apply_patch(files, patch):
             require(previous == fact or previous == expected, f'{key}: conflicting fact {field}')
             target[field] = fact
             referenced_sources.append(fact['source'])
+        if 'address' in entry:
+            edit = entry['address']
+            require(isinstance(edit, dict) and set(edit) == {'previous', 'value', 'source', 'reviewed_pages'},
+                    f'{key}: expected previous, value, source and reviewed_pages for address')
+            old, new = edit['previous'], edit['value']
+            require(all(isinstance(value, str) and value and value == value.strip()
+                        and len(value.splitlines()) == 1 for value in (old, new)) and old != new,
+                    f'{key}: expected two different nonempty single-line addresses')
+            require(isinstance(edit['source'], str) and edit['source'] in patch['sources']
+                    and entry['facts'].get('location', {}).get('source') == edit['source'],
+                    f'{key}: address requires a location fact with the same source')
+            place = places[key]
+            already_applied = place.get('address') == new and previous_location == entry['facts']['location']
+            require(place.get('address') == old or already_applied, f'{key}: conflicting address or source fact')
+            linked_pages = {place['path'], *(route['path'] for route in catalog['routes'] if key in route['stops'])}
+            reviewed = edit['reviewed_pages']
+            require(isinstance(reviewed, list) and all(isinstance(page, str) for page in reviewed)
+                    and sorted(reviewed) == sorted(linked_pages),
+                    f'{key}: review card metadata and route stop labels: {", ".join(sorted(linked_pages))}')
+            place['address'] = new
+            address_edits[key] = edit
         if action is not None:
             referenced_sources.append(action['source'])
         for sid in dict.fromkeys(referenced_sources):
@@ -287,11 +310,21 @@ def apply_patch(files, patch):
         chunk = ''.join(lines[previous:reader.line_num])
         previous = reader.line_num
         if key in changed_ids:
+            rewritten = False
+            if key in address_edits:
+                address_column = header.index('Адрес')
+                edit = address_edits[key]
+                require(row[address_column] in (edit['previous'], edit['value']),
+                        f'{key}: conflicting CSV address')
+                rewritten = row[address_column] != edit['value']
+                row[address_column] = edit['value']
             url_column = header.index('Источники')
             urls = list(dict.fromkeys([*filter(None, row[url_column].split(' | ')),
                                        *(s['url'] for s in source_index[key])]))
             if row[url_column] != ' | '.join(urls):
                 row[url_column] = ' | '.join(urls)
+                rewritten = True
+            if rewritten:
                 chunk = csv_row(row)
         output.append(chunk)
     for entry in patch['create']:
@@ -309,6 +342,24 @@ def apply_patch(files, patch):
     return set(directories)
 
 
+def verify_address_changes(files, patch):
+    for entry in patch['update']:
+        if 'address' not in entry:
+            continue
+        key, edit = entry['id'], entry['address']
+        html = (files / f'mesta/{key}/index.html').read_text()
+        script = re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>', html)
+        require(script is not None, f'{key}: missing JSON-LD')
+        node = json.loads(script[1])['@graph'][0]
+        require(node.get('address', {}).get('streetAddress') == edit['value'],
+                f'{key}: generated address does not match JSON-LD')
+        for page in edit['reviewed_pages']:
+            text = unescape((files / page.lstrip('/') / 'index.html').read_text())
+            # A new address can legitimately contain the previous value as a prefix.
+            require(edit['previous'] not in text.replace(edit['value'], ''),
+                    f'{key}: previous address still appears on {page}; reconcile editorial text first')
+
+
 def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument('patch', type=Path)
@@ -317,6 +368,8 @@ def main():
     patch = json.loads(options.patch.read_text(encoding='utf-8'))
     require(re.fullmatch(r'[a-f0-9]{40}', patch['base']), 'Expected a full Git base SHA')
     base = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    if any('address' in entry for entry in patch['update']):
+        require(base == patch['base'], f'Git HEAD changed to {base}; reconcile the address patch first')
     with tempfile.TemporaryDirectory(prefix='hoper-release-') as tmp:
         files = Path(tmp)
         for directory in ['data', 'scripts', 'mesta', 'pomoch', 'podborki', 'marshruty', 'goroda', 'territorii', 'avtory', 'video', 'afisha', 'temy', 'uslugi', 'media-library', 'lyudi', 'istoriya', 'stati', 'poisk']:
@@ -328,6 +381,7 @@ def main():
         directories = apply_patch(files, patch)
         subprocess.run(['node', '--input-type=module', '-e', "import catalog from './data/catalog.js'; import {validateFeatures} from './features.js'; import {validateRelations} from './relation-core.js'; import {readFile} from 'node:fs/promises'; const visits=JSON.parse(await readFile('./data/place-visits.json','utf8')); validateFeatures(catalog, visits); validateRelations(catalog, visits);"], cwd=files, check=True)
         subprocess.run(['node', 'scripts/build-place-cards.mjs'], cwd=files, check=True)
+        verify_address_changes(files, patch)
         outputs = [files / 'index.html', files / 'sitemap.xml', files / 'pomoch/index.html',
                    files / 'search-portal-page.js', files / 'poisk/index.html',
                    files / 'app.js', files / 'style.css', files / 'guide.css', files / 'guide-actions.js', files / 'vk-videos.js',

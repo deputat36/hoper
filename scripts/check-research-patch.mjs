@@ -86,10 +86,25 @@ export function preflight(patch, existing, editorial) {
     known.set(id,p);pending.push(entry);
   }
   for(const entry of patch.update){
-    if(!keysOk(entry,['id','facts'],['id','facts','action','previous_facts','search_terms'])||!idOk(entry.id)){
+    if(!keysOk(entry,['id','facts'],['id','facts','action','previous_facts','search_terms','address'])||!idOk(entry.id)){
       fail('update_shape',entry?.id??null,'Unsupported update fields');continue;
     }
     if(!existing.places.some(p=>p.id===entry.id))fail('unknown_update',entry.id,'UPDATE target must already exist');
+    if(Object.hasOwn(entry,'address')){
+      const edit=entry.address,p=known.get(entry.id);
+      if(!keysOk(edit,['previous','value','source','reviewed_pages'])||
+         ![edit.previous,edit.value].every(v=>text(v)&&v===v.trim()&&!/[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/.test(v))||
+         edit.previous===edit.value){
+        fail('address_shape',entry.id,'Expected distinct nonempty single-line previous and new addresses');
+      }else{
+        if(!idOk(edit.source)||entry.facts?.location?.source!==edit.source)fail('address_source',entry.id,'Supply a location fact with the same source');
+        const alreadyApplied=p?.address===edit.value&&equal(editorial.places[entry.id]?.facts?.location,entry.facts?.location);
+        if(p&&p.address!==edit.previous&&!alreadyApplied)fail('address_conflict',entry.id,'Current address or source fact differs');
+        const pages=[...new Set([p?.path,...(existing.routes??[]).filter(r=>r.stops.includes(entry.id)).map(r=>r.path)])].filter(Boolean).sort();
+        if(!Array.isArray(edit.reviewed_pages)||!equal([...edit.reviewed_pages].sort(),pages))
+          fail('address_review',entry.id,'Review card metadata and route stop labels: '+pages.join(', '));
+      }
+    }
     pending.push(entry);
   }
   for(const e of pending){
