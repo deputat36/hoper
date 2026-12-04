@@ -479,3 +479,9 @@
 .collection-tile h3 a:focus-visible { outline:none; text-decoration:underline; }
 .history-centuries a:focus-visible, .place-sections a:focus-visible { outline-offset:2px; }
 .guide > section[id^="century-"] .guide-list-item:target { outline-offset:2px; }
+
+/* Match mobile search control size after the guide-specific form declarations. */
+@media(max-width:600px) {
+  .contribution-form input, .contribution-form select, .contribution-form textarea,
+  .contribution-result textarea { font-size:16px; }
+}

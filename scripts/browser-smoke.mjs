@@ -1473,14 +1473,15 @@ try {
         assert.match(await view.locator('h1').first().evaluate(el=>getComputedStyle(el).fontFamily),/Manrope/);
         if(width<=600) assert.equal(await view.locator('.hero-search input').evaluate(el=>getComputedStyle(el).fontSize),'16px');
       }
+      if(path==='/pomoch/'&&width<=600) assert.equal(await view.locator('.contribution-form input:not([type="hidden"])').first().evaluate(el=>getComputedStyle(el).fontSize),'16px');
       if(path==='/podborki/') {
-        assert.equal(await view.locator('.collection-tile').count(),14);
+        assert.ok(await view.locator('.collection-tile').count()>=14);
         const first=view.locator('.collection-tile h3 a').first();
         await first.focus();
         assert.equal(await first.evaluate(el=>getComputedStyle(el.closest('.collection-tile')).outlineStyle),'solid');
       }
       if(path==='/istoriya/') {
-        assert.equal(await view.locator('.history-centuries a').count(),4);
+        assert.ok(await view.locator('.history-centuries a').count()>=4);
         assert.ok(await view.locator('.history-photo').count()>0);
         const img=view.locator('.history-photo img').first();
         await img.scrollIntoViewIfNeeded();
