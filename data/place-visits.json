@@ -4726,7 +4726,7 @@
     "bsk-wooden-architecture-museum": {
       "facts": {
         "exhibition": {
-          "text": "В первую экспозицию под открытым небом вошли резные детали, собранные со старых деревянных домов.",
+          "text": "Здесь можно рассмотреть резные наличники и карнизы со старых деревянных домов. К открытию 17 мая 2024 года мастера Дома ремёсел восстановили 15 деталей для первой экспозиции.",
           "source": "bgo-release-wood24"
         },
         "format": {
@@ -4740,6 +4740,10 @@
         "booking": {
           "text": "В афише площадки была отдельная экскурсия по экспозиции. Если хотите прийти с экскурсоводом, обратитесь в Дом ремёсел.",
           "source": "release16-wood-tour"
+        },
+        "location": {
+          "text": "Ищите экспозицию на открытой площадке перед входом в Дом ремёсел на улице Народной, 13.",
+          "source": "bgo-release-wood24"
         }
       },
       "action": {
@@ -8713,6 +8717,12 @@
       "to": "bsk-soyuz-tma20m",
       "type": "contains",
       "source": "bgo-release-fc-parks-2022"
+    },
+    {
+      "from": "bsk-volkonsky-plaque",
+      "to": "bsk-volkonsky-lamp",
+      "type": "historical_connection",
+      "source": "bsk-plaque-news"
     }
   ]
 }
