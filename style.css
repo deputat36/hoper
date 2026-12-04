@@ -970,3 +970,14 @@ dialog.trip-readiness-dialog { width:min(680px,calc(100% - 24px)); }
 .route-stop-dots span+span::before { content:""; position:absolute; width:9px; height:1px; left:-10px; background:var(--green); }
 .route-visual-scheme small { font-size:.78rem; }
 .route-card .route-visual + .route-label { margin-bottom:8px; }
+
+/* Brand graphics v1: restrained river motif and shared outline pictograms. */
+:root { --brand-icon-stroke:1.7; --brand-icon-tile:var(--leaf); --brand-river-pattern:url("./media/brand/river-lines.svg"); }
+.home-explore-icon, .trip-start > .icon:first-child, .guide-list-icon { background-color:var(--brand-icon-tile); }
+.home-explore-icon .icon, .trip-start > .icon:first-child, .card-category .icon, .category .icon { stroke-width:var(--brand-icon-stroke); }
+.card-media.no-photo { background-image:var(--brand-river-pattern), radial-gradient(ellipse at 20% 100%,color-mix(in srgb,var(--tone,var(--green)) 13%,transparent),transparent 70%); background-repeat:no-repeat; background-position:right center; background-size:200px auto,100% 100%; }
+.card-media.no-photo .place-image-placeholder { position:relative; }
+.card-media.no-photo .place-image-placeholder .icon { border-radius:12px; background:var(--surface); }
+.route-visual-scheme { background-image:var(--brand-river-pattern); background-size:220px auto; background-repeat:no-repeat; background-position:right bottom; }
+.route-visual-scheme small { background:var(--leaf); width:fit-content; max-width:100%; margin-inline:auto; padding-inline:6px; border-radius:4px; }
+/* Keep map controls, focus indication, and all documentary imagery unchanged. */

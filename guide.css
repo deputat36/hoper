@@ -358,3 +358,24 @@
 .city-category-nav a { gap:9px; }
 .city-category-nav a span { display:inline-grid; place-items:center; min-width:24px; height:24px; padding-inline:4px; border-radius:6px; background:var(--leaf); font-weight:700; }
 .city-place-list .city-place:not(:has(.city-thumb)) { border-left:3px solid var(--accent); }
+
+/* Pictograms on existing locality navigation, no changes to generated markup. */
+.city-category-nav a::before { content:""; display:block; flex:0 0 18px; width:18px; height:18px; background-color:currentColor; -webkit-mask:var(--city-pictogram,none) center/contain no-repeat; mask:var(--city-pictogram,none) center/contain no-repeat; }
+.city-category-nav a[href="#list-history"] { --city-pictogram:url("./media/brand/history.svg"); }
+.city-category-nav a[href="#list-museums"] { --city-pictogram:url("./media/brand/museums.svg"); }
+.city-category-nav a[href="#list-nature"] { --city-pictogram:url("./media/brand/nature.svg"); }
+.city-category-nav a[href="#list-culture"] { --city-pictogram:url("./media/brand/culture.svg"); }
+.city-category-nav a[href="#list-leisure"] { --city-pictogram:url("./media/brand/leisure.svg"); }
+.city-category-nav a[href="#list-stay"] { --city-pictogram:url("./media/brand/stay.svg"); }
+.city-category-nav a[href="#locality-routes-h"] { --city-pictogram:url("./media/brand/route.svg"); }
+.city-category-nav a[href="#locality-videos-h"] { --city-pictogram:url("./media/brand/video.svg"); }
+.city-category-nav a[href="#locality-events-h"] { --city-pictogram:url("./media/brand/calendar.svg"); }
+.city-category h2 { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.city-category h2::before { content:""; flex:0 0 25px; width:25px; height:25px; background-color:var(--green); -webkit-mask:var(--city-pictogram,none) center/contain no-repeat; mask:var(--city-pictogram,none) center/contain no-repeat; }
+.city-category h2[id="list-history"] { --city-pictogram:url("./media/brand/history.svg"); }
+.city-category h2[id="list-museums"] { --city-pictogram:url("./media/brand/museums.svg"); }
+.city-category h2[id="list-nature"] { --city-pictogram:url("./media/brand/nature.svg"); }
+.city-category h2[id="list-culture"] { --city-pictogram:url("./media/brand/culture.svg"); }
+.city-category h2[id="list-leisure"] { --city-pictogram:url("./media/brand/leisure.svg"); }
+.city-category h2[id="list-stay"] { --city-pictogram:url("./media/brand/stay.svg"); }
+@media(max-width:360px) { .city-category-nav a { gap:6px; padding-inline:9px; } }
