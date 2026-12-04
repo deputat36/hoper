@@ -993,3 +993,14 @@ dialog.trip-readiness-dialog { width:min(680px,calc(100% - 24px)); }
 .insight-older .insight-fact dd strong { font-size:1rem; color:var(--muted); font-weight:650; }
 .insight-older .insight-fact .insight-previous { line-height:1.45; }
 @media(max-width:480px) { .insight-facts { grid-template-columns:1fr; } }
+
+/* Visual audit: readable form controls and stable keyboard focus on narrow screens. */
+@media(max-width:600px) {
+  .hero-search input, .catalog-search input, .contribution-form input,
+  .contribution-form select, .contribution-form textarea, .contribution-result textarea {
+    font-size:16px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-photo-grid, .collection-grid, .history-centuries { scroll-behavior:auto; }
+}

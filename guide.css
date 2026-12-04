@@ -472,3 +472,10 @@
 .history-photo figcaption { padding:8px; font-size:.72rem; color:var(--muted); line-height:1.45; overflow-wrap:anywhere; }
 .history-photo figcaption a { color:var(--green); }
 @media(max-width:620px) { .guide > section[id^="century-"] .guide-list-item:has(.history-photo) { grid-template-columns:1fr; gap:10px; } .history-photo img { max-height:220px; } }
+
+/* Preserve visible keyboard focus where full-tile links cover card surfaces. */
+.collection-tile:focus-within { outline:3px solid var(--focus); outline-offset:3px; }
+.collection-tile .collection-credit a:focus-visible { outline-offset:1px; }
+.collection-tile h3 a:focus-visible { outline:none; text-decoration:underline; }
+.history-centuries a:focus-visible, .place-sections a:focus-visible { outline-offset:2px; }
+.guide > section[id^="century-"] .guide-list-item:target { outline-offset:2px; }

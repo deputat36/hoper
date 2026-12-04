@@ -1450,20 +1450,43 @@ try {
   assert.match(await phone.locator('.place-location-note').innerText(),/не установлены|требует проверки/);
   await overflow(phone);
   await mobile.close();
-  for (const width of [360,430,768,1024,1920]) {
+  for (const width of [320,390,768,1440,1920]) {
     const context = await browser.newContext({viewport:{width,height:880},deviceScaleFactor:1});
     await localOnly(context);
     const view = await context.newPage();watch(view);
     await view.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
     for (const [path, selector] of [
       ['/','#catalog-title'],['/marshruty/','.route-card'],['/podborki/parking/','#collection-results li'],
+      ['/podborki/','.collection-grid'],['/istoriya/','.history-centuries'],['/goroda/borisoglebsk/','.city-category-nav'],
+      ['/territorii/','.geo-locality summary'],['/lyudi/','#guide-content'],['/media-library/','#guide-content'],
       ['/sravnenie/?add=kalinino-solnechny','.comparison-metric'], ['/mesta/hoper-reserve/','#visit-h'],
       ['/mesta/bsk-museum/','#visit-h'],['/mesta/bsk-drama/','#visit-h'],
       ['/mesta/bsk-city-park/','#visit-h'],['/afisha/','#guide-content'],['/pomoch/','#contribution-form'],
     ]) {
       await go(view,path);
       await visible(view,selector);
+      await view.evaluate(()=>document.fonts.ready.then(()=>true));
       await overflow(view);
+      if(path==='/') {
+        assert.match(await view.locator('body').evaluate(el=>getComputedStyle(el).fontFamily),/Onest/);
+        assert.match(await view.locator('.wordmark').first().evaluate(el=>getComputedStyle(el).fontFamily),/Guide Serif/);
+        assert.match(await view.locator('h1').first().evaluate(el=>getComputedStyle(el).fontFamily),/Manrope/);
+        if(width<=600) assert.equal(await view.locator('.hero-search input').evaluate(el=>getComputedStyle(el).fontSize),'16px');
+      }
+      if(path==='/podborki/') {
+        assert.equal(await view.locator('.collection-tile').count(),14);
+        const first=view.locator('.collection-tile h3 a').first();
+        await first.focus();
+        assert.equal(await first.evaluate(el=>getComputedStyle(el.closest('.collection-tile')).outlineStyle),'solid');
+      }
+      if(path==='/istoriya/') {
+        assert.equal(await view.locator('.history-centuries a').count(),4);
+        assert.ok(await view.locator('.history-photo').count()>0);
+        const img=view.locator('.history-photo img').first();
+        await img.scrollIntoViewIfNeeded();
+        await img.evaluate(el=>el.decode());
+        assert.ok(await img.evaluate(el=>el.naturalWidth>0));
+      }
     }
     await context.close();
   }
