@@ -28,7 +28,8 @@ for(const tag of page.matchAll(/<(?:script|link)\b[^>]*>/g)){
 }
 const rows=[...seen.values()];
 const totals=rows.reduce((t,r)=>({bytes:t.bytes+r.bytes,gzip:t.gzip+r.gzip}),{bytes:0,gzip:0});
-assert.ok(rows.some(r=>r.path==='data/catalog.js'));
+assert.ok(rows.some(r=>r.path==='data/catalog-compact.js'));
+assert.ok(!rows.some(r=>r.path==='data/catalog.js'),'Full editorial catalogue must not be in the startup graph');
 assert.ok(rows.some(r=>r.path==='data/place-video-counts.js'));
 assert.ok(!rows.some(r=>r.path==='data/videos.js'),'Full video catalogue must be loaded on demand');
 assert.ok(!rows.some(r=>r.path==='data/search-index.js'),'Full site-search index must remain off the homepage static dependency graph');

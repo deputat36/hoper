@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import catalog from '../data/catalog.js';
+import {serializePackedCatalog} from './catalog-compact.mjs';
 import {validateEvents,eventRows} from '../event-core.js';
 import {patchCalendar,patchVenueEvents} from './event-pages.mjs';
 import {providerRows} from './provider-core.mjs';
@@ -448,4 +449,5 @@ for(const a of articleView){const dir=new URL('..'+a.path,import.meta.url);await
 // This also preserves ordering after an importer appends new place URLs.
 const sitemapWithArticles=patchArticleSitemap(await readFile(historySitemap,'utf8'),articleView);
 await writeFile(historySitemap,patchHistorySitemap(sitemapWithArticles,historicalView));
+await writeFile(new URL('../data/catalog-compact.js',import.meta.url),serializePackedCatalog(catalog));
 await import('./build-search-index.mjs');

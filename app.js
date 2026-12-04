@@ -1,4 +1,4 @@
-import catalog from './data/catalog.js?v=balashov-library-1';
+import catalog from './data/catalog-compact.js?v=compact-1';
 import { navigationReferences } from './data/navigation-index.js?v=2';
 
 import { validLocation, distanceBetween } from './map-location.js?v=module-unify-1';

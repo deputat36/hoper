@@ -54,10 +54,12 @@ try {
   await go(page,'/');
   await visible(page,'#hero-search');
   await visible(page,'#card-grid a[href^="/mesta/"]');
+  assert(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname==='/data/catalog-compact.js')));
+  assert(!await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname==='/data/catalog.js')));
   assert.equal(await page.locator('#catalog-fallback').count(),0);
   const unavailable = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   await localOnly(unavailable);
-  await unavailable.route('**/data/catalog.js*',route=>route.abort());
+  await unavailable.route('**/data/catalog-compact.js*',route=>route.abort());
   const staticCatalog = await unavailable.newPage();
   await go(staticCatalog,'/#catalog');
   await staticCatalog.getByRole('link',{name:'Открыть все места и описания',exact:true}).click();
