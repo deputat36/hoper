@@ -1,7 +1,8 @@
+import {domain as origin} from './site-origin.mjs';
 function escape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 
 export function renderLibraryPage(rows,options,renderCard){
- const origin="https://prikhoperye.tosborisoglebsk.ru",title="Видеотека путешествий по Прихопёрью",description="Авторские видео о природе, истории и путешествиях по Прихопёрью. Поиск по местам, территориям и авторам.";
+ const title="Видеотека путешествий по Прихопёрью",description="Авторские видео о природе, истории и путешествиях по Прихопёрью. Поиск по местам, территориям и авторам.";
  const schema={"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Прихопёрье",item:origin+"/"},{"@type":"ListItem",position:2,name:"Видеотека",item:origin+"/video/"}]}]};
  const select=(id,label,all,items)=>`<label for="${id}">${label}<select id="${id}"><option value="">${all}</option>${items.map(([v,t])=>`<option value="${escape(v)}">${escape(t)}</option>`).join("")}</select></label>`;
  const pairs=values=>values.map(v=>[v,v]);
