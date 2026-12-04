@@ -1,0 +1,67 @@
+{
+  "base": "43d2a52b362f5aac8bd7db33d8ea0d8c11bc33d5",
+  "sources": {
+    "refresh001-museum-hours": {
+      "url": "https://quicktickets.ru/borisoglebsk-muzej/contact",
+      "label": "Борисоглебский музей · часы посещения музея и галереи",
+      "checked": "2026-12-04"
+    },
+    "refresh001-museum-program": {
+      "url": "https://quicktickets.ru/borisoglebsk-muzej",
+      "label": "Борисоглебский музей · календарь и запись на экскурсии",
+      "checked": "2026-12-04"
+    },
+    "refresh001-theatre-contacts": {
+      "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/contact",
+      "label": "Драмтеатр · контакты организации",
+      "checked": "2026-12-04"
+    },
+    "refresh001-theatre-program": {
+      "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo",
+      "label": "Драмтеатр · афиша и билеты",
+      "checked": "2026-12-04"
+    }
+  },
+  "create": [],
+  "update": [
+    {
+      "id": "bsk-museum",
+      "facts": {
+        "hours": {
+          "text": "На билетной площадке музея указаны часы посещения 10:00–17:00, выходные — воскресенье и понедельник. Перед поездкой сверяйте расписание конкретной экспозиции и праздничных дней.",
+          "source": "refresh001-museum-hours"
+        },
+        "tickets": {
+          "text": "В календаре музея доступны даты выставок и экскурсий. Для пешеходных экскурсий по историческому центру указана предварительная запись и группа от 10 человек.",
+          "source": "refresh001-museum-program"
+        }
+      }
+    },
+    {
+      "id": "bsk-gallery",
+      "facts": {
+        "hours": {
+          "text": "На билетной площадке музейного учреждения указан график галереи: вторник–суббота, 08:15–17:15 без перерыва, воскресенье и понедельник — выходные. Уточните режим конкретной выставки перед визитом.",
+          "source": "refresh001-museum-hours"
+        }
+      }
+    },
+    {
+      "id": "bsk-drama",
+      "facts": {
+        "contacts": {
+          "text": "Общий контактный телефон театра, опубликованный на билетной площадке. По нему можно уточнить, как связаться с кассой.",
+          "source": "refresh001-theatre-contacts",
+          "phone": {
+            "number": "+74735461080",
+            "label": "+7 (47354) 6-10-80"
+          }
+        },
+        "tickets": {
+          "text": "На билетной площадке театра можно выбрать спектакль по дате и возрастному ограничению, проверить условия покупки билетов и наличие мероприятий по Пушкинской карте.",
+          "source": "refresh001-theatre-program"
+        }
+      }
+    }
+  ]
+}
