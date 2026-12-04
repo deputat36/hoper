@@ -3,7 +3,7 @@ import { navigationReferences } from './data/navigation-index.js?v=2';
 
 import { validLocation, distanceBetween } from './map-location.js?v=2';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
-import { createMap } from './map.js?v=group-access-1';
+import { createMap } from './map.js?v=lazy-canvas-1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=storage-status-1';
 import { proposeTripOrder } from './trip-optimize.js?v=2';
 import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=3';

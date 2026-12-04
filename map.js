@@ -1,15 +1,16 @@
 import { createTileLayer, earthRadiusKm, rangeRing, worldPosition } from './basemap.js?v=performance-1';
 
 import { nearbyPlaces, validLocation, distanceBetween } from './map-location.js?v=2';
-import { hasMapPoint } from './trip.js?v=geo-2';
+import { hasMapPoint } from './trip.js?v=storage-status-1';
 
 export function createMap({ canvas, tiles, pins, out, preview, renderPreview, areaToggle, areaList, areaStatus, areaResults, areaClose, legendToggle, legend, legendOptions, legendClose, categories, nearbyToggle, nearbyList, nearbyResults, nearbyStatus, nearbyClose, nearbyRadius, nearbyMore, attribution, status, center, placeLink, escape, icon, onViewChange = () => {} }) {
-  const ctx = canvas.getContext('2d');
+  // Allocate the canvas context only when the map has a visible drawing area.
+  let ctx, rings;
   const centerWorld = worldPosition(center);
   const worldKm = 2 * Math.PI * earthRadiusKm * Math.cos(center.lat * Math.PI / 180);
   const zero = { x: 0, y: 0 };
   const view = { x: 0, y: 0, zoom: 1 };
-  const rings = [25, 50, 75, 100].map(km => ({ km, points: rangeRing(center, km).map(project) }));
+
   const messages = { partial:'Карта дорог загружена не полностью. Метки доступны', loading:'Загружаем карту дорог', unavailable:'Карта дорог недоступна. Показана схема', scheme:'Схема по координатам' };
   const basemap = createTileLayer(tiles, () => {if(!pendingFrame) drawCanvas(frame());});
   let places = [];
@@ -77,7 +78,10 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
   }
 
   function drawCanvas(f) {
-    if (!ctx || !f.width || !f.height) return;
+    if (!f.width || !f.height) return;
+    ctx ??= canvas.getContext('2d');
+    if (!ctx) return;
+    rings ??= [25, 50, 75, 100].map(km => ({ km, points: rangeRing(center, km).map(project) }));
     const mode = showBasemap ? basemap.status() : 'scheme';
     attribution.hidden = !showBasemap && !road.length;
     const message = messages[mode] || '';
