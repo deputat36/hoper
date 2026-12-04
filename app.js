@@ -234,8 +234,9 @@ function bookmark(place, className) {
     icon('bookmark') + (className.includes('button ') ? '<span>' + (marked ? 'Сохранено' : 'Сохранить') + '</span>' : '') + '</button>';
 }
 
-function linkPlace(place, label, className = '') {
-  return '<a class="' + className + '" href="' + html(place.path || detailUrl('place', place.id)) + '">' + label + '</a>';
+function linkPlace(place, label, className = '', accessibleName = '') {
+  return '<a class="' + className + '" href="' + html(place.path || detailUrl('place', place.id)) + '"' +
+    (accessibleName ? ' aria-label="' + html(accessibleName) + '"' : '') + '>' + label + '</a>';
 }
 
 function placeImage(place, loading = 'lazy') {
@@ -277,7 +278,7 @@ function placeVideoLink(place) {
 
 function card(place) {
   return '<article class="place-card" style="--tone:var(--' + place.category + ')">' +
-    '<div class="card-media' + (place.cover ? '' : ' no-photo') + '">' + linkPlace(place, placeImage(place)) +
+    '<div class="card-media' + (place.cover ? '' : ' no-photo') + '">' + linkPlace(place, placeImage(place), 'card-media-link', 'Открыть место: ' + place.name) +
     '<span class="card-photo-caption">' + (place.cover ? 'Фото' : 'Без фото') + '</span><div class="card-tools">' +
     tripButton(place, true) + bookmark(place, 'card-bookmark') + '</div></div>' + photoCredit(place.cover, 'card-photo-credit') +
     '<div class="card-body">' + tinyCategory(place) + '<h3>' + linkPlace(place, html(place.name)) + '</h3>' + addressLine(place) + positionTag(place) + placeVideoLink(place) +

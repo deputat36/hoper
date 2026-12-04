@@ -1293,6 +1293,9 @@ try {
   assert.equal(await phone.locator('.home-photo-card').count(),3);
 
   await visible(phone,'#card-grid .place-card');
+  assert.match(await phone.locator('#card-grid .card-media-link').first().getAttribute('aria-label'),/^Открыть место: .+/);
+  const cardAction=await phone.locator('#card-grid .card-add').first().boundingBox();
+  assert(cardAction.width>=44&&cardAction.height>=44,'Mobile route button must have a 44px target');
   await visible(phone,'#hero-search');
   assert(await phone.locator('#hero-search').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight));
   assert.equal(await phone.locator('details.home-disclosure[open]').count(),0);
@@ -1376,6 +1379,8 @@ try {
   await visible(phone,'#map-preview h3 a');
   await phone.locator('#map-fullscreen-toggle').click();
   await visible(phone,'#map-fullscreen[open] .map-stage');
+  assert((await phone.locator('#map-fullscreen .map-stage').boundingBox()).height>=150,'Fullscreen map must retain usable height');
+  await overflow(phone);
   await phone.locator('#map-legend-toggle').click();
   await visible(phone,'#map-legend [data-map-category="stay"]');
   assert(await phone.locator('#map-legend [data-map-category="nature"]').isDisabled());
