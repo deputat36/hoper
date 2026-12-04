@@ -599,6 +599,9 @@ try {
   await go(page,'/afisha/#tsarevna-lyagushka-2026-11-28');
   await visible(page,'#afisha-archive #tsarevna-lyagushka-2026-11-28');
   await go(page,'/mesta/bsk-drama/');
+  await visible(page,'.place-key-details:not(.place-quick-facts) dd');
+  assert.match(await page.locator('.place-key-details:not(.place-quick-facts) dd').first().textContent(),/Народная/);
+  assert.equal(await page.locator('.place-key-details:not(.place-quick-facts) > div').first().evaluate(el=>getComputedStyle(el,'::before').width),'21px');
   await visible(page,'#place-events-h');
   assert.equal(await page.locator('[data-event-preview] li:visible').count(),dramaCount);
   await page.locator('[data-event-preview] a[href="/afisha/#golos-epokhi-2026-12-18"]').click();
@@ -638,6 +641,8 @@ try {
   await page.clock.setFixedTime(new Date('2026-11-29T12:00:00Z'));
   await go(page,'/mesta/kalinino-solnechny/');
   await visible(page,'#insights-h');
+  await visible(page,'.insight-fact dd strong');
+  assert.ok(await page.locator('.insight-fact a').count()>0);
   await visible(page,'.place-photo-request a');
   assert.equal(await page.locator('img[src^="/media/places/"]').count(),0);
   assert.equal(await page.locator('#insights-h').count(),1);

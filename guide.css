@@ -401,3 +401,36 @@
 #collection-results > .guide-list-item p:has(>small) { padding-top:6px; border-top:1px solid var(--border); font-size:.85rem; }
 @media(max-width:850px) { .collection-section > .collection-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:520px) { .collection-section > .collection-grid { grid-template-columns:1fr; gap:12px; } .collection-art-symbol { min-height:90px; } .collection-tile-copy { padding:12px 14px; } }
+
+/* Place pages: practical information as compact visual facts, no invented attributes. */
+.place-visit h2 { margin-bottom:10px; }
+.place-access { align-items:center; gap:7px; max-width:100%; overflow-wrap:anywhere; padding:7px 10px; line-height:1.4; }
+.place-access::before { content:""; flex:0 0 17px; width:17px; height:17px; background-color:currentColor; -webkit-mask:url("./media/brand/calendar.svg") center/contain no-repeat; mask:url("./media/brand/calendar.svg") center/contain no-repeat; }
+.place-access.caution::before { -webkit-mask-image:url("./media/brand/info.svg"); mask-image:url("./media/brand/info.svg"); }
+.place-key-details:not(.place-quick-facts) { margin-top:12px; }
+.place-key-details:not(.place-quick-facts) > div { position:relative; padding:12px 12px 12px 44px; margin-block:6px; border:1px solid var(--border); border-radius:10px; background:var(--leaf); }
+.place-key-details:not(.place-quick-facts) > div::before { content:""; position:absolute; left:13px; top:14px; width:21px; height:21px; background-color:var(--green); -webkit-mask:url("./media/brand/pin.svg") center/contain no-repeat; mask:url("./media/brand/pin.svg") center/contain no-repeat; }
+.place-key-details:not(.place-quick-facts) > div:last-child { padding-bottom:12px; border:1px solid var(--border); }
+.place-key-details dt, .place-verified-facts dt { letter-spacing:0; line-height:1.35; }
+.place-key-details dd { font-family:var(--heading,var(--sans)); font-size:1rem; font-weight:650; line-height:1.4; }
+.place-quick-facts { border-top:0; display:grid; gap:8px; }
+.place-quick-facts > div, .place-quick-facts > div:last-child { border:1px solid var(--border); padding:11px 12px; border-radius:10px; background:var(--surface); }
+.place-quick-facts dd { font-family:var(--sans); font-size:.91rem; font-weight:400; line-height:1.55; }
+.place-verified-facts { gap:10px; }
+.place-verified-facts > div { border:1px solid var(--border); border-radius:10px; padding:12px; min-width:0; background:var(--surface); }
+.place-verified-facts dt { margin-bottom:5px; font-size:.85rem; color:var(--green); }
+.place-verified-facts dd { line-height:1.55; }
+.place-fact-source { display:inline; white-space:normal; }
+.place-sections { gap:7px; padding-block:8px; border:0; }
+.place-sections a { border:1px solid var(--border); border-radius:9px; padding:6px 10px; gap:6px; background:var(--surface); text-decoration:none; overflow-wrap:anywhere; }
+.place-sections a:hover { background:var(--leaf); }
+.place-sections a::before { content:""; display:block; flex:0 0 16px; height:16px; width:16px; background-color:currentColor; -webkit-mask:var(--section-pictogram,url("./media/brand/info.svg")) center/contain no-repeat; mask:var(--section-pictogram,url("./media/brand/info.svg")) center/contain no-repeat; }
+.place-sections a[href="#place-photo"] { --section-pictogram:url("./media/brand/photo.svg"); }
+.place-sections a[href="#highlights-h"] { --section-pictogram:url("./media/brand/compass.svg"); }
+.place-sections a[href="#planning-h"] { --section-pictogram:url("./media/brand/calendar.svg"); }
+.place-sections a[href="#nearby-h"] { --section-pictogram:url("./media/brand/pin.svg"); }
+.place-sections a[href="#lodging-h"] { --section-pictogram:url("./media/brand/stay.svg"); }
+.place-sections a[href="#plans-h"] { --section-pictogram:url("./media/brand/route.svg"); }
+.place-sections a[href="#videos-h"] { --section-pictogram:url("./media/brand/video.svg"); }
+.place-page .guide-photo figcaption { line-height:1.45; }
+@media(max-width:500px) { .place-visit { padding:14px; } .place-sections a { font-size:.8rem; padding-inline:8px; } .place-verified-facts { grid-template-columns:1fr; } }

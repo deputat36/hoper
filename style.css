@@ -981,3 +981,15 @@ dialog.trip-readiness-dialog { width:min(680px,calc(100% - 24px)); }
 .route-visual-scheme { background-image:var(--brand-river-pattern); background-size:220px auto; background-repeat:no-repeat; background-position:right bottom; }
 .route-visual-scheme small { background:var(--leaf); width:fit-content; max-width:100%; margin-inline:auto; padding-inline:6px; border-radius:4px; }
 /* Keep map controls, focus indication, and all documentary imagery unchanged. */
+
+/* Practical facts: value first, evidence and conditions remain visible. */
+.insight-facts { grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:10px; }
+.insight-fact { position:relative; padding:13px 14px; background:var(--surface); border-radius:12px; }
+.insight-fact dt { font-weight:650; line-height:1.35; }
+.insight-fact dd strong { font-family:var(--heading,var(--sans)); font-size:clamp(1.05rem,2vw,1.3rem); font-weight:750; line-height:1.28; margin-block:3px 7px; }
+.insight-fact small { border-top:1px solid var(--border); padding-top:7px; line-height:1.5; }
+.insight-fact .insight-condition { line-height:1.55; }
+.insight-older .insight-fact { background:var(--leaf); }
+.insight-older .insight-fact dd strong { font-size:1rem; color:var(--muted); font-weight:650; }
+.insight-older .insight-fact .insight-previous { line-height:1.45; }
+@media(max-width:480px) { .insight-facts { grid-template-columns:1fr; } }
