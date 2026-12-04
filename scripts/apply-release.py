@@ -20,7 +20,7 @@ REGIONS = {'Воронежская область': 'voronezhskaya-oblast', 'Т�
            'Саратовская область': 'saratovskaya-oblast', 'Волгоградская область': 'volgogradskaya-oblast'}
 BGO_INDEXES = {'Борисоглебск': 'borisoglebsk', 'Чигорак': 'chigorak', 'Губари': 'gubari',
                'село Калинино': 'kalinino-selo', 'Макашевка': 'makashevka', 'Третьяки': 'tretyaki',
-               'Тюковка': 'tyukovka'}
+               'Тюковка': 'tyukovka', 'Махровка': 'makhrovka', 'Танцырей': 'tantsyrey'}
 ACCESS = {'outdoor': 'На открытом воздухе', 'schedule': 'По расписанию',
           'booking': 'По записи', 'restricted': 'Особый режим', 'verify': 'Условия посещения уточняются'}
 CARD_FIELDS = {'id', 'name', 'category', 'region', 'area', 'locality', 'address',
