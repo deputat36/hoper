@@ -762,5 +762,22 @@
         }
       }
     ]
+  },
+  "profiles": {
+    "zvegintsevo-railway-stop": "station",
+    "kalinino-poselok-playground": "park",
+    "petrovskoe-dk": "culture",
+    "tantsyrey-dk": "culture",
+    "bogana-dk": "culture",
+    "gorelka-dk": "culture",
+    "mirolyubie-dk": "culture",
+    "makashevka-dk": "culture",
+    "makhrovka-entry-stele": "architecture",
+    "chigorak-dvorik-detstva": "park",
+    "mirolyubie-rural-workers-memorial": "memorial",
+    "mirolyubie-nadezhda-square": "park",
+    "gubari-central-square": "park",
+    "gubari-dk": "culture",
+    "tantsyrey-entry-stele": "architecture"
   }
 }
