@@ -1,0 +1,24 @@
+name: Editorial SEO inventory
+on:
+  push:
+    branches: [editor/admin-mvp]
+    paths: ['scripts/editor-seo-inventory.py', '.github/workflows/editor-seo-inventory.yml']
+  pull_request:
+    paths: ['scripts/editor-seo-inventory.py', '.github/workflows/editor-seo-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/editor-seo-inventory.py "$RUNNER_TEMP/seo-inventory"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prikhoperye-seo-inventory
+          path: ${{ runner.temp }}/seo-inventory
+          retention-days: 14

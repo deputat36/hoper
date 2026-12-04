@@ -5,20 +5,27 @@ export function mediaRows(catalog,videoData,parseVideo){
  const str=v=>typeof v==="string"&&!!v.trim();
  const web=v=>str(v)&&/^https:\/\/[^/\s@]+\/[^\s<>\\]*$/i.test(v);
  const path=v=>str(v)&&/^\/media\/photos\/[a-z0-9-]+\.webp$/.test(v);
- const stable=c=>JSON.stringify([c.asset,c.title,c.author,c.year,c.license,c.licenseUrl.replace(/\/$/,""),c.source,c.src,c.thumb,c.width,c.height,c.thumbWidth]);
+ const stable=c=>JSON.stringify([c.asset,c.title,c.author,c.year,c.license,(c.licenseUrl??"").replace(/\/$/,""),c.source??null,c.rightsMode??"licensed_copy",c.src,c.thumb,c.width,c.height,c.thumbWidth]);
  for(const p of catalog.places){
-  const c=p.cover;if(!c)continue;
-  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.asset)||!["title","author","caption","alt"].every(k=>str(c[k]))||!(Number.isInteger(c.year)&&c.year>0||str(c.year))||!Object.hasOwn(licenses,c.license)||!str(c.licenseUrl)||c.licenseUrl.replace(/\/$/,"")!==licenses[c.license]||!web(c.source)||!path(c.src)||!path(c.thumb)||c.src===c.thumb||![c.width,c.height,c.thumbWidth].every(x=>Number.isInteger(x)&&x>0)||c.thumbWidth>c.width)fail("incomplete rights or file metadata "+p.id);
-  if(assets.has(c.asset)){
-   const existing=assets.get(c.asset);
-   if(stable(existing.cover)!==stable(c))fail("conflicting asset "+c.asset);
-   existing.places.push(p);continue;
+  if(p.gallery!==undefined&&!Array.isArray(p.gallery))fail("invalid gallery "+p.id);
+  const local=new Set();
+  for(const [c,isCover] of [...(p.cover?[[p.cover,true]]:[]),...(p.gallery??[]).map(c=>[c,false])]){
+   if(!c||typeof c!=="object")fail("invalid photo "+p.id);
+   const permission=c.rightsMode==="author_permission";
+   const licensed=(c.rightsMode===undefined||c.rightsMode==="licensed_copy")&&Object.hasOwn(licenses,c.license)&&str(c.licenseUrl)&&c.licenseUrl.replace(/\/$/,"")===licenses[c.license]&&web(c.source);
+   const authorPermission=permission&&!isCover&&c.license==="С разрешения автора"&&c.licenseUrl===null&&(c.source===null||web(c.source));
+   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.asset)||!["title","author","caption","alt"].every(k=>str(c[k]))||!(Number.isInteger(c.year)&&c.year>0||str(c.year))||!(licensed||authorPermission)||!path(c.src)||!path(c.thumb)||c.src===c.thumb||![c.width,c.height,c.thumbWidth].every(x=>Number.isInteger(x)&&x>0)||c.thumbWidth>c.width)fail("incomplete rights or file metadata "+p.id);
+   if(local.has(c.asset))fail("duplicate gallery asset "+p.id);local.add(c.asset);
+   if(assets.has(c.asset)){
+    const existing=assets.get(c.asset);
+    if(stable(existing.cover)!==stable(c))fail("conflicting asset "+c.asset);
+    existing.places.push(p);if(isCover)existing.coverPlaces.push(p.id);continue;
+   }
+   for(const f of [c.src,c.thumb]){if(files.has(f))fail("reused file with different asset "+f);files.set(f,c.asset);}
+   if(c.source){if(sources.has(c.source))fail("reused original with different asset "+c.asset);sources.set(c.source,c.asset);}
+   const id="media-photo-"+c.asset;ids.add(id);
+   assets.set(c.asset,{id,kind:"photo",title:c.title,cover:c,places:[p],coverPlaces:isCover?[p.id]:[],routes:[],rights:{mode:permission?"author_permission":"licensed_copy",license:c.license,licenseUrl:c.licenseUrl},path:"/media-library/#"+id});
   }
-  for(const f of [c.src,c.thumb]){if(files.has(f))fail("reused file with different asset "+f);files.set(f,c.asset);}
-  if(sources.has(c.source))fail("reused original with different asset "+c.asset);
-  sources.set(c.source,c.asset);
-  const id="media-photo-"+c.asset;ids.add(id);
-  assets.set(c.asset,{id,kind:"photo",title:c.title,cover:c,places:[p],routes:[],rights:{mode:"licensed_copy",license:c.license,licenseUrl:c.licenseUrl},path:"/media-library/#"+id});
  }
  const photos=[...assets.values()].sort((a,b)=>a.id.localeCompare(b.id,"en"));
  const placeMap=new Map(catalog.places.map(p=>[p.id,p])),routeMap=new Map(catalog.routes.map(r=>[r.id,r]));

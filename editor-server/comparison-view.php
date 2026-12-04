@@ -1,0 +1,33 @@
+<?php
+if(!$user){http_response_code(403);exit;}
+$id=field($_GET,'draft',32);$draft=null;if($id!==''){try{$draft=comparison_get($db,$id);}catch(InvalidArgumentException $e){http_response_code(404);exit;}}
+function comparison_hidden(array $r):void{echo '<input type="hidden" name="csrf" value="'.h(csrf()).'"><input type="hidden" name="draft" value="'.h($r['id']).'"><input type="hidden" name="version" value="'.h($r['version']).'">';}
+function comparison_picker(PDO $db,?array $catalog,string $pid,string $selected,string $name):void{
+ echo '<label>Фотография<select name="'.h($name).'"><option value="">Не выбрана</option>';
+ $options=[];foreach(comparison_public($catalog,$pid) as $asset=>$p)$options['public:'.$asset]='Опубликовано · '.($p['title']??$asset).' · '.($p['year']??'');
+ $q=$db->prepare("SELECT DISTINCT p.id,p.filename,m.title,m.taken FROM photos p JOIN inbox i ON i.id=p.inbox_id LEFT JOIN photo_links l ON l.photo_id=p.id LEFT JOIN photo_editorial m ON m.photo_id=p.id WHERE i.state<>'rejected' AND (i.place_id=? OR l.place_id=?) ORDER BY p.id LIMIT 300");$q->execute([$pid,$pid]);
+ foreach($q->fetchAll() as $p)$options['private:'.$p['id']]='В редакции · '.($p['title']?:$p['filename']).' · '.($p['taken']??'');
+ if($selected!==''&&!isset($options[$selected]))$options[$selected]='Ранее выбранный снимок — требуется сверка';
+ foreach($options as $ref=>$label)echo '<option value="'.h($ref).'"'.($ref===$selected?' selected':'').'>'.h($label).'</option>';
+ echo '</select></label>';
+}
+function comparison_preview(PDO $db,?array $catalog,string $pid,string $ref):void{
+ if($ref==='')return;
+ try{$p=comparison_ref($db,$catalog,$pid,$ref);}catch(InvalidArgumentException $e){echo '<p class="error">'.h($e->getMessage()).'</p>';return;}
+ if(str_starts_with($ref,'private:')){
+  $id=substr($ref,8);if(!empty($p['preview']))echo '<img class="preview" loading="lazy" src="?derivative='.h($id).'&amp;size=thumb" alt="Предпросмотр фотографии">';
+  echo '<p><a href="?media='.h($id).'">Карточка фотографии</a></p>';
+ }else{
+  $photo=comparison_public($catalog,$pid)[$p['asset']];
+  if(preg_match('~^/media/photos/[a-z0-9-]+\.webp$~D',$photo['src']??''))echo '<p><a href="https://prikhoperye.tosborisoglebsk.ru'.h($photo['src']).'" target="_blank" rel="noopener noreferrer">Открыть опубликованный снимок</a></p>';
+ }
+ echo '<p>'.h($p['title']).'</p><p class="muted">'.h($p['author']).' · '.h($p['taken']).' · '.h($p['rights']).'</p><p>'.h($p['published']?'Есть в публичном каталоге':($p['ready']?'Готов к отдельному выпуску':'Нужна проверка и подготовка фото')).'</p>';
+}
+?><!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Тогда и сейчас · Прихопёрье</title><link rel="stylesheet" href="style.css"><script src="catalog.js" defer></script></head><body><header><div><strong>Прихопёрье</strong><small>Тогда и сейчас</small></div><a href="./">К входящим</a></header><?php work_nav('work'); ?><main>
+<?php if($error): ?><p role="alert" class="error"><?=h($error)?></p><?php endif; ?><?php if($flash): ?><p role="status" class="notice"><?=h($flash)?></p><?php endif; ?>
+<?php if(!$draft): ?><section><h1>Тогда и сейчас</h1><p>Две разные документальные фотографии одного места. Не используйте реконструкции, выдуманные даты или неподтверждённые ракурсы.</p><form method="post"><input type="hidden" name="csrf" value="<?=h(csrf())?>"><?php catalog_select($catalog); ?><button name="action" value="comparison-new">Создать пару</button></form></section><section><h2>Последние черновики</h2><?php foreach($db->query('SELECT * FROM comparison_drafts ORDER BY updated_at DESC LIMIT 100') as $r):$b=json_decode($r['body'],true,512,JSON_THROW_ON_ERROR); ?><article class="item"><h3><a href="?compare=1&amp;draft=<?=h($r['id'])?>"><?=h($b['title']?:($catalog['places'][$r['place_id']]['name']??$r['place_id']))?></a></h3><p class="muted"><?=h($r['updated_at'])?> · версия <?=h($r['version'])?></p></article><?php endforeach; ?></section>
+<?php else:$b=$draft['body'];$pid=$draft['place_id']; ?>
+<section><p><a href="?compare=1">← Все сравнения</a></p><h1><?=h($catalog['places'][$pid]['name']??$pid)?></h1><p class="muted">Версия <?=h($draft['version'])?> · каталог <?=h(substr($draft['base_sha'],0,8))?></p><form method="post"><?php comparison_hidden($draft); ?><label>Заголовок сравнения<input name="title" value="<?=h($b['title'])?>"></label>
+<div class="comparison-grid"><?php foreach(['then'=>'Тогда','now'=>'Сейчас'] as $key=>$label): ?><div class="route-stop"><h2><?=h($label)?></h2><?php comparison_preview($db,$catalog,$pid,$b[$key]);comparison_picker($db,$catalog,$pid,$b[$key],$key); ?><label>Год / начало периода<input type="number" min="1" max="<?=gmdate('Y')?>" name="<?=$key?>From" value="<?=h($b[$key.'From'])?>"></label><label>Конец периода (если известен диапазон)<input type="number" min="1" max="<?=gmdate('Y')?>" name="<?=$key?>To" value="<?=h($b[$key.'To'])?>"></label></div><?php endforeach; ?></div>
+<label>Сопоставимость ракурсов<select name="angle"><?php foreach(COMPARE_ANGLES as $key=>$label): ?><option value="<?=h($key)?>" <?=$key===$b['angle']?'selected':''?>><?=h($label)?></option><?php endforeach; ?></select></label><label>Что изменилось (публичное описание)<textarea name="changes" rows="5"><?=h($b['changes'])?></textarea></label><label>Подтверждение датировки и идентичности объекта (закрытое поле)<textarea name="dateEvidence" rows="4"><?=h($b['dateEvidence'])?></textarea></label><label>Внутренние заметки<textarea name="note" rows="3"><?=h($b['note'])?></textarea></label><label class="release-check"><input type="checkbox" name="confirmed" value="1" <?=!empty($b['confirmed'])?'checked':''?>> Сверил обе фотографии, годы, объект, ракурс, права и публичное описание.</label><button class="primary" name="action" value="comparison-save">Сохранить и обновить предпросмотр</button></form></section>
+<section><h2>Подготовка сравнения</h2><?php try{$patch=comparison_patch($db,$draft,$catalog); ?><p class="notice">Обе фотографии присутствуют в публичном каталоге. Можно передать предложение для проверки.</p><form method="post"><?php comparison_hidden($draft); ?><label class="release-check"><input type="checkbox" name="public_confirm" value="1" required> Подтверждаю публичность описания и датировки.</label><button name="action" value="comparison-export">Скачать JSON предложения</button></form><?php }catch(InvalidArgumentException $ex){ ?><p><?=h($ex->getMessage())?></p><?php } ?><p class="muted">Пока это пакет ручной проверки, не автоматическая публикация сравнения. Исходные фото не изменяются.</p></section><?php endif; ?></main></body></html>

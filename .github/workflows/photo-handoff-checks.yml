@@ -1,0 +1,24 @@
+name: Photo gallery and handoff checks
+on:
+  push:
+    branches: [editor/admin-mvp]
+    paths: ['scripts/media-*.mjs', 'scripts/photo-*', 'scripts/import-photo-handoff.py', 'scripts/build-place-cards.mjs', '.github/workflows/photo-handoff-checks.yml']
+  pull_request:
+    paths: ['scripts/media-*.mjs', 'scripts/photo-*', 'scripts/import-photo-handoff.py', 'scripts/build-place-cards.mjs', '.github/workflows/photo-handoff-checks.yml']
+permissions:
+  contents: read
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: node scripts/photo-gallery.test.mjs
+      - run: PYTHONDONTWRITEBYTECODE=1 python scripts/photo-handoff.test.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python scripts/photo-handoff.integration.py

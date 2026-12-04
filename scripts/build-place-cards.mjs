@@ -8,7 +8,7 @@ import {patchPlaceServices,renderProviderDirectory} from './provider-pages.mjs';
 import {navigationRows} from './navigation-core.mjs';
 import {patchNavigationPoints,serializeNavigationIndex} from './navigation-pages.mjs';
 import {mediaRows} from './media-core.mjs';
-import {renderMediaLibrary,patchMediaLink} from './media-pages.mjs';
+import {renderMediaLibrary,patchMediaLink,patchPhotoGallery} from './media-pages.mjs';
 import {historicalRows} from './history-core.mjs';
 import {timelineRows} from './timeline-core.mjs';
 import {articleRows} from './article-core.mjs';
@@ -216,7 +216,7 @@ function withSchema(html, profile, place) {
       node['@type'] = profile.schema;
       if (node.address?.streetAddress && place.address) node.address.streetAddress = place.address;
       if (!hasMapPoint(place)) delete node.geo;
-      if (place.cover) node.image = new URL(place.cover.src, node.url).href;
+      if (place.cover || place.gallery?.length) node.image = new URL((place.cover || place.gallery[0]).src, node.url).href;
       else delete node.image;
       return start + JSON.stringify(data).replaceAll('<', '\\u003c') + end;
     });
@@ -226,12 +226,13 @@ function withCover(html, cover, place) {
   const original = /<figure class="guide-figure">[\s\S]*?<\/figure>/;
   const request = /<div class="place-photo-request">[\s\S]*?<\/div>/;
   if (!cover) {
-    const prompt = `<div class="place-photo-request"><span>Фото места пока нет.</span><a href="/pomoch/?place=${escape(place.id)}&amp;topic=photo#contribution-form">Поделиться фотографией</a></div>`;
+    const prompt = `<div class="place-photo-request"><span>${place.gallery?.length ? '<a href="#place-photo-gallery-h">Смотреть фотографии места</a>' : 'Фото места пока нет.'}</span><a href="/pomoch/?place=${escape(place.id)}&amp;topic=photo#contribution-form">Поделиться фотографией</a></div>`;
     const content = '<div class="guide-main place-content">';
     if (original.test(html)) html = html.replace(original, () => prompt);
+    else if (request.test(html) && (place.gallery?.length || html.includes('href="#place-photo-gallery-h">Смотреть фотографии места'))) html = html.replace(request, () => prompt);
     else if (!request.test(html)) html = html.replace(content, () => content + '\n' + prompt);
-    return html.replace(/(<meta property="og:image" content=")[^"]+("[^>]*>)/, (_, a, b) => a + escape(new URL('/media/brand-mark.png', html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]).href) + b)
-      .replace(/(<meta property="og:image:alt" content=")[^"]*("[^>]*>)/, '$1Логотип путеводителя «Прихопёрье»$2');
+    return html.replace(/(<meta property="og:image" content=")[^"]+("[^>]*>)/, (_, a, b) => a + escape(new URL(place.gallery?.[0]?.src || '/media/brand-mark.png', html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]).href) + b)
+      .replace(/(<meta property="og:image:alt" content=")[^"]*("[^>]*>)/, (_, a, b) => a + escape(place.gallery?.[0]?.alt || 'Логотип путеводителя «Прихопёрье»') + b);
   }
   if (html.includes('id="place-photo"')) return html;
   const content = '<div class="guide-main place-content">';
@@ -281,7 +282,7 @@ function renderCard(source, place, edit, profile) {
   html = html.replace(/(<h2 id="highlights-h">).*?(<\/h2>)/, `$1${escape(profile.highlights)}$2`);
 
   html = marked(html, 'place-visit', visitCard(place, profile, edit, quickFacts));
-  const photo = html.includes('id="place-photo"') ? '<a href="#place-photo">Фото</a>' : '';
+  const photo = place.gallery?.length ? '<a href="#place-photo-gallery-h">Фотогалерея</a>' : html.includes('id="place-photo"') ? '<a href="#place-photo">Фото</a>' : '';
   const publicRelations = edit.relations.filter(link => link.type !== 'relocated_to' || !link.forward);
   const related = publicRelations.length ? '<a href="#relations-h">Связанные места</a>' : '';
   const suggestions = journeySuggestions(place);
@@ -373,7 +374,7 @@ for (const place of catalog.places) {
   const path = new URL(`../mesta/${place.id}/index.html`, import.meta.url);
   const before = await readFile(path, 'utf8');
   const after = patchMediaLink(patchNavigationPoints(patchPlaceServices(patchVenueEvents(renderCard(before, place, edit, profile),eventRows(eventData,catalog,place.id)),place.id,providerView),place.id,navigationView),place.id,mediaView);
-  const withPeople=patchPlaceArticles(patchPlaceTimeline(patchHistoricalPeople(after,place.id,historicalView),place.id,timelineView),place.id,articleView);
+  const withPeople=patchPlaceArticles(patchPlaceTimeline(patchHistoricalPeople(patchPhotoGallery(after,place.id,mediaView),place.id,historicalView),place.id,timelineView),place.id,articleView);
   if (before !== withPeople) changes.push([path, withPeople]);
 }
 for (const [path, html] of changes) await writeFile(path, html);

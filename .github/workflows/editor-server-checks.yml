@@ -1,0 +1,63 @@
+name: Editor server checks
+on:
+  push:
+    branches: [editor/admin-mvp]
+    paths: ['editor-server/**', '.github/workflows/editor-server-checks.yml']
+  pull_request:
+    paths: ['editor-server/**', '.github/workflows/editor-server-checks.yml']
+permissions:
+  contents: read
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, fileinfo, gd, exif, curl, zip
+          coverage: none
+      - run: find editor-server -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: php editor-server/test.php
+      - run: php editor-server/storage-test.php
+
+      - run: php -d memory_limit=256M editor-server/media-test.php
+
+      - run: php -d memory_limit=256M editor-server/catalog-test.php
+      - run: node --check editor-server/public/catalog.js
+      - run: php -d memory_limit=256M editor-server/release-test.php
+      - run: php editor-server/place-test.php
+      - run: php editor-server/workspace-test.php
+      - run: php editor-server/provider-test.php
+      - run: php editor-server/plan-test.php
+      - run: php editor-server/heritage-test.php
+      - run: php editor-server/video-test.php
+      - run: php editor-server/comparison-test.php
+      - run: php editor-server/assistant-test.php
+      - run: php editor-server/quality-test.php
+      - run: php editor-server/tasks-test.php
+      - run: php editor-server/assignments-test.php
+      - run: php editor-server/partners-test.php
+      - run: node editor-server/quality-profile.test.mjs
+      - run: node --check editor-server/public/plan.js
+      - run: node --check editor-server/public/intake.js
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: python3 -m pip install Pillow
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/maintenance.test.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/http.test.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/release-worker.test.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/place.integration.py
+      - uses: actions/checkout@v7
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/provider.integration.py
+      - uses: actions/checkout@v7
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/event.integration.py
+      - uses: actions/checkout@v7
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/heritage.integration.py
+      - uses: actions/checkout@v7
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 editor-server/video.integration.py

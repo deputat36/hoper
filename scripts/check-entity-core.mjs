@@ -20,8 +20,8 @@ assert.equal(graph.nodes.filter(n=>n.kind==='historical_event').length,timelineC
 for(const e of timelineCatalog.events)assert(relatedEntities(graph,e.placeId,'history_at').some(r=>r.entity.id===e.id));
 assert.equal(graph.nodes.filter(n=>n.kind==='person').length,historicalCatalog.people.length);
 for(const p of historicalCatalog.people)for(const l of p.links)assert(relatedEntities(graph,l.placeId,l.kind).some(r=>r.entity.id===p.id));
-assert.equal(graph.nodes.filter(n=>n.kind==='media'&&n.mediaKind==='photo').length,new Set(catalog.places.filter(p=>p.cover).map(p=>p.cover.asset)).size);
-for(const p of catalog.places.filter(p=>p.cover))assert(relatedEntities(graph,p.id,'depicts').some(r=>r.entity.id==='media-photo-'+p.cover.asset));
+assert.equal(graph.nodes.filter(n=>n.kind==='media'&&n.mediaKind==='photo').length,new Set(catalog.places.flatMap(p=>[...(p.cover?[p.cover]:[]),...(p.gallery??[])].map(photo=>photo.asset))).size);
+for(const p of catalog.places)for(const photo of [...(p.cover?[p.cover]:[]),...(p.gallery??[])])assert(relatedEntities(graph,p.id,'depicts').some(r=>r.entity.id==='media-photo-'+photo.asset));
 assert.equal(graph.nodes.filter(n=>n.kind==='navigation_point').length,navigationCatalog.points.length);
 for(const p of navigationCatalog.points){assert.deepEqual(relatedEntities(graph,p.id,'orientation_for').map(r=>r.entity.id),p.placeIds);assert.equal(graph.nodes.find(n=>n.id===p.id).routable,false);}
 assert.equal(graph.nodes.filter(n=>n.kind==='organization').length,providerCatalog.organizations.length);
