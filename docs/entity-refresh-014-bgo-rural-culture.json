@@ -1,0 +1,153 @@
+{
+  "base": "066f7def5ae9fa3e3a59c62c34b4d935ee356376",
+  "sources": {
+    "refresh014-tants-museum": {
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-tantsyreyskaya-sosh/",
+      "label": "Школьный музей Победы · Танцырей",
+      "checked": "2026-12-05"
+    },
+    "refresh014-orion": {
+      "url": "https://orioncentr.ru/documents/school-museum/katalog-shkolnyh-muzeev/borisoglebskij-rajon/",
+      "label": "Орион · областной каталог школьных музеев",
+      "checked": "2026-12-05"
+    },
+    "refresh014-makash-school": {
+      "url": "https://36.rospotrebnadzor.ru/news/27311",
+      "label": "Роспотребнадзор · проверка образовательной организации в Макашевке, 18.04.2024",
+      "checked": "2026-12-05"
+    },
+    "refresh014-makash-warning": {
+      "url": "https://nashahistory.ru/node/4938",
+      "label": "Наша история · краеведческое описание Макашевки, 2020",
+      "checked": "2026-12-05"
+    },
+    "refresh014-bogana-museum": {
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-boganskaya-sosh/",
+      "label": "Школьный музей Победы · Богана",
+      "checked": "2026-12-05"
+    },
+    "refresh014-gubari-museum": {
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-gubarevskaya-sosh/",
+      "label": "Школьный музей Победы · Губари",
+      "checked": "2026-12-05"
+    },
+    "refresh014-gubari-video": {
+      "url": "https://schoolvictorymuseum.ru/konkursy/vserossiyskiy-konkurs-muzeev-obrazovatelnykh-organizatsiy-kulturnyy-marshrut/muzey-na-volnakh-pamyati-mkou-bgo-gubarevskaya-sosh/",
+      "label": "Школьный музей Победы · конкурсная видеоработа Губаревской школы",
+      "checked": "2026-12-05"
+    },
+    "refresh014-tretyaki-program": {
+      "url": "https://quicktickets.ru/borisoglebsk-cks",
+      "label": "ЦКС БГО · билетный календарь, декабрь 2026",
+      "checked": "2026-12-05"
+    }
+  },
+  "create": [],
+  "update": [
+    {
+      "id": "tantsyrey-memory",
+      "previous_facts": {
+        "exhibition": {
+          "text": "Каталог «Ориона» указывает дату открытия 1 октября 2004 года и свидетельство от марта 2006 года.",
+          "source": "release18-school-catalog"
+        }
+      },
+      "facts": {
+        "exhibition": {
+          "text": "Областной каталог датирует открытие музея 1 октября 2004 года. В описании экспозиции — военная история, советская живопись, награды и память о ветеранах; актуальный состав уточняйте у школы.",
+          "source": "refresh014-orion"
+        },
+        "location": {
+          "text": "Федеральный проект указывает адрес школы: село Танцырей, улица Московская, 4. Вход для внешних посетителей согласуйте с администрацией.",
+          "source": "refresh014-tants-museum"
+        },
+        "contacts": {
+          "text": "Телефон образовательной организации из федерального каталога. Уточните возможность визита, дату и состав группы.",
+          "source": "refresh014-tants-museum",
+          "phone": {
+            "number": "+74735474574",
+            "label": "+7 (47354) 7-45-74"
+          }
+        }
+      }
+    },
+    {
+      "id": "makashevka-school-museum",
+      "previous_facts": {
+        "location": {
+          "text": "По школьному исследованию старое здание расположено рядом с новым зданием школы в центре села. Уточните конкретный вход.",
+          "source": "release80-makashevka-history"
+        }
+      },
+      "facts": {
+        "location": {
+          "text": "Адрес образовательной площадки на Коммуны, 7 подтверждён сообщением Роспотребнадзора о визите в апреле 2024 года. Это не подтверждает местонахождение действующей музейной экспозиции или вход в историческое здание.",
+          "source": "refresh014-makash-school"
+        },
+        "booking": {
+          "text": "Краеведческая публикация 2020 года описывает старую деревянную школу как закрытую из-за аварийного состояния. Завершение ремонта не подтверждено. Не входите в старое здание; наличие и местонахождение доступной коллекции уточняйте у образовательной организации.",
+          "source": "refresh014-makash-warning"
+        }
+      }
+    },
+    {
+      "id": "bogana-heritage-museum",
+      "previous_facts": {
+        "contacts": {
+          "text": "В карточке проекта Музея Победы указан телефон школы +7 (47354) 7-33-43; адрес — улица Революционная.",
+          "source": "release80-bogana-museum"
+        }
+      },
+      "facts": {
+        "contacts": {
+          "text": "Федеральный каталог подтверждает телефон школы. Посещение музея, допуск внешних гостей и время экскурсии согласуйте с администрацией.",
+          "source": "refresh014-bogana-museum",
+          "phone": {
+            "number": "+74735473343",
+            "label": "+7 (47354) 7-33-43"
+          }
+        },
+        "location": {
+          "text": "Музей относится к Боганской СОШ на улице Революционной. Номер дома и вход федеральная карточка не уточняет; спросите в школе.",
+          "source": "refresh014-bogana-museum"
+        }
+      }
+    },
+    {
+      "id": "gubari-memory-museum",
+      "previous_facts": {
+        "contacts": {
+          "text": "Опубликованный телефон учреждения: +7 (47354) 7-65-29.",
+          "source": "release80-gubari-museum"
+        }
+      },
+      "facts": {
+        "contacts": {
+          "text": "Контакт образовательной организации по федеральному каталогу. Свободный вход не подтверждён, согласуйте экскурсию заранее.",
+          "source": "refresh014-gubari-museum",
+          "phone": {
+            "number": "+74735476529",
+            "label": "+7 (47354) 7-65-29"
+          }
+        },
+        "format": {
+          "text": "Губаревская школа представила видеоработу о музее во всероссийском конкурсе «Культурный маршрут». Материал доступен на странице проекта; это не подтверждает расписание очных экскурсий.",
+          "source": "refresh014-gubari-video"
+        }
+      },
+      "action": {
+        "label": "Видеоматериал школы о музее",
+        "source": "refresh014-gubari-video"
+      }
+    },
+    {
+      "id": "tretyaki-dk",
+      "facts": {
+        "audience": {
+          "text": "В декабрьской афише 2026 года представлена познавательная программа о старинных вещах с возрастной маркировкой 12+. Сверяйте актуальные даты и возрастные ограничения каждого события в календаре ЦКС.",
+          "source": "refresh014-tretyaki-program"
+        }
+      }
+    }
+  ]
+}
