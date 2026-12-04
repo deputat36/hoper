@@ -1,4 +1,4 @@
-import {canNavigate} from './trip.js?v=geo-2';
+import {canNavigate} from './trip.js?v=storage-status-1';
 
 export const sameLocality=(a,b)=>a.region===b.region&&a.area===b.area&&a.locality===b.locality;
 export function straightDistance(a,b){

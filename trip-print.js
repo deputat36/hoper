@@ -1,5 +1,5 @@
-import { canNavigate,navigationLabel } from './trip.js';
-import { formatMinutes } from './trip-time.js';
+import { canNavigate,navigationLabel } from './trip.js?v=storage-status-1';
+import { formatMinutes } from './trip-time.js?v=module-unify-1';
 const access={outdoor:'Под открытым небом',schedule:'По расписанию',booking:'По записи',restricted:'Особый режим',verify:'Доступ уточнить'};
 const duration=v=>v===null?'Не определено':formatMinutes(v);
 const url=(value,origin)=>{try{const u=new URL(value,origin);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}};

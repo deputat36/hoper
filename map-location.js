@@ -1,5 +1,5 @@
-import { earthRadiusKm } from './basemap.js';
-import { hasMapPoint } from './trip.js';
+import { earthRadiusKm } from './basemap.js?v=performance-1';
+import { hasMapPoint } from './trip.js?v=storage-status-1';
 import { recommendationHolds } from './trip-readiness.js?v=2';
 
 export function validLocation(p) {

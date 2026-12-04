@@ -1,4 +1,4 @@
-import {straightDistance,nearbyLabel} from './nearby.js';
+import {straightDistance,nearbyLabel} from './nearby.js?v=module-unify-1';
 import {recommendationHolds} from './trip-readiness.js?v=2';
 import {eligibleLodging} from './features.js?v=insights-v1';
 import featureData from './data/place-features.js';

@@ -33,7 +33,23 @@ try {
   assert.equal(report.base, base);
   assert.deepEqual(report.files, []);
   assert.equal((await readFile(join(out, 'release.patch'))).length, 0);
-  console.log('Content release: guarded version/base, unknown records and clean no-op handoff passed.');
+  await rm(out, { recursive: true });
+
+  const visits = JSON.parse(await readFile(join(root, 'data/place-visits.json'), 'utf8'));
+  const id = 'bsk-station';
+  const fact = visits.places[id].facts.format;
+  const update = {
+    id, facts: { format: fact },
+    search_terms: ['тестовая фраза для передачи компактного каталога'],
+  };
+  const publishable = { ...patch, sources: { [fact.source]: visits.sources[fact.source] }, update: [update] };
+  const changed = await invoke({ version: 1, patch: publishable });
+  assert.equal(changed.status, 0, changed.stdout + changed.stderr);
+  const changes = JSON.parse(await readFile(join(out, 'manifest.json'), 'utf8'));
+  const paths = changes.files.map(file => file.path);
+  assert(paths.includes('data/catalog.js') && paths.includes('data/catalog-compact.js'));
+  assert.match(await readFile(join(out, 'release.patch'), 'utf8'), /^diff --git a\/data\/catalog-compact\.js b\/data\/catalog-compact\.js$/m);
+  console.log('Content release: version/base guards, no-op handoff and generated compact catalogue passed.');
 } finally {
   await rm(temp, { recursive: true, force: true });
 }

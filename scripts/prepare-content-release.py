@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
-    'sitemap.xml', 'search-portal-page.js', 'data/catalog.js', 'data/entity-registry.js',
+    'sitemap.xml', 'search-portal-page.js', 'data/catalog.js', 'data/catalog-compact.js', 'data/entity-registry.js',
     'data/places.csv', 'data/place-sources.js', 'data/place-visits.json',
     'data/search-index.js', 'data/visit-readiness.js', 'data/place-insights-context.js',
     'data/journey-relations.js',

@@ -1442,6 +1442,20 @@ export default {
       "checked": "2026-11-30"
     }
   ],
+  "bsk-station": [
+    {
+      "key": "contacts",
+      "text": "Единый центр поддержки клиентов РЖД (федеральный номер, не местная справочная).",
+      "source": "release78-station-rzd",
+      "label": "Дирекция железнодорожных вокзалов · Борисоглебск",
+      "url": "https://dzv.rzdsupport.ru/stations/borisoglebsk",
+      "checked": "2026-11-30",
+      "phone": {
+        "number": "+78007750000",
+        "label": "8 (800) 775-00-00"
+      }
+    }
+  ],
   "bsk-tellerman-forest": [
     {
       "key": "restrictions",
