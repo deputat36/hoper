@@ -30,11 +30,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/refresh-result"
           cp docs/entity-refresh-001-004-consolidated.json "$RUNNER_TEMP/refresh-result/input.json"
           cp scripts/check-editor.mjs "$RUNNER_TEMP/check-editor.mjs"
+          cp scripts/check-trip-readiness.mjs "$RUNNER_TEMP/check-trip-readiness.mjs"
           python -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["base"] == "43d2a52b362f5aac8bd7db33d8ea0d8c11bc33d5"' "$RUNNER_TEMP/refresh-result/input.json"
           git checkout --detach 43d2a52b362f5aac8bd7db33d8ea0d8c11bc33d5
           python scripts/apply-release.py "$RUNNER_TEMP/refresh-result/input.json" 2>&1 | tee "$RUNNER_TEMP/refresh-result/preview.log"
           python scripts/apply-release.py "$RUNNER_TEMP/refresh-result/input.json" --write 2>&1 | tee "$RUNNER_TEMP/refresh-result/apply.log"
           cp "$RUNNER_TEMP/check-editor.mjs" scripts/check-editor.mjs
+          cp "$RUNNER_TEMP/check-trip-readiness.mjs" scripts/check-trip-readiness.mjs
           python scripts/check-site.py 2>&1 | tee "$RUNNER_TEMP/refresh-result/site.log"
           failed=0
           for script in scripts/check-*.mjs; do
