@@ -20,11 +20,12 @@
   }
   </script>
   <link rel="icon" type="image/png" sizes="64x64" href="./media/mark.png?v=3">
-  <link rel="stylesheet" href="./style.css?v=home-discovery-2">
+  <link rel="stylesheet" href="./style.css?v=home-agenda-1">
   <link rel="stylesheet" href="./guide.css">
   <link rel="stylesheet" href="/trip-events.css?v=1">
   <link rel="modulepreload" href="./data/catalog-compact.js?v=compact-1">
   <script type="module" src="./app.js?v=performance-6"></script>
+  <script type="module" src="./home-agenda.js?v=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -121,6 +122,16 @@
         <a class="home-weekend-card home-weekend-family" href="/podborki/borisoglebsk-s-detmi/"><span class="home-weekend-tag">Семейный отдых</span><strong>День с детьми</strong><span>Места для прогулок и занятий всей семьёй</span><span class="home-weekend-cta">Выбрать место <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         <a class="home-weekend-card home-weekend-events" href="/afisha/"><span class="home-weekend-tag">Афиша</span><strong>Куда сходить</strong><span>События, спектакли и мастер-классы. Сверьте дату в афише.</span><span class="home-weekend-cta">Открыть афишу <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
       </div>
+    </section>
+
+    <section class="wrap home-agenda" id="home-agenda" aria-labelledby="home-agenda-title">
+      <div class="section-heading">
+        <div><p class="home-eyebrow">Афиша Прихопёрья</p><h2 id="home-agenda-title">Ближайшие события</h2></div>
+        <a class="text-button" href="/afisha/">Вся афиша <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="home-agenda-status" id="home-agenda-status" role="status">Посмотрите расписание событий в полной афише.</p>
+      <ul class="home-agenda-grid" id="home-agenda-list" hidden></ul>
+      <p class="home-agenda-note" id="home-agenda-note" hidden>Время местное. Уточняйте расписание и наличие билетов у организаторов.</p>
     </section>
 
     <section class="wrap home-explore home-directory" aria-labelledby="home-links-title"><h2 id="home-links-title">Исследуйте край</h2><nav class="home-explore-links" aria-label="Разделы путеводителя"><a href="/territorii/"><span class="home-explore-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><span>Города и сёла</span></a><a href="/podborki/"><span class="home-explore-icon"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span><span>Подборки</span></a><a href="/marshruty/"><span class="home-explore-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg></span><span>Маршруты</span></a><a href="/afisha/"><span class="home-explore-icon"><svg class="icon" aria-hidden="true"><use href="#i-culture"/></svg></span><span>Афиша</span></a><a href="/temy/istoriya/"><span class="home-explore-icon"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg></span><span>История края</span></a><a href="/media-library/"><span class="home-explore-icon"><svg class="icon" aria-hidden="true"><use href="#i-museums"/></svg></span><span>Фото и видео</span></a><a href="/uslugi/"><span class="home-explore-icon"><svg class="icon" aria-hidden="true"><use href="#i-leisure"/></svg></span><span>Услуги и отдых</span></a></nav></section>

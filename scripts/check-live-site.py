@@ -145,6 +145,7 @@ def verify_release_files():
     files = {
         "/": "index.html",
         "/app.js": "app.js",
+        "/home-agenda.js": "home-agenda.js",
         "/style.css": "style.css",
         "/travel-backup/": "travel-backup/index.html",
         "/travel-backup.js": "travel-backup.js",
