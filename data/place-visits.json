@@ -2724,6 +2724,31 @@
       "url": "https://bloknotborisoglebsk.ru/news/borisoglebskaya-ulyanovka-pretenduet-na-zvanie-sam-1252654",
       "label": "Блокнот Борисоглебск · история благоустройства Ульяновки, 10.08.2020",
       "checked": "2026-12-05"
+    },
+    "refresh020-toponymy": {
+      "url": "https://vrnlib.ru/wp-content/uploads/2024/12/kr_vestnik_23.pdf#page=108",
+      "label": "С. А. Попов · Воронежский краеведческий вестник, 2023, вып. 23, с. 108",
+      "checked": "2026-12-05"
+    },
+    "refresh020-rail-guide": {
+      "url": "https://tehne.com/library/sputnik-passazhira-po-yugo-vostochnym-zheleznym-dorogam-vypuski-1-3-moskva-1899-1900",
+      "label": "Спутник пассажира по Юго-Восточным железным дорогам · вып. III, оглавление, с. 237",
+      "checked": "2026-12-05"
+    },
+    "refresh020-operator": {
+      "url": "https://ppkch.ru/",
+      "label": "ППК Черноземье · справочная информация о пригородных поездах",
+      "checked": "2026-12-05"
+    },
+    "refresh027-rail-schedule": {
+      "url": "https://poezdato.net/raspisanie-elektrichki/6330--borisoglebsk--povorino/",
+      "label": "Poezdato.net · перечень остановок рейса № 6330",
+      "checked": "2026-12-05"
+    },
+    "refresh020-kalinka": {
+      "url": "https://riavrn.ru/news/v-borisoglebskom-poselke-kalinino-na-pustyre-poyavilas-pervaya-detskaya-ploshadka/",
+      "label": "РИА Воронеж · детская площадка в посёлке Калинино, 19.12.2024",
+      "checked": "2026-12-05"
     }
   },
   "places": {
@@ -9418,6 +9443,38 @@
         "format": {
           "text": "По сообщению об установке, высота стелы — 5 м; оформление отражает выбранные жителями символы села.",
           "source": "refresh022-tantsyrey-stele"
+        }
+      }
+    },
+    "zvegintsevo-railway-stop": {
+      "facts": {
+        "format": {
+          "text": "Посёлок возник при железнодорожной станции; название связано с И. А. Звегинцовым и его потомками, владевшими этой землёй до 1917 года.",
+          "source": "refresh020-toponymy"
+        },
+        "location": {
+          "text": "В оглавлении третьего выпуска железнодорожного путеводителя 1899 года полустанция Звегинцево отмечена на линии от Борисоглебска к Царицыну. Сохранность исторического здания не подтверждена.",
+          "source": "refresh020-rail-guide"
+        },
+        "contacts": {
+          "text": "Актуальные сведения о пригородном движении уточняйте в справочной перевозчика. Дата, остановка и обратный рейс требуют отдельной проверки.",
+          "source": "refresh020-operator",
+          "phone": {
+            "number": "+78007750000",
+            "label": "8 (800) 775-00-00"
+          }
+        },
+        "arrival": {
+          "text": "Справочник указывает Звегинцево в перечне остановок рейса № 6330 Борисоглебск — Поворино. Остановку и обратный рейс на дату поездки уточните у перевозчика.",
+          "source": "refresh027-rail-schedule"
+        }
+      }
+    },
+    "kalinino-poselok-playground": {
+      "facts": {
+        "format": {
+          "text": "19 декабря 2024 года РИА Воронеж сообщило о создании первой детской площадки посёлка на бывшем пустыре по проекту ТОС «Калинка».",
+          "source": "refresh020-kalinka"
         }
       }
     }
