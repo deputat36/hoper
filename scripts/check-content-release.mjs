@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,7 +49,50 @@ try {
   const paths = changes.files.map(file => file.path);
   assert(paths.includes('data/catalog.js') && paths.includes('data/catalog-compact.js'));
   assert.match(await readFile(join(out, 'release.patch'), 'utf8'), /^diff --git a\/data\/catalog-compact\.js b\/data\/catalog-compact\.js$/m);
-  console.log('Content release: version/base guards, no-op handoff and generated compact catalogue passed.');
+  await rm(out, { recursive: true });
+
+  const viewpoint = visits.places[id].facts.viewpoint;
+  const timeline = await invoke({ version: 1, patch: {
+    ...patch,
+    sources: { [viewpoint.source]: visits.sources[viewpoint.source] },
+    update: [{
+      id,
+      facts: { viewpoint: { ...viewpoint, text: viewpoint.text + ' Сведения приведены по исторической справке.' } },
+      previous_facts: { viewpoint },
+    }],
+  } });
+  assert.equal(timeline.status, 0, timeline.stdout + timeline.stderr);
+  const timelineReport = JSON.parse(await readFile(join(out, 'manifest.json'), 'utf8'));
+  const timelinePath = 'istoriya/index.html';
+  assert(timelineReport.files.some(file => file.path === timelinePath && file.status === 'M'));
+  assert.equal(timelineReport.repeat, '0 files');
+
+  const sandbox = join(temp, 'guard');
+  await mkdir(join(sandbox, 'istoriya'), { recursive: true });
+  const git = (...args) => execFileSync('git', args, { cwd: sandbox, stdio: 'pipe' });
+  git('init', '-q');
+  const fixture = join(sandbox, timelinePath);
+  const start = '<!-- timeline:start -->';
+  const end = '<!-- timeline:end -->';
+  await writeFile(fixture, `before${start}old${end}after\n`);
+  git('add', timelinePath);
+  git('-c', 'user.name=Release Test', '-c', 'user.email=release-test@example.com',
+    '-c', 'commit.gpgsign=false', 'commit', '-qm', 'Timeline fixture');
+  for (const [content, error] of [
+    [`edited${start}new${end}after`, /Unexpected edit outside generated timeline/],
+    [`before${start}new${end}edited`, /Unexpected edit outside generated timeline/],
+    [`before${start}${start}new${end}after`, /Expected exactly one of each timeline marker/],
+    [`before${end}new${start}after`, /Invalid timeline marker order/],
+  ]) {
+    await writeFile(fixture, content + '\n');
+    git('add', timelinePath);
+    const rejected = spawnSync('python', ['-c',
+      'from pathlib import Path; import runpy, sys; runpy.run_path(sys.argv[1])["inventory"](Path(sys.argv[2]))',
+      join(root, main), sandbox], { encoding: 'utf8' });
+    assert.equal(rejected.status, 1, rejected.stdout + rejected.stderr);
+    assert.match(rejected.stderr, error);
+  }
+  console.log('Content release: version/base guards, no-op handoff, compact catalogue and timeline checks passed.');
 } finally {
   await rm(temp, { recursive: true, force: true });
 }

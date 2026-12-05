@@ -16,6 +16,7 @@ FILES = {
     'data/journey-relations.js',
 }
 PAGES = re.compile(r'(?:mesta|goroda|territorii|temy|podborki|marshruty|pomoch|poisk)(?:/[a-z0-9-]+)?/index\.html')
+TIMELINE = 'istoriya/index.html'
 
 
 def require(condition, message):
@@ -28,8 +29,18 @@ def run(cwd, *args):
 
 
 def check_path(status, path):
-    require(status in ('A', 'M') and (path in FILES or PAGES.fullmatch(path)),
-            f'Out-of-scope change: {status} {path}')
+    allowed = status in ('A', 'M') and (path in FILES or PAGES.fullmatch(path))
+    require(allowed or (status == 'M' and path == TIMELINE), f'Out-of-scope change: {status} {path}')
+
+
+def timeline_envelope(data):
+    start = b'<!-- timeline:start -->'
+    end = b'<!-- timeline:end -->'
+    require(data.count(start) == 1 and data.count(end) == 1, 'Expected exactly one of each timeline marker')
+    first = data.index(start) + len(start)
+    last = data.index(end)
+    require(first <= last, 'Invalid timeline marker order')
+    return data[:first], data[last:]
 
 
 def inventory(work):
@@ -39,7 +50,14 @@ def inventory(work):
         check_path(status, path)
         indexed = run(work, 'git', 'ls-files', '--stage', '--', path).decode()
         require(indexed.startswith('100644 '), f'Expected a regular public file: {path}')
-        result.append({'path': path, 'status': status, 'sha256': digest((work / path).read_bytes())})
+        content = (work / path).read_bytes()
+        if path == TIMELINE:
+            original = run(work, 'git', 'ls-tree', 'HEAD', '--', path)
+            require(original.startswith(b'100644 '), f'Expected a regular public file in base: {path}')
+            before = run(work, 'git', 'show', f'HEAD:{path}')
+            require(timeline_envelope(before) == timeline_envelope(content),
+                    'Unexpected edit outside generated timeline')
+        result.append({'path': path, 'status': status, 'sha256': digest(content)})
     return result
 
 
