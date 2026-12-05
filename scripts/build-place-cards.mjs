@@ -302,6 +302,37 @@ function arrangePlaceHero(html) {
   return html.replace(/href="\/guide\.css(?:\?[^"]*)?"/, 'href="/guide.css?v=place-hero-1"');
 }
 
+// Compose the reading order only after all entity-specific blocks are generated.
+function arrangePlaceSections(html) {
+  const planning = /<section class="guide-section place-plan" aria-labelledby="planning-h">[\s\S]*?<\/section>\n?/;
+  const nav = /<nav class="place-sections" aria-label="Разделы карточки">([\s\S]*?)<\/nav>/;
+  const marker = '<!-- place-sections:end -->\n';
+  const plan = html.match(planning);
+  if (!plan || !html.includes(marker) || !nav.test(html)) throw Error('Missing place section anchors');
+  // Put practical information before long narratives, without moving or rewriting its facts.
+  html = html.replace(planning, '').replace(marker, () => marker + plan[0].trimEnd() + '\n');
+  const labels = [
+    ['planning-h','Перед поездкой'], ['place-events-h','События'],
+    ['highlights-h',null], ['insights-h',null], ['navigation-points-h',null],
+    ['place-services-h','Услуги'], ['story-h','О месте'],
+    ['place-photo',null], ['gallery-h','Галерея'], ['videos-h',null],
+    ['place-timeline-h','Хронология'], ['place-people-h','Личности'],
+    ['place-articles-h','Статьи'], ['relations-h',null],
+    ['plans-h',null], ['nearby-h',null], ['lodging-h',null], ['sources-h',null]
+  ];
+  return html.replace(nav, (_, content) => {
+    const links = [...content.matchAll(/<a href="#([^"]+)"[^>]*>[\s\S]*?<\/a>/g)];
+    const byId = new Map(links.map(m => [m[1],m[0]]));
+    // Existing links retain their original labels and hidden state.
+    const ordered = labels.map(([id,label]) => {
+      if (byId.has(id)) { const link=byId.get(id); byId.delete(id); return link; }
+      return label && html.includes('id="'+id+'"') ? '<a href="#'+id+'">'+label+'</a>' : '';
+    });
+    // Preserve unknown future links from specialized renderers.
+    return '<nav class="place-sections" aria-label="Разделы карточки">'+ordered.join('')+[...byId.values()].join('')+'</nav>';
+  });
+}
+
 function renderCard(source, place, edit, profile) {
   const facts = Object.keys(edit.facts ?? {});
   const factOrder = [...new Set([...profile.priorities, 'format', 'location', 'contacts'])];
@@ -410,7 +441,7 @@ for (const place of catalog.places) {
   const path = new URL(`../mesta/${place.id}/index.html`, import.meta.url);
   const before = await readFile(path, 'utf8');
   const after = patchMediaLink(patchNavigationPoints(patchPlaceServices(patchVenueEvents(renderCard(before, place, edit, profile),eventRows(eventData,catalog,place.id)),place.id,providerView),place.id,navigationView),place.id,mediaView);
-  const withPeople=arrangePlaceHero(patchPlaceArticles(patchPlaceTimeline(patchHistoricalPeople(after,place.id,historicalView),place.id,timelineView),place.id,articleView));
+  const withPeople=arrangePlaceSections(arrangePlaceHero(patchPlaceArticles(patchPlaceTimeline(patchHistoricalPeople(after,place.id,historicalView),place.id,timelineView),place.id,articleView)));
   if (before !== withPeople) changes.push([path, withPeople]);
 }
 for (const [path, html] of changes) await writeFile(path, html);
