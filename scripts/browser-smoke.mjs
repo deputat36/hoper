@@ -1348,6 +1348,7 @@ try {
     }), 'Homepage discovery order at '+width);
     assert(await phone.locator('.home-hero .hero-actions').evaluate(el=>[...el.children].every(a=>{const r=a.getBoundingClientRect();return r.height>=44&&r.width>=44&&r.left>=0&&r.right<=innerWidth+2&&a.scrollWidth<=a.clientWidth+2;})), 'Hero action targets at '+width);
     assert(await phone.locator('.home-photo-copy').evaluateAll(nodes=>nodes.every(el=>el.scrollWidth<=el.clientWidth+2)), 'Photo captions at '+width);
+    if(width>=1000)assert(await phone.locator('.home-photo-card').evaluateAll(nodes=>nodes.every(el=>Math.abs(el.getBoundingClientRect().bottom-el.querySelector('figcaption').getBoundingClientRect().bottom)<=2)), 'Photo attribution sits at the bottom of each card');
     assert(await phone.locator('.home-weekend-card').evaluateAll(nodes=>nodes.every(el=>el.scrollWidth<=el.clientWidth+2)), 'Weekend card text at '+width);
     if(width<=390)assert(await phone.locator('#hero-search').evaluate(el=>el.getBoundingClientRect().bottom+scrollY<=innerHeight), 'Search visible on initial mobile viewport');
   }
