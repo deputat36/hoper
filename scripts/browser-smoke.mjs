@@ -128,6 +128,30 @@ try {
   await visible(agendaFailed,'#home-agenda a[href="/afisha/"]');
   await visible(agendaFailed,'#card-grid .place-card');
   await agendaFailed.close();
+  const storyPage=await desktop.newPage();watch(storyPage);
+  await go(storyPage,'/');
+  await storyPage.locator('.home-stories').evaluate(el=>el.scrollIntoView({block:'start'}));
+  await storyPage.waitForFunction(()=>[...document.querySelectorAll('.home-story img')].every(i=>i.complete&&i.naturalWidth>0));
+  assert.equal(await storyPage.locator('.home-story').count(),2);
+  assert.equal(await storyPage.locator('.home-story iframe').count(),0);
+  assert.equal(await storyPage.locator('.home-story-credit a').count(),4);
+  for(const width of [1440,390,320]){
+    await storyPage.setViewportSize({width,height:900});
+    await overflow(storyPage);
+    if(width!==320){
+      await storyPage.locator('.home-stories').evaluate(el=>el.scrollIntoView({block:'start'}));
+      await homeVisual(storyPage,width===1440?'desktop-stories':'mobile-stories');
+    }
+  }
+  await storyPage.locator('.home-story-main[href="/stati/changing-city/"]').click();
+  await visible(storyPage,'main h1');
+  assert.equal(new URL(storyPage.url()).pathname,'/stati/changing-city/');
+  await go(storyPage,'/');
+  await storyPage.locator('.home-story-main[href="/mesta/tambov-ivanovka-rachmaninov/#videos-h"]').click();
+  await visible(storyPage,'#videos-h [data-vk-video-card="vk-5052803-456239194"]');
+  assert.equal(new URL(storyPage.url()).hash,'#videos-h');
+  await storyPage.close();
+
 
   const unavailable = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   await localOnly(unavailable);
@@ -1393,13 +1417,14 @@ try {
     await phone.setViewportSize({width,height:844});
     await overflow(phone);
     assert(await phone.evaluate(()=>{
-      const order=['.home-hero','.home-editorial','.home-weekend','#home-agenda','.home-directory','#catalog'];
+      const order=['.home-hero','.home-editorial','.home-weekend','#home-agenda','.home-stories','.home-directory','#catalog'];
       return order.slice(0,-1).every((sel,i)=>Boolean(document.querySelector(sel).compareDocumentPosition(document.querySelector(order[i+1]))&Node.DOCUMENT_POSITION_FOLLOWING));
     }), 'Homepage discovery order at '+width);
     assert(await phone.locator('.home-hero .hero-actions').evaluate(el=>[...el.children].every(a=>{const r=a.getBoundingClientRect();return r.height>=44&&r.width>=44&&r.left>=0&&r.right<=innerWidth+2&&a.scrollWidth<=a.clientWidth+2;})), 'Hero action targets at '+width);
     assert(await phone.locator('.home-photo-copy').evaluateAll(nodes=>nodes.every(el=>el.scrollWidth<=el.clientWidth+2)), 'Photo captions at '+width);
     if(width>=1000)assert(await phone.locator('.home-photo-card').evaluateAll(nodes=>nodes.every(el=>Math.abs(el.getBoundingClientRect().bottom-el.querySelector('figcaption').getBoundingClientRect().bottom)<=2)), 'Photo attribution sits at the bottom of each card');
     assert(await phone.locator('.home-weekend-card').evaluateAll(nodes=>nodes.every(el=>el.scrollWidth<=el.clientWidth+2)), 'Weekend card text at '+width);
+    assert(await phone.locator('.home-story-copy').evaluateAll(nodes=>nodes.every(el=>el.scrollWidth<=el.clientWidth+2)), 'Editorial story text at '+width);
     if(width<=390)assert(await phone.locator('#hero-search').evaluate(el=>el.getBoundingClientRect().bottom+scrollY<=innerHeight), 'Search visible on initial mobile viewport');
   }
   await phone.setViewportSize({width:390,height:844});
