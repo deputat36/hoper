@@ -271,7 +271,10 @@ function journeySuggestions(place){
 function renderCard(source, place, edit, profile) {
   const facts = Object.keys(edit.facts ?? {});
   const factOrder = [...new Set([...profile.priorities, 'format', 'location', 'contacts'])];
-  const quickFacts = factOrder.filter(id => facts.includes(id) && edit.facts[id].text.length <= 145).slice(0, 2);
+  // Respect the profile's editorial priority: a sourced opening-hours or ticket
+  // note must not lose its place to shorter background text. Keep the full text
+  // and source link; do not truncate visit conditions or safety caveats.
+  const quickFacts = factOrder.filter(id => facts.includes(id)).slice(0, 2);
   const remainingFacts = factOrder.filter(id => facts.includes(id) && !quickFacts.includes(id));
   const { factsHtml, faq, checksHtml, links } = editorialDetails(profile, edit, remainingFacts);
   let html = withCover(migrateLayout(source, place.id), place.cover, place);
