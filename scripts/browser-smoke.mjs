@@ -853,7 +853,29 @@ try {
   await visible(readyPage,'[data-readiness-stop="varvarino-nature-museum"] dl');
   assert.equal(await readyPage.locator('[data-readiness-stop]').count(),3);
   assert((await readyPage.locator('[data-readiness-stop="varvarino-nature-museum"]').innerText()).includes('12:00–13:00'));
-  assert((await readyPage.locator('[data-readiness-stop="bsk-museum"]').innerText()).includes('Режим работы в редакционной базе не указан'));
+  const museumReadiness=await readyPage.locator('[data-readiness-stop="bsk-museum"]').innerText();
+  const readinessEvidence=JSON.parse(await readFile(new URL('../data/place-visits.json',import.meta.url),'utf8'));
+  const museumHours=readinessEvidence.places['bsk-museum']?.facts?.hours;
+  if(museumHours){
+    assert(museumReadiness.includes(museumHours.text),'Museum hours must render from the editorial record');
+    assert(!museumReadiness.includes('Режим работы в редакционной базе не указан'));
+    const museumLinks=await readyPage.locator('[data-readiness-stop="bsk-museum"] dl a[href^="https:"]').evaluateAll(links=>links.map(a=>a.href));
+    assert(museumLinks.includes(new URL(readinessEvidence.sources[museumHours.source].url).href),'Museum hours must retain their source link');
+  }else{
+    assert(museumReadiness.includes('Режим работы в редакционной базе не указан'));
+  }
+  // Cover unknown hours independently of the museum's editorial completeness.
+  const unknownHoursPlace=catalogSnapshot.places.find(p=>p.access==='schedule'&&!readinessEvidence.places[p.id]?.facts?.hours);
+  assert(unknownHoursPlace,'Expected at least one scheduled place without published hours');
+  const unknownContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  await localOnly(unknownContext);
+  const unknownPage=await unknownContext.newPage();watch(unknownPage);
+  await unknownPage.addInitScript(id=>localStorage.setItem('prikhoperye100.trip.v1',JSON.stringify([id])),unknownHoursPlace.id);
+  await go(unknownPage,'/#planner');
+  await unknownPage.locator('#trip-readiness-open').click();
+  await visible(unknownPage,'[data-readiness-stop="'+unknownHoursPlace.id+'"]');
+  assert((await unknownPage.locator('[data-readiness-stop="'+unknownHoursPlace.id+'"]').innerText()).includes('Режим работы в редакционной базе не указан'));
+  await unknownContext.close();
   assert((await readyPage.locator('[data-readiness-stop="hoper-reserve"]').innerText()).includes('Особый режим'));
   assert(await readyPage.locator('[data-readiness-stop="varvarino-nature-museum"] dl a[href^="https:"]').count()>0);
   await readyPage.locator('#trip-readiness-attention').check();

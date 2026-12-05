@@ -2329,6 +2329,426 @@
       "url": "https://riavrn.ru/news/gubernator-aleksandr-gusev-vozlozhil-cvety-k-memorialnomu-kompleksu-pamyati-i-slavy-v-borisoglebske/",
       "label": "РИА «Воронеж» · история мемориала и Вечный огонь",
       "checked": "2026-12-04"
+    },
+    "refresh001-museum-hours": {
+      "url": "https://quicktickets.ru/borisoglebsk-muzej/contact",
+      "label": "Борисоглебский музей · часы посещения музея и галереи",
+      "checked": "2026-12-04"
+    },
+    "refresh001-museum-program": {
+      "url": "https://quicktickets.ru/borisoglebsk-muzej",
+      "label": "Борисоглебский музей · календарь и запись на экскурсии",
+      "checked": "2026-12-04"
+    },
+    "refresh001-theatre-contacts": {
+      "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/contact",
+      "label": "Драмтеатр · контакты организации",
+      "checked": "2026-12-04"
+    },
+    "refresh001-theatre-program": {
+      "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo",
+      "label": "Драмтеатр · афиша и билеты",
+      "checked": "2026-12-04"
+    },
+    "refresh002-library-faq": {
+      "url": "https://bgocbs.ru/component/content/article/2-uncategorised/2339-chasto-zadavaemye-voprosy",
+      "label": "Борисоглебская ЦБС · правила обслуживания и краеведческие ресурсы",
+      "checked": "2026-12-04"
+    },
+    "refresh002-library-point": {
+      "url": "https://bgocbs.ru/tsgb-im-v-kina/otdel-obsluzhivaniya/bibliotechnyj-punkt",
+      "label": "Борисоглебская ЦБС · официальный раздел библиотечного пункта",
+      "checked": "2026-12-04"
+    },
+    "refresh002-crafts-eco": {
+      "url": "https://mybsk.ru/category/posters/posters-mybsk-projects/",
+      "label": "Мой Борисоглебск · афиша мастер-классов",
+      "checked": "2026-12-04"
+    },
+    "refresh002-wood-opening": {
+      "url": "https://borisoglebsk.riavrn.ru/news/v-borisoglebske-otkryli-muzej-derevyannogo-zodchestva/",
+      "label": "РИА Воронеж · открытие экспозиции 17 мая 2024 года",
+      "checked": "2026-12-04"
+    },
+    "refresh002-wood-tour": {
+      "url": "https://quicktickets.ru/borisoglebsk-cks/e509",
+      "label": "ЦКС БГО · описание экскурсии по деревянному зодчеству",
+      "checked": "2026-12-04"
+    },
+    "refresh002-park-contact": {
+      "url": "https://yandex.com/maps/org/gorodskoy_park_kultury_i_otdykha/165036513560/",
+      "label": "Яндекс Карты · карточка городского парка",
+      "checked": "2026-12-04"
+    },
+    "refresh002-park-season": {
+      "url": "https://smartik.ru/borisoglebsk/post/258034238",
+      "label": "РИА Глас-Медиа · сообщение об осеннем сокращении графика аттракционов",
+      "checked": "2026-12-04"
+    },
+    "refresh003-lamp": {
+      "url": "https://mybsk.ru/u-doma-knyazya-volkonskogo-poyavilsya-znak-pamyati/",
+      "label": "Мой Борисоглебск · реализация проекта «Свет памяти», 25.06.2026",
+      "checked": "2026-12-04"
+    },
+    "refresh003-plaque": {
+      "url": "https://mybsk.ru/v-borisoglebske-ustanovili-memorialnuyu-dosku-knyazyu-sergeyu-volkonskomu/",
+      "label": "Мой Борисоглебск · открытие доски, 22.10.2026",
+      "checked": "2026-12-04"
+    },
+    "refresh003-deribezov": {
+      "url": "https://ria-glas.ru/2026/novosti/dom-deribezova-reshili-restavrirovat-poetapno/",
+      "label": "Глас-Медиа · повторные торги на реставрацию, 22.04.2026",
+      "checked": "2026-12-04"
+    },
+    "refresh003-kin": {
+      "url": "https://vrn-pravo.ru/postanovlenie/2026/07/31/n-484/",
+      "label": "Постановление правительства Воронежской области № 484 от 31.07.2026",
+      "checked": "2026-12-04"
+    },
+    "refresh003-gorky-cafe": {
+      "url": "https://mybsk.ru/kak-dom-gorkogo-stal-tochkoj-prityazheniya-dlya-borisoglebtsev-i-gostej-goroda/",
+      "label": "Мой Борисоглебск · кофейня и культурная программа, 15.12.2025",
+      "checked": "2026-12-04"
+    },
+    "refresh005-gorky-second-floor": {
+      "url": "https://mybsk.ru/kak-sdelat-borisoglebsk-interesnym-dlya-turistov-priglashaem-na-vstrechu/",
+      "label": "Мой Борисоглебск · анонс встречи на втором этаже, 10.07.2026",
+      "checked": "2026-12-04"
+    },
+    "refresh004-forest-science": {
+      "url": "https://journals.rcsi.science/0024-1148/article/view/282723",
+      "label": "Лесоведение · исследование дубрав Теллермановского массива",
+      "checked": "2026-12-04"
+    },
+    "refresh004-trail-montage": {
+      "url": "https://ria-glas.ru/2026/novosti/na-trope-kornakovskogo-idut-raboty-po-montazhu-novogo-mostika/",
+      "label": "Глас-Медиа · работы на тропе, 19 ноября 2026",
+      "checked": "2026-12-04"
+    },
+    "refresh004-vorona-encyclopedia": {
+      "url": "https://vrnency.ru/vol-1/ve-1-v/a-00178-v",
+      "label": "Воронежская энциклопедия · река Ворона, обновление 17.06.2026",
+      "checked": "2026-12-04"
+    },
+    "refresh004-embankment-autumn": {
+      "url": "https://mybsk.ru/ekobum-na-beregu-vorony/",
+      "label": "Мой Борисоглебск · экологическая акция у набережной осенью 2026",
+      "checked": "2026-12-04"
+    },
+    "refresh005-station-assistance": {
+      "url": "https://dzvr.ru/passengers/passportaccess/info.php",
+      "label": "Дирекция железнодорожных вокзалов · Центр содействия мобильности",
+      "checked": "2026-12-04"
+    },
+    "refresh009-russia-about": {
+      "url": "https://russia-bg.ru/about/",
+      "label": "Гостиница «Россия» · официальное описание и услуги",
+      "checked": "2026-12-04"
+    },
+    "refresh009-bsk-contacts": {
+      "url": "https://hotelborisoglebsk.ru/contacts/",
+      "label": "Гостиница «Борисоглебск» · контакты администратора",
+      "checked": "2026-12-04"
+    },
+    "refresh009-bsk-services": {
+      "url": "https://www.hotelborisoglebsk.ru/services/sdelajte_svoe_prozhivanie_bolee_komformnym/",
+      "label": "Гостиница «Борисоглебск» · дополнительные услуги",
+      "checked": "2026-12-04"
+    },
+    "refresh009-luch-phone": {
+      "url": "https://www.komandirovka.ru/hotels/borisoglebsk/luch/",
+      "label": "Командировка.ру · контакт мотеля «Луч» (совпадает с поисковой копией сайта мотеля)",
+      "checked": "2026-12-04"
+    },
+    "refresh009-luch-cafe": {
+      "url": "https://hotel.tutu.ru/h_motel_luch/",
+      "label": "Туту · питание и условия размещения в мотеле",
+      "checked": "2026-12-04"
+    },
+    "refresh009-zaton-arrival": {
+      "url": "https://turbaza-hoper.ru/moskva-volgograd-astrahan-na-mashine.html",
+      "label": "Черкасский затон · схема проезда от Р-22",
+      "checked": "2026-12-04"
+    },
+    "refresh009-vorona-contacts": {
+      "url": "https://vorona-borisoglebsk.ru/contacts/",
+      "label": "Белая Ворона · опубликованная контактная страница (архивная копия)",
+      "checked": "2026-12-04"
+    },
+    "refresh010-art-library": {
+      "url": "https://bgocbs.ru/biblioteki-sistemy/gorodskaya-biblioteka-1",
+      "label": "Борисоглебская ЦБС · городская библиотека № 1",
+      "checked": "2026-12-04"
+    },
+    "refresh010-kruto-guide": {
+      "url": "https://bloknotborisoglebsk.ru/guide/otdykh_dlya_detey/1592337/",
+      "label": "Блокнот Борисоглебск · справочная карточка Крутопарка",
+      "checked": "2026-12-04"
+    },
+    "refresh010-kruto-directory": {
+      "url": "https://borisoglebsk.spravka-region.ru/razvlekatelnie-tsentri",
+      "label": "Справка-Регион · адрес, телефон и опубликованный график Крутопарка",
+      "checked": "2026-12-04"
+    },
+    "refresh010-equestrian-school": {
+      "url": "https://sport-vrn.ru/object/mbou-do-borisoglebskaya-detsko-yunosheskaya-sportivnaya-shkola/",
+      "label": "Региональный центр физкультуры и спорта · Борисоглебская СШ",
+      "checked": "2026-12-04"
+    },
+    "refresh010-ice-anniversary": {
+      "url": "https://mybsk.ru/ledovoj-arene-ajsberg-2-goda/",
+      "label": "Мой Борисоглебск · двухлетие ледовой арены, февраль 2026",
+      "checked": "2026-12-04"
+    },
+    "refresh010-wheel-season": {
+      "url": "https://smartik.ru/borisoglebsk/post/258034238",
+      "label": "Архив публикации Глас-Медиа · сезонное расписание парка, сентябрь 2026",
+      "checked": "2026-12-04"
+    },
+    "refresh011-blago-contacts": {
+      "url": "https://borisoglebsk.blagochin.ru/kontakty/",
+      "label": "Борисоглебское благочиние · перечень приходов и контакты",
+      "checked": "2026-12-04"
+    },
+    "refresh011-sign-history": {
+      "url": "https://bloknotborisoglebsk.ru/news/khramy-borisoglebskoy-eparkhii-znamenskiy-sobor-bo-1466119",
+      "label": "Блокнот Борисоглебск и епархия · история Знаменского собора, 2022",
+      "checked": "2026-12-04"
+    },
+    "refresh011-boris-parish": {
+      "url": "https://boris.cerkov.ru/",
+      "label": "Храм Бориса и Глеба · официальная страница прихода",
+      "checked": "2026-12-04"
+    },
+    "refresh011-kazan-parish": {
+      "url": "https://kazans.cerkov.ru/",
+      "label": "Казанский храм · официальная страница прихода",
+      "checked": "2026-12-04"
+    },
+    "refresh011-nikolai-history": {
+      "url": "https://elitsy.ru/parish/8801/detail/",
+      "label": "Никольский храм · приходская справка",
+      "checked": "2026-12-04"
+    },
+    "refresh011-chigorak-history": {
+      "url": "https://ria-glas.ru/2022/novosti/folk-news/v-borisoglebskom-sele-chigorak-otrestavriruyut-czerkov-mihaila-arhangela/",
+      "label": "Глас-Медиа · история и проект реставрации храма в Чигораке, 2022",
+      "checked": "2026-12-04"
+    },
+    "refresh012-blago-contacts": {
+      "url": "https://borisoglebsk.blagochin.ru/kontakty/",
+      "label": "Благочиние · контактные адреса сельских приходов",
+      "checked": "2026-12-04"
+    },
+    "refresh012-petro-history": {
+      "url": "https://www.elitsy.ru/parish/12968/detail/",
+      "label": "Елицы · историческая справка Петропавловского прихода",
+      "checked": "2026-12-04"
+    },
+    "refresh012-makhrovka-history": {
+      "url": "https://hrammahrovka.ru/church/about/",
+      "label": "Казанский приход Махровки · история",
+      "checked": "2026-12-04"
+    },
+    "refresh012-tantsyrey-history": {
+      "url": "https://sobory.ru/article/?object=56437",
+      "label": "Соборы.ру · история Димитриевского храма",
+      "checked": "2026-12-04"
+    },
+    "refresh012-tantsyrey-street": {
+      "url": "https://smartik.ru/borisoglebsk/post/241693635",
+      "label": "Борисоглебский вестник · история названия Колхозоградской улицы (архив публикации)",
+      "checked": "2026-12-04"
+    },
+    "refresh012-tretyaki-history": {
+      "url": "https://elitsy.ru/parish/24386/detail/",
+      "label": "Елицы · история Космо-Дамиановского прихода",
+      "checked": "2026-12-04"
+    },
+    "refresh012-tretyaki-tour": {
+      "url": "https://borisoglebsk.blagochin.ru/2022/06/13/selskie-shkolniki-posetili-xram-svyatyx-kosmy-i-damiana/",
+      "label": "Благочиние · экскурсия школьников 13 июня 2022",
+      "checked": "2026-12-04"
+    },
+    "refresh012-bogana-history": {
+      "url": "https://pokrov-bogana.ru/",
+      "label": "Покровский приход Боганы · история храма",
+      "checked": "2026-12-04"
+    },
+    "refresh013-petro-school": {
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-bgo-sosh-6-s-petrovskoe/",
+      "label": "Школьный музей Победы · Петровское",
+      "checked": "2026-12-05"
+    },
+    "refresh013-chig-school": {
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-chigorakskaya-sosh/",
+      "label": "Школьный музей Победы · Чигорак",
+      "checked": "2026-12-05"
+    },
+    "refresh013-tret-school": {
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-tretyakovskaya-sosh/",
+      "label": "Школьный музей Победы · Третьяки",
+      "checked": "2026-12-05"
+    },
+    "refresh013-orion": {
+      "url": "https://orioncentr.ru/documents/school-museum/katalog-shkolnyh-muzeev/borisoglebskij-rajon/",
+      "label": "Орион · каталог школьных музеев БГО",
+      "checked": "2026-12-05"
+    },
+    "refresh013-gallery": {
+      "url": "https://bloknotborisoglebsk.ru/news/nikolay-tretyakov-peredal-v-dar-novomu-kulturno-do-1065719",
+      "label": "Информация администрации БГО от 04.02.2019 · галерея в КДЦ",
+      "checked": "2026-12-05"
+    },
+    "refresh013-estate": {
+      "url": "https://base.garant.ru/414253375/",
+      "label": "Приказ Минархитектуры Воронежской области от 21.04.2026 № 45-01-04/182 (поисковая копия)",
+      "checked": "2026-12-05"
+    },
+    "refresh013-estate-report": {
+      "url": "https://ria-glas.ru/2021/novosti/potomok-dvoryan-zveginczovyh-posetil-rodovoe-gnezdo/",
+      "label": "Глас-Медиа · усадьба и её история, 2021",
+      "checked": "2026-12-05"
+    },
+    "refresh014-orion": {
+      "url": "https://orioncentr.ru/documents/school-museum/katalog-shkolnyh-muzeev/borisoglebskij-rajon/",
+      "label": "Орион · областной каталог школьных музеев",
+      "checked": "2026-12-05"
+    },
+    "refresh014-tants-museum": {
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-tantsyreyskaya-sosh/",
+      "label": "Школьный музей Победы · Танцырей",
+      "checked": "2026-12-05"
+    },
+    "refresh014-makash-school": {
+      "url": "https://36.rospotrebnadzor.ru/news/27311",
+      "label": "Роспотребнадзор · проверка образовательной организации в Макашевке, 18.04.2024",
+      "checked": "2026-12-05"
+    },
+    "refresh014-makash-warning": {
+      "url": "https://nashahistory.ru/node/4938",
+      "label": "Наша история · краеведческое описание Макашевки, 2020",
+      "checked": "2026-12-05"
+    },
+    "refresh014-bogana-museum": {
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-boganskaya-sosh/",
+      "label": "Школьный музей Победы · Богана",
+      "checked": "2026-12-05"
+    },
+    "refresh014-gubari-museum": {
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-gubarevskaya-sosh/",
+      "label": "Школьный музей Победы · Губари",
+      "checked": "2026-12-05"
+    },
+    "refresh014-gubari-video": {
+      "url": "https://schoolvictorymuseum.ru/konkursy/vserossiyskiy-konkurs-muzeev-obrazovatelnykh-organizatsiy-kulturnyy-marshrut/muzey-na-volnakh-pamyati-mkou-bgo-gubarevskaya-sosh/",
+      "label": "Школьный музей Победы · конкурсная видеоработа Губаревской школы",
+      "checked": "2026-12-05"
+    },
+    "refresh014-tretyaki-program": {
+      "url": "https://quicktickets.ru/borisoglebsk-cks",
+      "label": "ЦКС БГО · билетный календарь, декабрь 2026",
+      "checked": "2026-12-05"
+    },
+    "refresh023-petrovskoe-program": {
+      "url": "https://quicktickets.ru/borisoglebsk-cks/e660",
+      "label": "ЦКС БГО · фольклорная программа Петровского СДК",
+      "checked": "2026-12-05"
+    },
+    "refresh023-tantsyrey-program": {
+      "url": "https://quicktickets.ru/borisoglebsk-cks/e659",
+      "label": "ЦКС БГО · программа Танцырейского СДК",
+      "checked": "2026-12-05"
+    },
+    "refresh023-tantsyrey-institute": {
+      "url": "https://www.culture.ru/institutes/29979/tancyreiskii-selskii-dom-kultury",
+      "label": "Культура.РФ · Танцырейский СДК (поисковая копия)",
+      "checked": "2026-12-05"
+    },
+    "refresh023-bogana-traditions": {
+      "url": "https://quicktickets.ru/borisoglebsk-cks/e655",
+      "label": "ЦКС БГО · народные традиции Боганского СДК",
+      "checked": "2026-12-05"
+    },
+    "refresh023-gorelka-program": {
+      "url": "https://quicktickets.ru/borisoglebsk-cks/e656",
+      "label": "ЦКС БГО · программа Горельского СДК",
+      "checked": "2026-12-05"
+    },
+    "refresh023-mirolyubie-program": {
+      "url": "https://quicktickets.ru/borisoglebsk-cks/e661",
+      "label": "ЦКС БГО · программа Миролюбского СДК",
+      "checked": "2026-12-05"
+    },
+    "refresh023-makashevka-program": {
+      "url": "https://quicktickets.ru/borisoglebsk-cks/e668",
+      "label": "ЦКС БГО · программа Макашевского СДК",
+      "checked": "2026-12-05"
+    },
+    "refresh021-makhrovka-stele": {
+      "url": "https://borisoglebsk.riavrn.ru/news/vuezdnuyu-stelu-ustanovili-v-borisoglebskom-sele-mahrovka/",
+      "label": "РИА Воронеж · стела и проекты ТОС Махровки, 07.11.2023",
+      "checked": "2026-12-05"
+    },
+    "refresh021-chigorak-dvorik": {
+      "url": "https://riavrn.ru/stories/edinstvo-i-polza-mayaka-kak-aktivisty-voronezhskogo-tosa-blagoustraivayut-svoe-selo/",
+      "label": "РИА Воронеж · Дворик детства, 20.05.2025",
+      "checked": "2026-12-05"
+    },
+    "refresh021-mirolyubie-memorial": {
+      "url": "https://riavrn.ru/news/pamyatnik-selskim-truzhenikam-otkryli-v-borisoglebskom-poselke-mirolyubie/",
+      "label": "РИА Воронеж · памятник и скверы Миролюбия, 28.11.2022",
+      "checked": "2026-12-05"
+    },
+    "refresh022-gubari-2026": {
+      "url": "https://borisoglebsk.riavrn.ru/news/komissiya-konkursa-samoe-krasivoe-selo-voronezhskoj-oblasti-posetila-borisoglebskoe-selo-gubari/",
+      "label": "РИА Воронеж · репортаж о Губарях, июль 2026",
+      "checked": "2026-12-05"
+    },
+    "refresh022-gubari-square-contract": {
+      "url": "https://zakupki.kontur.ru/0131300011225000205",
+      "label": "Контур.Закупки · адрес проекта сквера, 26.08.2025",
+      "checked": "2026-12-05"
+    },
+    "refresh022-tantsyrey-stele": {
+      "url": "https://borisoglebsk.riavrn.ru/news/vuezdnuyu-stelu-ustanovili-obshestvenniki-v-borisoglebskom-sele-tancyrej/",
+      "label": "РИА Воронеж · стела Танцырея, 28.10.2021",
+      "checked": "2026-12-05"
+    },
+    "refresh019-gorelka-rules": {
+      "url": "https://ooptvrn.ru/normativno-pravovaya-dokumentacziya/pravila-prebyvaniya-na-oopt-posetitelej-i-turistov/",
+      "label": "Дирекция ООПТ · общие правила пребывания и контакты",
+      "checked": "2026-12-05"
+    },
+    "refresh019-ulyana": {
+      "url": "https://bloknotborisoglebsk.ru/news/borisoglebskaya-ulyanovka-pretenduet-na-zvanie-sam-1252654",
+      "label": "Блокнот Борисоглебск · история благоустройства Ульяновки, 10.08.2020",
+      "checked": "2026-12-05"
+    },
+    "refresh020-toponymy": {
+      "url": "https://vrnlib.ru/wp-content/uploads/2024/12/kr_vestnik_23.pdf#page=108",
+      "label": "С. А. Попов · Воронежский краеведческий вестник, 2023, вып. 23, с. 108",
+      "checked": "2026-12-05"
+    },
+    "refresh020-rail-guide": {
+      "url": "https://tehne.com/library/sputnik-passazhira-po-yugo-vostochnym-zheleznym-dorogam-vypuski-1-3-moskva-1899-1900",
+      "label": "Спутник пассажира по Юго-Восточным железным дорогам · вып. III, оглавление, с. 237",
+      "checked": "2026-12-05"
+    },
+    "refresh020-operator": {
+      "url": "https://ppkch.ru/",
+      "label": "ППК Черноземье · справочная информация о пригородных поездах",
+      "checked": "2026-12-05"
+    },
+    "refresh027-rail-schedule": {
+      "url": "https://poezdato.net/raspisanie-elektrichki/6330--borisoglebsk--povorino/",
+      "label": "Poezdato.net · перечень остановок рейса № 6330",
+      "checked": "2026-12-05"
+    },
+    "refresh020-kalinka": {
+      "url": "https://riavrn.ru/news/v-borisoglebskom-poselke-kalinino-na-pustyre-poyavilas-pervaya-detskaya-ploshadka/",
+      "label": "РИА Воронеж · детская площадка в посёлке Калинино, 19.12.2024",
+      "checked": "2026-12-05"
     }
   },
   "places": {
@@ -2353,6 +2773,14 @@
             "number": "+74735460689",
             "label": "+7 (47354) 6-06-89"
           }
+        },
+        "hours": {
+          "text": "На билетной площадке музея указаны часы посещения 10:00–17:00, выходные — воскресенье и понедельник. Перед поездкой сверяйте расписание конкретной экспозиции и праздничных дней.",
+          "source": "refresh001-museum-hours"
+        },
+        "tickets": {
+          "text": "В календаре музея доступны даты выставок и экскурсий. Для пешеходных экскурсий по историческому центру указана предварительная запись и группа от 10 человек.",
+          "source": "refresh001-museum-program"
         }
       },
       "action": {
@@ -2388,6 +2816,10 @@
             "number": "+74735461479",
             "label": "+7 (47354) 6-14-79"
           }
+        },
+        "hours": {
+          "text": "На билетной площадке музейного учреждения указан график галереи: вторник–суббота, 08:15–17:15 без перерыва, воскресенье и понедельник — выходные. Уточните режим конкретной выставки перед визитом.",
+          "source": "refresh001-museum-hours"
         }
       },
       "action": {
@@ -2427,6 +2859,14 @@
             "number": "+74735461130",
             "label": "+7 (47354) 6-11-30"
           }
+        },
+        "booking": {
+          "text": "Для записи читателем нужен документ, удостоверяющий личность. Временно пребывающие в городе посетители без местной регистрации могут пользоваться фондом в помещении библиотеки. Условия посещения музея редкой книги уточняйте отдельно.",
+          "source": "refresh002-library-faq"
+        },
+        "location": {
+          "text": "Основная библиотека находится на Павловского, 87. Не путайте её с отдельным библиотечным пунктом в здании ЦДК «Звёздный» на Чкалова, 55.",
+          "source": "refresh002-library-point"
         }
       },
       "action": {
@@ -2459,6 +2899,10 @@
         "booking": {
           "text": "На Дне открытых дверей в 2024 году были пробные мастер-классы. Уточните запись и возраст участников на выбранное занятие.",
           "source": "release16-crafts-open-day"
+        },
+        "age": {
+          "text": "В афише встречались занятия по плетению из эколозы для участников от 12 лет. Возрастные ограничения зависят от конкретного мастер-класса; уточните действующую программу.",
+          "source": "refresh002-crafts-eco"
         }
       },
       "action": {
@@ -2471,6 +2915,18 @@
         "period": {
           "text": "Кирпичную церковь начали строить в 1784 году. Соборную часть освятили в 1792-м.",
           "source": "boris-gleb"
+        },
+        "contacts": {
+          "text": "На официальной странице прихода опубликован телефон. Уточните режим посещения, службы и возможность осмотра интерьера.",
+          "source": "refresh011-boris-parish",
+          "phone": {
+            "number": "+74735456990",
+            "label": "+7 (47354) 5-69-90"
+          }
+        },
+        "format": {
+          "text": "Приходская справка связывает место храма с Павловской крепостью XVII века. Первая часовня появилась в 1703 году; после пожара её заменил деревянный собор. В 1937 году каменный храм закрыли, восстановительные работы начались в 1992 году.",
+          "source": "refresh011-boris-parish"
         }
       },
       "action": {
@@ -3110,6 +3566,18 @@
         "program": {
           "text": "На сцене бывшего Народного дома. Даты и возрастную маркировку смотрите у выбранного спектакля.",
           "source": "drama-tickets"
+        },
+        "contacts": {
+          "text": "Общий контактный телефон театра, опубликованный на билетной площадке. По нему можно уточнить, как связаться с кассой.",
+          "source": "refresh001-theatre-contacts",
+          "phone": {
+            "number": "+74735461080",
+            "label": "+7 (47354) 6-10-80"
+          }
+        },
+        "tickets": {
+          "text": "На билетной площадке театра можно выбрать спектакль по дате и возрастному ограничению, проверить условия покупки билетов и наличие мероприятий по Пушкинской карте.",
+          "source": "refresh001-theatre-program"
         }
       },
       "action": {
@@ -3168,6 +3636,14 @@
         "services": {
           "text": "В общем расписании прихода указано начало литургии в 08:00 и вечерней службы в 17:00. Время на выбранную дату и часы посещения вне службы уточните по телефону.",
           "source": "kazan"
+        },
+        "accessibility": {
+          "text": "На официальной странице прихода указано наличие пандуса. Уточните пригодность конкретного входа и возможность перемещения внутри.",
+          "source": "refresh011-kazan-parish"
+        },
+        "format": {
+          "text": "Восстановление прихода началось в 1993 году. Великое освящение восстановленного храма состоялось 14 июля 2013 года.",
+          "source": "refresh011-kazan-parish"
         }
       },
       "action": {
@@ -3187,6 +3663,10 @@
         "viewpoint": {
           "text": "Фонарь и информационный стенд «Свет памяти» установлены у дома № 186 по улице Свободы. Их можно осмотреть со стороны улицы.",
           "source": "volkonsky-lamp-report"
+        },
+        "period": {
+          "text": "О реализации проекта «Свет памяти» Валерия Григорова сообщили 25 июня 2026 года. Инициатива получила поддержку грантового конкурса в декабре 2025 года.",
+          "source": "refresh003-lamp"
         }
       },
       "questions": [
@@ -3436,6 +3916,22 @@
             "number": "+74735464314",
             "label": "+7 (47354) 6-43-14"
           }
+        },
+        "contacts": {
+          "text": "На официальной странице контактов указан дополнительный номер администратора.",
+          "source": "refresh009-bsk-contacts",
+          "phone": {
+            "number": "+79003041320",
+            "label": "+7 (900) 304-13-20"
+          }
+        },
+        "parking": {
+          "text": "В перечне дополнительных услуг есть платная стоянка для легковых автомобилей, грузовиков и автобусов. Вместимость и стоимость уточняйте у администратора.",
+          "source": "refresh009-bsk-services"
+        },
+        "pets": {
+          "text": "Гостиница указывает размещение с животными как платную услугу. Допустимые виды, ограничения и действующий тариф согласуйте до бронирования.",
+          "source": "refresh009-bsk-services"
         }
       },
       "action": {
@@ -3475,6 +3971,14 @@
         "arrival": {
           "text": "Для навигатора гостиница рекомендует адрес: улица Свободы, 180. Здание находится на площади Ленина напротив администрации города.",
           "source": "release120-russia-arrival"
+        },
+        "rooms": {
+          "text": "По данным гостиницы, в ней 42 номера с кондиционерами и Wi-Fi; часть номеров оборудована стиральными машинами. Комплектацию выбранного номера уточняйте при бронировании.",
+          "source": "refresh009-russia-about"
+        },
+        "facilities": {
+          "text": "Сайт гостиницы указывает прачечную для проживающих, гладильную комнату, охраняемую территорию и зарядную станцию для электромобилей. Тип разъёма и условия зарядки уточняйте заранее.",
+          "source": "refresh009-russia-about"
         }
       },
       "action": {
@@ -3553,6 +4057,10 @@
         "restrictions": {
           "text": "Видимость доски с общедоступного тротуара не подтверждена. Если с улицы её не видно, согласуйте осмотр с администрацией школы.",
           "source": "nav121-volkonsky-facade"
+        },
+        "format": {
+          "text": "Инициатор установки доски Валерий Григоров передал школьному музею издание труда Волконского «Выразительное слово» 1913 года. Возможность знакомства с ним следует согласовать со школой.",
+          "source": "refresh003-plaque"
         }
       },
       "questions": [
@@ -4002,6 +4510,14 @@
         "location": {
           "text": "Ворона впадает в Хопёр на границе Борисоглебского городского округа и Грибановского района.",
           "source": "vorona-mouth-photo"
+        },
+        "terrain": {
+          "text": "В долине Вороны встречаются пойменные луга, старицы, участки леса и кустарников. Правый берег реки выше левого. Подход непосредственно к устью и его проходимость нужно проверять отдельно.",
+          "source": "refresh004-vorona-encyclopedia"
+        },
+        "season": {
+          "text": "Режим реки зависит от весеннего половодья и ледостава. Исторические гидрологические данные не подтверждают безопасный лёд или доступный берег в конкретный день; не выходите на лёд ради осмотра устья.",
+          "source": "refresh004-vorona-encyclopedia"
         }
       },
       "questions": [
@@ -4025,6 +4541,18 @@
         "format": {
           "text": "В августе 2023 года в городском парке запустили 30-метровое колесо обозрения. График работы аттракциона проверяйте перед посещением.",
           "source": "bgo-release-fc-wheel-2023"
+        },
+        "contacts": {
+          "text": "Справочный телефон парка, опубликованный на Яндекс Картах. Перед поездкой уточните работу колеса обозрения и других аттракционов.",
+          "source": "refresh002-park-contact",
+          "phone": {
+            "number": "+74735462334",
+            "label": "+7 (47354) 6-23-34"
+          }
+        },
+        "season": {
+          "text": "В архивной публикации сообщалось о сокращении работы аттракционов осенью в зависимости от погоды. Актуальный зимний режим не подтверждён; уточните его у парка перед визитом.",
+          "source": "refresh002-park-season"
         }
       },
       "questions": [
@@ -4048,6 +4576,10 @@
         "format": {
           "text": "«Теллермановский шумок» — название этой набережной в сообщениях о её благоустройстве.",
           "source": "release17-shumok"
+        },
+        "season": {
+          "text": "Осенью 2026 года в районе набережной и понтонного моста проводили экологическую акцию «ЭкоБум». Это подтверждает использование территории в тот период, но не режим зимнего обслуживания дорожек и переходов.",
+          "source": "refresh004-embankment-autumn"
         }
       }
     },
@@ -4072,6 +4604,10 @@
         "tickets": {
           "text": "В общем календаре клубной системы выберите мероприятие именно во дворце культуры на Чкалова, 55.",
           "source": "bgo-cks-calendar-dec26"
+        },
+        "location": {
+          "text": "В здании дворца культуры работает обособленный библиотечный пункт ЦГБ им. В. Кина. Его собственный график опубликован на сайте библиотечной системы; перед визитом уточните время работы.",
+          "source": "refresh002-library-point"
         }
       },
       "action": {
@@ -4645,8 +5181,8 @@
           "source": "bgo-release-fc-ice-local"
         },
         "program": {
-          "text": "В феврале 2024 года на новой арене объявляли хоккейный матч и отдельный сеанс массового катания.",
-          "source": "bgo-release-fc-ice-local"
+          "text": "Арена работает с 22 февраля 2024 года. На праздновании двухлетия в 2026 году состоялись хоккейная встреча детей и родителей и выступления юных фигуристов. Возможность посещения соревнований зрителями и расписание массового катания уточняйте отдельно.",
+          "source": "refresh010-ice-anniversary"
         },
         "format": {
           "text": "Арена проводила семейные мероприятия на льду. Перед поездкой уточните массовый сеанс на нужную дату: у тренировок и открытого катания разное расписание.",
@@ -4726,7 +5262,7 @@
     "bsk-wooden-architecture-museum": {
       "facts": {
         "exhibition": {
-          "text": "В первую экспозицию под открытым небом вошли резные детали, собранные со старых деревянных домов.",
+          "text": "В первой экспозиции под открытым небом представили 15 восстановленных декоративных деталей старых деревянных домов, в том числе наличники и карнизы.",
           "source": "bgo-release-wood24"
         },
         "format": {
@@ -4738,8 +5274,20 @@
           "source": "visit-wood-extension"
         },
         "booking": {
-          "text": "В афише площадки была отдельная экскурсия по экспозиции. Если хотите прийти с экскурсоводом, обратитесь в Дом ремёсел.",
-          "source": "release16-wood-tour"
+          "text": "В описании экскурсии ЦКС рассказывается об истории домовой резьбы Борисоглебска, орнаментах и деталях наличников. Программа была заявлена для возраста 6+. Новые даты и возможность посещения мастерских нужно уточнять у организатора.",
+          "source": "refresh002-wood-tour"
+        },
+        "contacts": {
+          "text": "В сообщении об открытии музея 17 мая 2024 года указан телефон Дома ремёсел. Уточните по нему действующие условия посещения и экскурсии.",
+          "source": "refresh002-wood-opening",
+          "phone": {
+            "number": "+74735462092",
+            "label": "+7 (47354) 6-20-92"
+          }
+        },
+        "location": {
+          "text": "Экспозиция расположена на открытой площадке у входа в Дом ремёсел.",
+          "source": "bgo-release-wood24"
         }
       },
       "action": {
@@ -4768,6 +5316,10 @@
         "format": {
           "text": "Площадку создали активисты ТОС «Губари». В публикации об открытии отмечены рукоход, брусья и уличные тренажёры.",
           "source": "release18-gubari-sports"
+        },
+        "location": {
+          "text": "В репортаже 2026 года площадка с тренажёрами, установленная в 2023 году, описана возле здания сельской администрации. Точный подход уточните на месте.",
+          "source": "refresh022-gubari-2026"
         }
       }
     },
@@ -4804,6 +5356,14 @@
         "format": {
           "text": "Адрес спортивной школы в областном реестре — Народная, 59. Адрес конноспортивной площадки и пункт приёма заявлений указаны отдельно.",
           "source": "bgo-release-fc-school"
+        },
+        "contacts": {
+          "text": "Региональный спортивный реестр публикует телефон Борисоглебской спортивной школы. Это контакт учреждения, а не отдельной кассы конных прогулок; уточните приём гостей.",
+          "source": "refresh010-equestrian-school",
+          "phone": {
+            "number": "+74735462512",
+            "label": "+7 (47354) 6-25-12"
+          }
         }
       },
       "action": {
@@ -4832,6 +5392,10 @@
             "number": "+74951282527",
             "label": "+7 (495) 128-25-27"
           }
+        },
+        "arrival": {
+          "text": "База публикует отдельную схему автомобильного подъезда от трассы Р-22 «Каспий» с ориентирами для обоих направлений. Уточните состояние съезда и подъездной дороги перед поездкой, особенно зимой.",
+          "source": "refresh009-zaton-arrival"
         }
       }
     },
@@ -4908,6 +5472,10 @@
         "facilities": {
           "text": "При благоустройстве сделали сцену, прогулочную зону, велопарковку и беседки.",
           "source": "bgo-release-fc-parks-2022"
+        },
+        "format": {
+          "text": "Сквер благоустроили в рамках проекта 2019 года. В местной публикации его название связывают с Ульяной Аршиневской, которую называют основательницей села. Это отдельный проект от спортивной площадки у школы, открытой позднее.",
+          "source": "refresh019-ulyana"
         }
       }
     },
@@ -4928,6 +5496,18 @@
         "booking": {
           "text": "Проверьте наличие мест и стоимость на ваши даты. Для выбранного номера отдельно уточните, какие услуги входят в бронь.",
           "source": "bgo-2026-vorona-booking"
+        },
+        "contacts": {
+          "text": "В доступной архивной копии официальной страницы указан телефон бронирования. Подтвердите его актуальность и возможность размещения на выбранные даты.",
+          "source": "refresh009-vorona-contacts",
+          "phone": {
+            "number": "+79009332255",
+            "label": "+7 (900) 933-22-55"
+          }
+        },
+        "arrival": {
+          "text": "На контактной странице опубликован адрес Подлесная, 49 и указаны координаты для ориентира. Точное место въезда и доступность дороги уточняйте у владельца.",
+          "source": "refresh009-vorona-contacts"
         }
       },
       "action": {
@@ -4992,6 +5572,10 @@
         "facilities": {
           "text": "В августе 2023 года высота нового колеса составляла 30 метров. У него было 15 застеклённых кабин.",
           "source": "bgo-release-fc-wheel-2023"
+        },
+        "format": {
+          "text": "Режим работы аттракционов городского парка меняется по сезону. В сентябре 2026 года публиковалось сообщение о сокращении графика до окончания сезона; работа именно колеса обозрения зимой не подтверждена.",
+          "source": "refresh010-wheel-season"
         }
       }
     },
@@ -5012,6 +5596,18 @@
         "location": {
           "text": "Адрес центра — Проходная улица, 4Б.",
           "source": "release16-kruto-map"
+        },
+        "contacts": {
+          "text": "Один из номеров площадки совпадает в двух городских справочниках. Уточните по нему работу интересующего аттракциона и возможность обычного посещения.",
+          "source": "refresh010-kruto-guide",
+          "phone": {
+            "number": "+79521046150",
+            "label": "+7 (952) 104-61-50"
+          }
+        },
+        "hours": {
+          "text": "В справочнике опубликован график со вторника по воскресенье, 12:00–20:00. Это не подтверждённое оператором расписание на конкретный день; перед поездкой позвоните.",
+          "source": "refresh010-kruto-directory"
         }
       },
       "action": {
@@ -5067,8 +5663,8 @@
           "source": "release17-deribezov-history"
         },
         "format": {
-          "text": "В апреле 2026 года аукцион на реставрацию здания не состоялся. Для прогулки запланируйте осмотр фасадов с улицы.",
-          "source": "release17-deribezov-auction"
+          "text": "После несостоявшихся торгов 22 апреля 2026 года сообщалось о повторной закупке с сокращённым объёмом работ и плановым сроком до 30 сентября 2028 года. Начало и завершение реставрации не подтверждены. Осматривайте фасад с улицы, соблюдая возможные ограждения.",
+          "source": "refresh003-deribezov"
         }
       }
     },
@@ -5089,6 +5685,10 @@
         "format": {
           "text": "В последующем сообщении о работах организаторы просили временно выбрать другой путь.",
           "source": "release18-tellerman-heritage"
+        },
+        "terrain": {
+          "text": "Краеведческое сообщение описывает сохранившиеся фрагменты каменной дорожки вдоль обрывистого глинистого берега и мостик через овраг. После осадков и в холодный сезон не выбирайте аварийный переход; актуальная проходимость не подтверждена.",
+          "source": "refresh004-trail-montage"
         }
       }
     },
@@ -5119,8 +5719,20 @@
           "source": "release18-gorelka-ash"
         },
         "format": {
-          "text": "Геологический памятник природы. Толщина слоя пепла в описании Дирекции ООПТ достигает примерно 2,5 м.",
+          "text": "По данным Дирекции ООПТ, памятник природы учреждён в 1969 году, статус закреплён постановлением 1998 года. Светло-серые с розоватым оттенком отложения пепла толщиной около 2,5 м выходят на поверхность вдоль обрыва примерно на 700 м. Происхождение пепла представляет научный интерес; окончательный источник извержения не установлен в описании Дирекции.",
           "source": "release18-gorelka-ash"
+        },
+        "restrictions": {
+          "text": "Безопасный оборудованный подход к обрыву не подтверждён. Не повреждайте обнажения и не отбирайте образцы, держитесь в стороне от неустойчивых склонов. Уточните специальный режим охраны и возможность посещения у Дирекции ООПТ. Общие правила Дирекции рекомендуют сохранять природную территорию и пользоваться дорогами общего пользования.",
+          "source": "refresh019-gorelka-rules"
+        },
+        "contacts": {
+          "text": "Контакт региональной Дирекции ООПТ. Уточните режим охраны и возможность безопасного посещения именно этого памятника.",
+          "source": "refresh019-gorelka-rules",
+          "phone": {
+            "number": "+74732125375",
+            "label": "+7 (473) 212-53-75"
+          }
         }
       }
     },
@@ -5161,6 +5773,10 @@
         "location": {
           "text": "Приход указывает адрес: Ленинская улица, дом 54.",
           "source": "release18-bogana-parish"
+        },
+        "period": {
+          "text": "Приходская история начинается с часовни 1705 года и деревянной церкви 1707 года. Исторический храм построили в 1872–1874 годах; современную церковь возвели в 2020 году и освятили 26 ноября 2023 года.",
+          "source": "refresh012-bogana-history"
         }
       }
     },
@@ -5175,12 +5791,12 @@
     "makhrovka-kazan-church": {
       "facts": {
         "period": {
-          "text": "Первый деревянный храм освятили в 1904 году. Нынешний храм освятили в июле 2017 года.",
-          "source": "release18-makhrovka-church"
+          "text": "Деревянный храм освятили в 1904 году, закрыли в 1937-м. Приход зарегистрировали вновь в 1991 году. Современный храм отстроили и освятили 30 июля 2017 года.",
+          "source": "refresh012-makhrovka-history"
         },
         "location": {
-          "text": "Приход указывает село Махровка. Номер здания уточните перед визитом.",
-          "source": "release18-makhrovka-contact"
+          "text": "В контактном перечне благочиния указан адрес: село Махровка, улица Свободы, 1А. Точный вход уточняйте у прихода; координаты не подтверждены.",
+          "source": "refresh012-blago-contacts"
         }
       }
     },
@@ -5189,6 +5805,10 @@
         "facilities": {
           "text": "По сообщению об открытии, площадку оборудовали турниками и тренажёрами.",
           "source": "release18-bgo-parks"
+        },
+        "format": {
+          "text": "Площадку обустроили в 2017 году, а в 2020 году дополнили спортивным оборудованием. Современное состояние проверяйте на месте.",
+          "source": "refresh021-makhrovka-stele"
         }
       }
     },
@@ -5209,14 +5829,34 @@
         "format": {
           "text": "Российская академия художеств сообщает о Малой Третьяковской галерее, открытой в селе в 2004 году, и Третьяковском пленэре.",
           "source": "release18-tretyaki-rah"
+        },
+        "location": {
+          "text": "В сообщении администрации БГО от февраля 2019 года выставочный зал с подаренными картинами указан на втором этаже культурно-досугового центра. Действующее расположение и доступность уточняйте у КДЦ.",
+          "source": "refresh013-gallery"
+        },
+        "booking": {
+          "text": "Перед поездкой уточните у культурно-досугового центра, открыта ли выставка для индивидуальных посетителей или требуется согласованная экскурсия.",
+          "source": "refresh013-gallery"
         }
       }
     },
     "tretyaki-native-land": {
       "facts": {
         "exhibition": {
-          "text": "В каталоге «Ориона» указаны краеведческие разделы музея и дата открытия — 17 января 2006 года.",
-          "source": "release18-school-catalog"
+          "text": "По областному каталогу музей открыт 17 января 2006 года. Художественная экспозиция посвящена местной природе, истории Третьяков и русской культуре. Актуальный состав выставки уточняйте у школы.",
+          "source": "refresh013-orion"
+        },
+        "location": {
+          "text": "В федеральном каталоге указан адрес Третьяковской СОШ: улица Свободы, 5. Посещение согласуйте со школой.",
+          "source": "refresh013-tret-school"
+        },
+        "contacts": {
+          "text": "Телефон образовательной организации в карточке музея.",
+          "source": "refresh013-tret-school",
+          "phone": {
+            "number": "+74735477588",
+            "label": "+7 (47354) 7-75-88"
+          }
         }
       }
     },
@@ -5225,6 +5865,18 @@
         "exhibition": {
           "text": "Этнографический музей Чигоракской школы открыт 5 февраля 2001 года по данным каталога «Ориона».",
           "source": "release18-school-catalog"
+        },
+        "location": {
+          "text": "Адрес образовательной организации по карточке проекта «Школьный музей Победы»: Первомайский переулок, 7, село Чигорак. Вход для посетителей уточняйте у школы.",
+          "source": "refresh013-chig-school"
+        },
+        "contacts": {
+          "text": "В опубликованной карточке музея указан телефон школы. Согласуйте дату, состав группы и допуск.",
+          "source": "refresh013-chig-school",
+          "phone": {
+            "number": "+74735470694",
+            "label": "+7 (47354) 7-06-94"
+          }
         }
       }
     },
@@ -5233,6 +5885,18 @@
         "location": {
           "text": "В каталоге школьных музеев указан адрес: село Петровское, Садовая улица, 31А.",
           "source": "release18-petrovskoe-museum"
+        },
+        "contacts": {
+          "text": "В федеральном проекте «Школьный музей Победы» опубликован телефон образовательной организации. Согласуйте посещение музея с администрацией школы.",
+          "source": "refresh013-petro-school",
+          "phone": {
+            "number": "+74735471906",
+            "label": "+7 (47354) 7-19-06"
+          }
+        },
+        "booking": {
+          "text": "Музей находится в школе № 6, а не в отдельном общедоступном музейном здании. Внешним посетителям необходимо заранее согласовать экскурсию со школой.",
+          "source": "refresh013-petro-school"
         }
       }
     },
@@ -5245,14 +5909,34 @@
         "interior": {
           "text": "В репортаже 2021 года дом отдыха описан как закрытый с 2009 года. Допуск в здание не подтверждён.",
           "source": "release18-petrovskoe-estate"
+        },
+        "heritage": {
+          "text": "Усадьба упомянута под названием «Усадьба Звягинцевых» в приказе об изменениях правил землепользования БГО от 21 апреля 2026 года; в поисковой копии приведена ссылка на утверждение границ территории памятника в 2025 году. Это не подтверждает открытый доступ.",
+          "source": "refresh013-estate"
+        },
+        "format": {
+          "text": "По местной публикации 2021 года на территории имения ранее работали мельницы и существовала узкоколейная связь со станцией Звегинцево. После национализации усадьба использовалась как дом отдыха. Осмотр возможен только с разрешённой общедоступной территории, если такая доступна.",
+          "source": "refresh013-estate-report"
         }
       }
     },
     "tantsyrey-memory": {
       "facts": {
         "exhibition": {
-          "text": "Каталог «Ориона» указывает дату открытия 1 октября 2004 года и свидетельство от марта 2006 года.",
-          "source": "release18-school-catalog"
+          "text": "Областной каталог датирует открытие музея 1 октября 2004 года. В описании экспозиции — военная история, советская живопись, награды и память о ветеранах; актуальный состав уточняйте у школы.",
+          "source": "refresh014-orion"
+        },
+        "location": {
+          "text": "Федеральный проект указывает адрес школы: село Танцырей, улица Московская, 4. Вход для внешних посетителей согласуйте с администрацией.",
+          "source": "refresh014-tants-museum"
+        },
+        "contacts": {
+          "text": "Телефон образовательной организации из федерального каталога. Уточните возможность визита, дату и состав группы.",
+          "source": "refresh014-tants-museum",
+          "phone": {
+            "number": "+74735474574",
+            "label": "+7 (47354) 7-45-74"
+          }
         }
       }
     },
@@ -5325,6 +6009,10 @@
         "booking": {
           "text": "Уточните возможность посещения выставки работ Николая Третьякова и действующий порядок доступа через учреждение.",
           "source": "bgo-tretyaki-culture-dec26"
+        },
+        "audience": {
+          "text": "В декабрьской афише 2026 года представлена познавательная программа о старинных вещах с возрастной маркировкой 12+. Сверяйте актуальные даты и возрастные ограничения каждого события в календаре ЦКС.",
+          "source": "refresh014-tretyaki-program"
         }
       },
       "action": {
@@ -5337,6 +6025,14 @@
         "location": {
           "text": "В списке благочиния указан адрес: село Танцырей, Колхозоградская улица, дом 6.",
           "source": "release18-bgo-parishes"
+        },
+        "period": {
+          "text": "Современный храм возведён в 2013–2014 годах. Он продолжает историю прежней сельской Димитриевской церкви.",
+          "source": "refresh012-tantsyrey-history"
+        },
+        "format": {
+          "text": "Местная газета связывает название Колхозоградской улицы с обсуждавшимся в 1930 году переименованием Борисоглебска в Колхозград. Храм расположен на этой улице.",
+          "source": "refresh012-tantsyrey-street"
         }
       }
     },
@@ -5345,14 +6041,26 @@
         "location": {
           "text": "Благочиние указывает адрес: Центральная улица, дом 16. Точное время службы уточняйте у прихода.",
           "source": "release18-bgo-parishes"
+        },
+        "period": {
+          "text": "Первая церковь в слободе упоминается с 1703 года; работы по строительству каменного храма завершились в 1903 году. Восстановление здания началось в 1996 году.",
+          "source": "refresh011-chigorak-history"
+        },
+        "format": {
+          "text": "В ноябре 2022 года сообщалось о согласовании проекта сохранения исторического здания, включая восстановление утраченных архитектурных элементов. Завершение этих работ не подтверждено; возможность осмотра согласуйте с приходом.",
+          "source": "refresh011-chigorak-history"
         }
       }
     },
     "petrovskoe-pavel": {
       "facts": {
         "location": {
-          "text": "Борисоглебское благочиние указывает дом 11А на улице Свободы. Перед поездкой проверьте вход у прихода.",
-          "source": "release18-bgo-parishes"
+          "text": "В разделе контактов благочиния указан адрес Почтовая, 12, тогда как перечень храмов указывает Свободы, 11А. Перед поездкой уточните фактический адрес входа; адреса не следует автоматически считать взаимозаменяемыми.",
+          "source": "refresh012-blago-contacts"
+        },
+        "period": {
+          "text": "Закладной камень нового храма освятили 11 марта 2013 года. Первая литургия в новом здании состоялась 12 июля 2014 года, в день 260-летия села.",
+          "source": "refresh012-petro-history"
         }
       }
     },
@@ -5373,6 +6081,14 @@
         "format": {
           "text": "ТОС «Миролюбие» обустроил площадку в центре посёлка. Она рассчитана на ролики, самокаты и скейтборды.",
           "source": "release18-mirolyubie-rollers"
+        },
+        "equipment": {
+          "text": "При завершении проекта «Играй и побеждай» в августе 2026 года общая площадь благоустройства составляла 960 м², было уложено асфальтовое покрытие. Текущее состояние поверхности проверяйте на месте; зимняя эксплуатация не подтверждена.",
+          "source": "release18-mirolyubie-rollers"
+        },
+        "location": {
+          "text": "В публикации об открытии площадка описана в центре посёлка, на территории бывшего детского сада. Точный подход и адрес требуют уточнения.",
+          "source": "release18-mirolyubie-rollers"
         }
       }
     },
@@ -5381,6 +6097,14 @@
         "location": {
           "text": "В справочнике Борисоглебской епархии указана Ленинская улица в Третьяках. Номер здания и расписание уточняйте у прихода.",
           "source": "release18-tretyaki-church"
+        },
+        "period": {
+          "text": "Прежний храм разрушили в 1934 году. Вновь построенную церковь освятили 14 ноября 2003 года.",
+          "source": "refresh012-tretyaki-history"
+        },
+        "format": {
+          "text": "13 июня 2022 года приход организовал экскурсию для школьников, посвящённую истории, устройству и святыням храма. Возможность аналогичного визита для других групп согласуйте заранее.",
+          "source": "refresh012-tretyaki-tour"
         }
       }
     },
@@ -5527,6 +6251,18 @@
         "booking": {
           "text": "Условия размещения и доступные категории показываются на сервисе бронирования после выбора дат.",
           "source": "nov29-luch-t"
+        },
+        "contacts": {
+          "text": "Контактный номер из справочника совпадает с опубликованным номером на сайте мотеля. Перед поездкой уточните возможность заселения и стоянки.",
+          "source": "refresh009-luch-phone",
+          "phone": {
+            "number": "+79102427881",
+            "label": "+7 (910) 242-78-81"
+          }
+        },
+        "food": {
+          "text": "В описании мотеля на Туту указано кафе. Возможность питания и его включение в тариф проверяйте при бронировании.",
+          "source": "refresh009-luch-cafe"
         }
       }
     },
@@ -5607,6 +6343,10 @@
         "viewpoint": {
           "text": "На доме по улице Ленинской, 36 установлена памятная доска Виктору Кину (Суровикину). В фондах городской библиотеки его имени есть фотографии, книги и материалы о писателе.",
           "source": "release77-kin-library"
+        },
+        "heritage": {
+          "text": "Дом на Ленинской, 36 относится к объектам культурного наследия регионального значения. Ему посвящено постановление правительства Воронежской области № 484 от 31 июля 2026 года о зонах охраны.",
+          "source": "refresh003-kin"
         }
       }
     },
@@ -5619,6 +6359,14 @@
         "interior": {
           "text": "В публикации 2021 года о проекте реставрации говорится, что будущий писатель снимал небольшую комнату на втором этаже. Открытие помещений для экскурсий не подтверждено.",
           "source": "release77-gorky-house"
+        },
+        "format": {
+          "text": "В июле 2025 года в здании открылась кофейня с литературными и музыкальными мероприятиями. На декабрь 2025 года выставочно-лекционный центр ещё планировался; доступ к исторической комнате не подтверждён.",
+          "source": "refresh003-gorky-cafe"
+        },
+        "location": {
+          "text": "В анонсе от 10 июля 2026 года адрес кофейни указан как Первомайская, 75А; встреча по туризму была запланирована на втором этаже. Адрес исторической карточки — Первомайская, 79. Доступ к комнате писателя и соответствие адресов требуют уточнения.",
+          "source": "refresh005-gorky-second-floor"
         }
       }
     },
@@ -5633,8 +6381,16 @@
           "source": "release77-bgo-parishes"
         },
         "contacts": {
-          "text": "В перечне благочиния для прихода указан телефон 8 (47354) 2-60-73. Расписание посещения необходимо уточнить.",
-          "source": "release77-bgo-parishes"
+          "text": "В справочнике благочиния опубликован телефон Никольского храма на Бланской. Уточните расписание служб и посещения.",
+          "source": "refresh011-blago-contacts",
+          "phone": {
+            "number": "+74735426073",
+            "label": "+7 (47354) 2-60-73"
+          }
+        },
+        "format": {
+          "text": "По приходской справке, после закрытия в 1939 году здание использовали под автопарк. Храм вновь открылся в 1992 году; после восстановления освящён 15 июля 1995 года.",
+          "source": "refresh011-nikolai-history"
         }
       }
     },
@@ -5645,8 +6401,20 @@
           "source": "release77-bgo-parishes"
         },
         "contacts": {
-          "text": "Опубликованный в справочнике благочиния контакт: 8 (47354) 9-11-24. Актуальное расписание богослужений и возможность осмотра интерьера уточняются.",
-          "source": "release77-bgo-parishes"
+          "text": "Благочиние публикует телефон кафедрального собора. По нему уточняйте богослужения и возможность посещения вне службы.",
+          "source": "refresh011-blago-contacts",
+          "phone": {
+            "number": "+74735491124",
+            "label": "+7 (47354) 9-11-24"
+          }
+        },
+        "period": {
+          "text": "Здание в бывшей Станичной Слободе строили в 1862–1867 годах, освятили в 1869 году. Исторический храм имел три престола.",
+          "source": "refresh011-sign-history"
+        },
+        "format": {
+          "text": "По совместной исторической публикации местного издания и епархии, в росписи стен участвовал иконописец Пётр Рябушкин, отец художника Андрея Рябушкина. Художник в детстве пел в хоре и учился в приходской школе.",
+          "source": "refresh011-sign-history"
         }
       }
     },
@@ -5701,8 +6469,12 @@
           "source": "release80-orion"
         },
         "location": {
-          "text": "По школьному исследованию старое здание расположено рядом с новым зданием школы в центре села. Уточните конкретный вход.",
-          "source": "release80-makashevka-history"
+          "text": "Адрес образовательной площадки на Коммуны, 7 подтверждён сообщением Роспотребнадзора о визите в апреле 2024 года. Это не подтверждает местонахождение действующей музейной экспозиции или вход в историческое здание.",
+          "source": "refresh014-makash-school"
+        },
+        "booking": {
+          "text": "Краеведческая публикация 2020 года описывает старую деревянную школу как закрытую из-за аварийного состояния. Завершение ремонта не подтверждено. Не входите в старое здание; наличие и местонахождение доступной коллекции уточняйте у образовательной организации.",
+          "source": "refresh014-makash-warning"
         }
       }
     },
@@ -5745,8 +6517,16 @@
           "source": "release80-orion"
         },
         "contacts": {
-          "text": "В карточке проекта Музея Победы указан телефон школы +7 (47354) 7-33-43; адрес — улица Революционная.",
-          "source": "release80-bogana-museum"
+          "text": "Федеральный каталог подтверждает телефон школы. Посещение музея, допуск внешних гостей и время экскурсии согласуйте с администрацией.",
+          "source": "refresh014-bogana-museum",
+          "phone": {
+            "number": "+74735473343",
+            "label": "+7 (47354) 7-33-43"
+          }
+        },
+        "location": {
+          "text": "Музей относится к Боганской СОШ на улице Революционной. Номер дома и вход федеральная карточка не уточняет; спросите в школе.",
+          "source": "refresh014-bogana-museum"
         }
       }
     },
@@ -5757,9 +6537,21 @@
           "source": "release80-gubari-museum"
         },
         "contacts": {
-          "text": "Опубликованный телефон учреждения: +7 (47354) 7-65-29.",
-          "source": "release80-gubari-museum"
+          "text": "Контакт образовательной организации по федеральному каталогу. Свободный вход не подтверждён, согласуйте экскурсию заранее.",
+          "source": "refresh014-gubari-museum",
+          "phone": {
+            "number": "+74735476529",
+            "label": "+7 (47354) 7-65-29"
+          }
+        },
+        "format": {
+          "text": "Губаревская школа представила видеоработу о музее во всероссийском конкурсе «Культурный маршрут». Материал доступен на странице проекта; это не подтверждает расписание очных экскурсий.",
+          "source": "refresh014-gubari-video"
         }
+      },
+      "action": {
+        "label": "Видеоматериал школы о музее",
+        "source": "refresh014-gubari-video"
       }
     },
     "bsk-nature-privoronye-museum": {
@@ -6131,6 +6923,10 @@
         "format": {
           "text": "Дирекция железнодорожных вокзалов указывает зал ожидания, санитарные комнаты и камеры хранения в здании вокзала. Комнаты длительного отдыха находятся на третьем этаже; условия и наличие мест уточняйте у сотрудников. В справке РЖД указана круглосуточная касса дальнего и пригородного сообщения. Расписание, наличие билетов и режим работы кассы проверяйте перед поездкой.",
           "source": "release78-station-rzd"
+        },
+        "accessibility": {
+          "text": "Для организации помощи маломобильным пассажирам обращайтесь в Центр содействия мобильности РЖД не менее чем за 24 часа до поездки: 8 (800) 775-00-00. Уточните доступность конкретных услуг на вокзале.",
+          "source": "refresh005-station-assistance"
         }
       }
     },
@@ -6159,6 +6955,10 @@
         "restrictions": {
           "text": "В сообщении от 19 ноября 2026 года туристам рекомендовали временно обходить аварийный мостик на тропе Корнаковского. Перед прогулкой проверьте, завершены ли работы; не используйте повреждённый переход.",
           "source": "release78-forest-bridge"
+        },
+        "location": {
+          "text": "По научной публикации площадь всего Теллермановского массива составляет около 42 тыс. га, опытного лесничества — 2025 га. Это разные территории; приведённые площади не означают разрешение на свободное посещение.",
+          "source": "refresh004-forest-science"
         }
       }
     },
@@ -6269,12 +7069,20 @@
           "source": "release79-family-art-ria"
         },
         "location": {
-          "text": "Северный микрорайон, дом 2, городская библиотека №1. Библиотека расположена на первом этаже жилого здания. На странице библиотеки указан график: понедельник–пятница 09:00–18:00, суббота 09:00–17:00, воскресенье — выходной; в июле и августе также нерабочая суббота. Это часы библиотеки, а не расписание мастер-классов центра. Сверено 30.11.2026.",
-          "source": "release79-library-one"
+          "text": "Центр находится в городской библиотеке №1, на первом этаже жилого здания по адресу: Северный микрорайон, 2.",
+          "source": "refresh010-art-library"
         },
         "contacts": {
-          "text": "Телефон библиотеки по официальному справочнику: +7 (47354) 2-52-38. Уточните время занятия, предварительную запись и стоимость, если она предусмотрена.",
-          "source": "release79-library-one"
+          "text": "Позвоните в библиотеку, чтобы уточнить время занятия, необходимость записи и возможную плату.",
+          "source": "refresh010-art-library",
+          "phone": {
+            "number": "+74735425238",
+            "label": "+7 (47354) 2-52-38"
+          }
+        },
+        "booking": {
+          "text": "Библиотека №1 указывает режим: понедельник–пятница 09:00–18:00, суббота 09:00–17:00, воскресенье — выходной; в июле и августе суббота также выходная. Это часы библиотеки, а не расписание центра: заранее согласуйте время занятия и запись.",
+          "source": "refresh010-art-library"
         }
       },
       "action": {
@@ -8453,6 +9261,222 @@
           "source": "vk04-soviet-memorial-square"
         }
       }
+    },
+    "petrovskoe-dk": {
+      "facts": {
+        "location": {
+          "text": "Организатор декабрьской программы 2026 года указывает улицу Петровскую, 4А. В более ранних сведениях встречается 7А; адрес конкретного мероприятия подтвердите перед поездкой.",
+          "source": "refresh023-petrovskoe-program"
+        },
+        "program": {
+          "text": "В описании фольклорной программы упоминаются ансамбль «Хопёрские зори», народные игры и знакомство с музыкальными инструментами. Состав программы зависит от мероприятия.",
+          "source": "refresh023-petrovskoe-program"
+        },
+        "booking": {
+          "text": "Выберите мероприятие в общем календаре ЦКС БГО. Возможность визита вне программы, адрес и условия посещения согласуйте с организатором.",
+          "source": "bgo-cks-calendar-dec26"
+        }
+      }
+    },
+    "tantsyrey-dk": {
+      "facts": {
+        "location": {
+          "text": "В опубликованной билетной программе указан адрес: Проезжая, 8.",
+          "source": "refresh023-tantsyrey-program"
+        },
+        "program": {
+          "text": "В справочном описании учреждения на Культура.РФ упоминается театр русской народной песни «Вечерки». Действующий состав и выступления уточняйте в афише.",
+          "source": "refresh023-tantsyrey-institute"
+        },
+        "booking": {
+          "text": "Выберите мероприятие в общем календаре ЦКС БГО. Возможность визита вне программы, адрес и условия посещения согласуйте с организатором.",
+          "source": "bgo-cks-calendar-dec26"
+        }
+      }
+    },
+    "bogana-dk": {
+      "facts": {
+        "location": {
+          "text": "Адрес мероприятия по афише ЦКС: Советский переулок, 2.",
+          "source": "bgo-cks-calendar-dec26"
+        },
+        "program": {
+          "text": "В описании программы упоминаются уголок старины с предметами крестьянского быта и ансамбль «Услада». Возможность осмотра уголка вне мероприятия не подтверждена.",
+          "source": "refresh023-bogana-traditions"
+        },
+        "booking": {
+          "text": "Выберите мероприятие в общем календаре ЦКС БГО. Возможность визита вне программы, адрес и условия посещения согласуйте с организатором.",
+          "source": "bgo-cks-calendar-dec26"
+        }
+      }
+    },
+    "gorelka-dk": {
+      "facts": {
+        "location": {
+          "text": "В декабрьской афише 2026 года указана Советская, 89. В сторонних справочниках встречается другой номер; подтвердите адрес у организатора.",
+          "source": "bgo-cks-calendar-dec26"
+        },
+        "program": {
+          "text": "В билетном календаре представлена программа о языке и местных традициях. Актуальный перечень занятий проверяйте перед визитом.",
+          "source": "refresh023-gorelka-program"
+        },
+        "booking": {
+          "text": "Выберите мероприятие в общем календаре ЦКС БГО. Возможность визита вне программы, адрес и условия посещения согласуйте с организатором.",
+          "source": "bgo-cks-calendar-dec26"
+        }
+      }
+    },
+    "mirolyubie-dk": {
+      "facts": {
+        "location": {
+          "text": "В опубликованной программе указан адрес: Ленинская, 21.",
+          "source": "refresh023-mirolyubie-program"
+        },
+        "program": {
+          "text": "Организатор описывает интерактивную программу о культурных традициях народов России. Это мероприятие, а не физический туристический маршрут.",
+          "source": "refresh023-mirolyubie-program"
+        },
+        "booking": {
+          "text": "Выберите мероприятие в общем календаре ЦКС БГО. Возможность визита вне программы, адрес и условия посещения согласуйте с организатором.",
+          "source": "bgo-cks-calendar-dec26"
+        }
+      }
+    },
+    "makashevka-dk": {
+      "facts": {
+        "location": {
+          "text": "В опубликованной программе указан адрес: Коммуны, 3. Не путать со старым зданием земской школы на Коммуны, 7.",
+          "source": "refresh023-makashevka-program"
+        },
+        "program": {
+          "text": "Описание программы включает традиционные игры и семейные воспоминания. Условия участия уточняйте для конкретного мероприятия.",
+          "source": "refresh023-makashevka-program"
+        },
+        "booking": {
+          "text": "Выберите мероприятие в общем календаре ЦКС БГО. Возможность визита вне программы, адрес и условия посещения согласуйте с организатором.",
+          "source": "bgo-cks-calendar-dec26"
+        }
+      }
+    },
+    "makhrovka-entry-stele": {
+      "facts": {
+        "format": {
+          "text": "По сообщению от 7 ноября 2023 года, установка стелы завершена силами местного ТОС при грантовой и общественной поддержке.",
+          "source": "refresh021-makhrovka-stele"
+        },
+        "period": {
+          "text": "На стеле указан 1771 год как дата основания села; отдельная архивная проверка этой датировки не проводилась.",
+          "source": "refresh021-makhrovka-stele"
+        }
+      }
+    },
+    "chigorak-dvorik-detstva": {
+      "facts": {
+        "location": {
+          "text": "По репортажу 2025 года площадка расположена на Пионерской улице. Первоначальный вариант на улице Свободы был изменён.",
+          "source": "refresh021-chigorak-dvorik"
+        },
+        "facilities": {
+          "text": "В публикации описаны четыре зоны с песочницей, качелями, игровым комплексом и спортивными снарядами.",
+          "source": "refresh021-chigorak-dvorik"
+        }
+      }
+    },
+    "mirolyubie-rural-workers-memorial": {
+      "facts": {
+        "period": {
+          "text": "Открыт 26 ноября 2022 года; сквер у памятника благоустроили в 2021 году.",
+          "source": "refresh021-mirolyubie-memorial"
+        },
+        "location": {
+          "text": "Адрес по сообщению об открытии — Ленинская, 2.",
+          "source": "refresh021-mirolyubie-memorial"
+        }
+      }
+    },
+    "mirolyubie-nadezhda-square": {
+      "facts": {
+        "format": {
+          "text": "Сквер благоустроили в 2017 году, в 2018 году на той же территории оборудовали спортплощадку.",
+          "source": "refresh021-mirolyubie-memorial"
+        },
+        "location": {
+          "text": "В публикации указан адрес Ленинская, 21; это не сквер памятника сельским труженикам на Ленинской, 2.",
+          "source": "refresh021-mirolyubie-memorial"
+        }
+      }
+    },
+    "gubari-central-square": {
+      "facts": {
+        "facilities": {
+          "text": "В репортаже июля 2026 года описаны освещение, скамейки, мощёные дорожки и детская площадка.",
+          "source": "refresh022-gubari-2026"
+        },
+        "location": {
+          "text": "Советская, 140А — адрес проекта по закупке 0131300011225000205; точка входа не установлена.",
+          "source": "refresh022-gubari-square-contract"
+        }
+      }
+    },
+    "gubari-dk": {
+      "facts": {
+        "program": {
+          "text": "В репортаже июля 2026 года указаны ежегодный фестиваль «Живая нить традиций», ансамбль «Зоренька» и комната крестьянского быта «Живая память». Даты будущих мероприятий и доступ к комнате необходимо уточнить.",
+          "source": "refresh022-gubari-2026"
+        },
+        "location": {
+          "text": "В билетном календаре ЦКС указан адрес: Ленинская, 64. Вход для гостей уточняйте у организатора.",
+          "source": "bgo-cks-calendar-dec26"
+        },
+        "booking": {
+          "text": "Программы клубной системы можно искать в общем билетном календаре. Самостоятельный доступ к комнате быта не подтверждён.",
+          "source": "bgo-cks-calendar-dec26"
+        }
+      }
+    },
+    "tantsyrey-entry-stele": {
+      "facts": {
+        "period": {
+          "text": "Установка завершена 25 октября 2021 года.",
+          "source": "refresh022-tantsyrey-stele"
+        },
+        "format": {
+          "text": "По сообщению об установке, высота стелы — 5 м; оформление отражает выбранные жителями символы села.",
+          "source": "refresh022-tantsyrey-stele"
+        }
+      }
+    },
+    "zvegintsevo-railway-stop": {
+      "facts": {
+        "format": {
+          "text": "Посёлок возник при железнодорожной станции; название связано с И. А. Звегинцовым и его потомками, владевшими этой землёй до 1917 года.",
+          "source": "refresh020-toponymy"
+        },
+        "location": {
+          "text": "В оглавлении третьего выпуска железнодорожного путеводителя 1899 года полустанция Звегинцево отмечена на линии от Борисоглебска к Царицыну. Сохранность исторического здания не подтверждена.",
+          "source": "refresh020-rail-guide"
+        },
+        "contacts": {
+          "text": "Актуальные сведения о пригородном движении уточняйте в справочной перевозчика. Дата, остановка и обратный рейс требуют отдельной проверки.",
+          "source": "refresh020-operator",
+          "phone": {
+            "number": "+78007750000",
+            "label": "8 (800) 775-00-00"
+          }
+        },
+        "arrival": {
+          "text": "Справочник указывает Звегинцево в перечне остановок рейса № 6330 Борисоглебск — Поворино. Остановку и обратный рейс на дату поездки уточните у перевозчика.",
+          "source": "refresh027-rail-schedule"
+        }
+      }
+    },
+    "kalinino-poselok-playground": {
+      "facts": {
+        "format": {
+          "text": "19 декабря 2024 года РИА Воронеж сообщило о создании первой детской площадки посёлка на бывшем пустыре по проекту ТОС «Калинка».",
+          "source": "refresh020-kalinka"
+        }
+      }
     }
   },
   "relations": [
@@ -8713,6 +9737,12 @@
       "to": "bsk-soyuz-tma20m",
       "type": "contains",
       "source": "bgo-release-fc-parks-2022"
+    },
+    {
+      "from": "bsk-volkonsky-plaque",
+      "to": "bsk-volkonsky-lamp",
+      "type": "historical_connection",
+      "source": "bsk-plaque-news"
     }
   ]
 }
