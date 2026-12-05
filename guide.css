@@ -516,3 +516,14 @@
 .region-choice-body li a { display:inline-flex; align-items:center; min-height:44px; overflow-wrap:anywhere; }
 .region-choice-body small { display:block; color:var(--muted); font-size:.8rem; }
 @media(max-width:620px) { .region-choices-grid { grid-template-columns:1fr; } }
+
+/* Route detail: numbered stops remain the main story; documentary photos support it. */
+.route-experience-status { color:var(--muted); font-size:.9rem; font-weight:600; }
+.route-experience-nav { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.route-experience-nav a { display:inline-flex; align-items:center; min-height:44px; padding:8px 12px; border:1px solid var(--border); border-radius:8px; color:var(--green); text-decoration:none; font-weight:600; }
+.route-experience-nav a:hover { border-color:var(--green); }
+.route-experience-nav a:focus-visible { outline-offset:3px; }
+#route-preparation-h,#stops-h { scroll-margin-top:84px; }
+.route-stop-photo { margin:10px 0; max-width:420px; min-width:0; }
+.route-stop-photo img { display:block; width:100%; height:auto; border-radius:8px; }
+.route-stop-photo figcaption { margin-top:5px; font-size:.75rem; color:var(--muted); overflow-wrap:anywhere; }
