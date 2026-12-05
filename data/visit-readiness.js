@@ -2652,5 +2652,19 @@ export default {
       "url": "https://quicktickets.ru/borisoglebsk-cks",
       "checked": "2026-12-04"
     }
+  ],
+  "zvegintsevo-railway-stop": [
+    {
+      "key": "contacts",
+      "text": "Актуальные сведения о пригородном движении уточняйте в справочной перевозчика. Дата, остановка и обратный рейс требуют отдельной проверки.",
+      "source": "refresh020-operator",
+      "label": "ППК Черноземье · справочная информация о пригородных поездах",
+      "url": "https://ppkch.ru/",
+      "checked": "2026-12-05",
+      "phone": {
+        "number": "+78007750000",
+        "label": "8 (800) 775-00-00"
+      }
+    }
   ]
 };
