@@ -294,9 +294,10 @@ function arrangePlaceHero(html) {
     const request = /<div class="place-photo-request">[\s\S]*?<\/div>\n?/;
     const story = /<section class="guide-section" aria-labelledby="story-h">[\s\S]*?<\/section>/;
     const prompt = html.match(request);
-    const narrative = html.match(story);
+    // Compact cards may have highlights but no separate historical narrative.
+    const narrative = html.match(story) ?? html.match(/<section class="guide-section" aria-labelledby="highlights-h">[\s\S]*?<\/section>/);
     if (prompt && narrative && prompt.index < narrative.index) {
-      html = html.replace(request, '').replace(story, text => text + '\n' + prompt[0].trimEnd());
+      html = html.replace(request, '').replace(narrative[0], text => text + '\n' + prompt[0].trimEnd());
     }
   }
   return html.replace(/href="\/guide\.css(?:\?[^"]*)?"/, 'href="/guide.css?v=place-hero-1"');
