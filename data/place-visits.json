@@ -5162,7 +5162,7 @@
     "bsk-wooden-architecture-museum": {
       "facts": {
         "exhibition": {
-          "text": "В первую экспозицию под открытым небом вошли резные детали, собранные со старых деревянных домов.",
+          "text": "В первой экспозиции под открытым небом представили 15 восстановленных декоративных деталей старых деревянных домов, в том числе наличники и карнизы.",
           "source": "bgo-release-wood24"
         },
         "format": {
@@ -5184,6 +5184,10 @@
             "number": "+74735462092",
             "label": "+7 (47354) 6-20-92"
           }
+        },
+        "location": {
+          "text": "Экспозиция расположена на открытой площадке у входа в Дом ремёсел.",
+          "source": "bgo-release-wood24"
         }
       },
       "action": {
@@ -9385,6 +9389,12 @@
       "to": "bsk-soyuz-tma20m",
       "type": "contains",
       "source": "bgo-release-fc-parks-2022"
+    },
+    {
+      "from": "bsk-volkonsky-plaque",
+      "to": "bsk-volkonsky-lamp",
+      "type": "historical_connection",
+      "source": "bsk-plaque-news"
     }
   ]
 }
