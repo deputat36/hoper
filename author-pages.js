@@ -1,3 +1,5 @@
+import {normalize} from './scripts/unified-navigation.mjs';
+
 function escape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 
 export function renderAuthorPages(data,catalog,renderVideos){
@@ -7,7 +9,7 @@ export function renderAuthorPages(data,catalog,renderVideos){
   const page=(path,title,description,crumbs,body,person)=>{
     const trail=[["Прихопёрье","/"],...crumbs];
     const schema={"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList",itemListElement:trail.map(([name,p],i)=>({"@type":"ListItem",position:i+1,name,item:origin+p}))},...(person?[{"@type":"ProfilePage",url:origin+path,mainEntity:{"@type":"Person",name:person.name,description:person.projectDescription}}]:[])]};
-    return `<!doctype html>
+    return normalize(`<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)}</title>
@@ -26,7 +28,7 @@ export function renderAuthorPages(data,catalog,renderVideos){
 <main id="guide-content" class="guide wrap"><nav class="breadcrumbs" aria-label="Путь по сайту"><ol>${trail.map(([name,p],i)=>i===trail.length-1?`<li aria-current="page">${escape(name)}</li>`:`<li><a href="${p}">${escape(name)}</a></li>`).join("")}</ol></nav>
 ${body}
 </main><footer class="site-foot"><div class="wrap footer-row"><a class="wordmark" href="/"><img class="brand-icon" src="/media/brand-mark.png?v=3" width="96" height="96" alt=""><span>Прихопёрье<small>Народный путеводитель</small></span></a><nav aria-label="Навигация внизу страницы"><a href="/mesta/">Каталог мест</a><a href="/avtory/">Авторы</a><a href="/pomoch/">Как помочь</a><a href="/video/">Видеотека</a><a href="/partneram/">Партнёрам</a></nav></div></footer><div id="guide-toast" class="toast" role="status" hidden></div></body></html>
-`;
+`, path.slice(1)+"index.html");
   };
   const authorCount=id=>data.videos.filter(v=>v.published===true&&v.contributorId===id).length;
   const cards=profiles.map(([id,a])=>`<article class="route-card"><div class="route-label">Авторский проект</div><h3><a href="${dir+id}/">${escape(a.projectName)}</a></h3><p>${escape(a.name)}</p><p>${escape(a.projectDescription)}</p><p class="route-meta">${authorCount(id)?authorCount(id)+" видео в путеводителе":"Подборка материалов готовится"}</p></article>`).join("\n");
