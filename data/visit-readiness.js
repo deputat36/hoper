@@ -1282,6 +1282,28 @@ export default {
       "checked": "2026-11-29"
     }
   ],
+  "gorelka-volcanic-ash": [
+    {
+      "key": "restrictions",
+      "text": "Безопасный оборудованный подход к обрыву не подтверждён. Не повреждайте обнажения и не отбирайте образцы, держитесь в стороне от неустойчивых склонов. Уточните специальный режим охраны и возможность посещения у Дирекции ООПТ. Общие правила Дирекции рекомендуют сохранять природную территорию и пользоваться дорогами общего пользования.",
+      "source": "refresh019-gorelka-rules",
+      "label": "Дирекция ООПТ · общие правила пребывания и контакты",
+      "url": "https://ooptvrn.ru/normativno-pravovaya-dokumentacziya/pravila-prebyvaniya-na-oopt-posetitelej-i-turistov/",
+      "checked": "2026-12-05"
+    },
+    {
+      "key": "contacts",
+      "text": "Контакт региональной Дирекции ООПТ. Уточните режим охраны и возможность безопасного посещения именно этого памятника.",
+      "source": "refresh019-gorelka-rules",
+      "label": "Дирекция ООПТ · общие правила пребывания и контакты",
+      "url": "https://ooptvrn.ru/normativno-pravovaya-dokumentacziya/pravila-prebyvaniya-na-oopt-posetitelej-i-turistov/",
+      "checked": "2026-12-05",
+      "phone": {
+        "number": "+74732125375",
+        "label": "+7 (473) 212-53-75"
+      }
+    }
+  ],
   "tretyaki-art-gallery": [
     {
       "key": "booking",
@@ -2559,6 +2581,76 @@ export default {
       "label": "Лесоведение, 2023 · Каганов, Замолодчиков, Мостовая",
       "url": "https://www.sciencejournals.ru/view-article/?a=LesVed2305003Kaganov&j=lesved&n=5&v=0&y=2023",
       "checked": "2026-12-03"
+    }
+  ],
+  "petrovskoe-dk": [
+    {
+      "key": "booking",
+      "text": "Выберите мероприятие в общем календаре ЦКС БГО. Возможность визита вне программы, адрес и условия посещения согласуйте с организатором.",
+      "source": "bgo-cks-calendar-dec26",
+      "label": "ЦКС БГО · билеты и календарь",
+      "url": "https://quicktickets.ru/borisoglebsk-cks",
+      "checked": "2026-12-04"
+    }
+  ],
+  "tantsyrey-dk": [
+    {
+      "key": "booking",
+      "text": "Выберите мероприятие в общем календаре ЦКС БГО. Возможность визита вне программы, адрес и условия посещения согласуйте с организатором.",
+      "source": "bgo-cks-calendar-dec26",
+      "label": "ЦКС БГО · билеты и календарь",
+      "url": "https://quicktickets.ru/borisoglebsk-cks",
+      "checked": "2026-12-04"
+    }
+  ],
+  "bogana-dk": [
+    {
+      "key": "booking",
+      "text": "Выберите мероприятие в общем календаре ЦКС БГО. Возможность визита вне программы, адрес и условия посещения согласуйте с организатором.",
+      "source": "bgo-cks-calendar-dec26",
+      "label": "ЦКС БГО · билеты и календарь",
+      "url": "https://quicktickets.ru/borisoglebsk-cks",
+      "checked": "2026-12-04"
+    }
+  ],
+  "gorelka-dk": [
+    {
+      "key": "booking",
+      "text": "Выберите мероприятие в общем календаре ЦКС БГО. Возможность визита вне программы, адрес и условия посещения согласуйте с организатором.",
+      "source": "bgo-cks-calendar-dec26",
+      "label": "ЦКС БГО · билеты и календарь",
+      "url": "https://quicktickets.ru/borisoglebsk-cks",
+      "checked": "2026-12-04"
+    }
+  ],
+  "mirolyubie-dk": [
+    {
+      "key": "booking",
+      "text": "Выберите мероприятие в общем календаре ЦКС БГО. Возможность визита вне программы, адрес и условия посещения согласуйте с организатором.",
+      "source": "bgo-cks-calendar-dec26",
+      "label": "ЦКС БГО · билеты и календарь",
+      "url": "https://quicktickets.ru/borisoglebsk-cks",
+      "checked": "2026-12-04"
+    }
+  ],
+  "makashevka-dk": [
+    {
+      "key": "booking",
+      "text": "Выберите мероприятие в общем календаре ЦКС БГО. Возможность визита вне программы, адрес и условия посещения согласуйте с организатором.",
+      "source": "bgo-cks-calendar-dec26",
+      "label": "ЦКС БГО · билеты и календарь",
+      "url": "https://quicktickets.ru/borisoglebsk-cks",
+      "checked": "2026-12-04"
+    }
+  ],
+  "gubari-dk": [
+    {
+      "key": "booking",
+      "text": "Программы клубной системы можно искать в общем билетном календаре. Самостоятельный доступ к комнате быта не подтверждён.",
+      "source": "bgo-cks-calendar-dec26",
+      "label": "ЦКС БГО · билеты и календарь",
+      "url": "https://quicktickets.ru/borisoglebsk-cks",
+      "checked": "2026-12-04"
     }
   ]
 };
