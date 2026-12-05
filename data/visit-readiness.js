@@ -2,6 +2,22 @@
 export default {
   "bsk-museum": [
     {
+      "key": "hours",
+      "text": "На билетной площадке музея указаны часы посещения 10:00–17:00, выходные — воскресенье и понедельник. Перед поездкой сверяйте расписание конкретной экспозиции и праздничных дней.",
+      "source": "refresh001-museum-hours",
+      "label": "Борисоглебский музей · часы посещения музея и галереи",
+      "url": "https://quicktickets.ru/borisoglebsk-muzej/contact",
+      "checked": "2026-12-04"
+    },
+    {
+      "key": "tickets",
+      "text": "В календаре музея доступны даты выставок и экскурсий. Для пешеходных экскурсий по историческому центру указана предварительная запись и группа от 10 человек.",
+      "source": "refresh001-museum-program",
+      "label": "Борисоглебский музей · календарь и запись на экскурсии",
+      "url": "https://quicktickets.ru/borisoglebsk-muzej",
+      "checked": "2026-12-04"
+    },
+    {
       "key": "contacts",
       "text": "Уточните по телефону музея, какие залы открыты и как записаться на экскурсию на выбранную дату.",
       "source": "deep-bsk-museum",
@@ -15,6 +31,14 @@ export default {
     }
   ],
   "bsk-gallery": [
+    {
+      "key": "hours",
+      "text": "На билетной площадке музейного учреждения указан график галереи: вторник–суббота, 08:15–17:15 без перерыва, воскресенье и понедельник — выходные. Уточните режим конкретной выставки перед визитом.",
+      "source": "refresh001-museum-hours",
+      "label": "Борисоглебский музей · часы посещения музея и галереи",
+      "url": "https://quicktickets.ru/borisoglebsk-muzej/contact",
+      "checked": "2026-12-04"
+    },
     {
       "key": "contacts",
       "text": "Уточните по телефону галереи, какие залы открыты и можно ли посетить экскурсию.",
@@ -36,6 +60,14 @@ export default {
       "label": "Библиотека имени Виктора Кина · раздел площадки",
       "url": "https://bgocbs.ru/tsgb-im-v-kina",
       "checked": "2026-11-28"
+    },
+    {
+      "key": "booking",
+      "text": "Для записи читателем нужен документ, удостоверяющий личность. Временно пребывающие в городе посетители без местной регистрации могут пользоваться фондом в помещении библиотеки. Условия посещения музея редкой книги уточняйте отдельно.",
+      "source": "refresh002-library-faq",
+      "label": "Борисоглебская ЦБС · правила обслуживания и краеведческие ресурсы",
+      "url": "https://bgocbs.ru/component/content/article/2-uncategorised/2339-chasto-zadavaemye-voprosy",
+      "checked": "2026-12-04"
     },
     {
       "key": "contacts",
@@ -68,6 +100,14 @@ export default {
       "checked": "2026-11-29"
     },
     {
+      "key": "age",
+      "text": "В афише встречались занятия по плетению из эколозы для участников от 12 лет. Возрастные ограничения зависят от конкретного мастер-класса; уточните действующую программу.",
+      "source": "refresh002-crafts-eco",
+      "label": "Мой Борисоглебск · афиша мастер-классов",
+      "url": "https://mybsk.ru/category/posters/posters-mybsk-projects/",
+      "checked": "2026-12-04"
+    },
+    {
       "key": "contacts",
       "text": "Справки о мастер-классах и посещении выставки у входа: +7 (47354) 6-20-92.",
       "source": "bgo-release-wood24",
@@ -77,6 +117,20 @@ export default {
       "phone": {
         "number": "+74735462092",
         "label": "+7 (47354) 6-20-92"
+      }
+    }
+  ],
+  "bsk-boris-gleb": [
+    {
+      "key": "contacts",
+      "text": "На официальной странице прихода опубликован телефон. Уточните режим посещения, службы и возможность осмотра интерьера.",
+      "source": "refresh011-boris-parish",
+      "label": "Храм Бориса и Глеба · официальная страница прихода",
+      "url": "https://boris.cerkov.ru/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735456990",
+        "label": "+7 (47354) 5-69-90"
       }
     }
   ],
@@ -448,6 +502,28 @@ export default {
       }
     }
   ],
+  "bsk-drama": [
+    {
+      "key": "tickets",
+      "text": "На билетной площадке театра можно выбрать спектакль по дате и возрастному ограничению, проверить условия покупки билетов и наличие мероприятий по Пушкинской карте.",
+      "source": "refresh001-theatre-program",
+      "label": "Драмтеатр · афиша и билеты",
+      "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo",
+      "checked": "2026-12-04"
+    },
+    {
+      "key": "contacts",
+      "text": "Общий контактный телефон театра, опубликованный на билетной площадке. По нему можно уточнить, как связаться с кассой.",
+      "source": "refresh001-theatre-contacts",
+      "label": "Драмтеатр · контакты организации",
+      "url": "https://quicktickets.ru/borisoglebsk-chernyshevskogo/contact",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735461080",
+        "label": "+7 (47354) 6-10-80"
+      }
+    }
+  ],
   "balashov-dyakov-house": [
     {
       "key": "booking",
@@ -474,6 +550,14 @@ export default {
         "number": "+74735465236",
         "label": "+7 (47354) 6-52-36"
       }
+    },
+    {
+      "key": "accessibility",
+      "text": "На официальной странице прихода указано наличие пандуса. Уточните пригодность конкретного входа и возможность перемещения внутри.",
+      "source": "refresh011-kazan-parish",
+      "label": "Казанский храм · официальная страница прихода",
+      "url": "https://kazans.cerkov.ru/",
+      "checked": "2026-12-04"
     }
   ],
   "vg-uryupinsk-local-museum": [
@@ -578,6 +662,18 @@ export default {
       "label": "Гостиница «Борисоглебск» · условия размещения",
       "url": "https://www.hotelborisoglebsk.ru/services/usloviya_razmeweniya/",
       "checked": "2026-11-28"
+    },
+    {
+      "key": "contacts",
+      "text": "На официальной странице контактов указан дополнительный номер администратора.",
+      "source": "refresh009-bsk-contacts",
+      "label": "Гостиница «Борисоглебск» · контакты администратора",
+      "url": "https://hotelborisoglebsk.ru/contacts/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+79003041320",
+        "label": "+7 (900) 304-13-20"
+      }
     }
   ],
   "bsk-stay-russia": [
@@ -760,6 +856,48 @@ export default {
       "label": "«МК Тамбов» · прибрежная зона Вороны в ноябре 2026 года",
       "url": "https://tambov.mk.ru/social/2026/11/11/v-uvarove-blagoustroili-pribrezhnuyu-zonu-reki-vorona.html",
       "checked": "2026-11-28"
+    }
+  ],
+  "bsk-confluence": [
+    {
+      "key": "season",
+      "text": "Режим реки зависит от весеннего половодья и ледостава. Исторические гидрологические данные не подтверждают безопасный лёд или доступный берег в конкретный день; не выходите на лёд ради осмотра устья.",
+      "source": "refresh004-vorona-encyclopedia",
+      "label": "Воронежская энциклопедия · река Ворона, обновление 17.06.2026",
+      "url": "https://vrnency.ru/vol-1/ve-1-v/a-00178-v",
+      "checked": "2026-12-04"
+    }
+  ],
+  "bsk-city-park": [
+    {
+      "key": "season",
+      "text": "В архивной публикации сообщалось о сокращении работы аттракционов осенью в зависимости от погоды. Актуальный зимний режим не подтверждён; уточните его у парка перед визитом.",
+      "source": "refresh002-park-season",
+      "label": "РИА Глас-Медиа · сообщение об осеннем сокращении графика аттракционов",
+      "url": "https://smartik.ru/borisoglebsk/post/258034238",
+      "checked": "2026-12-04"
+    },
+    {
+      "key": "contacts",
+      "text": "Справочный телефон парка, опубликованный на Яндекс Картах. Перед поездкой уточните работу колеса обозрения и других аттракционов.",
+      "source": "refresh002-park-contact",
+      "label": "Яндекс Карты · карточка городского парка",
+      "url": "https://yandex.com/maps/org/gorodskoy_park_kultury_i_otdykha/165036513560/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735462334",
+        "label": "+7 (47354) 6-23-34"
+      }
+    }
+  ],
+  "bsk-vorona-embankment": [
+    {
+      "key": "season",
+      "text": "Осенью 2026 года в районе набережной и понтонного моста проводили экологическую акцию «ЭкоБум». Это подтверждает использование территории в тот период, но не режим зимнего обслуживания дорожек и переходов.",
+      "source": "refresh004-embankment-autumn",
+      "label": "Мой Борисоглебск · экологическая акция у набережной осенью 2026",
+      "url": "https://mybsk.ru/ekobum-na-beregu-vorony/",
+      "checked": "2026-12-04"
     }
   ],
   "bsk-zvezdny": [
@@ -977,11 +1115,11 @@ export default {
   "bsk-wooden-architecture-museum": [
     {
       "key": "booking",
-      "text": "В афише площадки была отдельная экскурсия по экспозиции. Если хотите прийти с экскурсоводом, обратитесь в Дом ремёсел.",
-      "source": "release16-wood-tour",
-      "label": "«Культура.РФ» — экскурсия по уличной экспозиции, 2024 год",
-      "url": "https://www.culture.ru/events/4967082/ekskursiya-po-narodnomu-muzeyu-derevyannoe-zodchestvo-borisoglebska",
-      "checked": "2026-11-29"
+      "text": "В описании экскурсии ЦКС рассказывается об истории домовой резьбы Борисоглебска, орнаментах и деталях наличников. Программа была заявлена для возраста 6+. Новые даты и возможность посещения мастерских нужно уточнять у организатора.",
+      "source": "refresh002-wood-tour",
+      "label": "ЦКС БГО · описание экскурсии по деревянному зодчеству",
+      "url": "https://quicktickets.ru/borisoglebsk-cks/e509",
+      "checked": "2026-12-04"
     },
     {
       "key": "tickets",
@@ -990,6 +1128,18 @@ export default {
       "label": "«Воронеж многонациональный» · расширение экспозиции у Дома ремёсел",
       "url": "https://xn----8sbafgkhtktgiebccdagbd4a4m4exa.xn--p1ai/news/v-borisoglebske-otkryli-vtoruyu-chast-muzeya-russkogo-derevyannogo-zodchestva/",
       "checked": "2026-11-29"
+    },
+    {
+      "key": "contacts",
+      "text": "В сообщении об открытии музея 17 мая 2024 года указан телефон Дома ремёсел. Уточните по нему действующие условия посещения и экскурсии.",
+      "source": "refresh002-wood-opening",
+      "label": "РИА Воронеж · открытие экспозиции 17 мая 2024 года",
+      "url": "https://borisoglebsk.riavrn.ru/news/v-borisoglebske-otkryli-muzej-derevyannogo-zodchestva/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735462092",
+        "label": "+7 (47354) 6-20-92"
+      }
     }
   ],
   "bsk-equestrian": [
@@ -1000,6 +1150,18 @@ export default {
       "label": "Мой Борисоглебск — объявление о наборе в спортшколу",
       "url": "https://mybsk.ru/borisoglebskaya-sportivnaya-shkola-otkryvaet-nabor-na-novyj-uchebnyj-god/",
       "checked": "2026-11-29"
+    },
+    {
+      "key": "contacts",
+      "text": "Региональный спортивный реестр публикует телефон Борисоглебской спортивной школы. Это контакт учреждения, а не отдельной кассы конных прогулок; уточните приём гостей.",
+      "source": "refresh010-equestrian-school",
+      "label": "Региональный центр физкультуры и спорта · Борисоглебская СШ",
+      "url": "https://sport-vrn.ru/object/mbou-do-borisoglebskaya-detsko-yunosheskaya-sportivnaya-shkola/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735462512",
+        "label": "+7 (47354) 6-25-12"
+      }
     }
   ],
   "bsk-hoper-base": [
@@ -1056,6 +1218,18 @@ export default {
       "label": "101Hotels — карточка гостевого дома",
       "url": "https://101hotels.com/main/cities/borisoglebsk/gostevoy_dom_belaya_vorona_1.html",
       "checked": "2026-11-29"
+    },
+    {
+      "key": "contacts",
+      "text": "В доступной архивной копии официальной страницы указан телефон бронирования. Подтвердите его актуальность и возможность размещения на выбранные даты.",
+      "source": "refresh009-vorona-contacts",
+      "label": "Белая Ворона · опубликованная контактная страница (архивная копия)",
+      "url": "https://vorona-borisoglebsk.ru/contacts/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+79009332255",
+        "label": "+7 (900) 933-22-55"
+      }
     }
   ],
   "bsk-kaverin-estate": [
@@ -1070,12 +1244,32 @@ export default {
   ],
   "bsk-krutopark": [
     {
+      "key": "hours",
+      "text": "В справочнике опубликован график со вторника по воскресенье, 12:00–20:00. Это не подтверждённое оператором расписание на конкретный день; перед поездкой позвоните.",
+      "source": "refresh010-kruto-directory",
+      "label": "Справка-Регион · адрес, телефон и опубликованный график Крутопарка",
+      "url": "https://borisoglebsk.spravka-region.ru/razvlekatelnie-tsentri",
+      "checked": "2026-12-04"
+    },
+    {
       "key": "booking",
       "text": "В ноябре 2026 года площадка предлагала аренду залов для праздников. Для обычного визита уточните, нужна ли запись.",
       "source": "release16-kruto-activities",
       "label": "Публикация о «Круто Парке» от 20 ноября 2026 года",
       "url": "https://rutube.ru/video/e6df2abe9d99fcd78740900862e68794/",
       "checked": "2026-11-29"
+    },
+    {
+      "key": "contacts",
+      "text": "Один из номеров площадки совпадает в двух городских справочниках. Уточните по нему работу интересующего аттракциона и возможность обычного посещения.",
+      "source": "refresh010-kruto-guide",
+      "label": "Блокнот Борисоглебск · справочная карточка Крутопарка",
+      "url": "https://bloknotborisoglebsk.ru/guide/otdykh_dlya_detey/1592337/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+79521046150",
+        "label": "+7 (952) 104-61-50"
+      }
     }
   ],
   "tellerman-kornakovsky-trail": [
@@ -1086,6 +1280,80 @@ export default {
       "label": "«Мой Борисоглебск» · состояние мостика на тропе 19 ноября 2026",
       "url": "https://mybsk.ru/na-trope-kornakovskogo-zamenyat-avarijnyj-mostik-borisoglebtsev-prosyat-vybirat-drugoj-marshrut/",
       "checked": "2026-11-29"
+    }
+  ],
+  "tretyaki-art-gallery": [
+    {
+      "key": "booking",
+      "text": "Перед поездкой уточните у культурно-досугового центра, открыта ли выставка для индивидуальных посетителей или требуется согласованная экскурсия.",
+      "source": "refresh013-gallery",
+      "label": "Информация администрации БГО от 04.02.2019 · галерея в КДЦ",
+      "url": "https://bloknotborisoglebsk.ru/news/nikolay-tretyakov-peredal-v-dar-novomu-kulturno-do-1065719",
+      "checked": "2026-12-05"
+    }
+  ],
+  "tretyaki-native-land": [
+    {
+      "key": "contacts",
+      "text": "Телефон образовательной организации в карточке музея.",
+      "source": "refresh013-tret-school",
+      "label": "Школьный музей Победы · Третьяки",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-tretyakovskaya-sosh/",
+      "checked": "2026-12-05",
+      "phone": {
+        "number": "+74735477588",
+        "label": "+7 (47354) 7-75-88"
+      }
+    }
+  ],
+  "chigorak-russian-hut": [
+    {
+      "key": "contacts",
+      "text": "В опубликованной карточке музея указан телефон школы. Согласуйте дату, состав группы и допуск.",
+      "source": "refresh013-chig-school",
+      "label": "Школьный музей Победы · Чигорак",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-chigorakskaya-sosh/",
+      "checked": "2026-12-05",
+      "phone": {
+        "number": "+74735470694",
+        "label": "+7 (47354) 7-06-94"
+      }
+    }
+  ],
+  "petrovskoe-history-museum": [
+    {
+      "key": "booking",
+      "text": "Музей находится в школе № 6, а не в отдельном общедоступном музейном здании. Внешним посетителям необходимо заранее согласовать экскурсию со школой.",
+      "source": "refresh013-petro-school",
+      "label": "Школьный музей Победы · Петровское",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-bgo-sosh-6-s-petrovskoe/",
+      "checked": "2026-12-05"
+    },
+    {
+      "key": "contacts",
+      "text": "В федеральном проекте «Школьный музей Победы» опубликован телефон образовательной организации. Согласуйте посещение музея с администрацией школы.",
+      "source": "refresh013-petro-school",
+      "label": "Школьный музей Победы · Петровское",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mbou-bgo-sosh-6-s-petrovskoe/",
+      "checked": "2026-12-05",
+      "phone": {
+        "number": "+74735471906",
+        "label": "+7 (47354) 7-19-06"
+      }
+    }
+  ],
+  "tantsyrey-memory": [
+    {
+      "key": "contacts",
+      "text": "Телефон образовательной организации из федерального каталога. Уточните возможность визита, дату и состав группы.",
+      "source": "refresh014-tants-museum",
+      "label": "Школьный музей Победы · Танцырей",
+      "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-tantsyreyskaya-sosh/",
+      "checked": "2026-12-05",
+      "phone": {
+        "number": "+74735474574",
+        "label": "+7 (47354) 7-45-74"
+      }
     }
   ],
   "tretyaki-dk": [
@@ -1202,6 +1470,18 @@ export default {
       "label": "Туту · условия проживания в мотеле",
       "url": "https://hotel.tutu.ru/h_motel_luch/",
       "checked": "2026-11-29"
+    },
+    {
+      "key": "contacts",
+      "text": "Контактный номер из справочника совпадает с опубликованным номером на сайте мотеля. Перед поездкой уточните возможность заселения и стоянки.",
+      "source": "refresh009-luch-phone",
+      "label": "Командировка.ру · контакт мотеля «Луч» (совпадает с поисковой копией сайта мотеля)",
+      "url": "https://www.komandirovka.ru/hotels/borisoglebsk/luch/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+79102427881",
+        "label": "+7 (910) 242-78-81"
+      }
     }
   ],
   "bogana-olekh": [
@@ -1217,21 +1497,39 @@ export default {
   "bsk-nikolai": [
     {
       "key": "contacts",
-      "text": "В перечне благочиния для прихода указан телефон 8 (47354) 2-60-73. Расписание посещения необходимо уточнить.",
-      "source": "release77-bgo-parishes",
-      "label": "Борисоглебское благочиние · перечень храмов",
-      "url": "https://borisoglebsk.blagochin.ru/xramy/",
-      "checked": "2026-11-30"
+      "text": "В справочнике благочиния опубликован телефон Никольского храма на Бланской. Уточните расписание служб и посещения.",
+      "source": "refresh011-blago-contacts",
+      "label": "Борисоглебское благочиние · перечень приходов и контакты",
+      "url": "https://borisoglebsk.blagochin.ru/kontakty/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735426073",
+        "label": "+7 (47354) 2-60-73"
+      }
     }
   ],
   "bsk-sign-cathedral": [
     {
       "key": "contacts",
-      "text": "Опубликованный в справочнике благочиния контакт: 8 (47354) 9-11-24. Актуальное расписание богослужений и возможность осмотра интерьера уточняются.",
-      "source": "release77-bgo-parishes",
-      "label": "Борисоглебское благочиние · перечень храмов",
-      "url": "https://borisoglebsk.blagochin.ru/xramy/",
-      "checked": "2026-11-30"
+      "text": "Благочиние публикует телефон кафедрального собора. По нему уточняйте богослужения и возможность посещения вне службы.",
+      "source": "refresh011-blago-contacts",
+      "label": "Борисоглебское благочиние · перечень приходов и контакты",
+      "url": "https://borisoglebsk.blagochin.ru/kontakty/",
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735491124",
+        "label": "+7 (47354) 9-11-24"
+      }
+    }
+  ],
+  "makashevka-school-museum": [
+    {
+      "key": "booking",
+      "text": "Краеведческая публикация 2020 года описывает старую деревянную школу как закрытую из-за аварийного состояния. Завершение ремонта не подтверждено. Не входите в старое здание; наличие и местонахождение доступной коллекции уточняйте у образовательной организации.",
+      "source": "refresh014-makash-warning",
+      "label": "Наша история · краеведческое описание Макашевки, 2020",
+      "url": "https://nashahistory.ru/node/4938",
+      "checked": "2026-12-05"
     }
   ],
   "makashevka-library": [
@@ -1255,21 +1553,29 @@ export default {
   "bogana-heritage-museum": [
     {
       "key": "contacts",
-      "text": "В карточке проекта Музея Победы указан телефон школы +7 (47354) 7-33-43; адрес — улица Революционная.",
-      "source": "release80-bogana-museum",
-      "label": "Школьный Музей Победы · Наше наследие",
+      "text": "Федеральный каталог подтверждает телефон школы. Посещение музея, допуск внешних гостей и время экскурсии согласуйте с администрацией.",
+      "source": "refresh014-bogana-museum",
+      "label": "Школьный музей Победы · Богана",
       "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-boganskaya-sosh/",
-      "checked": "2026-11-30"
+      "checked": "2026-12-05",
+      "phone": {
+        "number": "+74735473343",
+        "label": "+7 (47354) 7-33-43"
+      }
     }
   ],
   "gubari-memory-museum": [
     {
       "key": "contacts",
-      "text": "Опубликованный телефон учреждения: +7 (47354) 7-65-29.",
-      "source": "release80-gubari-museum",
-      "label": "Школьный Музей Победы · На волнах памяти",
+      "text": "Контакт образовательной организации по федеральному каталогу. Свободный вход не подтверждён, согласуйте экскурсию заранее.",
+      "source": "refresh014-gubari-museum",
+      "label": "Школьный музей Победы · Губари",
       "url": "https://schoolvictorymuseum.ru/museum/voronezhskaya-oblast/mkou-bgo-gubarevskaya-sosh/",
-      "checked": "2026-11-30"
+      "checked": "2026-12-05",
+      "phone": {
+        "number": "+74735476529",
+        "label": "+7 (47354) 7-65-29"
+      }
     }
   ],
   "bsk-nature-privoronye-museum": [
@@ -1454,6 +1760,14 @@ export default {
         "number": "+78007750000",
         "label": "8 (800) 775-00-00"
       }
+    },
+    {
+      "key": "accessibility",
+      "text": "Для организации помощи маломобильным пассажирам обращайтесь в Центр содействия мобильности РЖД не менее чем за 24 часа до поездки: 8 (800) 775-00-00. Уточните доступность конкретных услуг на вокзале.",
+      "source": "refresh005-station-assistance",
+      "label": "Дирекция железнодорожных вокзалов · Центр содействия мобильности",
+      "url": "https://dzvr.ru/passengers/passportaccess/info.php",
+      "checked": "2026-12-04"
     }
   ],
   "bsk-tellerman-forest": [
@@ -1506,6 +1820,14 @@ export default {
   ],
   "bsk-family-art": [
     {
+      "key": "booking",
+      "text": "Библиотека №1 указывает режим: понедельник–пятница 09:00–18:00, суббота 09:00–17:00, воскресенье — выходной; в июле и августе суббота также выходная. Это часы библиотеки, а не расписание центра: заранее согласуйте время занятия и запись.",
+      "source": "refresh010-art-library",
+      "label": "Борисоглебская ЦБС · городская библиотека № 1",
+      "url": "https://bgocbs.ru/biblioteki-sistemy/gorodskaya-biblioteka-1",
+      "checked": "2026-12-04"
+    },
+    {
       "key": "age",
       "text": "По сообщению РИА Воронеж от 29 июня 2026 года проект ориентирован на детей от рождения до 14 лет, а также родителей и педагогов. Возрастные условия отдельных занятий уточняются.",
       "source": "release79-family-art-ria",
@@ -1515,11 +1837,15 @@ export default {
     },
     {
       "key": "contacts",
-      "text": "Телефон библиотеки по официальному справочнику: +7 (47354) 2-52-38. Уточните время занятия, предварительную запись и стоимость, если она предусмотрена.",
-      "source": "release79-library-one",
-      "label": "Борисоглебская ЦБС · городская библиотека №1",
+      "text": "Позвоните в библиотеку, чтобы уточнить время занятия, необходимость записи и возможную плату.",
+      "source": "refresh010-art-library",
+      "label": "Борисоглебская ЦБС · городская библиотека № 1",
       "url": "https://bgocbs.ru/biblioteki-sistemy/gorodskaya-biblioteka-1",
-      "checked": "2026-11-30"
+      "checked": "2026-12-04",
+      "phone": {
+        "number": "+74735425238",
+        "label": "+7 (47354) 2-52-38"
+      }
     }
   ],
   "novotroitskoe-history-school-museum": [
