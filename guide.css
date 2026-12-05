@@ -512,3 +512,18 @@
   }
   .place-hero-media .guide-photo img { max-height:clamp(190px, 58vw, 360px); }
 }
+
+/* UX-SYSTEM01: prioritize practical content, keep related entities discoverable. */
+.place-page .place-sections { align-items:center; background:transparent; padding-inline:0; }
+.place-page .place-sections a[href="#planning-h"] { background:var(--leaf); border-color:var(--green); }
+.place-page .place-sections a[href="#place-events-h"] { --section-pictogram:url("./media/brand/calendar.svg"); }
+.place-page .place-sections a[href="#gallery-h"] { --section-pictogram:url("./media/brand/photo.svg"); }
+.place-page .guide-section h2[id], .place-page [id^="evidence-"] { scroll-margin-top:84px; }
+.place-page .place-plan .place-verified-facts { grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); }
+.place-page .place-plan .place-verified-facts > div { border-color:var(--border); }
+.place-page .place-plan .place-verified-facts dt { font-size:.86rem; }
+.place-page .place-questions summary:focus-visible { outline-offset:3px; }
+@media(max-width:500px) {
+  .place-page .place-sections { gap:5px; }
+  .place-page .place-sections a { font-size:.83rem; padding-inline:9px; min-height:44px; }
+}
