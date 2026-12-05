@@ -314,7 +314,7 @@ function arrangePlaceSections(html) {
   html = html.replace(planning, '').replace(marker, () => marker + plan[0].trimEnd() + '\n');
   const labels = [
     ['planning-h','Перед поездкой'], ['place-events-h','События'],
-    ['highlights-h',null], ['insights-h',null], ['navigation-points-h',null],
+    ['highlights-h',null], ['insights-h',null],
     ['place-services-h','Услуги'], ['story-h','О месте'],
     ['place-photo',null], ['gallery-h','Галерея'], ['videos-h',null],
     ['place-timeline-h','Хронология'], ['place-people-h','Личности'],
@@ -329,8 +329,12 @@ function arrangePlaceSections(html) {
       if (byId.has(id)) { const link=byId.get(id); byId.delete(id); return link; }
       return label && html.includes('id="'+id+'"') ? '<a href="#'+id+'">'+label+'</a>' : '';
     });
+    // The standalone navigation renderer removes and appends this exact link.
+    // Keep it last so its independent reproducibility check still passes.
+    const navigationPoints = byId.get('navigation-points-h') ?? '';
+    byId.delete('navigation-points-h');
     // Preserve unknown future links from specialized renderers.
-    return '<nav class="place-sections" aria-label="Разделы карточки">'+ordered.join('')+[...byId.values()].join('')+'</nav>';
+    return '<nav class="place-sections" aria-label="Разделы карточки">'+ordered.join('')+[...byId.values()].join('')+navigationPoints+'</nav>';
   });
 }
 
