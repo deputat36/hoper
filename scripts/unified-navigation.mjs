@@ -24,7 +24,7 @@ export function normalize(html,path){
   const footer=next.match(/<footer class="site-foot"[\s\S]*?<\/footer>/)?.[0];if(!footer||!footer.includes("</nav>"))throw Error("No footer nav "+path);
   next=next.replace(footer,footer.replace("</nav>",'<a href="/avtory/">Авторы</a></nav>'));
  }
- return next;
+ return next.replace(/<a class="header-trip" href="\/#planner">(?:<span>)?Мой маршрут(?:<\/span>)?<\/a>/,"<a class=\"header-trip\" href=\"/#planner\" aria-label=\"Мой маршрут\"><svg class=\"icon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M6 18H5a3 3 0 0 1 0-6h14a3 3 0 0 0 0-6h-1M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm12 12a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Мой маршрут</span></a>");
 }
 export async function buildUnifiedNavigation(){
   for(const path of pilotPages){const url=new URL('../'+path,import.meta.url);const before=await readFile(url,'utf8');const after=normalize(before,path);if(after!==before)await writeFile(url,after);}

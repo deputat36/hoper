@@ -92,6 +92,9 @@ try {
     const nav=navPage.locator('.site-nav[data-unified-navigation="v1"]');
     assert.deepEqual(await nav.locator('a').allTextContents(),navLabels,path);
     assert.equal(await nav.locator('a[href="/poisk/"]').count(),1,path);
+    const tripLink=navPage.locator('.site-head .header-trip');
+    assert.equal(await tripLink.getAttribute('aria-label'),'Мой маршрут',path);
+    assert.equal(await tripLink.locator('svg').count(),1,path);
     for(const width of [320,390,768,1440,1920]){
       await navPage.setViewportSize({width,height:900});
       assert(await nav.evaluate(el=>[...el.children].every(a=>{const r=a.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=0&&r.right<=innerWidth+1;})),path+' navigation bounds '+width);
