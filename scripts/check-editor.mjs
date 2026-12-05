@@ -11,7 +11,15 @@ const patch=buildFactPatch(base,[first,second],visits);
 assert.equal(editorRows(catalog,visits).length,catalog.places.length);
 assert.equal(patch.update.length,1);
 assert.deepEqual(patch.update[0].previous_facts.exhibition,visits.places['bsk-museum'].facts.exhibition);
-assert(!Object.hasOwn(patch.update[0].previous_facts,'hours'));
+const priorHours=visits.places['bsk-museum'].facts.hours;
+if(priorHours) assert.deepEqual(patch.update[0].previous_facts.hours,priorHours);
+else assert(!Object.hasOwn(patch.update[0].previous_facts,'hours'));
+// Independently exercise creation even when the real museum has hours.
+const withoutHours=structuredClone(visits);
+delete withoutHours.places['bsk-museum'].facts.hours;
+const freshHours=prepareFactChange({...args,visits:withoutHours,field:'hours',text:'Тестовый режим — не публиковать',sourceId:'test-source',source:{label:'Тестовый источник',url:'https://example.test/',checked:today}});
+const freshPatch=buildFactPatch(base,[freshHours],withoutHours);
+assert(!Object.hasOwn(freshPatch.update[0].previous_facts??{},'hours'));
 assert.equal(Object.keys(patch.sources).length,2);
 assert.equal(patch.create.length,0);
 for(const reject of [
