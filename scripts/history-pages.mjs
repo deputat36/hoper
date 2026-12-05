@@ -1,3 +1,4 @@
+import {pilotPages,normalize} from './unified-navigation.mjs';
 import {relationNames} from './history-core.mjs';
 const domain="https://prikhoperye.tosborisoglebsk.ru";
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -19,7 +20,9 @@ export function renderPersonPage(directory,p){
  const names=p.aliases.length?'<p>Другие имена и варианты написания: '+esc(p.aliases.join(' · '))+'</p>':'';
  const sources=[...new Map(p.links.map(l=>[l.evidence.source,l.source])).entries()];
  const content='<main id="guide-content" class="guide wrap"><nav class="breadcrumbs" aria-label="Путь по сайту"><ol><li><a href="/">Прихопёрье</a></li><li><a href="/lyudi/">Исторические личности</a></li><li aria-current="page">'+esc(p.name)+'</li></ol></nav><article id="'+esc(p.id)+'"><div class="guide-heading"><p class="guide-kicker">'+esc(p.role)+'</p><h1>'+esc(p.name)+'</h1><p class="guide-lead">'+esc(p.summary)+'</p>'+names+'<p>Историческая справка о связи с краем, не полная биография.</p><div class="guide-actions"><a class="button outline" href="#related-places-h">Связанные места ('+p.links.length+')</a><a class="button outline" href="#history-sources-h">Источники</a></div></div><section class="guide-section" aria-labelledby="related-places-h"><h2 id="related-places-h">Связанные места</h2><p>Исторические связи не означают, что здание открыто для посещения. Условия визита уточняйте в карточках мест.</p><ul class="guide-list">'+linkItems(p)+'</ul></section><section class="guide-section" aria-labelledby="history-sources-h"><h2 id="history-sources-h">Источники и материалы</h2><ul>'+sources.map(([id,s])=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a> · <time datetime="'+esc(s.checked)+'">'+esc(s.checked)+'</time></li>').join('')+'</ul></section><p><a href="/lyudi/#'+esc(p.id)+'">К списку личностей</a> · <a href="/pomoch/">Предложить исторические сведения</a></p></article></main>';
- return top+content+directory.slice(directory.indexOf('<footer class="site-foot"'));
+ const html=top+content+directory.slice(directory.indexOf('<footer class="site-foot"'));
+ const path=p.path.slice(1)+'index.html';
+ return pilotPages.includes(path)?normalize(html,path):html;
 }
 export function patchHistorySitemap(xml,rows){
  const clean=xml.replace(/<url><loc>https:\/\/prikhoperye\.tosborisoglebsk\.ru\/lyudi\/[a-z0-9-]+\/<\/loc><\/url>/g,'');

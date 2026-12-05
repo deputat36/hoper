@@ -1,3 +1,4 @@
+import {pilotPages,normalize} from './unified-navigation.mjs';
 const domain="https://prikhoperye.tosborisoglebsk.ru";
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 export function renderArticleDirectory(page,rows){const marker=/<!-- articles:start -->[\s\S]*?<!-- articles:end -->/;if(!marker.test(page))throw Error('Missing articles marker');return page.replace(marker,()=> '<!-- articles:start -->\n<ul class="guide-list">'+rows.map(a=>'<li class="guide-list-item"><div><p class="guide-list-location">'+esc(a.category)+'</p><h2><a href="'+esc(a.path)+'">'+esc(a.title)+'</a></h2><p>'+esc(a.summary)+'</p><p>Связанных мест: '+a.places.length+'</p></div></li>').join('')+'</ul>\n<!-- articles:end -->');}
@@ -10,7 +11,9 @@ export function renderArticlePage(directory,a){
  const related=(title,items)=>items.length?'<h3>'+title+'</h3><ul>'+items.map(x=>'<li><a href="'+esc(x.path)+'">'+esc(x.name??x.title)+'</a></li>').join('')+'</ul>':'';
  const sources=[...new Map(a.sections.flatMap(s=>s.facts.map(f=>[f.evidence.source,f.source]))).values()];
  const content='<main id="guide-content" class="guide wrap"><nav class="breadcrumbs" aria-label="Путь по сайту"><ol><li><a href="/">Прихопёрье</a></li><li><a href="/stati/">Краеведческие статьи</a></li><li aria-current="page">'+esc(a.title)+'</li></ol></nav><article><div class="guide-heading"><p class="guide-kicker">'+esc(a.category)+'</p><h1>'+esc(a.title)+'</h1><p class="guide-lead">'+esc(a.summary)+'</p></div>'+cover+a.sections.map(s=>'<section class="guide-section"><h2>'+esc(s.heading)+'</h2><p>'+esc(s.text)+'</p>'+s.facts.map(f=>'<p>'+esc(f.evidence.text)+' <small><a href="'+esc(f.source.url)+'" target="_blank" rel="noopener noreferrer">Источник: '+esc(f.source.label)+'</a></small></p>').join('')+'</section>').join('')+'<section class="guide-section" aria-labelledby="article-related-h"><h2 id="article-related-h">Продолжить знакомство с краем</h2>'+related('Места',a.places)+related('Личности',a.relatedPeople)+related('Хронология',a.relatedHistory)+related('Маршруты',a.relatedRoutes)+'</section><section class="guide-section"><h2>Источники</h2><ul>'+sources.map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a> · Сверено '+esc(s.checked)+'</li>').join('')+'</ul><p>Материал составлен на основе ранее проверенных редакционных данных. Источники и условия посещения могут измениться.</p></section><p><a href="/stati/">Все статьи</a> · <a href="/pomoch/">Предложить дополнение</a></p></article></main>';
- return top+content+directory.slice(directory.indexOf('<footer class="site-foot"'));
+ const html=top+content+directory.slice(directory.indexOf('<footer class="site-foot"'));
+ const path=a.path.slice(1)+'index.html';
+ return pilotPages.includes(path)?normalize(html,path):html;
 }
 export function patchPlaceArticles(page,id,rows){
  const clean=page.replace(/<!-- place-articles:start -->[\s\S]*?<!-- place-articles:end -->/,'');

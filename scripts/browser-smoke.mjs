@@ -80,6 +80,39 @@ try {
   for(const path of ['/data/catalog.js','/data/videos.js','/vk-videos.js','/data/search-index.js','/data/events.json'])assert(!startupRequests.includes(path),'Unexpected startup request '+path);
   assert.equal(await page.locator('#catalog-fallback').count(),0);
 
+  // Shared navigation on the pilot families, including static/no-JS pages.
+  const {pilotPages}=await import('./unified-navigation.mjs');
+  const navContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:1440,height:900}});
+  await localOnly(navContext);
+  const navPage=await navContext.newPage();
+  const navLabels=['Места','Маршруты','Афиша','Видео','Поиск','Помочь'];
+  for(const file of pilotPages){
+    const path=file==='index.html'?'/':'/'+file.replace(/index\.html$/,'');
+    await go(navPage,path);
+    const nav=navPage.locator('.site-nav[data-unified-navigation="v1"]');
+    assert.deepEqual(await nav.locator('a').allTextContents(),navLabels,path);
+    assert.equal(await nav.locator('a[href="/poisk/"]').count(),1,path);
+    const tripLink=navPage.locator('.site-head .header-trip');
+    assert.equal(await tripLink.getAttribute('aria-label'),'Мой маршрут',path);
+    assert.equal(await tripLink.locator('svg').count(),1,path);
+    for(const width of [320,390,768,1440,1920]){
+      await navPage.setViewportSize({width,height:900});
+      assert(await nav.evaluate(el=>[...el.children].every(a=>{const r=a.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=0&&r.right<=innerWidth+1;})),path+' navigation bounds '+width);
+    }
+    if(['/', '/mesta/bsk-museum/', '/lyudi/gorky/', '/afisha/'].includes(path)){
+      for(const width of [1440,390]){
+        await navPage.setViewportSize({width,height:900});
+        await homeVisual(navPage,'nav-'+(path==='/'?'home':path.split('/').filter(Boolean).at(-1))+'-'+(width===390?'mobile':'desktop'));
+      }
+    }
+  }
+  await go(navPage,'/mesta/bsk-museum/');
+  await navPage.locator('.site-nav a[href="/poisk/"]').focus();
+  await Promise.all([navPage.waitForURL('**/poisk/'),navPage.keyboard.press('Enter')]);
+  assert.equal(new URL(navPage.url()).pathname,'/poisk/');
+  await navContext.close();
+
+
   // Homepage agenda: exact source dates, local time, lazy loading, expired/empty/error cases.
   const agendaData=JSON.parse(await readFile(new URL('../data/events.json',import.meta.url),'utf8'));
   const agendaTime=new Date('2026-12-05T12:00:00Z');
