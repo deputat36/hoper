@@ -77,8 +77,58 @@ try {
     await page.evaluate(()=>scrollTo(0,0));
   }
   assert.equal(startupRequests.filter(path=>path==='/data/catalog-compact.js').length,1,'Compact catalogue must load exactly once');
-  for(const path of ['/data/catalog.js','/data/videos.js','/vk-videos.js','/data/search-index.js'])assert(!startupRequests.includes(path),'Unexpected startup request '+path);
+  for(const path of ['/data/catalog.js','/data/videos.js','/vk-videos.js','/data/search-index.js','/data/events.json'])assert(!startupRequests.includes(path),'Unexpected startup request '+path);
   assert.equal(await page.locator('#catalog-fallback').count(),0);
+
+  // Homepage agenda: exact source dates, local time, lazy loading, expired/empty/error cases.
+  const agendaData=JSON.parse(await readFile(new URL('../data/events.json',import.meta.url),'utf8'));
+  const agendaTime=new Date('2026-12-05T12:00:00Z');
+  const agendaRows=agendaData.occurrences.filter(s=>s.status==='scheduled'&&Date.parse(s.start)>agendaTime.getTime()).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)||a.id.localeCompare(b.id)).slice(0,3);
+  assert(agendaRows.length>0,'Expected upcoming fixture');
+  const agendaPage=await desktop.newPage();watch(agendaPage);
+  await agendaPage.clock.setFixedTime(agendaTime);
+  await go(agendaPage,'/');
+  await agendaPage.locator('#home-agenda').evaluate(el=>el.scrollIntoView({block:'start'}));
+  await visible(agendaPage,'#home-agenda-list .home-agenda-card');
+  assert.deepEqual(await agendaPage.locator('[data-home-event]').evaluateAll(nodes=>nodes.map(x=>x.dataset.homeEvent)),agendaRows.map(s=>s.id));
+  for(const row of agendaRows){
+    const card=agendaPage.locator('[data-home-event="'+row.id+'"]');
+    assert.equal(await card.getAttribute('href'),'/afisha/#'+row.id);
+    assert.equal(await card.locator('time').getAttribute('datetime'),row.start);
+    assert((await card.innerText()).includes(agendaData.events[row.eventId].title));
+    assert((await card.innerText()).includes(row.start.slice(11,16)));
+  }
+  for(const width of [1440,768,390,320]){
+    await agendaPage.setViewportSize({width,height:844});
+    await overflow(agendaPage);
+    assert(await agendaPage.locator('.home-agenda-card').evaluateAll(nodes=>nodes.every(x=>x.scrollWidth<=x.clientWidth+2&&x.getBoundingClientRect().height>=44)));
+    if(width===1440||width===390){
+      await agendaPage.locator('#home-agenda').evaluate(el=>el.scrollIntoView({block:'start'}));
+      await homeVisual(agendaPage,width===1440?'desktop-agenda':'mobile-agenda');
+    }
+  }
+  await agendaPage.locator('[data-home-event]').first().click();
+  assert.equal(new URL(agendaPage.url()).hash,'#'+agendaRows[0].id);
+  await visible(agendaPage,'#'+agendaRows[0].id);
+  await agendaPage.goBack();
+  await agendaPage.locator('#home-agenda').evaluate(el=>el.scrollIntoView({block:'start'}));
+  await visible(agendaPage,'[data-home-event]');
+  await agendaPage.clock.setFixedTime(new Date(Math.max(...agendaData.occurrences.map(s=>Date.parse(s.end??s.start)))+86400000));
+  await agendaPage.evaluate(()=>window.dispatchEvent(new Event('pageshow')));
+  await visible(agendaPage,'#home-agenda-status');
+  assert.equal(await agendaPage.locator('[data-home-event]').count(),0);
+  assert((await agendaPage.locator('#home-agenda-status').innerText()).includes('нет предстоящих'));
+  await agendaPage.close();
+  const agendaFailed=await desktop.newPage();
+  await agendaFailed.route('**/data/events.json',route=>route.abort());
+  await go(agendaFailed,'/');
+  await agendaFailed.locator('#home-agenda').evaluate(el=>el.scrollIntoView({block:'start'}));
+  await agendaFailed.waitForFunction(()=>document.getElementById('home-agenda-status').textContent.includes('Не удалось'));
+  assert(await agendaFailed.locator('#home-agenda-list').isHidden());
+  await visible(agendaFailed,'#home-agenda a[href="/afisha/"]');
+  await visible(agendaFailed,'#card-grid .place-card');
+  await agendaFailed.close();
+
   const unavailable = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   await localOnly(unavailable);
   await unavailable.route('**/data/catalog-compact.js*',route=>route.abort());
@@ -1343,7 +1393,7 @@ try {
     await phone.setViewportSize({width,height:844});
     await overflow(phone);
     assert(await phone.evaluate(()=>{
-      const order=['.home-hero','.home-editorial','.home-weekend','.home-directory','#catalog'];
+      const order=['.home-hero','.home-editorial','.home-weekend','#home-agenda','.home-directory','#catalog'];
       return order.slice(0,-1).every((sel,i)=>Boolean(document.querySelector(sel).compareDocumentPosition(document.querySelector(order[i+1]))&Node.DOCUMENT_POSITION_FOLLOWING));
     }), 'Homepage discovery order at '+width);
     assert(await phone.locator('.home-hero .hero-actions').evaluate(el=>[...el.children].every(a=>{const r=a.getBoundingClientRect();return r.height>=44&&r.width>=44&&r.left>=0&&r.right<=innerWidth+2&&a.scrollWidth<=a.clientWidth+2;})), 'Hero action targets at '+width);

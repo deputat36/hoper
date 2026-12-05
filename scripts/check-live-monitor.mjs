@@ -63,14 +63,26 @@ class LiveChecks(unittest.TestCase):
             file=m.ROOT/(path.lstrip('/')+('index.html' if path.endswith('/') else ''))
             matcher(file.read_bytes())
         with patch.object(m,'fetch_matching',side_effect=local_only):
-            self.assertEqual(m.verify_release_files(),35)
+            self.assertEqual(m.verify_release_files(),36)
         self.assertIn('/travel-backup/',paths)
         self.assertIn('/app.js',paths)
+        self.assertIn('/home-agenda.js',paths)
         self.assertIn('/data/catalog-compact.js',paths)
         self.assertIn('/data/place-video-counts.js',paths)
         self.assertIn('/',paths)
         self.assertEqual(len(paths),len(set(paths)))
         self.assertTrue(set(["/marshruty/borisoglebsk-center/","/marshruty/borisoglebsk-narodnaya-family/","/data/place-sources.js","/data/place-visits.json","/data/places.csv","/data/visit-readiness.js","/mesta/bsk-k2/","/mesta/bsk-library/","/mesta/bsk-pobeda/","/mesta/bsk-zvezdny/","/mesta/chigorak-dk/","/mesta/makhrovka-dk/","/mesta/tretyaki-dk/","/podborki/bath/","/podborki/food/","/podborki/guided/","/podborki/parking/","/podborki/pool/"]).issubset(paths))
+
+    def test_stale_home_agenda_is_not_accepted(self):
+        def local_or_stale(path,matcher):
+            file=m.ROOT/(path.lstrip('/')+('index.html' if path.endswith('/') else ''))
+            body=file.read_bytes()
+            if path=='/home-agenda.js':
+                body+=b' stale copy'
+            matcher(body)
+        with patch.object(m,'fetch_matching',side_effect=local_or_stale):
+            with self.assertRaises(RuntimeError):
+                m.verify_release_files()
 
     def test_stale_bgo_card_is_not_accepted(self):
         def local_or_stale(path,matcher):
