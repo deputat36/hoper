@@ -1320,6 +1320,27 @@ try {
   assert.match(await phone.locator('.hero-figure img').evaluate(img=>img.currentSrc),/vorona-khoper-2024-thumb\.webp$/);
   assert.equal(await phone.locator('.home-photo-card').count(),3);
 
+  // HOME-DISCOVERY01: test actual homepage hierarchy, real images and narrow layouts.
+  for(const width of [320,390,768,1440,1920]){
+    await phone.setViewportSize({width,height:844});
+    await overflow(phone);
+    assert(await phone.evaluate(()=>{
+      const order=['.home-hero','.home-editorial','.home-weekend','.home-directory','#catalog'];
+      return order.slice(0,-1).every((sel,i)=>Boolean(document.querySelector(sel).compareDocumentPosition(document.querySelector(order[i+1]))&Node.DOCUMENT_POSITION_FOLLOWING));
+    }), 'Homepage discovery order at '+width);
+    assert(await phone.locator('.home-hero .hero-actions').evaluate(el=>[...el.children].every(a=>{const r=a.getBoundingClientRect();return r.height>=44&&r.width>=44&&r.left>=0&&r.right<=innerWidth+2&&a.scrollWidth<=a.clientWidth+2;})), 'Hero action targets at '+width);
+    assert(await phone.locator('.home-photo-copy').evaluateAll(nodes=>nodes.every(el=>el.scrollWidth<=el.clientWidth+2)), 'Photo captions at '+width);
+    assert(await phone.locator('.home-weekend-card').evaluateAll(nodes=>nodes.every(el=>el.scrollWidth<=el.clientWidth+2)), 'Weekend card text at '+width);
+    if(width<=390)assert(await phone.locator('#hero-search').evaluate(el=>el.getBoundingClientRect().bottom+scrollY<=innerHeight), 'Search visible on initial mobile viewport');
+  }
+  await phone.setViewportSize({width:390,height:844});
+  await phone.locator('.home-editorial').scrollIntoViewIfNeeded();
+  await phone.waitForFunction(()=>[...document.querySelectorAll('.home-photo-card img')].every(i=>i.complete&&i.naturalWidth>0));
+  assert.equal(await phone.locator('.home-weekend-card').count(),3);
+  assert(await phone.locator('.home-photo-grid').evaluate(el=>el.scrollWidth>el.clientWidth),'Mobile photo strip scrolls');
+  await phone.evaluate(()=>scrollTo(0,0));
+
+
   await visible(phone,'#card-grid .place-card');
   assert.match(await phone.locator('#card-grid .card-media-link').first().getAttribute('aria-label'),/^Открыть место: .+/);
   const cardAction=await phone.locator('#card-grid .card-add').first().boundingBox();
