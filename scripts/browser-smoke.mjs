@@ -105,7 +105,7 @@ try {
   }
   await go(navPage,'/mesta/bsk-museum/');
   await navPage.locator('.site-nav a[href="/poisk/"]').focus();
-  await navPage.keyboard.press('Enter');
+  await Promise.all([navPage.waitForURL('**/poisk/'),navPage.keyboard.press('Enter')]);
   assert.equal(new URL(navPage.url()).pathname,'/poisk/');
   await navContext.close();
 
