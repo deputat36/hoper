@@ -45,6 +45,16 @@ const overflow = async page => {
   const result = await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
   assert(result.scroll<=result.width+2, 'Horizontal overflow at '+page.url()+': '+JSON.stringify(result));
 };
+// On homepage UX branches, retain actual rendered visual evidence in the CI log.
+const homeVisualEvidence = process.env.GITHUB_HEAD_REF?.startsWith('ux/home-');
+const homeVisual = async (page,label) => {
+  if(!homeVisualEvidence)return;
+  await page.evaluate(()=>document.fonts.ready);
+  const bytes=await page.screenshot({type:'jpeg',quality:40,animations:'disabled',scale:'css'});
+  const data=bytes.toString('base64');
+  const chunks=data.match(/.{1,6000}/g);
+  for(const [i,chunk] of chunks.entries())console.log('HOME_VISUAL '+label+' '+(i+1)+'/'+chunks.length+' '+chunk);
+};
 try {
   const desktop = await browser.newContext({viewport:{width:1440,height:900},locale:'ru-RU',timezoneId:'Europe/Moscow'});
   await localOnly(desktop);
@@ -58,6 +68,14 @@ try {
   await visible(page,'#hero-search');
   await visible(page,'#card-grid .place-card h3 a');
   page.off('request',recordStartup);
+  if(homeVisualEvidence){
+    await page.waitForFunction(()=>{const i=document.querySelector('.hero-figure img');return i?.complete&&i.naturalWidth>0;});
+    await homeVisual(page,'desktop-hero');
+    await page.locator('.home-editorial').evaluate(el=>el.scrollIntoView({block:'start'}));
+    await page.waitForFunction(()=>[...document.querySelectorAll('.home-photo-card img')].every(i=>i.complete&&i.naturalWidth>0));
+    await homeVisual(page,'desktop-editorial');
+    await page.evaluate(()=>scrollTo(0,0));
+  }
   assert.equal(startupRequests.filter(path=>path==='/data/catalog-compact.js').length,1,'Compact catalogue must load exactly once');
   for(const path of ['/data/catalog.js','/data/videos.js','/vk-videos.js','/data/search-index.js'])assert(!startupRequests.includes(path),'Unexpected startup request '+path);
   assert.equal(await page.locator('#catalog-fallback').count(),0);
@@ -1338,7 +1356,12 @@ try {
   await phone.waitForFunction(()=>[...document.querySelectorAll('.home-photo-card img')].every(i=>i.complete&&i.naturalWidth>0));
   assert.equal(await phone.locator('.home-weekend-card').count(),3);
   assert(await phone.locator('.home-photo-grid').evaluate(el=>el.scrollWidth>el.clientWidth),'Mobile photo strip scrolls');
+  if(homeVisualEvidence){
+    await phone.locator('.home-editorial').evaluate(el=>el.scrollIntoView({block:'start'}));
+    await homeVisual(phone,'mobile-editorial');
+  }
   await phone.evaluate(()=>scrollTo(0,0));
+  await homeVisual(phone,'mobile-hero');
 
 
   await visible(phone,'#card-grid .place-card');
