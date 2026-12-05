@@ -146,6 +146,7 @@ try {
     }
   }
   await storyPage.setViewportSize({width:1440,height:900});
+  assert.equal(await storyPage.locator('#card-grid').evaluate(el=>getComputedStyle(el).alignItems),'start','Catalog cards must not stretch to the tallest neighbour');
   if(homeVisualEvidence){
     await storyPage.locator('#catalog').evaluate(el=>el.scrollIntoView({block:'start'}));
     await homeVisual(storyPage,'desktop-catalog');
