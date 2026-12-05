@@ -485,3 +485,30 @@
   .contribution-form input, .contribution-form select, .contribution-form textarea,
   .contribution-result textarea { font-size:16px; }
 }
+
+/* UX-SYSTEM01: a real image is part of the introduction, not a separate gallery.
+   No-cover places retain the standard content/visit layout without a blank hero. */
+.place-visit-jump { display:none; }
+.place-page .place-hero-media { grid-area:media; min-width:0; }
+.place-detail-grid:has(> .place-hero-media) {
+  grid-template-areas:"media visit" "main visit";
+  grid-template-rows:auto 1fr;
+  row-gap:18px;
+}
+.place-hero-media .guide-photo { margin:0; }
+.place-hero-media .media-card-link { margin:6px 0 0; font-size:.82rem; }
+.place-content > .place-photo-request { margin-top:12px; }
+.place-page #visit-h { scroll-margin-top:84px; }
+@media(max-width:860px) {
+  .place-detail-grid:has(> .place-hero-media) {
+    grid-template-areas:"media" "visit" "main";
+    grid-template-rows:auto auto auto;
+    gap:16px;
+  }
+  .place-page .place-visit-jump {
+    display:inline-flex; align-items:center; min-height:44px;
+    color:var(--green); font-weight:700; text-underline-offset:4px;
+    align-self:start; font-size:.92rem;
+  }
+  .place-hero-media .guide-photo img { max-height:clamp(190px, 58vw, 360px); }
+}
