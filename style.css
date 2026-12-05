@@ -1154,3 +1154,45 @@ dialog.trip-readiness-dialog { width:min(680px,calc(100% - 24px)); }
   .home-stories-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
   .home-stories-links a {overflow-wrap:anywhere}
 }
+
+/* HOME-BALANCE01: coherent hierarchy, compact navigation, responsive editorial images. */
+.home-editorial,.home-weekend,.home-agenda,.home-stories,.home-directory {margin-block:clamp(24px,3vw,40px)}
+.home-weekend-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.home-weekend-card {padding:16px 20px;gap:6px;min-height:0}
+.home-weekend-tag {display:flex;align-items:center;gap:7px}
+.home-weekend-tag .icon {width:20px;height:20px;flex:none}
+.home-weekend-card strong {font-size:clamp(1.13rem,1.9vw,1.45rem)}
+.home-weekend-cta {min-height:44px}
+.home-directory {padding-block:14px;border-block:1px solid var(--border);margin-bottom:0}
+.home-directory h2 {font-size:clamp(1.22rem,1.9vw,1.55rem);margin-bottom:8px}
+.home-directory .home-explore-links {grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 8px}
+.home-directory .home-explore-links a {border:0;padding:5px 6px;min-height:44px;gap:8px}
+.home-directory .home-explore-icon {width:30px;height:30px}
+.home-directory .home-explore-links a:hover {background:var(--leaf)}
+.home-story-main img {aspect-ratio:16/8}
+.home-story-copy {padding:13px 15px;gap:5px}
+.home-story-copy h3 {font-size:clamp(1.08rem,1.75vw,1.36rem)}
+.home-stories-links {gap:0 18px;margin-top:3px}
+main > #catalog {border:0;border-radius:0;padding-inline:0;padding-block:clamp(22px,3vw,35px) 35px;margin-block:0 24px}
+.home-catalog-heading {display:flex;align-items:end;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.home-catalog-heading h2 {font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.2;letter-spacing:-.025em}
+.home-catalog-heading .home-catalog-intro {max-width:36ch;margin:0;color:var(--muted);font-size:.9rem}
+#catalog .catalog-toolbar {margin-top:14px}
+#catalog .card-grid {gap:12px;align-items:start}
+#catalog .place-card {box-shadow:none;border-radius:14px}
+#catalog .card-body {padding:12px 14px}
+#catalog .card-media.no-photo {background-color:var(--section-bg)}
+@media(min-width:1000px){
+  .home-story-main {display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);align-items:stretch}
+  .home-story-main img {width:100%;height:100%;min-height:180px;aspect-ratio:auto;object-fit:cover}
+  .home-story-copy {justify-content:center}
+}
+@media(max-width:725px){
+  .home-weekend-grid {grid-template-columns:1fr;gap:8px}
+  .home-weekend-card {padding:12px 14px;gap:4px}
+  .home-directory .home-explore-links {grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}
+  .home-directory .home-explore-links a {font-size:.86rem}
+  .home-catalog-heading {align-items:start;gap:6px}
+  .home-catalog-heading .home-catalog-intro {font-size:.86rem}
+  #catalog .catalog-toolbar {margin-top:12px}
+}

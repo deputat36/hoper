@@ -135,6 +135,8 @@ try {
   assert.equal(await storyPage.locator('.home-story').count(),2);
   assert.equal(await storyPage.locator('.home-story iframe').count(),0);
   assert.equal(await storyPage.locator('.home-story-credit a').count(),4);
+  // Fresh 1440px / 1x browser should use existing small photos, not full-size originals.
+  assert(await storyPage.locator('.home-story img').evaluateAll(nodes=>nodes.every(i=>i.currentSrc.endsWith('-thumb.webp')&&i.getBoundingClientRect().width<=300)), 'Desktop editorial images use appropriately sized thumbnails');
   for(const width of [1440,390,320]){
     await storyPage.setViewportSize({width,height:900});
     await overflow(storyPage);
@@ -142,6 +144,12 @@ try {
       await storyPage.locator('.home-stories').evaluate(el=>el.scrollIntoView({block:'start'}));
       await homeVisual(storyPage,width===1440?'desktop-stories':'mobile-stories');
     }
+  }
+  await storyPage.setViewportSize({width:1440,height:900});
+  assert.equal(await storyPage.locator('#card-grid').evaluate(el=>getComputedStyle(el).alignItems),'start','Catalog cards must not stretch to the tallest neighbour');
+  if(homeVisualEvidence){
+    await storyPage.locator('#catalog').evaluate(el=>el.scrollIntoView({block:'start'}));
+    await homeVisual(storyPage,'desktop-catalog');
   }
   await storyPage.locator('.home-story-main[href="/stati/changing-city/"]').click();
   await visible(storyPage,'main h1');
@@ -1430,7 +1438,16 @@ try {
   await phone.setViewportSize({width:390,height:844});
   await phone.locator('.home-editorial').scrollIntoViewIfNeeded();
   await phone.waitForFunction(()=>[...document.querySelectorAll('.home-photo-card img')].every(i=>i.complete&&i.naturalWidth>0));
-  assert.equal(await phone.locator('.home-weekend-card').count(),3);
+  assert.equal(await phone.locator('.home-weekend-card').count(),2);
+  assert.equal(await phone.locator('.home-directory .home-explore-links a').count(),5);
+  assert.equal(await phone.locator('.home-weekend a[href="/afisha/"],.home-directory a[href="/afisha/"],.home-directory a[href="/marshruty/"]').count(),0,'Redundant navigation removed');
+  await visible(phone,'#home-agenda a[href="/afisha/"]');
+  await visible(phone,'.hero-actions a[href="/marshruty/"]');
+  assert(await phone.locator('.home-directory .home-explore-links a').evaluateAll(nodes=>nodes.every(el=>el.getBoundingClientRect().height>=44)));
+  if(homeVisualEvidence){
+    await phone.locator('#catalog').evaluate(el=>el.scrollIntoView({block:'start'}));
+    await homeVisual(phone,'mobile-catalog');
+  }
   assert(await phone.locator('.home-photo-grid').evaluate(el=>el.scrollWidth>el.clientWidth),'Mobile photo strip scrolls');
   if(homeVisualEvidence){
     await phone.locator('.home-editorial').evaluate(el=>el.scrollIntoView({block:'start'}));
