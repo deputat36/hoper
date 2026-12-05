@@ -451,3 +451,5 @@ const sitemapWithArticles=patchArticleSitemap(await readFile(historySitemap,'utf
 await writeFile(historySitemap,patchHistorySitemap(sitemapWithArticles,historicalView));
 await writeFile(new URL('../data/catalog-compact.js',import.meta.url),serializePackedCatalog(catalog));
 await import('./build-search-index.mjs');
+const {buildUnifiedNavigation}=await import('./unified-navigation.mjs');
+await buildUnifiedNavigation();
