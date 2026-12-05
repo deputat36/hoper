@@ -501,3 +501,18 @@
 .city-category h2[id], #locality-routes-h, #locality-events-h, #locality-videos-h {
   scroll-margin-top:84px;
 }
+
+/* Region choice uses the same quiet, native disclosures as locality guides. */
+.region-choices { margin:18px 0 24px; padding:clamp(14px,3vw,24px); background:var(--section-bg); border:1px solid var(--border); border-radius:12px; }
+.region-choices h2 { font-size:clamp(1.5rem,3vw,2.1rem); }
+.region-choices-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:10px; margin:16px 0; }
+.region-choice { background:var(--surface); border:1px solid var(--border); border-radius:10px; min-width:0; }
+.region-choice summary { min-height:44px; padding:12px 14px; color:var(--green); cursor:pointer; overflow-wrap:anywhere; }
+.region-choice summary span { display:block; margin-top:4px; color:var(--muted); font-size:.83rem; }
+.region-choice summary:focus-visible { outline-offset:3px; }
+.region-choice-body { padding:0 14px 12px; }
+.region-choice-body ul { margin:0; padding-left:18px; }
+.region-choice-body li { padding:6px 0; }
+.region-choice-body li a { display:inline-flex; align-items:center; min-height:44px; overflow-wrap:anywhere; }
+.region-choice-body small { display:block; color:var(--muted); font-size:.8rem; }
+@media(max-width:620px) { .region-choices-grid { grid-template-columns:1fr; } }
