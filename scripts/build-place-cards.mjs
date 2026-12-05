@@ -280,7 +280,7 @@ function resetPlaceHero(html) {
   }
   return html.replace(placeVisitJump, '');
 }
-function arrangePlaceHero(html) {
+function arrangePlaceHero(html, visitLabel) {
   const cover = /<figure class="guide-figure guide-photo" id="place-photo">[\s\S]*?<\/figure>(?:<!-- media-credit-link:start -->[\s\S]*?<!-- media-credit-link:end -->)?\n?/;
   const image = html.match(cover);
   if (image) {
@@ -289,7 +289,7 @@ function arrangePlaceHero(html) {
       '<div class="place-hero-media">\n' + image[0].trimEnd() + '\n</div>\n<!-- place-visit:start -->');
     const lead = /<p class="guide-lead">[\s\S]*?<\/p>/;
     if (!lead.test(html)) throw Error('Missing place lead');
-    html = html.replace(lead, text => text + '<a class="place-visit-jump" href="#visit-h">Условия посещения и действия</a>');
+    html = html.replace(lead, text => text + `<a class="place-visit-jump" href="#visit-h">${escape(visitLabel)}</a>`);
   } else {
     const request = /<div class="place-photo-request">[\s\S]*?<\/div>\n?/;
     const story = /<section class="guide-section" aria-labelledby="story-h">[\s\S]*?<\/section>/;
@@ -446,8 +446,9 @@ for (const place of catalog.places) {
   const path = new URL(`../mesta/${place.id}/index.html`, import.meta.url);
   const before = await readFile(path, 'utf8');
   const after = patchMediaLink(patchNavigationPoints(patchPlaceServices(patchVenueEvents(renderCard(before, place, edit, profile),eventRows(eventData,catalog,place.id)),place.id,providerView),place.id,navigationView),place.id,mediaView);
-  const withPeople=arrangePlaceSections(arrangePlaceHero(patchPlaceArticles(patchPlaceTimeline(patchHistoricalPeople(after,place.id,historicalView),place.id,timelineView),place.id,articleView)));
-  if (before !== withPeople) changes.push([path, withPeople]);
+  const withPeople=patchPlaceArticles(patchPlaceTimeline(patchHistoricalPeople(after,place.id,historicalView),place.id,timelineView),place.id,articleView);
+  const composed=arrangePlaceSections(arrangePlaceHero(withPeople,profile.visit));
+  if (before !== composed) changes.push([path, composed]);
 }
 for (const [path, html] of changes) await writeFile(path, html);
 const context = Object.fromEntries(catalog.places.filter(p=>Object.hasOwn(featureData.records,p.id))
