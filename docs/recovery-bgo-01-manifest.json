@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "base": "e51bc03bbe33ec43c5b98382abba54f985b7141c",
+  "input_sha256": "ab4cf4388f664fee45395e33f97a894c46eb08f394a909d89c57acaea7573ac4",
+  "patch_sha256": "daee28ca6bd143236948510142b8943638db56a94a15328192d03dd0e7d389ce",
+  "files": [
+    {
+      "path": "data/place-sources.js",
+      "status": "M",
+      "sha256": "61859cfe067d2790fee7a3068bd1e58ad7df8f36c791a8fbc4f98e754e290320"
+    },
+    {
+      "path": "data/place-visits.json",
+      "status": "M",
+      "sha256": "a9a8bbd67d007fecdd836c56295f2a321c6c779fd9566922df396d553d05b2d7"
+    },
+    {
+      "path": "data/places.csv",
+      "status": "M",
+      "sha256": "1c61c7fcd2c925abd43ef0ac9e74ec10784f27c4cd8641266ef6100cb8b793fd"
+    },
+    {
+      "path": "data/visit-readiness.js",
+      "status": "M",
+      "sha256": "e23e1638d15da7e8fa68785ad92c39b94a08060960ae685dc64ed662d1dd4148"
+    },
+    {
+      "path": "mesta/bsk-iceberg/index.html",
+      "status": "M",
+      "sha256": "99dfad99f5dc967e11f602ab9ccac5dc29a5f3250c1434c52a5b247bf30d3339"
+    },
+    {
+      "path": "mesta/bsk-nasledie/index.html",
+      "status": "M",
+      "sha256": "0758b537af8a2630c6098471ff883c92c109ec2c74865323190f30d2d443ebd4"
+    },
+    {
+      "path": "mesta/bsk-theatre-park/index.html",
+      "status": "M",
+      "sha256": "841d8265d6afef701e107067393e9fb352572cd637e0891d612bcce8d0491ebf"
+    }
+  ],
+  "preflight": {
+    "create": 0,
+    "update": 3,
+    "relations": 0
+  },
+  "preview": "Preview: 7 file(s).",
+  "repeat": "0 files",
+  "graph": "Entity core: 722 nodes, 888 edges; strict coverage and regression checks passed.",
+  "site": "482 HTML; 473 sitemap URLs; 26784 local links; 373 places; 0 warnings; 0 errors"
+}
