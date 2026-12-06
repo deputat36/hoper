@@ -20,7 +20,7 @@ export async function checkVideoLinks(browser,base,width){
   ]){
    const before=sourceVisits;
    assert.equal((await page.goto(base+path)).status(),200);
-   await page.getByRole('link',{name:jump,exact:true}).click();
+   await page.getByRole('link',{name:jump,exact:true}).and(page.locator('a[href="#videos-h"]')).click();
    assert.equal(new URL(page.url()).hash,'#videos-h');
    if(path.startsWith('/marshruty/'))assert.equal(await page.evaluate(()=>document.activeElement.id),'videos-h');
    const section=page.getByRole('region',{name:sectionTitle});
