@@ -1,0 +1,115 @@
+name: Managed Pages publication
+on:
+  pull_request:
+    paths:
+      - '.github/scripts/prepare-public-pages.py'
+      - '.github/scripts/test-public-pages.py'
+      - '.github/workflows/managed-pages.yml'
+      - 'scripts/stage-yandex-map-config.py'
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preflight: test key only; publish: deploy if Pages source is Actions'
+        type: choice
+        options: [preflight, publish]
+        default: preflight
+permissions:
+  contents: read
+concurrency:
+  group: hoper-public-pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publish: ${{ steps.source.outputs.publish }}
+      config_digest: ${{ steps.on.outputs.config_digest || steps.off.outputs.config_digest }}
+      yandex_enabled: ${{ steps.on.outputs.yandex_enabled || steps.off.outputs.yandex_enabled }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Test staging and tile validation without credentials
+        run: python .github/scripts/test-public-pages.py
+      - name: Check existing Pages source (read only)
+        id: source
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.mode == 'publish')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          case "$source" in
+            workflow) echo 'publish=true' >> "$GITHUB_OUTPUT" ;;
+            legacy) echo 'publish=false' >> "$GITHUB_OUTPUT"; echo 'Branch publication retained; no custom deployment.' ;;
+            *) echo 'Unrecognized Pages source; no deployment.'; exit 1 ;;
+          esac
+      - name: Probe actual Tiles key without staging or publishing it
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'preflight'
+        env:
+          HOPER_YANDEX_TILES_CLIENT_KEY: ${{ secrets.HOPER_YANDEX_TILES_CLIENT_KEY }}
+        run: python .github/scripts/prepare-public-pages.py --probe-only
+      - name: Stage unchanged public files (Yandex OFF)
+        id: off
+        if: steps.source.outputs.publish != 'true' || vars.HOPER_YANDEX_TILES_ENABLED != 'true'
+        run: python .github/scripts/prepare-public-pages.py "$RUNNER_TEMP/hoper-public"
+      - name: Stage public files with Tiles preflight and optional activation
+        id: on
+        if: steps.source.outputs.publish == 'true' && vars.HOPER_YANDEX_TILES_ENABLED == 'true'
+        env:
+          HOPER_YANDEX_TILES_CLIENT_KEY: ${{ secrets.HOPER_YANDEX_TILES_CLIENT_KEY }}
+        run: python .github/scripts/prepare-public-pages.py "$RUNNER_TEMP/hoper-public" --activate
+      - name: Verify the actual static artifact
+        run: python "$RUNNER_TEMP/hoper-public/scripts/check-site.py"
+      - name: Upload public artifact for approved Actions deployment
+        if: steps.source.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/hoper-public
+  deploy:
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy reviewed static artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify public release and map configuration digest
+        env:
+          EXPECTED_MAP_CONFIG_DIGEST: ${{ needs.build.outputs.config_digest }}
+          YANDEX_ARTIFACT_STATE: ${{ needs.build.outputs.yandex_enabled }}
+        run: |
+          python scripts/check-live-site.py
+          python - <<'PY'
+          import os, runpy
+          smoke = runpy.run_path('scripts/check-live-site.py')
+          expected = os.environ['EXPECTED_MAP_CONFIG_DIGEST']
+          assert len(expected) == 64
+          for path in ('/map-provider-config.js', '/map-provider-config.js?v=1'):
+              smoke['fetch_matching'](path, lambda body: smoke['match_digest'](body, expected))
+          print('Public map configuration SHA256 matches artifact; Yandex state:', os.environ['YANDEX_ARTIFACT_STATE'])
+          PY
