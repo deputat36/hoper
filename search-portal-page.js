@@ -55,7 +55,7 @@ archive.addEventListener('change',()=>{limit=30;sync();render();});
 more.addEventListener('click',()=>{limit+=30;history.replaceState({...history.state,portalLimit:limit},'');render();});
 window.addEventListener('popstate',()=>{read();limit=savedLimit();render();});
 try{
- const {default:rows}=await import('./data/search-index.js?v=8bf4948d443c4685f871189537129455edc00ccc');
+ const {default:rows}=await import('./data/search-index.js?v=67a073ba6a939e882cd7c2e290ab3ad539a4bae7');
  index=preparePortalIndex(rows);render();form.hidden=false;
 }catch{
  index=null;form.hidden=true;more.hidden=true;results.replaceChildren();

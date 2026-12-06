@@ -24,7 +24,18 @@ for(const e of patch.create){
  }
  assert.equal(registry.placeProfiles[e.id],plan.profiles[e.id]);
  assert(registry.localities.some(l=>l.areaId===plan.areaId&&l.name===p.locality));
- assert.equal(p.nav,false);assert.equal(p.precision,'unknown');assert.equal(p.lat,null);assert.equal(p.lon,null);
+ // Release 105 originally had no coordinates. GEO-OWNER05 verified the museum building,
+ // not its entrance; keep navigation prohibited and require its precise sourced point.
+ assert.equal(p.nav,false);
+ if(e.id==='tambov-inzhavino-museum'){
+  assert.equal(p.access,'verify');
+  assert.equal(p.precision,'place');
+  assert.equal(p.lat,52.316350);
+  assert.equal(p.lon,42.495367);
+  assert(sources[e.id].some(s=>s.url==='https://autotravel.ru/excite.php/1655/1'&&s.label.includes('GPS')));
+ }else{
+  assert.equal(p.precision,'unknown');assert.equal(p.lat,null);assert.equal(p.lon,null);
+ }
  assert(sitemap.includes('https://prikhoperye.tosborisoglebsk.ru'+p.path));
  if(plan.profiles[e.id]==='trail'){
   assert.equal(p.access,'restricted');

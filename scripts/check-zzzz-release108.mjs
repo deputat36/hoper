@@ -39,7 +39,30 @@ try{
         'Review stale fact before applying: '+entry.id+'/'+key);
     }
   }
-  await writeFile(patchPath,JSON.stringify({...patch,base:head}));
+  // A later reviewed geography release may enrich this one existing CREATE.
+  // Prove the entire original identity/record plus the exact sourced delta;
+  // replay it as an UPDATE only in this disposable test, never in production.
+  const geoId='saratov-podgornoe-archangel-church';
+  const geoEntry=patch.create.find(e=>e.id===geoId);
+  assert(geoEntry,'Missing historical CREATE fixture');
+  const geoRecord=baseline.places.find(p=>p.id===geoId);
+  const hasReviewedGeo=geoRecord?.precision==='place';
+  let replayPatch={...patch,base:head};
+  if(hasReviewedGeo){
+    assert.deepEqual(geoRecord,{
+      path:'/mesta/'+geoId+'/',lat:51.667384,lon:42.810664,distanceKm:59.44,
+      precision:'place',nav:false,official:'',visual:'',intents:[],...geoEntry.place
+    },'Unexpected changes to historical CREATE record');
+    const baselineSources=parse(await read(work,'data/place-sources.js'));
+    assert(baselineSources[geoId].some(s=>s.url==='https://sobory.ru/article/?object=12540'&&s.label.includes('координаты')));
+    for(const [key,fact] of Object.entries(geoEntry.facts))assert.deepEqual(baselineVisits.places[geoId].facts[key],fact);
+    const related=geoEntry.related??[];
+    assert.equal(new Set(related).size,related.length);
+    assert(related.every(id=>id!==geoId&&baselineIds.has(id)));
+    replayPatch={...replayPatch,create:patch.create.filter(e=>e.id!==geoId),
+      update:[...patch.update,{id:geoId,facts:geoEntry.facts}]};
+  }
+  await writeFile(patchPath,JSON.stringify(replayPatch));
   const registry=parse(await read(work,'data/entity-registry.js'));
   for(const [id,key] of Object.entries(profiles)){
     assert(!registry.placeProfiles[id]||registry.placeProfiles[id]===key,'Profile conflict '+id);
@@ -82,7 +105,9 @@ try{
     assert(sitemap.includes('<loc>'+domain+p.path+'</loc>'),p.id+' sitemap');
     assert(csv.includes(p.id+';'),p.id+' CSV');
     if(profiles[p.id]){
-      assert.equal(p.nav,false);assert.equal(p.precision,'unknown');assert.equal(p.lat,null);assert.equal(p.lon,null);
+      assert.equal(p.nav,false);
+      if(p.id===geoId&&hasReviewedGeo)assert.deepEqual(p,geoRecord,'Historical replay must preserve the reviewed geo record');
+      else{assert.equal(p.precision,'unknown');assert.equal(p.lat,null);assert.equal(p.lon,null);}
       assert.equal(registry.placeProfiles[p.id],profiles[p.id]);
       assert(registry.localities.some(l=>l.areaId===plan.areaId&&l.name===p.locality));
     }else{
