@@ -295,7 +295,13 @@ try {
   await page.locator('#media-kind').selectOption('video');
   assert.equal(await page.locator('[data-media-kind]:visible').count(),0);
   await page.locator('#media-filters button[type="reset"]').click();
-  assert.equal(await page.locator('[data-media-kind="photo"]:visible').count(),catalogSnapshot.places.filter(p=>p.cover).length);
+  const placesWithCovers=catalogSnapshot.places.filter(place=>place.cover);
+  const expectedPhotoIds=[...new Set(placesWithCovers.map(place=>'media-photo-'+place.cover.asset))].sort();
+  const actualPhotoIds=await page.locator('[data-media-kind="photo"]:visible').evaluateAll(tiles=>tiles.map(tile=>tile.id).sort());
+  assert.deepEqual(actualPhotoIds,expectedPhotoIds);
+  const photoPlaceLinks=await page.locator('[data-media-kind="photo"]:visible figcaption a[href^="/mesta/"]')
+    .evaluateAll(links=>links.map(link=>[link.closest('article').id,link.getAttribute('href')].join(' ')).sort());
+  assert.deepEqual(photoPlaceLinks,placesWithCovers.map(place=>'media-photo-'+place.cover.asset+' '+place.path).sort());
   await page.locator('#media-photo-bsk-gallery-polyakov a[href="/mesta/bsk-gallery/"]').click();
   await visible(page,'a[href="/media-library/#media-photo-bsk-gallery-polyakov"]');
   await go(page,'/poisk/?q='+encodeURIComponent('Фасад Дома Полякова')+'&kind=photo');
