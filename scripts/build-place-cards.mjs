@@ -253,17 +253,23 @@ function withCover(html, cover, place) {
 }
 
 function journeySuggestions(place){
-  const {sights,lodging,routes}=journeyRecommendations(place,catalog,{relations,asOf:snapshotAsOf});
+  const {sights,conditionalSights,lodging,conditionalLodging,routes}=journeyRecommendations(place,catalog,{relations,asOf:snapshotAsOf});
   const cards=(entries,attribute)=>entries.map(entry=>{
     const p=entry.place,c=p.cover;
     const photo=c?'<div class="nearby-photo"><img src="'+escape(c.thumb)+'" alt="'+escape(c.alt)+'" loading="lazy" decoding="async"><small>Фото '+escape(c.author)+' · '+escape(c.year)+' · <a href="'+escape(c.source)+'" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="'+escape(c.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+escape(c.license)+'</a></small></div>':'';
     const secondary=attribute==='lodging'&&p.category!=='stay';
     return '<li class="nearby-card" data-'+attribute+'-id="'+escape(p.id)+'"'+(secondary?' data-secondary-lodging hidden':'')+'>'+photo+'<div class="nearby-copy"><p class="nearby-meta">'+escape(journeyDistanceLabel(entry))+'</p><h3><a href="'+escape(p.path)+'">'+escape(p.name)+'</a></h3><p>'+escape(p.locality)+' · '+escape(secondary?'Отдых с возможностью ночлега':accessLabels[p.access]??'Условия уточняются')+'</p></div></li>';
   }).join('');
-  const nearby=sights.length?'<section class="guide-section guide-nearby" aria-labelledby="nearby-h"><div class="section-heading"><div><h2 id="nearby-h">Что посмотреть рядом</h2><p>До 10 км по прямой, не по дороге. Если расстояние неизвестно, показаны места в том же населённом пункте.</p></div><a class="button outline" href="/?view=map&amp;near='+escape(place.id)+'#catalog">Места на карте</a></div><ul class="nearby-grid">'+cards(sights,'nearby')+'</ul></section>':'';
-  const primary=lodging.some(entry=>entry.place.category==='stay');
-  const secondary=lodging.some(entry=>entry.place.category!=='stay');
-  const stay=lodging.length?'<section class="guide-section guide-nearby" aria-labelledby="lodging-h"'+(primary?'':' hidden')+'><div class="section-heading"><div><h2 id="lodging-h">Где остановиться</h2><p>Варианты в пределах 20 км по прямой или в том же населённом пункте, если расстояние неизвестно. Наличие мест, цены и условия уточняйте у владельцев.</p></div></div><ul class="nearby-grid">'+cards(lodging,'lodging')+'</ul></section>'+(secondary?'<script type="module" src="/place-lodging.js"></script>':''):'';
+  const nearby=(sights.length||conditionalSights.length)?'<section class="guide-section guide-nearby" aria-labelledby="nearby-h"><div class="section-heading"><div><h2 id="nearby-h">Что посмотреть рядом</h2><p>До 10 км по прямой, не по дороге. Если расстояние неизвестно, показаны места в том же населённом пункте.</p></div><a class="button outline" href="/?view=map&amp;near='+escape(place.id)+'#catalog">Места на карте</a></div>'+
+    (sights.length?'<ul class="nearby-grid">'+cards(sights,'nearby')+'</ul>':'')+
+    (conditionalSights.length?'<h3>Условия посещения уточняются</h3><p>Перед поездкой подтвердите возможность посещения.</p><ul class="nearby-grid">'+cards(conditionalSights,'nearby')+'</ul>':'')+'</section>':'';
+  const allLodging=[...lodging,...conditionalLodging];
+  const primary=allLodging.some(entry=>entry.place.category==='stay');
+  const secondary=allLodging.some(entry=>entry.place.category!=='stay');
+  const group=(entries,conditional)=>entries.length?'<div data-lodging-group'+(entries.every(entry=>entry.place.category!=='stay')?' hidden':'')+'>'+
+    (conditional?'<h3>Условия проживания уточняются</h3><p>Перед поездкой подтвердите возможность проживания у владельца.</p>':'')+
+    '<ul class="nearby-grid">'+cards(entries,'lodging')+'</ul></div>':'';
+  const stay=allLodging.length?'<section class="guide-section guide-nearby" aria-labelledby="lodging-h"'+(primary?'':' hidden')+'><div class="section-heading"><div><h2 id="lodging-h">Где остановиться</h2><p>Варианты в пределах 20 км по прямой или в том же населённом пункте, если расстояние неизвестно. Наличие мест, цены и условия уточняйте у владельцев.</p></div></div>'+group(lodging,false)+group(conditionalLodging,true)+'</section>'+(secondary?'<script type="module" src="/place-lodging.js?v=safety-127-1"></script>':''):'';
   const plans=routes.length?'<section class="guide-section" aria-labelledby="plans-h"><h2 id="plans-h">Входит в готовые маршруты</h2><ul>'+routes.map(r=>'<li><a href="'+escape(r.path)+'">'+escape(r.name)+'</a></li>').join('')+'</ul></section>':'';
   return nearby+stay+plans;
 }
