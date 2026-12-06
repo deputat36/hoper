@@ -22,6 +22,18 @@ export function geographicDirectory(catalog){
  for(const g of ordered)g.places.sort((a,b)=>sort.compare(a.name,b.name)||a.id.localeCompare(b.id));
  return ordered;
 }
+// A region is a choice of destinations, not a flat list of every attraction.
+export function renderRegionChoices(groups, page) {
+ const areaGroups=Map.groupBy(groups,g=>g.area);
+ const categories=[...page.matchAll(/<h2 id="(list-[a-z]+)">([^<]+)<\/h2>/g)];
+ const choices=[...areaGroups].map(([area,localities])=>{
+  const district=districtGuideLink(districtGuidePath(localities[0].region,area));
+  const count=localities.reduce((n,g)=>n+g.places.length,0);
+  const links=localities.map(g=>'<li><a href="'+esc(g.guide??('/territorii/#'+g.anchor))+'">'+esc(g.locality)+'</a><small>'+g.places.length+' · '+(g.guide?'Путеводитель':'Места')+'</small></li>').join('');
+  return '<details class="region-choice"><summary><strong>'+esc(area)+'</strong><span>Мест: '+count+' · групп: '+localities.length+'</span></summary><div class="region-choice-body">'+(district?'<p>'+district+'</p>':'')+'<ul>'+links+'</ul></div></details>';
+ }).join('');
+ return '<section class="region-choices" aria-labelledby="region-choices-h"><h2 id="region-choices-h">Куда поехать</h2><p class="city-note">Мест в каталоге: '+groups.reduce((n,g)=>n+g.places.length,0)+' · Районов и территорий: '+areaGroups.size+'. Выберите территорию или тему.</p><div class="region-choices-grid">'+choices+'</div>'+(categories.length?'<nav class="city-category-nav" aria-label="Места по интересам">'+categories.map(([,id,label])=>'<a href="#'+id+'">'+esc(label)+'</a>').join('')+'</nav>':'')+'</section>';
+}
 export async function buildGeographicDirectory(catalog){
  const groups=geographicDirectory(catalog);
  const all=Map.groupBy(groups,g=>g.region);
@@ -51,7 +63,7 @@ export async function buildGeographicDirectory(catalog){
   const block='<p class="geo-region-link"><a class="button outline" href="/territorii/#region-'+slug+'">Все районы и населённые пункты области</a></p>'+[...new Set(all.get(name)?.map(group=>group.area))]
    .map(area=>renderDistrictLink(name,area)).join('');
   const m=/<!-- geographic-link:start -->[\s\S]*?<!-- geographic-link:end -->/;
-  const out='<!-- geographic-link:start -->'+block+'<!-- geographic-link:end -->';
+  const out='<!-- geographic-link:start -->'+renderRegionChoices(all.get(name)??[],page)+block+'<!-- geographic-link:end -->';
   const updated=m.test(page)?page.replace(m,()=>out):page.replace(/(<\/div>\s*<ul class="guide-tags">)/,(_,a)=>a.replace('</div>','</div>'+out));
   if(!updated.includes(out))throw Error('Missing region insertion point '+name);
   if(page!==updated)await writeFile(url,updated);

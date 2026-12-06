@@ -45,6 +45,23 @@ assert.equal(new Set(routeItems.map(item => item.url)).size, routeItems.length);
 for (const route of catalog.routes) {
   assert(routes.includes('href="' + route.path + '"'), route.id);
   assert((await read(route.path.slice(1) + 'index.html')).includes('href="/marshruty/"'), route.id);
+
+  const detail=await read(route.path.slice(1)+'index.html');
+  assert.equal((detail.match(/id="route-preparation-h"/g)??[]).length,1,route.id);
+  assert(detail.includes('href="#route-preparation-h"')&&detail.includes('href="#stops-h"'),route.id);
+  assert(detail.includes('<p class="route-experience-status">'+(route.published===true?'Опубликованный маршрут':'План поездки · условия уточняются')+'</p>'),route.id);
+  const stops=detail.match(/<section class="guide-section" aria-labelledby="stops-h">[\s\S]*?<\/section>/)?.[0];
+  assert(stops,route.id);
+  for(const [item] of stops.matchAll(/<li class="guide-list-item"[\s\S]*?<\/li>/g)){
+   const path=item.match(/<h3><a href="([^"]+)"/)?.[1];
+   const place=catalog.places.find(p=>p.path===path&&route.stops.includes(p.id));
+   const cover=place?.cover;
+   const photo=item.match(/<!-- route-stop-photo:start -->[\s\S]*?<!-- route-stop-photo:end -->/)?.[0];
+   if(cover?.thumb&&cover.source&&cover.licenseUrl&&cover.author){
+    assert(photo?.includes(cover.thumb),route.id+': '+place.id);
+   }else assert(!photo,route.id+': unexpected photo');
+  }
+
 }
 assert.equal((await read('index.html')).match(/class="route-card"/g).length, 3);
 assert(!(await read('sitemap.xml')).includes('/sravnenie/'));

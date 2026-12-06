@@ -19,6 +19,19 @@ for(const g of groups){
  for(const p of g.places)assert((await read(p.path.slice(1)+'index.html')).includes('href="'+localityDirectoryUrl(p)+'"'));
 }
 assert((await read('sitemap.xml')).includes('/territorii/</loc>'));
+
+const regionSlugs={'Воронежская область':'voronezhskaya-oblast','Тамбовская область':'tambovskaya-oblast','Саратовская область':'saratovskaya-oblast','Волгоградская область':'volgogradskaya-oblast'};
+for(const [region,slug] of Object.entries(regionSlugs)){
+ const html=await read('territorii/'+slug+'/index.html');
+ const choices=html.match(/<section class="region-choices" aria-labelledby="region-choices-h">[\s\S]*?<\/section>/)?.[0];
+ assert(choices,region);
+ assert.equal((html.match(/id="region-choices-h"/g)??[]).length,1,region);
+ const localities=groups.filter(g=>g.region===region);
+ assert.equal((choices.match(/<details class="region-choice">/g)??[]).length,new Set(localities.map(g=>g.area)).size,region);
+ for(const g of localities)assert(choices.includes('href="'+(g.guide??('/territorii/#'+g.anchor))+'"'),g.locality);
+ for(const [,id] of choices.matchAll(/href="#([^"]+)"/g))assert(html.includes('id="'+id+'"'),id);
+}
+
 const districtPlaces = groups.filter(g => districtGuidePath(g.region,g.area)).flatMap(g => g.places);
 const districtPath = '/territorii/inzhavinskiy-okrug/';
 const district = await read(districtPath.slice(1)+'index.html');

@@ -72,7 +72,7 @@ function routeCard(route, showIcon, places) {
     (points ? points + ' для навигатора' : 'точки для навигатора уточняются');
   const icon = showIcon ? '<svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>' : '';
   return '<article class="route-card">' + routeVisual(route, places) + '<div class="route-label">' + icon +
-    guideText(route.area) + '</div><h3><a href="' + guideText(route.path) + '">' + guideText(route.name) +
+    guideText(route.area) + '</div>' + (showIcon ? '' : '<p class="route-experience-status">'+(route.published===true?'Опубликованный маршрут':'План поездки · условия уточняются')+'</p>') + '<h3><a href="' + guideText(route.path) + '">' + guideText(route.name) +
     '</a></h3><p>' + guideText(route.summary) + '</p><p class="route-meta' + (points < 2 ? ' caution' : '') +
     '">' + label + '</p>'+guideVideoLink(route,videosFor('route',route.id,videoCatalog).length)+'</article>';
 }
@@ -94,6 +94,29 @@ async function updateCollections(places, asOf) {
     const current = page.match(/<li aria-current="page">([^<]+)<\/li>/)?.[1];
     await writeFile(path, withBreadcrumbs(page, current ?? id, '/podborki/', entries));
   }
+}
+
+// Route publication describes provenance, not confirmation of road access.
+export function patchRouteExperience(page, route, places) {
+ const status=route.published===true?'Опубликованный маршрут':'План поездки · условия уточняются';
+ const marker=/<!-- route-experience:start -->[\s\S]*?<!-- route-experience:end -->/;
+ const heading=/<h1>[\s\S]*?<\/h1>/;
+ const block='<!-- route-experience:start --><p class="route-experience-status">'+status+'</p><nav class="route-experience-nav" aria-label="Разделы маршрута"><a href="#route-preparation-h">Перед поездкой</a><a href="#stops-h">Остановки по порядку</a></nav><!-- route-experience:end -->';
+ if(!heading.test(page))throw Error('Missing route heading '+route.id);
+ page=marker.test(page)?page.replace(marker,()=>block):page.replace(heading,part=>part+block);
+ page=page.replace(/(<aside class="guide-aside"><h2)(?: id="route-preparation-h")?(>Перед поездкой<\/h2>)/, '$1 id="route-preparation-h"$2');
+ if(!page.includes('id="route-preparation-h"'))throw Error('Missing route preparation '+route.id);
+ const section=/<section class="guide-section" aria-labelledby="stops-h">[\s\S]*?<\/section>/;
+ const byPath=new Map(route.stops.map(id=>places.get(id)).filter(Boolean).map(p=>[p.path,p]));
+ if(!section.test(page))throw Error('Missing route stops '+route.id);
+ return page.replace(section,part=>part.replace(/<li class="guide-list-item"[\s\S]*?<\/li>/g,item=>{
+  const clean=item.replace(/<!-- route-stop-photo:start -->[\s\S]*?<!-- route-stop-photo:end -->/g,'');
+  const path=clean.match(/<h3><a href="([^"]+)"/)?.[1];
+  const p=byPath.get(path),c=p?.cover;
+  if(!c?.thumb||!c.source||!c.licenseUrl||!c.author)return clean;
+  const photo='<!-- route-stop-photo:start --><figure class="route-stop-photo"><img src="'+guideText(c.thumb)+'" alt="'+guideText(c.alt??'')+'" width="'+c.thumbWidth+'" height="'+Math.round(c.thumbWidth*c.height/c.width)+'" loading="lazy" decoding="async"><figcaption>Фото '+guideText(c.author)+' · '+guideText(c.year)+' · <a href="'+guideText(c.source)+'" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="'+guideText(c.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+guideText(c.license)+'</a> · Размер изменён</figcaption></figure><!-- route-stop-photo:end -->';
+  return clean.replace(/<\/h3>/,part=>part+photo);
+ }));
 }
 
 async function updateRoutes(catalog) {
@@ -149,6 +172,7 @@ async function updateRoutes(catalog) {
     if (districtMarker.test(updated)) updated = updated.replace(districtMarker, () => districtBlock);
     else if (districtBlock) updated = replaceRegion(updated, /<div class="guide-detail-grid">/,
       districtBlock + '\n<div class="guide-detail-grid">', route.id + ' district link');
+    updated = patchRouteExperience(updated,route,places);
     if (updated !== current) await writeFile(detail, updated);
   }
 }
