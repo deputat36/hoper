@@ -223,7 +223,7 @@ function withSchema(html, profile, place) {
 }
 
 function withCover(html, cover, place) {
-  const original = /<figure class="guide-figure">[\s\S]*?<\/figure>/;
+  const original = /<figure class="guide-figure(?: guide-photo" id="place-photo)?">[\s\S]*?<\/figure>/;
   const request = /<div class="place-photo-request">[\s\S]*?<\/div>/;
   if (!cover) {
     const prompt = `<div class="place-photo-request"><span>Фото места пока нет.</span><a href="/pomoch/?place=${escape(place.id)}&amp;topic=photo#contribution-form">Поделиться фотографией</a></div>`;
@@ -274,13 +274,86 @@ function journeySuggestions(place){
   return nearby+stay+plans;
 }
 
+// Keep the document order consistent with the visual order on small screens.
+const placeMainStart = '<div class="guide-main place-content">\n';
+const placeHeroBlock = /<div class="place-hero-media">\n([\s\S]*?)\n<\/div>\n(?=<!-- place-visit:start -->)/;
+const placeVisitJump = /<a class="place-visit-jump" href="#visit-h">[\s\S]*?<\/a>/;
+function resetPlaceHero(html) {
+  const existing = html.match(placeHeroBlock);
+  if (existing) {
+    if (!html.includes(placeMainStart)) throw Error('Missing place content');
+    html = html.replace(placeHeroBlock, '').replace(placeMainStart, () => placeMainStart + existing[1] + '\n');
+  }
+  return html.replace(placeVisitJump, '');
+}
+function arrangePlaceHero(html, visitLabel) {
+  const cover = /<figure class="guide-figure guide-photo" id="place-photo">[\s\S]*?<\/figure>(?:<!-- media-credit-link:start -->[\s\S]*?<!-- media-credit-link:end -->)?\n?/;
+  const image = html.match(cover);
+  if (image) {
+    if (!html.includes('<!-- place-visit:start -->')) throw Error('Missing visit marker');
+    html = html.replace(cover, '').replace('<!-- place-visit:start -->', () =>
+      '<div class="place-hero-media">\n' + image[0].trimEnd() + '\n</div>\n<!-- place-visit:start -->');
+    const lead = /<p class="guide-lead">[\s\S]*?<\/p>/;
+    if (!lead.test(html)) throw Error('Missing place lead');
+    html = html.replace(lead, text => text + `<a class="place-visit-jump" href="#visit-h">${escape(visitLabel)}</a>`);
+  } else {
+    const request = /<div class="place-photo-request">[\s\S]*?<\/div>\n?/;
+    const story = /<section class="guide-section" aria-labelledby="story-h">[\s\S]*?<\/section>/;
+    const prompt = html.match(request);
+    // Compact cards may have highlights but no separate historical narrative.
+    const narrative = html.match(story) ?? html.match(/<section class="guide-section" aria-labelledby="highlights-h">[\s\S]*?<\/section>/);
+    if (prompt && narrative && prompt.index < narrative.index) {
+      html = html.replace(request, '').replace(narrative[0], text => text + '\n' + prompt[0].trimEnd());
+    }
+  }
+  return html.replace(/href="\/guide\.css(?:\?[^"]*)?"/, 'href="/guide.css?v=place-hero-1"');
+}
+
+// Compose the reading order only after all entity-specific blocks are generated.
+function arrangePlaceSections(html) {
+  const planning = /<section class="guide-section place-plan" aria-labelledby="planning-h">[\s\S]*?<\/section>\n?/;
+  const nav = /<nav class="place-sections" aria-label="Разделы карточки">([\s\S]*?)<\/nav>/;
+  const marker = '<!-- place-sections:end -->\n';
+  const plan = html.match(planning);
+  if (!plan || !html.includes(marker) || !nav.test(html)) throw Error('Missing place section anchors');
+  // Put practical information before long narratives, without moving or rewriting its facts.
+  html = html.replace(planning, '').replace(marker, () => marker + plan[0].trimEnd() + '\n');
+  const labels = [
+    ['planning-h','Перед поездкой'], ['place-events-h','События'],
+    ['highlights-h',null], ['insights-h',null],
+    ['place-services-h','Услуги'], ['story-h','О месте'],
+    ['place-photo',null], ['gallery-h','Галерея'], ['videos-h',null],
+    ['place-timeline-h','Хронология'], ['place-people-h','Личности'],
+    ['place-articles-h','Статьи'], ['relations-h',null],
+    ['plans-h',null], ['nearby-h',null], ['lodging-h',null], ['sources-h',null]
+  ];
+  return html.replace(nav, (_, content) => {
+    const links = [...content.matchAll(/<a href="#([^"]+)"[^>]*>[\s\S]*?<\/a>/g)];
+    const byId = new Map(links.map(m => [m[1],m[0]]));
+    // Existing links retain their original labels and hidden state.
+    const ordered = labels.map(([id,label]) => {
+      if (byId.has(id)) { const link=byId.get(id); byId.delete(id); return link; }
+      return label && html.includes('id="'+id+'"') ? '<a href="#'+id+'">'+label+'</a>' : '';
+    });
+    // The standalone navigation renderer removes and appends this exact link.
+    // Keep it last so its independent reproducibility check still passes.
+    const navigationPoints = byId.get('navigation-points-h') ?? '';
+    byId.delete('navigation-points-h');
+    // Preserve unknown future links from specialized renderers.
+    return '<nav class="place-sections" aria-label="Разделы карточки">'+ordered.join('')+[...byId.values()].join('')+navigationPoints+'</nav>';
+  });
+}
+
 function renderCard(source, place, edit, profile) {
   const facts = Object.keys(edit.facts ?? {});
   const factOrder = [...new Set([...profile.priorities, 'format', 'location', 'contacts'])];
-  const quickFacts = factOrder.filter(id => facts.includes(id) && edit.facts[id].text.length <= 145).slice(0, 2);
+  // Respect the profile's editorial priority: a sourced opening-hours or ticket
+  // note must not lose its place to shorter background text. Keep the full text
+  // and source link; do not truncate visit conditions or safety caveats.
+  const quickFacts = factOrder.filter(id => facts.includes(id)).slice(0, 2);
   const remainingFacts = factOrder.filter(id => facts.includes(id) && !quickFacts.includes(id));
   const { factsHtml, faq, checksHtml, links } = editorialDetails(profile, edit, remainingFacts);
-  let html = withCover(migrateLayout(source, place.id), place.cover, place);
+  let html = withCover(resetPlaceHero(migrateLayout(source, place.id)), place.cover, place);
   html = html.replace(/<p class="guide-kicker">[\s\S]*?<\/p>/,
     () => `<p class="guide-kicker">${icon(place.category)}<span>${escape(profile.label)} · ${escape(place.locality)}</span></p>`);
   html = html.replace(/(<h2 id="story-h">).*?(<\/h2>)/, `$1${escape(profile.story)}$2`);
@@ -380,7 +453,8 @@ for (const place of catalog.places) {
   const before = await readFile(path, 'utf8');
   const after = patchMediaLink(patchNavigationPoints(patchPlaceServices(patchVenueEvents(renderCard(before, place, edit, profile),eventRows(eventData,catalog,place.id)),place.id,providerView),place.id,navigationView),place.id,mediaView);
   const withPeople=patchPlaceArticles(patchPlaceTimeline(patchHistoricalPeople(after,place.id,historicalView),place.id,timelineView),place.id,articleView);
-  if (before !== withPeople) changes.push([path, withPeople]);
+  const composed=arrangePlaceSections(arrangePlaceHero(withPeople,profile.visit));
+  if (before !== composed) changes.push([path, composed]);
 }
 for (const [path, html] of changes) await writeFile(path, html);
 const context = Object.fromEntries(catalog.places.filter(p=>Object.hasOwn(featureData.records,p.id))
