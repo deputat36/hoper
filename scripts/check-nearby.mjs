@@ -17,7 +17,11 @@ for(const p of catalog.places){
  const nav=html.split('<!-- place-sections:start -->')[1]?.split('<!-- place-sections:end -->')[0];
  assert(nav!==undefined,p.id);
  const ids=[];
- for(const [entries,attr,heading] of [[recs.sights,'nearby','nearby-h'],[recs.lodging,'lodging','lodging-h']]){
+ const sightsAll=[...recs.sights,...recs.conditionalSights], lodgingAll=[...recs.lodging,...recs.conditionalLodging];
+ assert.equal(section.includes('Условия посещения уточняются'),recs.conditionalSights.length>0,p.id+' conditional sights');
+ assert.equal(section.includes('Условия проживания уточняются'),recs.conditionalLodging.length>0,p.id+' conditional lodging');
+ assert(sightsAll.length<=4&&lodgingAll.length<=3,p.id+' combined limits');
+ for(const [entries,attr,heading] of [[sightsAll,'nearby','nearby-h'],[lodgingAll,'lodging','lodging-h']]){
   const found=[...section.matchAll(new RegExp('data-'+attr+'-id="([^"]+)"','g'))].map(m=>m[1]);
   assert.deepEqual(found,entries.map(r=>r.place.id),p.id+' '+attr);
   assert.equal(section.includes('id="'+heading+'"'),entries.length>0,p.id+' '+heading);
@@ -31,9 +35,9 @@ for(const p of catalog.places){
  assert.equal(new Set(ids).size,ids.length,p.id+' duplicate');
  assert.equal(section.includes('id="plans-h"'),recs.routes.length>0,p.id);
  for(const route of recs.routes)assert(section.includes('href="'+route.path+'"'),p.id);
- sights+=recs.sights.length;lodging+=recs.lodging.length;
- if(recs.sights.length)sightCards++;
- if(recs.lodging.length)lodgingCards++;
+ sights+=sightsAll.length;lodging+=lodgingAll.length;
+ if(sightsAll.length)sightCards++;
+ if(lodgingAll.length)lodgingCards++;
 }
 assert.equal(straightDistance({precision:'locality',lat:51,lon:42},{precision:'place',lat:51,lon:42}),null);
 console.log('Public journey suggestions: '+JSON.stringify({sightCards,sights,lodgingCards,lodging}));

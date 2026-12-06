@@ -10,6 +10,9 @@ function refreshLodging(){
     if(!entry.hasAttribute('data-secondary-lodging'))continue;
     entry.hidden=!eligibleLodging({id:entry.dataset.lodgingId,category:'leisure'});
   }
+  for(const group of section.querySelectorAll('[data-lodging-group]')){
+    group.hidden=Array.from(group.querySelectorAll('[data-lodging-id]')).every(entry=>entry.hidden);
+  }
   section.hidden=Array.from(entries).every(entry=>entry.hidden);
   if(jump)jump.hidden=section.hidden;
 }

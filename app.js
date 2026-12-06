@@ -21,7 +21,7 @@ import { nameRelevance, normalize, prepareSearch, queryTerms, searchPlaces } fro
 import { availableFeatures, featureDefinitions, featureKeys, featureRequirements, matchesFeatures } from './features.js?v=insights-v1';
 import { buildCollections } from './collections.js?v=insights-v1';
 import journeyRelations from './data/journey-relations.js';
-import {journeyRecommendations,journeyDistanceLabel} from './journey-recommendations.js?v=module-unify-1';
+import {journeyRecommendations,journeyDistanceLabel} from './journey-recommendations.js?v=safety-127-1';
 import { renderPlaceInsights } from './place-insights.js?v=feature-condition-1';
 import videoCounts from './data/place-video-counts.js';
 const placeVideoCounts=new Map(Object.entries(videoCounts));
@@ -308,11 +308,16 @@ function placeDetail(place) {
   const related = catalog.routes.filter(route => route.stops.includes(place.id)).slice(0, 4);
   const relatedRoutes = related.length ? '<h3>Идеи для поездки</h3><ul>' + related.map(route =>
     '<li><a href="' + html(route.path || detailUrl('route', route.id)) + '" data-route="' + route.id + '">' + html(route.name) + '</a></li>').join('') + '</ul>' : '';
-  const {sights,lodging} = journeyRecommendations(place,catalog,{relations:journeyRelations});
-  const nearby = sights.length ? '<h3>Что посмотреть рядом</h3><ul class="nearby-places">' + sights.map(entry =>
+  const {sights,conditionalSights,lodging,conditionalLodging} = journeyRecommendations(place,catalog,{relations:journeyRelations});
+  const sightList=entries=>'<ul class="nearby-places">' + entries.map(entry =>
     '<li>' + icon(entry.place.category) + '<div>' + linkPlace(entry.place,html(entry.place.name)) +
-    '<p class="trip-note">' + html(journeyDistanceLabel(entry)) + '</p></div></li>').join('') + '</ul>' : '';
-  const lodgingBlock = lodging.length ? '<h3>Где остановиться</h3>' + lodgingList(lodging) : '';
+    '<p class="trip-note">' + html(journeyDistanceLabel(entry)) + '</p></div></li>').join('') + '</ul>';
+  const nearby = (sights.length||conditionalSights.length) ? '<h3>Что посмотреть рядом</h3>' +
+    (sights.length?sightList(sights):'') +
+    (conditionalSights.length?'<h4>Условия посещения уточняются</h4><p>Перед поездкой подтвердите возможность посещения.</p>'+sightList(conditionalSights):'') : '';
+  const lodgingBlock = (lodging.length||conditionalLodging.length) ? '<h3>Где остановиться</h3>' +
+    (lodging.length?lodgingList(lodging):'') +
+    (conditionalLodging.length?'<h4>Условия проживания уточняются</h4><p>Перед поездкой подтвердите возможность проживания у владельца.</p>'+lodgingList(conditionalLodging):'') : '';
   return '<div class="detail-img' + (place.cover ? '' : ' no-photo') + '">' + placeImage(place, 'eager') + '<span class="card-photo-caption">' +
     (place.cover ? 'Фото' : 'Без фото') + '</span></div>' + photoCredit(place.cover, 'detail-photo-credit') +
     '<article class="detail-main" style="--tone:var(--' + place.category + ')">' + tinyCategory(place) +
@@ -417,10 +422,12 @@ function lodgingList(entries){
 function renderTripLodging(stops){
   const options=$('trip-lodging');
   const last=stops.at(-1);
-  const entries=last?journeyRecommendations(last,catalog,{relations:journeyRelations,exclude:stops.map(place=>place.id)}).lodging:[];
-  options.hidden=!entries.length;
-  if(!entries.length)options.open=false;
-  $('trip-lodging-list').innerHTML=entries.length?lodgingList(entries):'';
+  const {lodging,conditionalLodging}=last?journeyRecommendations(last,catalog,{relations:journeyRelations,exclude:stops.map(place=>place.id)}):{lodging:[],conditionalLodging:[]};
+  const hasEntries=lodging.length||conditionalLodging.length;
+  options.hidden=!hasEntries;
+  if(!hasEntries)options.open=false;
+  $('trip-lodging-list').innerHTML=(lodging.length?lodgingList(lodging):'')+
+    (conditionalLodging.length?'<h3>Условия проживания уточняются</h3><p>Перед поездкой подтвердите возможность проживания у владельца.</p>'+lodgingList(conditionalLodging):'');
 }
 window.addEventListener('pageshow',()=>renderTripLodging(trip.places()));
 document.addEventListener('visibilitychange',()=>{
