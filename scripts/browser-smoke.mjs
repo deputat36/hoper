@@ -1789,6 +1789,59 @@ try {
   assert.equal(await videoPage.locator('.vk-video-card .vk-video-external').getAttribute('target'),'_blank');
   await overflow(videoPage);
   await videoContext.close();
+  // GEO-OWNER05: targeted rendered checks for all changed cards on desktop/mobile.
+  // Read the current access/precision contract so legitimate later releases can
+  // improve navigation without freezing this historical batch at nav=false.
+  const geoOwner05Ids=[
+    'bsk-childrens-library-tretyakov','bsk-gorodskaya-uprava','bsk-modern-cinema',
+    'bsk-mutual-credit-house','bsk-northern-bank','bsk-rybnikov-monument',
+    'bsk-voronezh-commercial-bank','gubari-znamensky-church',
+    'novomakarovo-serafim-monastery','saratov-podgornoe-archangel-church',
+    'tambov-inzhavino-barskaya-gora','tambov-inzhavino-kurdyuki-kazan-church',
+    'tambov-inzhavino-museum','tambov-inzhavino-olkhovka-pokrov-church',
+    'tambov-inzhavino-ternovoe-mikhailo-church','zvegintsevo-railway-stop',
+  ];
+  for(const width of [390,1440]){
+    const context=await browser.newContext({viewport:{width,height:900},locale:'ru-RU'});
+    try {
+      await localOnly(context);
+      const view=await context.newPage();watch(view);
+      let checked=0;
+      for(const id of geoOwner05Ids){
+        const place=catalogSnapshot.places.find(p=>p.id===id);
+        assert(place,'Missing GEO-OWNER05 place '+id);
+        await go(view,'/mesta/'+id+'/');
+        await visible(view,'#visit-h');
+        if(place.precision==='place'&&place.nav===false&&place.access!=='restricted'){
+          const note=view.locator('.place-location-note');
+          await note.waitFor({state:'visible'});
+          assert.equal((await note.innerText()).trim(),'Вход или подъезд требует уточнения.',id);
+          const actions=view.locator('.place-visit-actions');
+          const search=actions.getByRole('link',{name:'Поиск на карте',exact:true});
+          await search.waitFor({state:'visible'});
+          assert.equal(await actions.locator('a[href*="rtext="], a[href*="rtt="]').count(),0,id+' direct navigation');
+          const url=new URL(await search.getAttribute('href'));
+          assert.equal(url.origin,'https://yandex.ru',id);
+          assert.equal(url.pathname,'/maps/',id);
+          assert.deepEqual([...url.searchParams.keys()],['text'],id);
+          assert(url.searchParams.get('text')?.includes(place.locality),id+' locality search');
+          assert(Number.isFinite(place.distanceKm),id+' distance');
+          const details=view.locator('.place-address-details');
+          const summary=details.locator('summary');
+          if(await details.getAttribute('open')===null)await summary.click();
+          const distance=details.locator('p').filter({hasText:/От Борисоглебска .* км по прямой\./});
+          await distance.waitFor({state:'visible'});
+          const value=(await distance.innerText()).match(/От Борисоглебска (\d+(?:[,.]\d+)?) км по прямой\./);
+          assert(value,id+' displayed straight-line distance');
+          assert(Math.abs(Number(value[1].replace(',','.'))-place.distanceKm)<=0.051,id+' distance consistency');
+          checked++;
+        }
+        await view.evaluate(()=>document.fonts.ready.then(()=>true));
+        await overflow(view);
+      }
+      console.log('GEO-OWNER05 target browser: '+geoOwner05Ids.length+' cards, '+checked+' non-navigable exact places, width '+width+' PASS');
+    } finally {await context.close();}
+  }
   assert.deepEqual(problems,[]);
   console.log('Browser smoke: desktop filters, search, map, trip, favorites, draft, all local editor entry points, mobile overflow and static card passed.');
 } finally { await browser.close(); }
