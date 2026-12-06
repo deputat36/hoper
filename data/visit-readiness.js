@@ -1110,6 +1110,14 @@ export default {
       "label": "«Мой Борисоглебск» — пример недельного расписания массовых сеансов",
       "url": "https://smartik.ru/borisoglebsk/post/257711130",
       "checked": "2026-11-29"
+    },
+    {
+      "key": "accessibility",
+      "text": "В репортаже об открытии арены в 2024 году указаны пять зрительских мест для посетителей на креслах-колясках. Перед визитом уточните доступный маршрут от входа до трибун.",
+      "source": "bgo-release-fc-ice-local",
+      "label": "РИА «Глас-Медиа» — открытие и первый матч",
+      "url": "https://ria-glas.ru/2024/novosti/sport/zavtra-na-katke-novoj-ledovoj-areny-projdet-pervyj-hokkejnyj-match-vhod-svobodnyj/",
+      "checked": "2026-11-29"
     }
   ],
   "bsk-wooden-architecture-museum": [
