@@ -419,6 +419,35 @@
       "precision": "year",
       "kind": "use",
       "title": "Кратковременное возобновление богослужений в Казанском храме"
+    },
+    {
+      "id": "hist-bsk-museum-pavlovsky-1983",
+      "placeId": "bsk-museum",
+      "fact": "exhibition",
+      "year": 1983,
+      "precision": "year",
+      "kind": "use",
+      "title": "Дар коллекции Константина Павловского городскому музею"
+    },
+    {
+      "id": "hist-bsk-soviet-power-memorial-1974",
+      "placeId": "bsk-soviet-power-memorial",
+      "fact": "period",
+      "year": 1974,
+      "precision": "day",
+      "date": "1974-11-23",
+      "kind": "opening",
+      "title": "Открытие мемориала «Борцам за власть Советов»"
+    },
+    {
+      "id": "hist-bsk-rail-passenger-1869",
+      "placeId": "bsk-station",
+      "fact": "location",
+      "year": 1869,
+      "precision": "day",
+      "date": "1869-12-04",
+      "kind": "opening",
+      "title": "Открытие пассажирского движения Грязи — Борисоглебск (дата источника)"
     }
   ]
 }
