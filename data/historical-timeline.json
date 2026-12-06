@@ -372,6 +372,53 @@
       "kind": "opening",
       "title": "Открытие школьного музея по данным областного каталога",
       "date": "1988-10-27"
+    },
+    {
+      "id": "hist-bsk-drama-season-1937",
+      "placeId": "bsk-drama",
+      "fact": "format",
+      "year": 1937,
+      "precision": "day",
+      "date": "1937-11-07",
+      "kind": "opening",
+      "title": "Первый сезон стационарного драмтеатра по справке театра"
+    },
+    {
+      "id": "hist-bsk-drama-name-1943",
+      "placeId": "bsk-drama",
+      "fact": "format",
+      "year": 1943,
+      "precision": "month",
+      "date": "1943-01",
+      "kind": "use",
+      "title": "Театр получает нынешнее название"
+    },
+    {
+      "id": "hist-bsk-crafts-school-1904",
+      "placeId": "bsk-crafts",
+      "fact": "period",
+      "year": 1904,
+      "precision": "year",
+      "kind": "construction",
+      "title": "Постройка приходской школы — здания нынешнего Дома ремёсел"
+    },
+    {
+      "id": "hist-kazan-closure-1937",
+      "placeId": "bsk-kazan",
+      "fact": "format",
+      "year": 1937,
+      "precision": "year",
+      "kind": "use",
+      "title": "Закрытие Казанского храма"
+    },
+    {
+      "id": "hist-kazan-services-1944",
+      "placeId": "bsk-kazan",
+      "fact": "format",
+      "year": 1944,
+      "precision": "year",
+      "kind": "use",
+      "title": "Кратковременное возобновление богослужений в Казанском храме"
     }
   ]
 }
