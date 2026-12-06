@@ -96,7 +96,7 @@ const types = {
       ['hours', 'Когда открыт нужный зал или отдел?'],
     ], 'Сайт библиотеки', 'Library'),
   workshop: profile('Мастерская или студия', ['Записаться на занятие', 'Как устроена площадка', 'Чему можно научиться'],
-    'program age booking duration price equipment accessibility', [
+    'program age booking duration price equipment accessibility period', [
       ['age', 'Для какого возраста рассчитано занятие?'],
       ['booking', 'Можно ли записаться на разовое занятие?'],
       ['equipment', 'Включены ли материалы в стоимость?'],
