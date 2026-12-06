@@ -17,6 +17,7 @@ import checkMuseumRelocation from './browser-museum-relocation.mjs';
 import checkPovorinoPlaygrounds from './browser-povorino-playgrounds.mjs';
 import checkGeoLodging from './browser-geo-lodging.mjs';
 import {checkVideoLinks} from './browser-video-links.mjs';
+import {checkMapProviders} from './browser-map-provider.mjs';
 const expectedTrails=trailEntries(catalogSnapshot,resolvePlaceProfileKey).length;
 const expectedCityPlaces=catalogSnapshot.places.filter(p=>p.locality==='Борисоглебск'&&p.area==='Борисоглебский городской округ'&&p.region==='Воронежская область').length;
 
@@ -56,6 +57,7 @@ const homeVisual = async (page,label) => {
   for(const [i,chunk] of chunks.entries())console.log('HOME_VISUAL '+label+' '+(i+1)+'/'+chunks.length+' '+chunk);
 };
 try {
+  await checkMapProviders(browser, base);
   const desktop = await browser.newContext({viewport:{width:1440,height:900},locale:'ru-RU',timezoneId:'Europe/Moscow'});
   await localOnly(desktop);
   const page = await desktop.newPage();watch(page);
@@ -446,7 +448,7 @@ try {
   const tilePage=await tileContext.newPage();watch(tilePage);
   await go(tilePage,'/');
   await tilePage.evaluate(async()=>{
-    const {createTileLayer}=await import('/basemap.js?v=performance-1');
+    const {createTileLayer}=await import('/basemap.js?v=provider-1');
     const pane=document.createElement('div');pane.id='test-tile-pane';pane.style.display='none';document.body.append(pane);
     window.__tileTest=createTileLayer(pane,()=>{});
     window.__tileFrame={size:4096,left:-128,top:-128,width:384,height:384,enabled:true};

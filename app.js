@@ -1,11 +1,12 @@
 import catalog from './data/catalog-compact.js?v=compact-1';
 import { navigationReferences } from './data/navigation-index.js?v=2';
 
-import { validLocation, distanceBetween } from './map-location.js?v=module-unify-1';
+import { validLocation, distanceBetween } from './map-location.js?v=provider-1';
 import { encodeMapView, decodeMapView } from './map-share.js?v=1';
-import { createMap } from './map.js?v=module-unify-1';
+import { createMap } from './map.js?v=provider-1';
+import { yandexClientConfig } from './map-provider-config.js?v=1';
 import { bookmarkKey, canNavigate, createTrip, hasMapPoint, navigationLabel, placeMapUrl, readIds, readSharedTrip, routeInYandex, stopKey, roundTripKey } from './trip.js?v=storage-status-1';
-import { proposeTripOrder } from './trip-optimize.js?v=module-unify-1';
+import { proposeTripOrder } from './trip-optimize.js?v=provider-1';
 import { createTripLibrary, libraryKey, tripModeKey } from './trip-library.js?v=module-unify-1';
 import {tripEventKey} from './trip-events.js?v=session-status-1';
 import {createEventPlanner} from './trip-event-planner.js?v=session-status-1';
@@ -393,11 +394,14 @@ function restoreMapHistory() {
   if (locationSession || state.view !== 'map' || state.tripOnly || state.savedOnly) return;
   const savedMap=history.state?.prikhoperyeMap;
   if (savedMap?.key!==mapHistoryKey() || !map.restore(savedMap.snapshot)) return;
-  syncMapLayerButtons(savedMap.snapshot);
+  syncMapLayerButtons(map.snapshot());
 }
 function syncMapLayerButtons(snapshot) {
-  $('layer-roads').setAttribute('aria-pressed',String(snapshot.showBasemap));
+  const yandex=snapshot.showBasemap&&snapshot.provider==='yandex-tiles';
+  $('layer-roads').setAttribute('aria-pressed',String(snapshot.showBasemap&&!yandex));
+  $('layer-yandex').setAttribute('aria-pressed',String(yandex));
   $('layer-scheme').setAttribute('aria-pressed',String(!snapshot.showBasemap));
+  $('map-osm-correction').hidden=yandex;
 }
 
 const map = createMap({
@@ -409,7 +413,9 @@ const map = createMap({
   nearbyToggle: $('map-nearby-toggle'), nearbyList: $('map-nearby-list'), nearbyResults: $('map-nearby-results'),
   nearbyStatus: $('map-nearby-status'), nearbyClose: $('map-nearby-close'),
   nearbyRadius: $('map-nearby-radius'), nearbyMore: $('map-nearby-more'),
-  attribution: $('map-attribution'), status: $('map-layer-status'), center: catalog.center,
+  attribution: $('map-attribution'), yandexAttribution: $('map-yandex-attribution'),
+  yandexKey: yandexClientConfig.enabled === true ? yandexClientConfig.key : '',
+  status: $('map-layer-status'), center: catalog.center,
   placeLink: place => linkPlace(place, html(place.name)), escape: html, icon, onViewChange: rememberMap
 });
 function lodgingList(entries){
@@ -1633,14 +1639,45 @@ $('exit-itinerary').addEventListener('click', () => {
   refreshCatalog();
   $('catalog-title').focus({ preventScroll: true });
 });
-for (const name of ['roads', 'scheme']) {
-  $('layer-' + name).addEventListener('click', () => {
-    const enabled = name === 'roads';
-    $('layer-roads').setAttribute('aria-pressed', String(enabled));
-    $('layer-scheme').setAttribute('aria-pressed', String(!enabled));
-    map.layer(enabled);
-  });
+function switchMapProvider(id,consent=false){
+  if(map.selectProvider(id,consent)){syncMapLayerButtons(map.snapshot());return true;}
+  return false;
 }
+const yandexControl = $('layer-yandex');
+const yandexConsent = $('map-yandex-consent');
+function showYandexConsent(show) {
+  yandexConsent.hidden = !show;
+  yandexControl.setAttribute('aria-expanded', String(show));
+}
+$('layer-roads').addEventListener('click',()=>{showYandexConsent(false);switchMapProvider('osm-standard');});
+$('layer-scheme').addEventListener('click',()=>{showYandexConsent(false);switchMapProvider('scheme');});
+if(map.yandexAvailable()){
+  const logo=$('map-yandex-attribution').querySelector('[data-yandex-logo]');
+  logo.addEventListener('load',()=>{yandexControl.hidden=false;},{once:true});
+  logo.src='/media/yandex-tiles-logo-ru.svg';
+}
+yandexControl.addEventListener('click',()=>{
+  if(yandexControl.hidden||map.snapshot().provider==='yandex-tiles')return;
+  showYandexConsent(true);
+  $('map-yandex-accept').focus({preventScroll:true});
+});
+$('map-yandex-decline').addEventListener('click',()=>{
+  showYandexConsent(false);
+  yandexControl.focus({preventScroll:true});
+});
+yandexConsent.addEventListener('keydown', event => {
+  if(event.key !== 'Escape') return;
+  event.preventDefault();
+  event.stopPropagation();
+  showYandexConsent(false);
+  yandexControl.focus({preventScroll:true});
+});
+$('map-yandex-accept').addEventListener('click',()=>{
+  if(!yandexControl.hidden&&!yandexConsent.hidden&&switchMapProvider('yandex-tiles',true)){
+    showYandexConsent(false);
+    yandexControl.focus({preventScroll:true});
+  }
+});
 $('empty-reset').addEventListener('click', resetFilters);
 $('more').addEventListener('click', () => {
   const oldLimit = state.limit;
@@ -1706,7 +1743,7 @@ renderEndpointControls();
 renderTripLibrary();
 render();
 if(incomingMapView && state.view==='map' && !state.tripOnly && !state.savedOnly && map.restore(incomingMapView)){
-  syncMapLayerButtons(incomingMapView);
+  syncMapLayerButtons(map.snapshot());
   rememberMap(map.snapshot());
 } else if(state.view==='map' && incomingMapPlace && map.focusPlace(incomingMapPlace)){
   const title = $('map-preview').querySelector('h3 a');
