@@ -20,11 +20,11 @@
   }
   </script>
   <link rel="icon" type="image/png" sizes="64x64" href="./media/mark.png?v=3">
-  <link rel="stylesheet" href="./style.css?v=home-balance-2">
+  <link rel="stylesheet" href="./style.css?v=provider-1">
   <link rel="stylesheet" href="./guide.css">
   <link rel="stylesheet" href="/trip-events.css?v=1">
   <link rel="modulepreload" href="./data/catalog-compact.js?v=compact-1">
-  <script type="module" src="./app.js?v=safety-127-1"></script>
+  <script type="module" src="./app.js?v=provider-1"></script>
   <script type="module" src="./home-agenda.js?v=1"></script>
 </head>
 <body>
@@ -195,7 +195,8 @@
       <div id="map-panel" class="map-panel" hidden>
         <div class="map-toolbar">
           <div class="view-toggle map-toggle" role="group" aria-label="Фон карты">
-            <button id="layer-roads" type="button" aria-pressed="true">Карта дорог</button>
+            <button id="layer-roads" type="button" aria-pressed="true">OpenStreetMap</button>
+            <button id="layer-yandex" type="button" aria-pressed="false" aria-controls="map-yandex-consent" aria-expanded="false" hidden>Яндекс</button>
             <button id="layer-scheme" type="button" aria-pressed="false">Схема 100 км</button>
           </div>
           <div class="map-toolbar-actions"><button id="map-fullscreen-toggle" class="button outline" type="button" aria-controls="map-fullscreen" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span>На весь экран</span></button><button id="map-back-list" class="button outline" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> К списку</button></div>
@@ -203,8 +204,9 @@
           <button id="map-legend-toggle" class="button outline map-area-toggle" type="button" aria-controls="map-legend" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><span>Категории карты</span></button>
           <button id="map-share-view" class="button outline map-area-toggle" type="button" aria-controls="map-share-box" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><span>Поделиться картой</span></button>
           <button id="map-locate" class="button outline map-area-toggle" type="button" aria-describedby="map-location-privacy"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Где я</span></button>
-          <p id="map-layer-status" role="status" hidden></p><a class="map-correction-link" href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Сообщить об ошибке подложки OSM</a>
+          <p id="map-layer-status" role="status" hidden></p><a id="map-osm-correction" class="map-correction-link" href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Сообщить об ошибке подложки OSM</a>
         </div>
+        <div id="map-yandex-consent" class="map-location-box" hidden><p>Если вы включите Яндекс Карты, Яндекс получит ваш IP-адрес и запросы для видимой области карты. Яндекс может собирать, хранить и обрабатывать эти данные. Если вы покажете своё положение, область карты может раскрыть его приблизительно. Чтобы прекратить отправку запросов, выберите OpenStreetMap или схему. Ознакомьтесь с <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">политикой конфиденциальности Яндекса</a> и <a href="https://yandex.ru/legal/maps_api/ru/" target="_blank" rel="noopener noreferrer">условиями API</a>.</p><div class="map-location-actions"><button id="map-yandex-accept" class="button primary" type="button">Согласен, включить Яндекс</button><button id="map-yandex-decline" class="button outline" type="button">Оставить текущую карту</button></div></div>
         <div id="map-share-box" class="map-share-box" hidden><label for="map-share-url">Ссылка на текущую область карты</label><div class="map-share-controls"><input id="map-share-url" type="url" readonly><button id="map-share-copy" class="button primary" type="button">Копировать</button><button id="map-share-close" class="icon-button" type="button" aria-label="Закрыть ссылку"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><p id="map-share-status" role="status"></p></div>
         <div id="map-location-box" class="map-location-box" hidden><p id="map-location-status" role="status"></p><div class="map-location-actions"><button id="map-nearby-toggle" class="button outline" type="button" aria-controls="map-nearby-list" aria-expanded="false" hidden>Места поблизости</button><button id="map-location-hide" class="button outline" type="button">Скрыть</button></div><p id="map-location-privacy">Положение используется в этой вкладке. При включённой карте дорог поставщик тайлов получает запросы отображаемой области. Ссылка на карту недоступна, пока показано ваше положение.</p></div>
         <p id="map-gesture-hint" class="map-gesture-hint">Для свободного перемещения и масштабирования откройте карту на весь экран.</p>
@@ -237,6 +239,7 @@
           </aside>
           <aside id="map-preview" class="map-preview" aria-label="Выбранное место на карте" hidden></aside>
           <a id="map-attribution" class="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>&copy; OpenStreetMap</a>
+          <div id="map-yandex-attribution" class="map-yandex-attribution" hidden><a href="https://yandex.ru/maps/" target="_blank" rel="noopener noreferrer" aria-label="Открыть в Яндекс Картах"><img alt="Яндекс Карты" data-yandex-logo></a><a href="https://yandex.ru/legal/maps_termsofuse/" target="_blank" rel="noopener noreferrer">Условия использования</a></div>
           <div class="map-tools" aria-label="Масштаб карты">
             <button type="button" id="zoom-in" aria-label="Приблизить" title="Приблизить"><svg class="icon"><use href="#i-plus"/></svg></button>
             <button type="button" id="zoom-out" aria-label="Отдалить" title="Отдалить"><svg class="icon"><use href="#i-minus"/></svg></button>

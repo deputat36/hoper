@@ -1212,3 +1212,14 @@ main > #catalog {border:0;border-radius:0;padding-inline:0;padding-block:clamp(2
   .site-head:has([data-unified-navigation]) .site-nav {grid-template-columns:repeat(3,minmax(0,1fr))}
   .site-nav[data-unified-navigation] a {font-size:.83rem}
 }
+
+/* Yandex attribution: use the original logo asset with its built-in margins. */
+#layer-yandex[hidden],#map-yandex-consent[hidden],#map-osm-correction[hidden],.map-yandex-attribution[hidden]{display:none;}
+.map-yandex-attribution{position:absolute;left:0;bottom:0;z-index:6;display:flex;align-items:end;max-width:70%;font-size:11px;color:#204138;}
+.map-yandex-attribution a{color:inherit;}
+.map-yandex-attribution a+a{background:#fffdf2ee;padding:3px 6px;}
+.map-yandex-attribution img{display:block;width:88px;height:48px;}
+.map-stage:has(.map-yandex-attribution:not([hidden])) .map-preview{max-height:calc(100% - 64px);}
+@media(max-width:725px){
+  .map-stage:has(.map-yandex-attribution:not([hidden])) .map-preview{bottom:52px;max-height:min(70%,calc(100% - 60px));}
+}

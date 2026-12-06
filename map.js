@@ -1,9 +1,9 @@
-import { createTileLayer, earthRadiusKm, rangeRing, worldPosition } from './basemap.js?v=performance-1';
+import { createTileLayer, earthRadiusKm, rangeRing, worldPosition } from './basemap.js?v=provider-1';
 
-import { nearbyPlaces, validLocation, distanceBetween } from './map-location.js?v=module-unify-1';
+import { nearbyPlaces, validLocation, distanceBetween } from './map-location.js?v=provider-1';
 import { hasMapPoint } from './trip.js?v=storage-status-1';
 
-export function createMap({ canvas, tiles, pins, out, preview, renderPreview, areaToggle, areaList, areaStatus, areaResults, areaClose, legendToggle, legend, legendOptions, legendClose, categories, nearbyToggle, nearbyList, nearbyResults, nearbyStatus, nearbyClose, nearbyRadius, nearbyMore, attribution, status, center, placeLink, escape, icon, onViewChange = () => {} }) {
+export function createMap({ canvas, tiles, pins, out, preview, renderPreview, areaToggle, areaList, areaStatus, areaResults, areaClose, legendToggle, legend, legendOptions, legendClose, categories, nearbyToggle, nearbyList, nearbyResults, nearbyStatus, nearbyClose, nearbyRadius, nearbyMore, attribution, yandexAttribution, yandexKey='', status, center, placeLink, escape, icon, onViewChange = () => {} }) {
   // Allocate the canvas context only when the map has a visible drawing area.
   let ctx, rings;
   const centerWorld = worldPosition(center);
@@ -12,7 +12,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
   const view = { x: 0, y: 0, zoom: 1 };
 
   const messages = { partial:'Карта дорог загружена не полностью. Метки доступны', loading:'Загружаем карту дорог', unavailable:'Карта дорог недоступна. Показана схема', scheme:'Схема по координатам' };
-  const basemap = createTileLayer(tiles, () => {if(!pendingFrame) drawCanvas(frame());});
+  const basemap = createTileLayer(tiles, () => {if(!pendingFrame) drawCanvas(frame());}, {yandexKey});
   let places = [];
   let sourcePlaces = [];
   let mapCategory = 'all';
@@ -83,7 +83,9 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     if (!ctx) return;
     rings ??= [25, 50, 75, 100].map(km => ({ km, points: rangeRing(center, km).map(project) }));
     const mode = showBasemap ? basemap.status() : 'scheme';
-    attribution.hidden = !showBasemap && !road.length;
+    const isYandex=showBasemap&&basemap.provider()==='yandex-tiles';
+    attribution.hidden = !(showBasemap&&!isYandex) && !road.length;
+    if(yandexAttribution) yandexAttribution.hidden=!isYandex;
     const message = messages[mode] || '';
     status.hidden = !message;
     if (status.textContent !== message) status.textContent = message;
@@ -246,7 +248,10 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
 
   function refresh() {
     const f = frame();
-    if (!f.width || !f.height) return;
+    if (!f.width || !f.height) {
+      basemap.sync({ enabled: false });
+      return;
+    }
     const size = f.scale * worldKm;
     const centerPoint = coords(zero, f);
     basemap.sync({ size, left:centerPoint.x-centerWorld.x*size, top:centerPoint.y-centerWorld.y*size,
@@ -518,7 +523,8 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
       preview.style.removeProperty('top');
       return;
     }
-    const pad = 12, bottom = 32;
+    const pad = 12;
+    const bottom = showBasemap && basemap.provider() === 'yandex-tiles' ? 52 : 32;
     const width = preview.offsetWidth, height = preview.offsetHeight;
     const left = Math.max(pad, Math.min(f.width-width-pad, group.x-width/2));
     const above = group.y-height-20;
@@ -668,7 +674,7 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
 
   // A snapshot belongs to this browser history entry, not to the shared URL.
   function snapshot() {
-    return {version:1,x:view.x,y:view.y,zoom:view.zoom,showBasemap,selected,selectionIds:[...selectionIds],activePlace,mapCategory};
+    return {version:1,x:view.x,y:view.y,zoom:view.zoom,showBasemap,provider:basemap.provider(),selected,selectionIds:[...selectionIds],activePlace,mapCategory};
   }
 
   function restore(value) {
@@ -677,6 +683,9 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
         Math.abs(value.x)>170 || Math.abs(value.y)>170 ||
         value.zoom<0.65 || value.zoom>48 || typeof value.showBasemap!=='boolean') return false;
     Object.assign(view,{x:value.x,y:value.y,zoom:value.zoom});
+    // A public/history link must not grant Yandex consent.
+    const retainYandex=value.showBasemap&&value.provider==='yandex-tiles'&&basemap.provider()==='yandex-tiles';
+    if(!retainYandex) basemap.select(value.showBasemap?'osm-standard':'scheme');
     showBasemap=value.showBasemap;
     needsFit=false;
     closePreview();
@@ -742,6 +751,11 @@ export function createMap({ canvas, tiles, pins, out, preview, renderPreview, ar
     },
     reset(redraw=true) { reset(redraw); if(redraw) changedView(); },
     zoom(multiplier) { view.zoom = Math.min(48,Math.max(0.65,view.zoom*multiplier)); refresh(); changedView(); },
-    layer(active) { showBasemap = active; refresh(); changedView(); }
+    layer(active) { basemap.select(active?'osm-standard':'scheme');showBasemap=active;refresh();changedView(); },
+    selectProvider(id,consent=false) {
+      if(!basemap.select(id,consent)) return false;
+      showBasemap=id!=='scheme';refresh();changedView();return true;
+    },
+    yandexAvailable:basemap.available
   };
 }
